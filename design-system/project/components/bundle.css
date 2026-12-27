@@ -114,6 +114,7 @@
 .tb-chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}
 .tb .tb-chip{min-height:var(--target);padding:10px 16px;border-radius:var(--radius-full);background:var(--ink-soft);color:var(--ink);font-family:var(--font-rounded);font-weight:600;font-size:15px;line-height:21px}
 .tb .tb-chip[aria-pressed=true]{background:var(--ink);color:var(--on-ink)}
+.tb-chip .tb-i{display:inline-block;vertical-align:-2px;margin-right:6px}
 
 /* StepHeader */
 .tb-step{display:grid;gap:var(--space-2)}
@@ -176,6 +177,7 @@
 .tb-xl .tb-tick{width:44px;height:44px;margin-left:auto}.tb-xl .tb-tick .tb-i{width:28px;height:28px}.tb-xl .tb-opt[role=checkbox] .tb-tick{border-radius:12px}
 .tb.tb-xl .tb-chip{font-size:49px;line-height:58px;padding:12px 24px;border-radius:var(--radius-lg);text-align:left}
 .tb.tb-xl .tb-photo{font-size:44px;line-height:52px}.tb.tb-xl .tb-toast{font-size:49px;line-height:58px;flex-wrap:wrap}.tb.tb-xl .tb-toast button{font-size:49px;line-height:58px}
+.tb-xl .tb-chip .tb-i{width:40px;height:40px;margin-right:12px;vertical-align:-4px}
 .tb-xl .tb-step nav .tb-d{font-size:17px;line-height:22px}
 .tb-xl .tb-field label{font-size:53px;line-height:62px}.tb-xl .tb-field .tb-err{font-size:49px;line-height:58px}
 @media (prefers-reduced-motion:reduce){

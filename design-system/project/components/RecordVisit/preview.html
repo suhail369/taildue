@@ -1,26 +1,37 @@
-<!-- @dsCard group="Interactions" height=820 subtitle="Three questions, several pets" -->
+<!-- @dsCard group="Interactions" height=820 subtitle="Three questions, several pets, several items each" -->
 <div class="tb tb-stage" id="r"></div>
 <script>
 (function(){var T=window.TailDue,r=document.getElementById("r");
 var bruno={name:"Bruno",color:"sky"},mithu={name:"Mithu",color:"rose"},kaju={name:"Kaju",color:"sand"};
 
 var A=[bruno,mithu,kaju],V=["Rabies","Deworming","Tick and flea"],K=["3 weeks","1 month","1 year"],N=[["18 Jan 2027","28 Jan 2027","28 Dec 2027"],["17 Jan 2027","27 Jan 2027","27 Dec 2027"]],G=[["28 Dec 2026","28 December 2026, by Dr Mehta."],["27 Dec 2026","27 December 2026. No vet filled in, because it was not today."]];
-function when(g){return'<div class="tb-field tb-sec"><b class="tb-h">When was the visit?</b><div class="tb-chips" role="group" aria-label="Visit date">'+["Today","Yesterday"].map(function(x,k){return'<button type="button" class="tb-chip" data-i="g.'+k+'" aria-pressed="'+(k===g)+'">'+x+'</button>'}).join("")+'<button type="button" class="tb-chip">Pick a date</button></div><p class="tb-d">'+G[g][1]+'</p><div class="tb-chips"><button type="button" class="tb-chip">'+(g?"Add a vet":"Change vet")+'</button></div></div>'}
-function chips(p,all,on){return'<div class="tb-chips" role="group" aria-label="'+A[p].name+'">'+all.map(function(x,k){return'<button type="button" class="tb-chip" data-i="'+p+"."+k+'" aria-pressed="'+(k===on)+'">'+x+'</button>'}).join("")+(all===K?'<button type="button" class="tb-chip">Pick a date</button>':"")+'</div>'}
+function chip(x,key,on){return'<button type="button" class="tb-chip" data-i="'+key+'" aria-pressed="'+on+'">'+x+'</button>'}
+function chips(name,inner){return'<div class="tb-chips" role="group" aria-label="'+name+'">'+inner+'</div>'}
+var other='<button type="button" class="tb-chip">Pick a date</button>';
+function when(g){return'<div class="tb-field tb-sec"><b class="tb-h">When was the visit?</b>'+chips("Visit date",chip("Today","g.0",g===0)+chip("Yesterday","g.1",g===1)+other)+'<p class="tb-d">'+G[g][1]+'</p><div class="tb-chips"><button type="button" class="tb-chip">'+(g?"Add a vet":"Change vet")+'</button></div></div>'}
 function per(p,body){return'<div class="tb-card tb-stack"><div class="tb-row">'+T.PetBadge({name:A[p].name,color:A[p].color,size:"s"})+'<b class="tb-h">'+A[p].name+'</b></div>'+body+'</div>'}
-T.run(r,{step:1,g:0,on:[true,true,false],v:[0,1,0],d:[null,null,null],anim:false},function(s,a,i){
- var n={step:s.step,g:s.g,on:s.on.slice(),v:s.v.slice(),d:s.d.slice(),anim:false},q=String(i).split(".");
- if(a==="pick"){if(q[0]==="g"){n.g=+q[1];return n}if(s.step===1)n.on[+i]=!n.on[+i];if(s.step===2)n.v[+q[0]]=+q[1];if(s.step===3)n.d[+q[0]]=s.d[+q[0]]===+q[1]?null:+q[1];return n}
+/* v: which items each pet got. d: next date per pet and item, null until the owner picks one. */
+T.run(r,{step:1,g:0,on:[true,true,false],v:[[true,false,false],[false,true,false],[false,false,false]],d:[[null,null,null],[null,null,null],[null,null,null]],anim:false},function(s,a,i){
+ var n=JSON.parse(JSON.stringify(s)),q=String(i).split(".");n.anim=false;
+ if(a==="pick"){
+  if(q[0]==="g")n.g=+q[1];
+  else if(s.step===1)n.on[+i]=!n.on[+i];
+  else if(s.step===2)n.v[q[0]][q[1]]=!n.v[q[0]][q[1]];
+  else if(s.step===3)n.d[q[0]][q[1]]=s.d[q[0]][q[1]]===+q[2]?null:+q[2];
+  return n}
  if(a==="next"){n.step++;n.anim=true;return n}
  if(a==="back"){if(s.step===1)return s;n.step--;return n}
  if(a==="undo"){n.step=3;return n}
  if(a==="close"){n.step=1;return n}
  return s},function(s){
- var who=[0,1,2].filter(function(i){return s.on[i]}),many=who.length+(who.length===1?" dose":" doses"),q,body,btn;
- if(s.step===4)return T.Phone('<div class="tb-scroll"><h1 class="tb-h1">Recorded</h1>'+who.map(function(p){return T.DoseSticker({item:V[s.v[p]],kind:A[p].name,color:A[p].color,photo:false,facts:[["Vet",s.g?"Not entered":"Dr Mehta"],["Next due",s.d[p]===null?"Not entered":N[s.g][s.d[p]]]],stamp:G[s.g][0],land:true})}).join("")+'</div><div class="tb-float low">'+T.Toast({text:many+" recorded",action:"Undo",enter:true})+'</div>');
+ var who=[0,1,2].filter(function(p){return s.on[p]}),got=function(p){return[0,1,2].filter(function(k){return s.v[p][k]})};
+ var doses=[],none=who.filter(function(p){return!got(p).length})[0],q,body,btn;
+ who.forEach(function(p){got(p).forEach(function(k){doses.push([p,k])})});
+ var many=doses.length+(doses.length===1?" dose":" doses");
+ if(s.step===4)return T.Phone('<div class="tb-scroll"><h1 class="tb-h1">Recorded</h1>'+doses.map(function(x){var p=x[0],k=x[1],d=s.d[p][k];return T.DoseSticker({item:V[k],kind:A[p].name,color:A[p].color,photo:false,facts:[["Vet",s.g?"Not entered":"Dr Mehta"],["Next due",d===null?"Not entered":N[s.g][d]]],stamp:G[s.g][0],land:true})}).join("")+'</div><div class="tb-float low">'+T.Toast({text:many+" recorded",action:"Undo",enter:true})+'</div>');
  if(s.step===1){q="Which pets were seen?";body=T.OptionRow({label:"Pets",many:true,items:A.map(function(p,i){return{title:p.name,detail:["Rabies overdue","Deworming due in 12 days","Nothing due"][i],pet:p,on:s.on[i]}})})+when(s.g);btn=who.length?{label:"Next",act:"next"}:{label:"Choose a pet first",disabled:true}}
- if(s.step===2){q="What was given?";body=who.map(function(p){return per(p,chips(p,V,s.v[p]))}).join("");btn={label:"Next",act:"next"}}
- if(s.step===3){q="What next date did the vet write?";body=who.map(function(p){return per(p,chips(p,K,s.d[p])+'<p class="tb-d">'+(s.d[p]===null?V[s.v[p]]+": no date yet. You can add it later.":V[s.v[p]]+": "+N[s.g][s.d[p]]+". Check the booklet.")+'</p>')}).join("");btn={label:"Record "+many,act:"next"}}
+ if(s.step===2){q="What did each pet get?";body='<p class="tb-d">Choose everything that was given.</p>'+who.map(function(p){return per(p,chips(A[p].name,V.map(function(x,k){return chip((s.v[p][k]?T.icon("check",16):"")+x,p+"."+k,s.v[p][k])}).join("")))}).join("");btn=none===undefined?{label:"Next",act:"next"}:{label:"Choose what "+A[none].name+" got",disabled:true}}
+ if(s.step===3){q="What next dates did the vet write?";body=who.map(function(p){return per(p,got(p).map(function(k){var d=s.d[p][k];return'<div class="tb-field"><b class="tb-h">'+V[k]+'</b>'+chips(A[p].name+", "+V[k],K.map(function(x,n){return chip(x,p+"."+k+"."+n,d===n)}).join("")+other)+'<p class="tb-d">'+(d===null?"No date yet. You can add it later.":N[s.g][d]+". Check it against the booklet.")+'</p></div>'}).join(""))}).join("");btn={label:"Record "+many,act:"next"}}
  return T.Phone('<div class="tb-scroll">'+T.StepHeader({step:s.step,of:3})+'<div class="tb-stack'+(s.anim?" tb-enter":"")+'"><h2 class="tb-q">'+q+'</h2>'+body+'</div></div><div class="tb-foot">'+T.Button(btn)+'</div>')});
 })();
 </script>
