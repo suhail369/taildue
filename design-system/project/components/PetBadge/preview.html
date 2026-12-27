@@ -1,7 +1,7 @@
 <!-- @dsCard group="Lists" height=150 subtitle="Each pet has a colour" -->
 <div class="tb tb-pad" id="r"></div>
 <script>
-(function(){var T=window.TikaBook,r=document.getElementById("r");
+(function(){var T=window.TailDue,r=document.getElementById("r");
 r.innerHTML='<div class="tb-row">'+[["Bruno","sky"],["Mithu","rose"],["Kaju","sand"],["Laddu","lilac"],["Simba","slate"]].map(function(x){return T.PetBadge({name:x[0],color:x[1],size:"l"})}).join("")+T.PetBadge({name:"Bruno",color:"sky"})+T.PetBadge({name:"Mithu",color:"rose",size:"s"})+T.PetBadge({name:"Tara",archived:true})+'</div>';
 })();
 </script>

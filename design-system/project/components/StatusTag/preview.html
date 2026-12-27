@@ -1,7 +1,7 @@
 <!-- @dsCard group="Lists" height=120 subtitle="A word and an icon, always" -->
 <div class="tb tb-pad" id="r"></div>
 <script>
-(function(){var T=window.TikaBook,r=document.getElementById("r");
+(function(){var T=window.TailDue,r=document.getElementById("r");
 r.innerHTML='<div class="tb-row">'+[["overdue","Overdue by 5 days"],["today","Due today"],["soon","Due in 12 days"],["booked","Booked for 4 January"],["given","Given"],["later","20 March 2027"],["none","No next date"]].map(function(x){return T.StatusTag({state:x[0],text:x[1]})}).join("")+'</div>';
 })();
 </script>

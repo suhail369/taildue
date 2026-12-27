@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"TikaBook","components":[{"name":"DoseSticker"},{"name":"DoseLine"},{"name":"DueCard"},{"name":"TripCard"},{"name":"StatusTag"},{"name":"PetBadge"},{"name":"Button"},{"name":"OptionRow"},{"name":"TextField"},{"name":"StepHeader"},{"name":"Toast"},{"name":"ReminderPreview"},{"name":"EmptyState"},{"name":"RecordDose"},{"name":"BookingLoop"},{"name":"RecordVisit"},{"name":"DueScreen"},{"name":"PetScreen"},{"name":"LargeText"}]} */
+/* @ds-bundle: {"format":4,"namespace":"TailDue","components":[{"name":"DoseSticker"},{"name":"DoseLine"},{"name":"DueCard"},{"name":"TripCard"},{"name":"StatusTag"},{"name":"PetBadge"},{"name":"Button"},{"name":"OptionRow"},{"name":"TextField"},{"name":"StepHeader"},{"name":"Toast"},{"name":"ReminderPreview"},{"name":"EmptyState"},{"name":"RecordDose"},{"name":"BookingLoop"},{"name":"RecordVisit"},{"name":"DueScreen"},{"name":"PetScreen"},{"name":"LargeText"}]} */
 (function () {
   var P = {
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
@@ -62,5 +62,5 @@
     });
     paint();
   }
-  window.TikaBook = { icon: icon, StatusTag: StatusTag, PetBadge: PetBadge, Button: Button, DueCard: DueCard, TripCard: TripCard, DoseSticker: DoseSticker, DoseLine: DoseLine, OptionRow: Options, TextField: Field, StepHeader: StepHeader, Toast: Toast, ReminderPreview: ReminderPreview, EmptyState: EmptyState, Tabs: Tabs, Phone: Phone, run: run };
+  window.TailDue = { icon: icon, StatusTag: StatusTag, PetBadge: PetBadge, Button: Button, DueCard: DueCard, TripCard: TripCard, DoseSticker: DoseSticker, DoseLine: DoseLine, OptionRow: Options, TextField: Field, StepHeader: StepHeader, Toast: Toast, ReminderPreview: ReminderPreview, EmptyState: EmptyState, Tabs: Tabs, Phone: Phone, run: run };
 })();

@@ -5,8 +5,8 @@
   "v": 1,
   "at": "2026-12-27T19:14:01Z"
  },
- "title": "TikaBook",
- "namespace": "TikaBook",
+ "title": "TailDue",
+ "namespace": "TailDue",
  "libraries": [],
  "sections": {},
  "groups": [],
@@ -18,8 +18,8 @@
  },
  "lastChange": {
   "by": "Claude",
-  "at": "2026-12-27T19:21:15Z",
+  "at": "2026-12-27T19:34:21Z",
   "via": "Claude Code",
-  "note": "Rules for iPhone and Android"
+  "note": "Renamed to TailDue"
  }
 }

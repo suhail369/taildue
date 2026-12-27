@@ -16,7 +16,7 @@ A pet's paper booklet, kept on a phone. Each dose looks like the label a vet pas
 
 Ahead is the iPhone app the product owner chose as inspiration. It was studied through Mobbin's flows and screens, not by using the app. The exact link needs a Mobbin sign-in, so screens outside those results have not been seen.
 
-| In Ahead | In TikaBook | Seen in |
+| In Ahead | In TailDue | Seen in |
 |---|---|---|
 | Mostly white screens, one violet action colour (measured #5C3AEE to #6743F5) | White screens, one action colour, deeper and bluer (#4A3BCB) | [Goal question](https://mobbin.com/screens/e4361a8e-e1b9-436f-b250-df7ecf4032cf) |
 | Pastel card for each journey | Pastel colour for each pet | [Pick your journeys](https://mobbin.com/screens/42686914-218f-46f3-b175-658050738515) |
@@ -29,7 +29,7 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
 
 ## What is left out, and why
 
-- The ghost mascot. It is Ahead's own identity, and an owner may open TikaBook because a pet is ill or has died.
+- The ghost mascot. It is Ahead's own identity, and an owner may open TailDue because a pet is ill or has died.
 - Streaks, badges, gifts and levels. The brief rules out guilt, and a vaccine once a year is not a daily habit.
 - A custom font. It would need a matching Hindi font and extra work to follow the owner's text size. The iPhone's rounded font gives a similar feel and does both.
 - Saved messages at the top of the screen. In Ahead they [cover the Back and Close buttons](https://mobbin.com/flows/17751ee8-97d7-42c4-b6ee-b6d6d58194ca). Ours sit at the bottom and carry Undo.

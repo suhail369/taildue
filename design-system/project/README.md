@@ -1,4 +1,4 @@
-TikaBook is a pet's paper vaccination booklet, kept on a phone. It should feel friendly enough to open and exact enough to trust. Friendliness comes from colour, round shapes and one question at a time. Trust comes from plain words, real dates and the owner's own photos.
+TailDue is a pet's paper vaccination booklet, kept on a phone. It should feel friendly enough to open and exact enough to trust. Friendliness comes from colour, round shapes and one question at a time. Trust comes from plain words, real dates and the owner's own photos.
 
 ## Voice
 
