@@ -39,6 +39,7 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
 
 - 45 colour pairs in light and dark, 90 checks: every text pair is at least 4.5:1, and every control border and icon at least 3:1. The closest is "Given" on its tag in light mode, at 4.93:1.
 - Previews drawn in light and in dark. The due list, booking, pet page, sticker and both record screens were also drawn at the largest iPhone text size, and text running off the edge was fixed on 2026-12-28.
+- Weight graph and weight screen, drawn on 2026-12-28 and waiting for the product owner's review: all five cases in the brief, light, dark and largest text size. The scale, dates and 30% rule were run through 1,259 made-up cases without an error.
 
 ## Not checked yet
 
@@ -47,4 +48,5 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
 - VoiceOver wording is written down but not tested.
 - The Hindi in the previews is a draft and needs a fluent speaker.
 - Two pet colours next to each other may look alike to a colour-blind owner. The name is always beside the badge for that reason.
-- The weight graph, vaccination card, vet pages and Settings are not drawn yet. They follow with each feature.
+- The vaccination card, vet pages and Settings are not drawn yet. They follow with each feature.
+- Editing a weight is not drawn. It would be the "Add a weight" sheet, filled in, with Delete.

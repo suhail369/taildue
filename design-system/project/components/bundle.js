@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"TailDue","components":[{"name":"DoseSticker"},{"name":"DoseLine"},{"name":"DueCard"},{"name":"TripCard"},{"name":"StatusTag"},{"name":"PetBadge"},{"name":"Button"},{"name":"OptionRow"},{"name":"TextField"},{"name":"StepHeader"},{"name":"Toast"},{"name":"ReminderPreview"},{"name":"EmptyState"},{"name":"RecordDose"},{"name":"BookingLoop"},{"name":"RecordVisit"},{"name":"DueScreen"},{"name":"PetScreen"},{"name":"LargeText"}]} */
+/* @ds-bundle: {"format":4,"namespace":"TailDue","components":[{"name":"DoseSticker"},{"name":"DoseLine"},{"name":"DueCard"},{"name":"TripCard"},{"name":"StatusTag"},{"name":"PetBadge"},{"name":"Button"},{"name":"OptionRow"},{"name":"TextField"},{"name":"StepHeader"},{"name":"Toast"},{"name":"ReminderPreview"},{"name":"EmptyState"},{"name":"WeightGraph"},{"name":"RecordDose"},{"name":"BookingLoop"},{"name":"RecordVisit"},{"name":"DueScreen"},{"name":"PetScreen"},{"name":"WeightScreen"},{"name":"LargeText"}]} */
 (function () {
   var P = {
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
@@ -13,6 +13,7 @@
     book: '<path d="M6.500 4H18v16H6.500A2.500 2.500 0 0 1 4 17.500v-11A2.500 2.500 0 0 1 6.500 4zM8.500 4v16M12 9h3"/>',
     list: '<path d="M4.500 7l1.500 1.500L8.500 6M4.500 15.500L6 17l2.500-2.500M12 7.500h7.500M12 16h7.500"/>',
     vet: '<path d="M6 4v5a4 4 0 0 0 8 0V4M10 13v2a4.500 4.500 0 0 0 9 0v-1.500"/><circle cx="19" cy="11.500" r="2"/>',
+    scale: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12.500a4 4 0 0 1 8 0zM12 12.500l1.200-1.800"/>',
     gear: '<path d="M4 7.500h9M17 7.500h3M4 16.500h3M11 16.500h9"/><circle cx="15" cy="7.500" r="2"/><circle cx="9" cy="16.500" r="2"/>'
   };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -51,6 +52,75 @@
   function Tabs(on) { return '<div class="tb-tabs" aria-hidden="true">' + [['Due', 'list'], ['Pets', 'book'], ['Vets', 'vet'], ['Settings', 'gear']].map(function (t) { return '<span class="' + (t[0] === on ? 'on' : '') + '">' + icon(t[1], 24) + t[0] + '</span>'; }).join('') + '</div>'; }
   function Phone(inner) { return '<section class="tb-phone"><div class="tb-status" aria-hidden="true"><span>9:41</span><svg width="27" height="20" viewBox="0 0 27 20" fill="none" stroke="currentColor"><rect x="1" y="4" width="22" height="12" rx="4" stroke-width="1.5"/><rect x="3.500" y="6.500" width="17" height="7" rx="2" fill="currentColor" stroke="none"/><path d="M25.500 8.500v3" stroke-width="2" stroke-linecap="round"/></svg></div>' + inner + '</section>'; }
 
+  /* Weight. Grams are whole numbers and days are "2026-12-28". */
+  var MONTHS = 'January February March April May June July August September October November December'.split(' '), DAY = 864e5;
+  function ms(d) { var p = d.split('-'); return Date.UTC(+p[0], p[1] - 1, +p[2]); }
+  function longDate(d, today) { var x = new Date(ms(d)); return x.getUTCDate() + ' ' + MONTHS[x.getUTCMonth()] + (today && today.slice(0, 4) === d.slice(0, 4) ? '' : ' ' + x.getUTCFullYear()); }
+  function shown(g, unit) { return unit === 'lb' ? Math.round(g / 45.359237) / 10 : Math.round(g / 10) / 100; }
+  function weight(g, unit) { return shown(g, unit) + '\u00a0' + (unit || 'kg'); }
+  function change(a, b, unit) { var d = Math.round((shown(b, unit) - shown(a, unit)) * 100) / 100; return d ? (d < 0 ? 'Down ' : 'Up ') + Math.abs(d) + '\u00a0' + (unit || 'kg') : 'No change'; }
+  function byDay(list) { return list.map(function (e, i) { return { d: e.d, g: e.g, i: i }; }).sort(function (a, b) { return ms(a.d) - ms(b.d) || a.i - b.i; }); }
+  var RANGE = { '3m': [3, 'the last 3 months'], '1y': [12, 'the last year'] };
+  function rangeStart(range, all, today) { if (!RANGE[range]) return ms(all[0].d); var x = new Date(ms(today)); x.setUTCMonth(x.getUTCMonth() - RANGE[range][0]); return +x; }
+  function within(range, all, today) { var from = rangeStart(range, all, today); return all.filter(function (e) { return ms(e.d) >= from; }); }
+  /* The shortest range with two weights in it, so the graph never opens empty. */
+  function weightRange(list, today) { var all = byDay(list); return ['3m', '1y'].filter(function (r) { return all.length && within(r, all, today).length > 1; })[0] || 'all'; }
+  /* More than 30% away from the weight before it. Exactly 30% does not ask. */
+  function bigChange(before, g) { return Math.abs(g - before) * 10 > before * 3; }
+  function xTicks(from, to) {
+    var days = (to - from) / DAY, every = days <= 100 ? 1 : days <= 400 ? 3 : days <= 800 ? 6 : 12 * Math.ceil(days / 1830), x = new Date(from), y = x.getUTCFullYear(), m = 0, out = [], t;
+    while ((t = Date.UTC(y, m, 1)) <= to) { if (t >= from) out.push([t, m % 12 || days <= 100 ? MONTHS[m % 12].slice(0, 3) : String(y + m / 12)]); m += every; }
+    return out;
+  }
+  function yTicks(lo, hi) {
+    /* At least a fifth of the weight, so 100 g never looks like a cliff. */
+    var span = Math.max(hi - lo, hi * 0.2), mid = (hi + lo) / 2, a = Math.max(0, mid - span / 2), b = mid + span / 2, step, i, out = [];
+    [0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200, 500].some(function (s) { step = s; return Math.ceil(b / s) - Math.floor(a / s) <= 4; });
+    for (i = Math.floor(a / step); i <= Math.ceil(b / step); i++) out.push(Math.round(i * step * 100) / 100);
+    return out;
+  }
+  function WeightGraph(p) {
+    var u = p.unit || 'kg', all = byDay(p.entries), n = all.length, last = all[n - 1];
+    if (!n) return EmptyState({ icon: 'scale', title: 'No weights yet', text: 'Add the weight from the last vet visit, or from your own scales.', action: p.action });
+    function card(big, small, rest, edit) { return '<div class="tb-card tb-weight"><div class="tb-whead" aria-live="polite"><div><div class="tb-h1">' + big + '</div><p class="tb-d">' + small + '</p></div>' + (edit ? '<button type="button" class="tb-chip">Edit</button>' : '') + '</div>' + rest + '</div>'; }
+    function plain(t) { return card(weight(last.g, u), longDate(last.d), '<p class="tb-d">' + t + '</p>'); }
+    if (n === 1) return plain('The graph starts with the second weight.');
+    var range = p.range || weightRange(p.entries, p.today), pts = within(range, all, p.today);
+    if (pts.length < 2) return plain((pts.length ? 'No other weight in ' : 'No weights in ') + RANGE[range][1] + '.');
+
+    var W = 303, H = 188, L = 8, R = 262, top = 12, base = 160, from = rangeStart(range, all, p.today), to = Math.max(ms(p.today), ms(last.d));
+    var vals = pts.map(function (e) { return shown(e.g, u); }), lo = Math.min.apply(0, vals), hi = Math.max.apply(0, vals), ys = yTicks(lo, hi), y0 = ys[0], y1 = ys[ys.length - 1];
+    function X(t) { return Math.round((L + (R - L) * (t - from) / (to - from || 1)) * 10) / 10; }
+    function Y(v) { return Math.round((base - (base - top) * (v - y0) / (y1 - y0)) * 10) / 10; }
+    var P = pts.map(function (e, k) { return [X(ms(e.d)), Y(vals[k])]; }), svg = '', gap = false, d = '', first = pts[0], end = pts[pts.length - 1];
+    ys.forEach(function (v) { svg += '<path class="tb-grid" d="M0 ' + Y(v) + 'H' + (R + 8) + '"/><text class="tb-ax" x="' + W + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + '</text>'; });
+    var xs = xTicks(from, to), few = xs.length < 2;
+    if (few) xs = [[ms(first.d), longDate(first.d).split(' ')], [ms(end.d), longDate(end.d).split(' ')]].map(function (t) { return [t[0], t[1][0] + ' ' + t[1][1].slice(0, 3)]; });
+    xs.forEach(function (t, k) { svg += '<text class="tb-ax" x="' + (few ? (k ? R + 6 : 0) : Math.max(X(t[0]), 14)) + '" y="' + (H - 6) + '" text-anchor="' + (few ? (k ? 'end' : 'start') : 'middle') + '">' + t[1] + '</text>'; });
+    P.forEach(function (q, k) {
+      if (!k) { d = 'M' + q; return; }
+      var far = ms(pts[k].d) - ms(pts[k - 1].d) > 183 * DAY;
+      if (far) { gap = true; svg += '<path class="tb-wgap" d="M' + P[k - 1] + 'L' + q + '"/>'; }
+      d += (far ? 'M' : 'L') + q;
+    });
+    svg += '<path class="tb-wline" d="' + d + '"/>';
+    var sel = pts.map(function (e) { return e.i; }).indexOf(p.pick == null ? -1 : p.pick), dense = pts.length > 14;
+    if (sel > -1) svg += '<path class="tb-cross" d="M' + P[sel][0] + ' 0V' + base + '"/>';
+    P.forEach(function (q, k) { if (!dense || k === sel || k === P.length - 1) svg += '<circle class="tb-dot' + (pts[k].i === p.fresh ? ' fresh' : '') + '" cx="' + q[0] + '" cy="' + q[1] + '" r="' + (k === sel ? 9 : 6) + '"/>'; });
+    if (pts.length === 2 && sel < 0) P.forEach(function (q, k) { svg += '<text class="tb-ax strong" x="' + (k ? q[0] + 6 : q[0] - 6) + '" y="' + (q[1] + ((k ? vals[1] > vals[0] : vals[0] >= vals[1]) ? -12 : 23)) + '" text-anchor="' + (k ? 'end' : 'start') + '">' + weight(pts[k].g, u) + '</text>'; });
+    var hits = P.map(function (q, k) {
+      var a = k ? (P[k - 1][0] + q[0]) / 2 : 0, b = k < P.length - 1 ? (q[0] + P[k + 1][0]) / 2 : W;
+      return '<button type="button" class="tb-hit" data-i="w.' + pts[k].i + '" aria-pressed="' + (k === sel) + '"' + (k === sel ? ' data-focus' : '') + ' aria-label="' + weight(pts[k].g, u) + ', ' + longDate(pts[k].d) + '" style="left:' + (100 * a / W).toFixed(2) + '%;width:' + (100 * (b - a) / W).toFixed(2) + '%"></button>';
+    }).join('');
+    var alt = pts.length + ' weights, from ' + weight(first.g, u) + ' on ' + longDate(first.d) + ' to ' + weight(end.g, u) + ' on ' + longDate(end.d) + '. Lowest ' + weight(Math.min.apply(0, pts.map(function (e) { return e.g; })), u) + ', highest ' + weight(Math.max.apply(0, pts.map(function (e) { return e.g; })), u) + '.';
+    var body = '<div class="tb-plot"><svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' + svg + '</svg>' + hits + '</div><p class="tb-d tb-alt">' + alt + '</p>' + (gap ? '<p class="tb-d tb-gapkey"><svg width="28" height="8" aria-hidden="true"><path class="tb-wgap" d="M2 4H26"/></svg><span>More than 6 months without a weight</span></p>' : '');
+    return sel > -1 ? card(weight(pts[sel].g, u), longDate(pts[sel].d), body, true) : card(weight(end.g, u), change(first.g, end.g, u) + ' since ' + longDate(first.d, p.today), body);
+  }
+  function WeightList(p) {
+    var all = byDay(p.entries), range = p.range || weightRange(p.entries, p.today), pts = within(range, all, p.today).reverse(), older = all.length - pts.length;
+    return '<div class="tb-card tb-wlist">' + pts.map(function (e) { return '<button type="button"><span>' + longDate(e.d) + '</span><span class="tb-fig">' + weight(e.g, p.unit) + '</span>' + icon('next', 20) + '</button>'; }).join('') + '</div>' + (older ? Button({ label: 'Show ' + older + ' older', kind: 'quiet', act: 'older' }) : '');
+  }
+
   /* Tiny runner for the interaction previews: one state, one pure step function, one draw function. */
   function run(el, first, step, draw) {
     var state = first;
@@ -62,5 +132,5 @@
     });
     paint();
   }
-  window.TailDue = { icon: icon, StatusTag: StatusTag, PetBadge: PetBadge, Button: Button, DueCard: DueCard, TripCard: TripCard, DoseSticker: DoseSticker, DoseLine: DoseLine, OptionRow: Options, TextField: Field, StepHeader: StepHeader, Toast: Toast, ReminderPreview: ReminderPreview, EmptyState: EmptyState, Tabs: Tabs, Phone: Phone, run: run };
+  window.TailDue = { icon: icon, StatusTag: StatusTag, PetBadge: PetBadge, Button: Button, DueCard: DueCard, TripCard: TripCard, DoseSticker: DoseSticker, DoseLine: DoseLine, OptionRow: Options, TextField: Field, StepHeader: StepHeader, WeightGraph: WeightGraph, WeightList: WeightList, weight: weight, longDate: longDate, weightRange: weightRange, bigChange: bigChange, Toast: Toast, ReminderPreview: ReminderPreview, EmptyState: EmptyState, Tabs: Tabs, Phone: Phone, run: run };
 })();

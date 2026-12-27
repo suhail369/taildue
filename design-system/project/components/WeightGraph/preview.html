@@ -1,0 +1,20 @@
+<!-- @dsCard group="Records" height=1180 subtitle="None, one, two, a long gap, a mistyped weight" -->
+<div class="tb tb-pad" id="r"></div>
+<script>
+(function(){var T=window.TailDue,r=document.getElementById("r"),today="2026-12-28";
+function e(d,g){return{d:d,g:g}}
+var recent=[e("2026-10-04",4500),e("2026-11-02",4400),e("2026-11-28",4300),e("2026-12-28",4200)];
+var cases=[
+ ["Several weights. Tap a point to read it.",{entries:recent}],
+ ["No weights",{entries:[],action:{label:"Add a weight"}}],
+ ["One weight: a number, not a graph",{entries:recent.slice(3)}],
+ ["Two weights: both are written on the graph",{entries:[e("2026-12-14",4300),e("2026-12-28",4200)]}],
+ ["A long gap: the line turns dotted",{entries:[e("2025-06-10",3900),e("2025-09-02",4100),e("2025-11-15",4200),e("2026-09-20",4600),e("2026-11-05",4400),e("2026-12-28",4300)],range:"all"}],
+ ["42 kg for a cat, saved by mistake. It stays visible, and Edit is one tap away.",{entries:recent.slice(0,3).concat([e("2026-12-28",42000)])}]];
+/* s: the chosen point of each graph. */
+T.run(r,cases.map(function(c,k){return k===5?3:null}),function(s,a,i){
+ var b=event&&event.target&&event.target.closest("[data-case]"),k=b?+b.getAttribute("data-case"):-1;if(a!=="pick"||k<0)return s;
+ var n=s.slice(),v=+i.split(".")[1];n[k]=s[k]===v?null:v;return n},function(s){
+ return'<div class="tb-cols">'+cases.map(function(c,k){return'<div class="tb-stack" data-case="'+k+'" style="max-width:343px"><p class="tb-note">'+c[0]+'</p>'+T.WeightGraph(Object.assign({today:today,pick:s[k]},c[1]))+'</div>'}).join("")+'</div>'});
+})();
+</script>

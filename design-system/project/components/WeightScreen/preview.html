@@ -1,0 +1,34 @@
+<!-- @dsCard group="Interactions" height=820 subtitle="Read the graph, add a weight, check a surprising one" -->
+<div class="tb tb-stage" id="r"></div>
+<script>
+(function(){var T=window.TailDue,r=document.getElementById("r"),today="2026-12-28",days=["2026-12-28","2026-12-27"];
+function e(d,g){return{d:d,g:g}}
+function chip(x,key,on){return'<button type="button" class="tb-chip" data-i="'+key+'" aria-pressed="'+on+'">'+x+'</button>'}
+function grams(t){return Math.round(parseFloat(t||"0")*1000)}
+/* The weight before the chosen day. The 30% question compares with this one. */
+function before(list,d){return list.filter(function(x){return x.d<=d}).sort(function(a,b){return a.d<b.d?1:-1})[0]}
+function type(t,k){if(k==="del")return t.slice(0,-1);var n=t+k;if(k==="."&&!t)n="0.";return/^\d{0,3}(\.\d{0,2})?$/.test(n)?n.replace(/^0(?=\d)/,""):t}
+T.run(r,{at:"graph",range:"3m",pick:null,t:"",day:0,fresh:null,list:[e("2025-03-10",3600),e("2025-09-14",4100),e("2026-01-18",4300),e("2026-05-02",4400),e("2026-07-20",4600),e("2026-10-04",4500),e("2026-11-02",4400),e("2026-11-28",4300)]},function(s,a,i){
+ var n=Object.assign({},s),q=String(i).split("."),v=q[1];
+ function save(){n.list=s.list.concat([e(days[s.day],grams(s.t))]);n.fresh=s.list.length;n.at="graph";n.pick=null;return n}
+ if(a==="pick"){
+  if(q[0]==="w")n.pick=s.pick===+v?null:+v;
+  if(q[0]==="time"){n.range=v;n.pick=null}
+  if(q[0]==="d")n.day=+v;
+  if(q[0]==="k")n.t=type(s.t,i.slice(2));
+  return n}
+ if(a==="older"){n.range="all";n.pick=null;return n}
+ if(a==="add"){n.at="add";n.t="";n.day=0;n.fresh=null;return n}
+ if(a==="save"){var b=before(s.list,days[s.day]);if(b&&T.bigChange(b.g,grams(s.t))){n.at="ask";return n}return save()}
+ if(a==="keep")return save();
+ if(a==="change"){n.at="add";return n}
+ if(a==="undo"){n.list=s.list.slice(0,-1);n.fresh=null;n.pick=null;return n}
+ if(a==="close"){n.at="graph";return n}
+ return s},function(s){
+ var last=before(s.list,days[s.day]),over="",ranges=[["3m","3 months"],["1y","1 year"],["all","All"]];
+ if(s.at==="add")over='<div class="tb-veil keys"><div class="tb-sheet" role="dialog" aria-label="Add a weight"><div class="tb-sheet-top"><h2 class="tb-t">Add a weight</h2><button type="button" data-act="close" aria-label="Close">'+T.icon("close")+'</button></div><div class="tb-stack"><div class="tb-weigh" role="textbox" aria-label="Weight in kilograms">'+(s.t?'<span class="tb-h1">'+s.t+'</span><i></i>':'<i></i><span class="tb-h1" style="color:var(--text-quiet);font-weight:600">0</span>')+'<span class="tb-t" style="color:var(--text-quiet)">kg</span></div><p class="tb-d">Before this: '+T.weight(last.g)+' on '+T.longDate(last.d,today)+'</p></div><div class="tb-chips" role="group" aria-label="Date">'+chip("Today","d.0",s.day===0)+chip("Yesterday","d.1",s.day===1)+'<button type="button" class="tb-chip">Pick a date</button></div><p class="tb-d">'+T.longDate(days[s.day])+'</p>'+T.Button({label:"Save weight",act:"save",disabled:!grams(s.t)})+'</div><div class="tb-keys" role="group" aria-label="The phone\'s own number keyboard">'+["1","2","3","4","5","6","7","8","9",".","0","del"].map(function(k){return'<button type="button" data-i="k.'+k+'"'+(k==="del"?' aria-label="Delete">'+T.icon("back"):">"+k)+'</button>'}).join("")+'</div></div>';
+ if(s.at==="ask")over='<div class="tb-veil"><div class="tb-sheet" role="dialog" aria-label="Check this weight"><h2 class="tb-t">Is '+T.weight(grams(s.t))+' right?</h2><p class="tb-p">The weight before was '+T.weight(last.g)+', on '+T.longDate(last.d,today)+'.</p>'+T.Button({label:"Change it",act:"change"})+T.Button({label:"Yes, save "+T.weight(grams(s.t)),kind:"second",act:"keep"})+'</div></div>';
+ if(s.at==="graph"&&s.fresh!==null)over='<div class="tb-float" style="bottom:112px">'+T.Toast({text:T.weight(s.list[s.fresh].g)+" saved",action:"Undo",enter:s.pick===null})+'</div>';
+ return T.Phone('<div class="tb-scroll"><button type="button" class="tb-back">'+T.icon("back")+'Mithu</button><h1 class="tb-h1">Weight</h1><div class="tb-chips" role="group" aria-label="Time shown">'+ranges.map(function(x){return chip(x[1],"time."+x[0],s.range===x[0])}).join("")+'</div>'+T.WeightGraph({entries:s.list,today:today,range:s.range,pick:s.pick,fresh:s.fresh})+T.WeightList({entries:s.list,today:today,range:s.range})+'</div><div class="tb-foot">'+T.Button({label:"Add a weight",icon:"plus",act:"add"})+'</div>'+over)});
+})();
+</script>

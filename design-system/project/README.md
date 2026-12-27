@@ -38,6 +38,7 @@ TailDue is a pet's paper vaccination booklet, kept on a phone. It should feel fr
 | Press a button | Shrinks to 97% | `duration-press` | none | Colour change only |
 | Choose an answer | Grows by 2%, gets a border and a tick | `duration-pop` | light tap | Border and tick only |
 | Record a dose | The stamp lands and the sticker gives way by 2 points | `duration-stamp` | one firm tap | Stamp fades in |
+| Save a weight | The new point grows into place on the graph | `duration-pop` | light tap | Point is simply there |
 | Next question | Slides in by 28 points | `duration-step` | none | Fade |
 | Sheet or toast | Rises from the bottom | `duration-step` | none | Fade |
 
