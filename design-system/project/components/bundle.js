@@ -88,11 +88,11 @@
     var range = p.range || weightRange(p.entries, p.today), pts = within(range, all, p.today);
     if (pts.length < 2) return plain((pts.length ? 'No other weight in ' : 'No weights in ') + RANGE[range][1] + '.');
 
-    var W = 303, H = 188, L = 8, R = 262, top = 12, base = 160, from = rangeStart(range, all, p.today), to = Math.max(ms(p.today), ms(last.d));
+    var W = 303, H = 202, L = 8, R = 262, top = 26, base = 174, from = rangeStart(range, all, p.today), to = Math.max(ms(p.today), ms(last.d));
     var vals = pts.map(function (e) { return shown(e.g, u); }), lo = Math.min.apply(0, vals), hi = Math.max.apply(0, vals), ys = yTicks(lo, hi), y0 = ys[0], y1 = ys[ys.length - 1];
     function X(t) { return Math.round((L + (R - L) * (t - from) / (to - from || 1)) * 10) / 10; }
     function Y(v) { return Math.round((base - (base - top) * (v - y0) / (y1 - y0)) * 10) / 10; }
-    var P = pts.map(function (e, k) { return [X(ms(e.d)), Y(vals[k])]; }), svg = '', gap = false, d = '', first = pts[0], end = pts[pts.length - 1];
+    var P = pts.map(function (e, k) { return [X(ms(e.d)), Y(vals[k])]; }), svg = '<text class="tb-ax" x="' + W + '" y="10" text-anchor="end">' + u + '</text>', gap = false, d = '', first = pts[0], end = pts[pts.length - 1];
     ys.forEach(function (v) { svg += '<path class="tb-grid" d="M0 ' + Y(v) + 'H' + (R + 8) + '"/><text class="tb-ax" x="' + W + '" y="' + (Y(v) + 4) + '" text-anchor="end">' + v + '</text>'; });
     var xs = xTicks(from, to), few = xs.length < 2;
     if (few) xs = [[ms(first.d), longDate(first.d).split(' ')], [ms(end.d), longDate(end.d).split(' ')]].map(function (t) { return [t[0], t[1][0] + ' ' + t[1][1].slice(0, 3)]; });
@@ -105,7 +105,7 @@
     });
     svg += '<path class="tb-wline" d="' + d + '"/>';
     var sel = pts.map(function (e) { return e.i; }).indexOf(p.pick == null ? -1 : p.pick), dense = pts.length > 14;
-    if (sel > -1) svg += '<path class="tb-cross" d="M' + P[sel][0] + ' 0V' + base + '"/>';
+    if (sel > -1) svg += '<path class="tb-cross" d="M' + P[sel][0] + ' 12V' + base + '"/>';
     P.forEach(function (q, k) { if (!dense || k === sel || k === P.length - 1) svg += '<circle class="tb-dot' + (pts[k].i === p.fresh ? ' fresh' : '') + '" cx="' + q[0] + '" cy="' + q[1] + '" r="' + (k === sel ? 9 : 6) + '"/>'; });
     if (pts.length === 2 && sel < 0) P.forEach(function (q, k) { svg += '<text class="tb-ax strong" x="' + (k ? q[0] + 6 : q[0] - 6) + '" y="' + (q[1] + ((k ? vals[1] > vals[0] : vals[0] >= vals[1]) ? -12 : 23)) + '" text-anchor="' + (k ? 'end' : 'start') + '">' + weight(pts[k].g, u) + '</text>'; });
     var hits = P.map(function (q, k) {
