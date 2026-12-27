@@ -1,0 +1,65 @@
+<!-- @dsCard group="Interactions" height=820 subtitle="Add a vet from Contacts or by hand, link pets, remove" -->
+<div class="tb tb-stage" id="r"></div>
+<script>
+(function(){var T=window.TailDue,r=document.getElementById("r");
+var pets=[{name:"Bruno",color:"sky"},{name:"Kaju",color:"sand"},{name:"Mithu",color:"rose"}];
+var contacts=[
+ {name:"Dr Anand Rao",clinic:"Rao Pet Care",phones:[{n:"+91 00000 00002",label:"mobile"},{n:"+91 00000 00003",label:"work"}],address:"Shop 14, Shanti Housing Society, Station Road, Pune 411001",tip:"Two numbers"},
+ {name:"",clinic:"Happy Tails Clinic",phones:[],address:"12 Station Road, Pune 411001",tip:"No number"},
+ {name:"Mehta Reception",clinic:"City Pet Clinic",phones:[{n:"+91 00000 00001",label:"work"}],address:"",tip:"A number you already saved"}];
+var fields=[["name","Vet\'s name"],["clinic","Clinic"],["phone","Phone"],["address","Address",2],["email","Email"],["note","Note",2]];
+/* What is typed in the form. Kept outside the state, because typing must not redraw the screen. */
+var typed={};
+function ready(){return(typed.name||"").trim()||(typed.clinic||"").trim()}
+r.addEventListener("input",function(e){typed[e.target.id.slice(2)]=e.target.value;var b=r.querySelector('[data-act="save"],[data-wait]');if(!b)return;var ok=!!ready();b.disabled=!ok;b.textContent=ok?"Save vet":"Add a name or a clinic";b.setAttribute("data-act","save")});
+/* usual: for each pet, the number of its usual vet, or null. from: the contact being copied. */
+var first={at:"list",vets:[{name:"Dr Mehta",clinic:"City Pet Clinic",phones:[{n:"+91 00000 00001",label:"work"}],address:"4 Lake View Road, Pune 411001",pets:[0,1]},{clinic:"Paws 24-hour Clinic",phones:[{n:"+91 00000 00009",label:"work"}],note:"Open all night",pets:[0,1,2]}],usual:[0,0,null],cur:0,from:null,ticks:[],toast:null,was:null};
+function fill(c){typed=c?{name:c.name,clinic:c.clinic,address:c.address}:{};(c?c.phones:[]).forEach(function(x,k){typed["phone"+(k||"")]=x.n})}
+T.run(r,first,function(s,a,i){
+ var n=JSON.parse(JSON.stringify(s)),q=String(i).split("."),c=n.from===null?null:contacts[n.from];
+ function keep(){n.was={vets:s.vets,usual:s.usual}}
+ function form(){n.at="form";n.ticks=[]}
+ function save(){keep();var ph=[["phone",c&&c.phones[0]],["phone1",c&&c.phones[1]]].filter(function(x){return(typed[x[0]]||"").trim()}).map(function(x){return{n:typed[x[0]],label:x[1]?x[1].label:"phone"}});
+  n.vets.push({name:typed.name,clinic:typed.clinic,phones:ph,address:typed.address,email:typed.email,note:typed.note,pets:n.ticks,copied:c?"2026-12-28":null});n.cur=n.vets.length-1;n.ticks.forEach(function(p){if(n.usual[p]===null)n.usual[p]=n.cur});n.at="page";n.toast=T.vetName(n.vets[n.cur])+" saved";return n}
+ if(a!=="pick"||q[0]!=="usual")n.toast=null;
+ if(a==="open"){n.cur=+i;n.at="page";return n}
+ if(a==="add"){n.at="add";n.from=null;return n}
+ if(a==="contacts"){n.at="pick";return n}
+ if(a==="hand"){n.from=null;fill(null);form();return n}
+ if(a==="new"){form();return n}
+ if(a==="known"){n.cur=0;n.at="page";return n}
+ if(a==="save"){if(!ready())return s;return save()}
+ if(a==="back"||a==="close"){n.at="list";return n}
+ if(a==="cancel"){n.at="add";return n}
+ if(a==="remove"){n.at="remove";return n}
+ if(a==="stay"){n.at="page";return n}
+ if(a==="gone"){keep();n.toast=T.vetName(n.vets[n.cur])+" removed";n.vets.splice(n.cur,1);n.usual=n.usual.map(function(u){return u===n.cur?null:u!==null&&u>n.cur?u-1:u});n.at="list";return n}
+ if(a==="undo"&&s.was){n.vets=s.was.vets;n.usual=s.was.usual;n.was=null;n.at="list";return n}
+ if(a==="pick"){
+  if(q[0]==="contact"){n.from=+q[1];c=contacts[n.from];fill(c);if(n.from===2&&n.vets[0]&&n.vets[0].name==="Dr Mehta")n.at="dupe";else if(c.phones.length>1)n.at="main";else form();return n}
+  if(q[0]==="main"){if(+q[1]){var x=typed.phone;typed.phone=typed.phone1;typed.phone1=x;contacts[n.from].phones.reverse()}form();return n}
+  if(q[0]==="pet"){var k=n.ticks.indexOf(+q[1]);k<0?n.ticks.push(+q[1]):n.ticks.splice(k,1);return n}
+  if(q[0]==="usual"){n.usual[+q[1]]=n.cur;return n}
+ }
+ return s},function(s){
+ var c=s.from===null?null:contacts[s.from],over="",v=s.vets[s.cur],toast=s.toast?'<div class="tb-float">'+T.Toast({text:s.toast,action:"Undo",enter:true})+'</div>':"";
+ function linked(v,k){return Object.assign({},v,{pets:v.pets.map(function(p){return Object.assign({k:p,usual:s.usual[p]===k},pets[p])})})}
+ function top(t){return'<div class="tb-sheet-top"><h2 class="tb-t">'+t+'</h2><button type="button" data-act="close" aria-label="Close">'+T.icon("close")+'</button></div>'}
+ function sheet(name,x){return'<div class="tb-veil"><div class="tb-sheet" role="dialog" aria-label="'+name+'">'+x+'</div></div>'}
+ if(s.at==="form"){
+  var usualNow=function(p){return s.usual[p]===null?null:T.vetName(s.vets[s.usual[p]])};
+  return T.Phone('<div class="tb-scroll"><div class="tb-nav"><button type="button" class="tb-link" data-act="close">Cancel</button></div><h1 class="tb-h1">New vet</h1><p class="tb-d">'+(c?"Filled in from Contacts. Check it before you save.":"Only a name or a clinic is needed.")+'</p>'+fields.map(function(f){var id=f[0];
+   if(id==="phone"&&c&&c.phones.length>1)return T.TextField({id:"f-phone",label:"Main number, "+c.phones[0].label,value:typed.phone,lines:1})+T.TextField({id:"f-phone1",label:"Other number, "+c.phones[1].label,value:typed.phone1,lines:1});
+   return T.TextField({id:"f-"+id,label:f[1],value:typed[id],lines:f[2]||1,hint:id==="phone"&&c&&!c.phones.length?"This contact has no number. Add one now or later.":""})}).join("")+
+   '<h2 class="tb-t tb-sec">Which pets see this vet?</h2>'+T.OptionRow({label:"Pets",many:true,key:"pet",items:pets.map(function(p,k){var on=s.ticks.indexOf(k)>-1,u=usualNow(k);return{title:p.name,pet:p,on:on,detail:on?(u?"The usual vet stays "+u:"Becomes the usual vet"):(u?"Usual vet: "+u:"No usual vet yet")}})})+'</div><div class="tb-foot">'+(ready()?T.Button({label:"Save vet",act:"save"}):T.Button({label:"Add a name or a clinic",disabled:true}).replace("<button","<button data-wait"))+'</div>')}
+ if(s.at==="page"||s.at==="remove"){
+  var mine=v.pets.filter(function(p){return s.usual[p]===s.cur}).map(function(p){return pets[p].name});
+  if(s.at==="remove")over=sheet("Remove vet",'<h2 class="tb-t">Remove '+T.vetName(v)+'?</h2><p class="tb-p">'+(mine.length?T.names(mine)+" will have no usual vet until you choose one. ":"")+'Doses you already recorded keep the name '+T.vetName(v)+'.</p>'+T.Button({label:"Remove vet",kind:"danger",act:"gone"})+T.Button({label:"Keep "+T.vetName(v),kind:"second",act:"stay"}));
+  return T.Phone('<div class="tb-scroll"><div class="tb-nav"><button type="button" class="tb-back" data-act="back">'+T.icon("back")+'Vets</button><button type="button" class="tb-link">Edit</button></div>'+T.VetPage(linked(v,s.cur))+'</div>'+T.Tabs("Vets")+toast+over)}
+ if(s.at==="add")over=sheet("Add a vet",top("Add a vet")+T.Button({label:"Choose from Contacts",icon:"person",act:"contacts"})+'<p class="tb-d">TailDue gets only the contact you pick, never the whole list.</p>'+T.Button({label:"Enter details",kind:"second",act:"hand"}));
+ if(s.at==="pick")over=sheet("Contacts",'<div class="tb-nav"><h2 class="tb-t">The iPhone\'s own contact list</h2><button type="button" class="tb-link" data-act="cancel">Cancel</button></div><div class="tb-card tb-wlist">'+contacts.map(function(x,k){return'<button type="button" data-i="contact.'+k+'"><span><b class="tb-h">'+(x.name||x.clinic)+'</b><br><span class="tb-d">'+x.tip+'</span></span>'+T.icon("next",20)+'</button>'}).join("")+'</div>');
+ if(s.at==="main")over=sheet("Main number",top("Which number should Call use?")+T.OptionRow({label:"Main number",key:"main",items:c.phones.map(function(x){return{title:x.n,detail:x.label.charAt(0).toUpperCase()+x.label.slice(1)}})})+'<p class="tb-d">Both numbers are saved.</p>');
+ if(s.at==="dupe")over=sheet("Number already saved",top("This number is already saved")+'<p class="tb-p">'+c.phones[0].n+' belongs to Dr Mehta, City Pet Clinic.</p>'+T.Button({label:"Use Dr Mehta",act:"known"})+T.Button({label:"Add as a new vet",kind:"second",act:"new"}));
+ return T.Phone('<div class="tb-scroll"><h1 class="tb-h1">Vets</h1>'+s.vets.map(function(x,k){return T.VetRow(linked(x,k),k)}).join("")+T.Button({label:"Add a vet",icon:"plus",kind:"quiet",act:"add"})+'</div>'+T.Tabs("Vets")+toast+over)});
+})();
+</script>

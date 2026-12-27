@@ -1,0 +1,11 @@
+<!-- @dsCard group="Records" height=900 subtitle="No vets, no number, several numbers, no pet, no vet saved" -->
+<div class="tb tb-pad" id="r"></div>
+<script>
+(function(){var T=window.TailDue,r=document.getElementById("r");
+var kaju={name:"Kaju",color:"sand",usual:true},cases=[
+ ["No vets yet",T.EmptyState({icon:"vet",title:"No vets yet",text:"Save a vet once and link every pet. A reminder can then call them in one tap.",action:{label:"Add a vet",icon:"plus"}})+'<p class="tb-note" style="margin-bottom:12px">On the due list, when the pet has no vet</p>'+T.DueCard({first:true,pet:kaju,item:"Rabies",detail:"Kaju, due 23 December",status:{state:"overdue",text:"Overdue by 5 days"},actions:[{label:"Add your vet",icon:"vet"},{label:"Record as given",kind:"second"}]})],
+ ["Only a clinic name, no number: no Call or Message",T.VetPage({clinic:"Happy Tails Clinic",address:"12 Station Road, Pune 411001",pets:[kaju]})],
+ ["Several numbers, a long address, linked to no pet",T.VetPage({name:"Dr Anand Rao",clinic:"Rao Pet Care",phones:[{n:"+91 00000 00002",label:"mobile"},{n:"+91 00000 00003",label:"work"}],address:"Shop 14, Ground Floor, Shanti Cooperative Housing Society, near the old water tank, Station Road, Pune 411001",email:"frontdesk.appointments@raopetcare.example",note:"Closed on Sundays. Ask for the side gate.",copied:"2026-12-28",pets:[]})]];
+r.innerHTML='<div class="tb-cols">'+cases.map(function(c){return'<div style="max-width:343px"><p class="tb-note" style="margin-bottom:12px">'+c[0]+'</p><div class="tb-stack">'+c[1]+'</div></div>'}).join("")+'</div>';
+})();
+</script>

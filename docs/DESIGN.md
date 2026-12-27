@@ -40,16 +40,17 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
 - 45 colour pairs in light and dark, 90 checks: every text pair is at least 4.5:1, and every control border and icon at least 3:1. The closest is "Given" on its tag in light mode, at 4.93:1.
 - Previews drawn in light and in dark. The due list, booking, pet page, sticker and both record screens were also drawn at the largest iPhone text size, and text running off the edge was fixed on 2026-12-28.
 - Weight graph and weight screen, drawn and approved on 2026-12-28: all five cases in the brief, light, dark and largest text size. The scale, dates and 30% rule were run through 1,259 made-up cases without an error.
-- Vaccination card, PDF page and sharing, drawn on 2026-12-28 and waiting for the product owner's review: missing photos, long names, many items, a Hindi name, light, dark and largest text size. A script confirmed that the vet's phone number and the city licence stay out of the PDF unless switched on.
+- Vaccination card, PDF page and sharing, drawn and approved on 2026-12-28: missing photos, long names, many items, a Hindi name, light, dark and largest text size. A script confirmed that the vet's phone number and the city licence stay out of the PDF unless switched on.
 - At the largest text size the bottom button used to hide the last line of the weight screen. Fixed on 2026-12-28.
+- Vet list, vet page and adding a vet, drawn on 2026-12-28 and waiting for the product owner's review: light, dark and largest text size. A script clicked through 20 situations, including cancelling Contacts, a number already saved, removing a vet and Undo.
 
 ## Not checked yet
 
 - Nothing has run on an iPhone. Sizes, the stamp's timing and the haptics need a real device in Stage 2.
-- Text fields, the reminder preview and the empty screen at the largest text size.
+- The reminder preview and the empty screen at the largest text size.
 - VoiceOver wording is written down but not tested.
 - The Hindi in the previews is a draft and needs a fluent speaker.
 - Two pet colours next to each other may look alike to a colour-blind owner. The name is always beside the badge for that reason.
 - The PDF has not been printed or opened on another phone. Stage 2 checks that, and that its text can be read aloud.
-- Vet pages, Settings, and the Pets list with one, ten or archived pets are not drawn yet. They follow with each feature.
+- Not drawn yet: Settings, first launch, the form for adding a pet, one item's history, and the Pets list with one, ten or archived pets. The pet page still needs its usual vet and notes. Editing a vet uses the "New vet" form, filled in. They follow with each feature.
 - Editing a weight is not drawn. It would be the "Add a weight" sheet, filled in, with Delete.

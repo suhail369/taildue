@@ -107,8 +107,9 @@
 /* TextField */
 .tb-field{display:grid;gap:var(--space-1)}
 .tb-field label{font-size:15px;line-height:21px;font-weight:600}
-.tb .tb-field input{font:inherit;color:var(--text);width:100%;min-height:52px;padding:12px var(--space-4);border:1.5px solid var(--line-strong);border-radius:var(--radius-md);background:var(--panel)}
-.tb-field input:focus{outline:0;border:2.5px solid var(--ink);padding:11px 15px}
+.tb .tb-field input,.tb .tb-field textarea{font:inherit;color:var(--text);width:100%;min-height:52px;padding:12px var(--space-4);border:1.5px solid var(--line-strong);border-radius:var(--radius-md);background:var(--panel)}
+.tb .tb-field textarea{display:block;resize:none;field-sizing:content}
+.tb .tb-field input:focus,.tb .tb-field textarea:focus{outline:0;border:2.5px solid var(--ink);padding:11px 15px}
 .tb-field.bad input{border-color:var(--overdue)}
 .tb-field .tb-err{display:flex;gap:6px;color:var(--overdue);font-size:15px;line-height:21px;margin:0}
 .tb-chips{display:flex;flex-wrap:wrap;gap:var(--space-2)}
@@ -204,6 +205,18 @@
 .tb-switch i::after{content:"";position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:var(--ground);transition:transform var(--duration-pop) var(--ease-out)}
 .tb-switch[aria-checked=true] i{background:var(--ink)}.tb-switch[aria-checked=true] i::after{transform:translateX(20px);background:var(--on-ink)}
 
+/* VetRow, VetPage */
+.tb-vetmark{flex:none;width:48px;height:48px;border-radius:var(--radius-full);background:var(--panel);color:var(--text-quiet);display:grid;place-items:center}
+.tb-nav{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3)}
+.tb .tb-link{min-height:var(--target);padding:0;color:var(--ink);font-weight:600;text-align:left;overflow-wrap:anywhere}
+.tb .tb-nav .tb-link{flex:none;overflow-wrap:normal}
+.tb-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:var(--space-2)}
+.tb .tb-actions button{display:grid;justify-items:center;gap:2px;padding:10px 4px;border-radius:var(--radius-md);background:var(--ink-soft);color:var(--ink);font-family:var(--font-rounded);font-weight:600;font-size:15px;line-height:21px}
+.tb-details{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-2)}
+.tb-details dt{font-size:13px;line-height:18px;color:var(--text-quiet)}.tb-details dd{margin:0;overflow-wrap:anywhere}
+.tb-vpets{padding-block:var(--space-1)}
+.tb-vpets>div{display:flex;align-items:center;gap:var(--space-3);min-height:60px}.tb-vpets>div+div{border-top:1px solid var(--line)}.tb-vpets b{flex:1}
+
 /* CardPage: A4 at one pixel per point. Printed on white, so it always uses the light colours. */
 .tb-page{--text:#1E1A2E;--pet-sky:#CBE8FB;--pet-lilac:#E3D5FB;--pet-rose:#FAD3E4;--pet-sand:#EFE4CF;--pet-slate:#D8DEE9;position:relative;flex:none;width:595px;height:842px;padding:36px 40px;background:#fff;color:#1E1A2E;font:11px/15px var(--font-text);overflow:hidden}
 .tb .tb-page p{margin:0;font-size:11px;line-height:15px}
@@ -274,6 +287,9 @@
 .tb-xl .tb-vwho,.tb-xl .tb-vitems li,.tb-xl .tb-vallergy{flex-direction:column;align-items:flex-start}
 .tb-xl .tb-vtop p,.tb-xl .tb-vdate,.tb-xl .tb-vfacts dd{font-size:49px;line-height:58px}.tb-xl .tb-vtop .tb-vlabel,.tb-xl .tb-vfacts dt,.tb-xl .tb-vnote{font-size:44px;line-height:52px}
 .tb.tb-xl .tb-vphoto{width:100%;height:96px;font-size:44px;line-height:52px}.tb-xl .tb-vallergy .tb-i,.tb-xl .tb-vphoto .tb-i{width:44px;height:44px}
+.tb-xl .tb-actions{grid-template-columns:minmax(0,1fr)}.tb.tb-xl .tb-actions button{font-size:49px;line-height:58px;padding:12px}.tb-xl .tb-actions .tb-i{width:48px;height:48px}
+.tb-xl .tb-details dt{font-size:44px;line-height:52px}.tb-xl .tb-nav{flex-wrap:wrap}
+.tb-xl .tb-vpets>div{flex-direction:column;align-items:flex-start;gap:var(--space-1);padding:var(--space-3) 0}
 .tb-xl .tb-prow{flex-direction:column;align-items:flex-start}
 .tb-xl .tb-gapkey{flex-direction:column;align-items:flex-start}
 @media (prefers-reduced-motion:reduce){

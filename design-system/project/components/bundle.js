@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"TailDue","components":[{"name":"DoseSticker"},{"name":"DoseLine"},{"name":"DueCard"},{"name":"TripCard"},{"name":"StatusTag"},{"name":"PetBadge"},{"name":"Button"},{"name":"OptionRow"},{"name":"TextField"},{"name":"StepHeader"},{"name":"Toast"},{"name":"ReminderPreview"},{"name":"EmptyState"},{"name":"WeightGraph"},{"name":"VaccinationCard"},{"name":"CardPage"},{"name":"RecordDose"},{"name":"BookingLoop"},{"name":"RecordVisit"},{"name":"DueScreen"},{"name":"PetScreen"},{"name":"WeightScreen"},{"name":"CardScreen"},{"name":"LargeText"}]} */
+/* @ds-bundle: {"format":4,"namespace":"TailDue","components":[{"name":"DoseSticker"},{"name":"DoseLine"},{"name":"DueCard"},{"name":"TripCard"},{"name":"StatusTag"},{"name":"PetBadge"},{"name":"Button"},{"name":"OptionRow"},{"name":"TextField"},{"name":"StepHeader"},{"name":"Toast"},{"name":"ReminderPreview"},{"name":"EmptyState"},{"name":"WeightGraph"},{"name":"VaccinationCard"},{"name":"CardPage"},{"name":"VetPage"},{"name":"RecordDose"},{"name":"BookingLoop"},{"name":"RecordVisit"},{"name":"DueScreen"},{"name":"PetScreen"},{"name":"WeightScreen"},{"name":"CardScreen"},{"name":"VetScreen"},{"name":"LargeText"}]} */
 (function () {
   var P = {
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
@@ -13,6 +13,9 @@
     book: '<path d="M6.500 4H18v16H6.500A2.500 2.500 0 0 1 4 17.500v-11A2.500 2.500 0 0 1 6.500 4zM8.500 4v16M12 9h3"/>',
     list: '<path d="M4.500 7l1.500 1.500L8.500 6M4.500 15.500L6 17l2.500-2.500M12 7.500h7.500M12 16h7.500"/>',
     vet: '<path d="M6 4v5a4 4 0 0 0 8 0V4M10 13v2a4.500 4.500 0 0 0 9 0v-1.500"/><circle cx="19" cy="11.500" r="2"/>',
+    message: '<path d="M5.500 5h13A1.500 1.500 0 0 1 20 6.500v8a1.500 1.500 0 0 1-1.500 1.500H11l-4.500 4v-4h-1A1.500 1.500 0 0 1 4 14.500v-8A1.500 1.500 0 0 1 5.500 5z"/>',
+    pin: '<path d="M12 20.500s-6.500-5.700-6.500-10.500a6.500 6.500 0 0 1 13 0c0 4.800-6.500 10.500-6.500 10.500z"/><circle cx="12" cy="10" r="2.300"/>',
+    person: '<circle cx="12" cy="8.500" r="3.800"/><path d="M4.500 19.500c.8-3.500 3.700-5 7.500-5s6.700 1.500 7.500 5"/>',
     share: '<path d="M12 14.500V4M8.500 7L12 3.500 15.500 7M7.500 10.500H6.500a1.500 1.500 0 0 0-1.500 1.500v6.500A1.500 1.500 0 0 0 6.500 20h11a1.500 1.500 0 0 0 1.500-1.500V12a1.500 1.500 0 0 0-1.500-1.500h-1"/>',
     scale: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12.500a4 4 0 0 1 8 0zM12 12.500l1.200-1.800"/>',
     gear: '<path d="M4 7.500h9M17 7.500h3M4 16.500h3M11 16.500h9"/><circle cx="15" cy="7.500" r="2"/><circle cx="9" cy="16.500" r="2"/>'
@@ -42,10 +45,13 @@
   }
   function Options(p) {
     return '<div class="tb-options" role="' + (p.many ? 'group' : 'radiogroup') + '" aria-label="' + esc(p.label) + '">' + p.items.map(function (o, i) {
-      return '<button type="button" class="tb-opt" role="' + (p.many ? 'checkbox' : 'radio') + '" aria-checked="' + !!o.on + '" data-i="' + i + '">' + (o.pet ? PetBadge(o.pet) : '') + '<span><span class="tb-h">' + esc(o.title) + '</span>' + (o.detail ? '<span class="tb-d">' + esc(o.detail) + '</span>' : '') + '</span><span class="tb-tick">' + icon('check', 16) + '</span></button>';
+      return '<button type="button" class="tb-opt" role="' + (p.many ? 'checkbox' : 'radio') + '" aria-checked="' + !!o.on + '" data-i="' + (p.key ? p.key + '.' : '') + i + '">' + (o.pet ? PetBadge(o.pet) : '') + '<span><span class="tb-h">' + esc(o.title) + '</span>' + (o.detail ? '<span class="tb-d">' + esc(o.detail) + '</span>' : '') + '</span><span class="tb-tick">' + icon('check', 16) + '</span></button>';
     }).join('') + '</div>';
   }
-  function Field(p) { return '<div class="tb-field' + (p.error ? ' bad' : '') + '"><label for="' + p.id + '">' + esc(p.label) + '</label><input id="' + p.id + '" value="' + esc(p.value) + '" placeholder="' + esc(p.placeholder) + '"' + (p.error ? ' aria-invalid="true" aria-describedby="' + p.id + '-e"' : '') + '>' + (p.error ? '<p class="tb-err" id="' + p.id + '-e">' + icon('alert', 20) + '<span>' + esc(p.error) + '</span></p>' : p.hint ? '<p class="tb-d">' + esc(p.hint) + '</p>' : '') + '</div>'; }
+  function Field(p) {
+    var bad = p.error ? ' aria-invalid="true" aria-describedby="' + p.id + '-e"' : '';
+    return '<div class="tb-field' + (p.error ? ' bad' : '') + '"><label for="' + p.id + '">' + esc(p.label) + '</label>' + (p.lines ? '<textarea id="' + p.id + '" rows="' + p.lines + '" placeholder="' + esc(p.placeholder) + '"' + bad + '>' + esc(p.value) + '</textarea>' : '<input id="' + p.id + '" value="' + esc(p.value) + '" placeholder="' + esc(p.placeholder) + '"' + bad + '>') + (p.error ? '<p class="tb-err" id="' + p.id + '-e">' + icon('alert', 20) + '<span>' + esc(p.error) + '</span></p>' : p.hint ? '<p class="tb-d">' + esc(p.hint) + '</p>' : '') + '</div>';
+  }
   function StepHeader(p) { return '<header class="tb-step"><div class="tb-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + p.of + '" aria-valuenow="' + p.step + '" aria-label="Step ' + p.step + ' of ' + p.of + '"><i style="width:' + (100 * p.step / p.of) + '%"></i></div><nav><button type="button" data-act="back" aria-label="Back">' + icon('back') + '</button><span class="tb-d">Step ' + p.step + ' of ' + p.of + '</span><button type="button" data-act="close" aria-label="Save draft and close">' + icon('close') + '</button></nav></header>'; }
   function Toast(p) { return '<div class="tb-toast' + (p.enter ? ' in' : '') + '" role="status"><span>' + esc(p.text) + '</span>' + (p.action ? '<button type="button" data-act="undo">' + esc(p.action) + '</button>' : '') + '</div>'; }
   function ReminderPreview(p) { return '<div class="tb-notif"><span class="tb-app">' + icon('book', 24) + '</span><div><p><b>' + esc(p.title) + '</b></p><p>' + esc(p.text) + '</p></div><time>' + esc(p.time) + '</time></div>'; }
@@ -157,6 +163,26 @@
   }
   function SwitchRow(p) { return '<button type="button" class="tb-switch" role="switch" aria-checked="' + !!p.on + '" data-i="' + p.i + '"><span><span class="tb-h">' + esc(p.title) + '</span>' + (p.detail ? '<span class="tb-d">' + esc(p.detail) + '</span>' : '') + '</span><i></i></button>'; }
 
+  /* Vets. A vet needs a name or a clinic; everything else can be missing. pets: [{name, color, usual}] */
+  function vetName(v) { return v.name || v.clinic; }
+  function names(list) { return list.length < 2 ? list.join('') : list.slice(0, -1).join(', ') + ' and ' + list[list.length - 1]; }
+  function VetRow(v, k) {
+    return '<article class="tb-card tb-prow"><button type="button" class="tb-due" data-act="open" data-i="' + k + '"><span class="tb-vetmark">' + icon('vet', 24) + '</span><div><div class="tb-h">' + esc(vetName(v)) + '</div>' + (v.name && v.clinic ? '<p class="tb-d">' + esc(v.clinic) + '</p>' : '') + '<p class="tb-d">' + (v.pets.length ? esc(names(v.pets.map(function (x) { return x.name; }))) : 'Not linked to a pet') + '</p></div></button>' + ((v.phones || []).length ? '<button type="button" class="tb-chip" aria-label="Call ' + esc(vetName(v)) + '">Call</button>' : '') + '</article>';
+  }
+  function VetPage(v) {
+    var ph = v.phones || [], acts = (ph.length ? [['phone', 'Call'], ['message', 'Message']] : []).concat(v.address ? [['pin', 'Directions']] : []), rows = ph.map(function (x, k) { return [ph.length > 1 ? (k ? 'Other number, ' : 'Main number, ') + x.label : 'Phone', '<button type="button" class="tb-link">' + esc(x.n) + '</button>']; });
+    if (v.address) rows.push(['Address', esc(v.address)]);
+    if (v.email) rows.push(['Email', '<button type="button" class="tb-link">' + esc(v.email) + '</button>']);
+    if (v.note) rows.push(['Note', esc(v.note)]);
+    return '<div><h1 class="tb-h1">' + esc(vetName(v)) + '</h1>' + (v.name && v.clinic ? '<p class="tb-p">' + esc(v.clinic) + '</p>' : '') + '</div>' +
+      (acts.length ? '<div class="tb-actions">' + acts.map(function (a) { return '<button type="button">' + icon(a[0], 24) + a[1] + '</button>'; }).join('') + '</div>' : '') +
+      (ph.length ? '' : '<div class="tb-card tb-stack"><p class="tb-p">No phone number yet, so reminders cannot offer a call.</p>' + Button({ label: 'Add a number', kind: 'second', icon: 'phone' }) + '</div>') +
+      (rows.length ? '<dl class="tb-card tb-details">' + rows.map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>' : '') +
+      '<h2 class="tb-t tb-sec">Pets</h2>' + (v.pets.length ? '<div class="tb-card tb-vpets">' + v.pets.map(function (x) { return '<div>' + PetBadge({ name: x.name, color: x.color, size: 's' }) + '<b class="tb-h">' + esc(x.name) + '</b>' + (x.usual ? '<span class="tb-tag none">' + icon('check', 16) + 'Usual vet</span>' : '<button type="button" class="tb-chip" data-i="usual.' + x.k + '" aria-label="Make this the usual vet for ' + esc(x.name) + '">Make usual</button>') + '</div>'; }).join('') + '</div>' : '<div class="tb-card tb-stack"><p class="tb-p">No pet is linked to this vet.</p>' + Button({ label: 'Choose pets', kind: 'second' }) + '</div>') +
+      (v.copied ? '<div class="tb-sec"><p class="tb-d">Copied from Contacts on ' + longDate(v.copied) + '. Changes you make there do not reach TailDue.</p>' + Button({ label: 'Replace from Contacts', kind: 'quiet' }) + '</div>' : '') +
+      Button({ label: 'Remove vet', kind: 'quiet', act: 'remove' });
+  }
+
   /* Tiny runner for the interaction previews: one state, one pure step function, one draw function. */
   function run(el, first, step, draw) {
     var state = first;
@@ -168,5 +194,5 @@
     });
     paint();
   }
-  window.TailDue = { icon: icon, StatusTag: StatusTag, PetBadge: PetBadge, Button: Button, DueCard: DueCard, TripCard: TripCard, DoseSticker: DoseSticker, DoseLine: DoseLine, OptionRow: Options, TextField: Field, StepHeader: StepHeader, WeightGraph: WeightGraph, VaccinationCard: VaccinationCard, CardPage: CardPage, CardPhotos: CardPhotos, SwitchRow: SwitchRow, shortDate: shortDate, WeightList: WeightList, weight: weight, longDate: longDate, weightRange: weightRange, bigChange: bigChange, Toast: Toast, ReminderPreview: ReminderPreview, EmptyState: EmptyState, Tabs: Tabs, Phone: Phone, run: run };
+  window.TailDue = { icon: icon, StatusTag: StatusTag, PetBadge: PetBadge, Button: Button, DueCard: DueCard, TripCard: TripCard, DoseSticker: DoseSticker, DoseLine: DoseLine, OptionRow: Options, TextField: Field, StepHeader: StepHeader, WeightGraph: WeightGraph, VaccinationCard: VaccinationCard, CardPage: CardPage, CardPhotos: CardPhotos, SwitchRow: SwitchRow, VetRow: VetRow, VetPage: VetPage, vetName: vetName, names: names, shortDate: shortDate, WeightList: WeightList, weight: weight, longDate: longDate, weightRange: weightRange, bigChange: bigChange, Toast: Toast, ReminderPreview: ReminderPreview, EmptyState: EmptyState, Tabs: Tabs, Phone: Phone, run: run };
 })();
