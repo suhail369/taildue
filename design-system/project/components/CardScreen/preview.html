@@ -1,0 +1,25 @@
+<!-- @dsCard group="Interactions" height=820 subtitle="From Pets to the card, then share it as a PDF" -->
+<div class="tb tb-stage" id="r"></div>
+<script>
+(function(){var T=window.TailDue,r=document.getElementById("r");
+var today="2026-12-28";
+var bruno={name:"Bruno",color:"sky",photo:true,kind:"Dog, Labrador, male",born:"12 March 2022",chip:"985 112 003 456 789",allergies:[{what:"Allergic to penicillin",detail:"Swollen face, June 2025. Serious."}],vet:{name:"Dr Mehta",clinic:"City Pet Clinic",phone:"+91 00000 00000"},items:[
+ {item:"Rabies",product:"Inactivated, 1 ml",given:"2026-12-28",next:"2027-12-28",batch:"A214B03",vet:"Dr Mehta",photo:true},
+ {item:"DHPPi and Lepto",product:"Modified live",given:"2026-03-14",next:"2027-03-14",batch:"77K0912",vet:"Dr Mehta",photo:true},
+ {item:"Deworming",given:"2026-10-09",next:"2027-01-09",vet:"Dr Mehta"},
+ {item:"City licence",licence:true,given:"2026-03-31",next:"2027-03-31",photo:true}]};
+var pets=[[bruno,{state:"soon",text:"Due in 12 days"},"Deworming"],[{name:"Kaju",color:"sand"},{state:"overdue",text:"Overdue by 5 days"},"Rabies"],[{name:"Mithu",color:"rose"},{state:"later",text:"20 March 2027"},"Rabies"]];
+/* photos, phone, licence: what goes into the PDF. */
+T.run(r,{at:"pets",photos:true,phone:false,licence:false,k:0},function(s,a,i){
+ var n=Object.assign({},s),q=String(i).split(".");
+ if(a==="pick"){if(q[0]==="photo"){n.at="zoom";n.k=+q[1]}else n[i]=!s[i];return n}
+ if(a==="share")n.phone=n.licence=false;
+ n.at={card:"card",share:"share",send:"sent",close:"card",back:"pets"}[a]||s.at;return n},function(s){
+ if(s.at==="pets")return T.Phone('<div class="tb-scroll"><h1 class="tb-h1">Pets</h1>'+pets.map(function(x,k){return'<article class="tb-card tb-prow"><button type="button" class="tb-due">'+T.PetBadge({name:x[0].name,color:x[0].color})+'<div><div class="tb-h">'+x[0].name+'</div><p class="tb-d">'+x[2]+'</p>'+T.StatusTag(x[1])+'</div></button><button type="button" class="tb-chip" aria-label="Vaccination card for '+x[0].name+'"'+(k?"":' data-act="card"')+'>Card</button></article>'}).join("")+T.Button({label:"Add a pet",icon:"plus",kind:"quiet"})+'</div>'+T.Tabs("Pets"));
+ var over="",e=bruno.items[s.k];
+ if(s.at==="share")over='<div class="tb-veil"><div class="tb-sheet" role="dialog" aria-label="Share as PDF"><div class="tb-sheet-top"><h2 class="tb-t">Share as PDF</h2><button type="button" data-act="close" aria-label="Close">'+T.icon("close")+'</button></div><div class="tb-thumb">'+T.CardPage({pet:bruno,today:today,photos:s.photos,phone:s.phone,licence:s.licence})+'</div><div>'+T.SwitchRow({title:"Sticker photos",on:s.photos,i:"photos"})+T.SwitchRow({title:"Vet\'s phone number",detail:"It may be a personal mobile",on:s.phone,i:"phone"})+T.SwitchRow({title:"City licence",detail:"Its photo may show your address",on:s.licence,i:"licence"})+'</div>'+T.Button({label:"Share PDF",icon:"share",act:"send"})+'</div></div>';
+ if(s.at==="sent")over='<div class="tb-veil"><div class="tb-sheet" role="dialog" aria-label="Share"><h2 class="tb-t">The iPhone\'s own share sheet</h2><p class="tb-p">The owner picks WhatsApp, Mail, Print or Files here. TailDue does not see who gets the PDF.</p>'+T.Button({label:"Back to the card",kind:"second",act:"close"})+'</div></div>';
+ if(s.at==="zoom")over='<div class="tb-zoom" role="dialog" aria-label="'+e.item+' photo"><button type="button" data-act="close" aria-label="Close">'+T.icon("close")+'</button><div class="tb-photo">'+T.icon("camera",32)+'The owner\'s photo</div><p class="tb-p"><b class="tb-h">'+e.item+'</b><br>'+(e.licence?"Renewed ":"Given ")+T.longDate(e.given)+'</p></div>';
+ return T.Phone('<div class="tb-scroll"><button type="button" class="tb-back" data-act="back">'+T.icon("back")+'Pets</button>'+T.VaccinationCard({pet:bruno,today:today})+'</div><div class="tb-foot">'+T.Button({label:"Share as PDF",icon:"share",act:"share"})+'</div>'+over)});
+})();
+</script>

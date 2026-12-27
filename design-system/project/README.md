@@ -14,7 +14,7 @@ TailDue is a pet's paper vaccination booklet, kept on a phone. It should feel fr
 - Screens are mostly `ground` with plenty of empty space. Colour arrives with the pets.
 - Each pet has its own colour (`pet-sky`, `pet-lilac`, `pet-rose`, `pet-sand`, `pet-slate`). It marks whose record this is, never how urgent it is. Text on a pet colour is `text`.
 - `given`, `soon` and `overdue` are for status only. They always come with a word and an icon, and never fill a card or a screen.
-- `paper` and `stamp` stay the same in dark mode, because a sticker is a piece of paper.
+- `paper` and `stamp` stay the same in dark mode, because a sticker is a piece of paper. So is the vaccination card.
 - `ink-deep` is for the first-launch screen only.
 
 ## Type

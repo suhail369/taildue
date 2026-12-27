@@ -1,0 +1,17 @@
+<!-- @dsCard group="Records" height=1060 subtitle="Complete, and with long names and gaps" -->
+<div class="tb tb-pad" id="r"></div>
+<script>
+(function(){var T=window.TailDue,r=document.getElementById("r");
+var today="2026-12-28";
+var bruno={name:"Bruno",color:"sky",photo:true,kind:"Dog, Labrador, male",born:"12 March 2022",chip:"985 112 003 456 789",allergies:[{what:"Allergic to penicillin",detail:"Swollen face, June 2025. Serious."}],vet:{name:"Dr Mehta",clinic:"City Pet Clinic",phone:"+91 00000 00000"},items:[
+ {item:"Rabies",product:"Inactivated, 1 ml",given:"2026-12-28",next:"2027-12-28",batch:"A214B03",vet:"Dr Mehta",photo:true},
+ {item:"DHPPi and Lepto",product:"Modified live",given:"2026-03-14",next:"2027-03-14",batch:"77K0912",vet:"Dr Mehta",photo:true},
+ {item:"Deworming",given:"2026-10-09",next:"2027-01-09",vet:"Dr Mehta"},
+ {item:"City licence",licence:true,given:"2026-03-31",next:"2027-03-31",photo:true}]};
+var sheru={name:"Maharaja Sheru Singh of Indiranagar",color:"sand",kind:"Cat",items:[
+ {item:"Rabies",given:"2025-12-23",next:"2026-12-23",vet:"Dr Lakshminarayanan Venkataraman"},
+ {item:"Feline panleukopenia, rhinotracheitis and calicivirus",product:"Name exactly as printed on the sticker, however long it is",given:"2026-02-02",batch:"FPV-RC-2026-0021-B",photo:true},
+ {item:"Tick and flea",next:"2027-01-12"}]};
+r.innerHTML='<div class="tb-cols">'+[["Everything filled in",bruno],["Long names, no pet photo, a missing sticker photo, a date that has passed, no next date, not given yet",sheru]].map(function(c){return'<div class="tb-stack" style="max-width:343px"><p class="tb-note">'+c[0]+'</p>'+T.VaccinationCard({pet:c[1],today:today})+'</div>'}).join("")+'</div>';
+})();
+</script>

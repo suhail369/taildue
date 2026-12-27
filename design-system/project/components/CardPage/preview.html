@@ -1,0 +1,15 @@
+<!-- @dsCard group="Records" height=900 subtitle="The PDF: one page, or a second one for photos" -->
+<div class="tb" id="r" style="background:var(--panel);display:flex;gap:24px;padding:24px;overflow:auto"></div>
+<script>
+(function(){var T=window.TailDue,r=document.getElementById("r");
+var today="2026-12-28";
+var bruno={name:"Bruno",color:"sky",photo:true,kind:"Dog, Labrador, male",born:"12 March 2022",chip:"985 112 003 456 789",allergies:[{what:"Allergic to penicillin",detail:"Swollen face, June 2025. Serious."}],vet:{name:"Dr Mehta",clinic:"City Pet Clinic",phone:"+91 00000 00000"},items:[
+ {item:"Rabies",product:"Inactivated, 1 ml",given:"2026-12-28",next:"2027-12-28",batch:"A214B03",vet:"Dr Mehta",photo:true},
+ {item:"DHPPi and Lepto",product:"Modified live",given:"2026-03-14",next:"2027-03-14",batch:"77K0912",vet:"Dr Mehta",photo:true},
+ {item:"Deworming",given:"2026-10-09",next:"2027-01-09",vet:"Dr Mehta"},
+ {item:"City licence",licence:true,given:"2026-03-31",next:"2027-03-31",photo:true}]};
+var names=["Rabies","DHPPi","Leptospirosis","Kennel cough","Canine coronavirus","Deworming","Tick and flea","Tapeworm","Heartworm","Giardia","Lyme"];
+var many={name:"महाराजा शेरू सिंह",color:"lilac",kind:"Dog, mixed breed, male",born:"about 2021",allergies:[{what:"Allergic to penicillin",detail:"Swollen face, June 2025. Serious."},{what:"Allergic to chicken",detail:"Itching. Mild."}],vet:bruno.vet,items:names.map(function(n,k){return{item:n,product:k%3?"":"Name as printed",given:"2026-0"+(1+k%9)+"-14",next:k%4?"2027-0"+(1+k%9)+"-14":null,batch:"B"+(4100+k*37),vet:"Dr Mehta",photo:k%5!==3}})};
+r.innerHTML=T.CardPage({pet:bruno,today:today,photos:true})+T.CardPage({pet:many,today:today,photos:true,phone:true})+T.CardPhotos({pet:many,today:today});
+})();
+</script>

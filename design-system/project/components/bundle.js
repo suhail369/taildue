@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"TailDue","components":[{"name":"DoseSticker"},{"name":"DoseLine"},{"name":"DueCard"},{"name":"TripCard"},{"name":"StatusTag"},{"name":"PetBadge"},{"name":"Button"},{"name":"OptionRow"},{"name":"TextField"},{"name":"StepHeader"},{"name":"Toast"},{"name":"ReminderPreview"},{"name":"EmptyState"},{"name":"WeightGraph"},{"name":"RecordDose"},{"name":"BookingLoop"},{"name":"RecordVisit"},{"name":"DueScreen"},{"name":"PetScreen"},{"name":"WeightScreen"},{"name":"LargeText"}]} */
+/* @ds-bundle: {"format":4,"namespace":"TailDue","components":[{"name":"DoseSticker"},{"name":"DoseLine"},{"name":"DueCard"},{"name":"TripCard"},{"name":"StatusTag"},{"name":"PetBadge"},{"name":"Button"},{"name":"OptionRow"},{"name":"TextField"},{"name":"StepHeader"},{"name":"Toast"},{"name":"ReminderPreview"},{"name":"EmptyState"},{"name":"WeightGraph"},{"name":"VaccinationCard"},{"name":"CardPage"},{"name":"RecordDose"},{"name":"BookingLoop"},{"name":"RecordVisit"},{"name":"DueScreen"},{"name":"PetScreen"},{"name":"WeightScreen"},{"name":"CardScreen"},{"name":"LargeText"}]} */
 (function () {
   var P = {
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
@@ -13,6 +13,7 @@
     book: '<path d="M6.500 4H18v16H6.500A2.500 2.500 0 0 1 4 17.500v-11A2.500 2.500 0 0 1 6.500 4zM8.500 4v16M12 9h3"/>',
     list: '<path d="M4.500 7l1.500 1.500L8.500 6M4.500 15.500L6 17l2.500-2.500M12 7.500h7.500M12 16h7.500"/>',
     vet: '<path d="M6 4v5a4 4 0 0 0 8 0V4M10 13v2a4.500 4.500 0 0 0 9 0v-1.500"/><circle cx="19" cy="11.500" r="2"/>',
+    share: '<path d="M12 14.500V4M8.500 7L12 3.500 15.500 7M7.500 10.500H6.500a1.500 1.500 0 0 0-1.500 1.500v6.500A1.500 1.500 0 0 0 6.500 20h11a1.500 1.500 0 0 0 1.500-1.500V12a1.500 1.500 0 0 0-1.500-1.500h-1"/>',
     scale: '<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 12.500a4 4 0 0 1 8 0zM12 12.500l1.200-1.800"/>',
     gear: '<path d="M4 7.500h9M17 7.500h3M4 16.500h3M11 16.500h9"/><circle cx="15" cy="7.500" r="2"/><circle cx="9" cy="16.500" r="2"/>'
   };
@@ -121,6 +122,41 @@
     return '<div class="tb-card tb-wlist">' + pts.map(function (e) { return '<button type="button"><span>' + longDate(e.d) + '</span><span class="tb-fig">' + weight(e.g, p.unit) + '</span>' + icon('next', 20) + '</button>'; }).join('') + '</div>' + (older ? Button({ label: 'Show ' + older + ' older', kind: 'quiet', act: 'older' }) : '');
   }
 
+  /* Vaccination card. The same facts and the same words on the screen and in the PDF. */
+  function shortDate(d) { var x = new Date(ms(d)); return x.getUTCDate() + ' ' + MONTHS[x.getUTCMonth()].slice(0, 3) + ' ' + x.getUTCFullYear(); }
+  function givenLine(e) { return e.given ? (e.licence ? 'Renewed ' : 'Given ') + shortDate(e.given) : 'Not given yet'; }
+  /* Dates only. "Overdue by 5 days" would be wrong the day after a PDF is sent. */
+  function nextLine(e, today) { if (!e.next) return 'No next date entered'; var past = ms(e.next) < ms(today); return (e.licence ? (past ? 'Expired ' : 'Expires ') : past ? 'Was due ' : 'Next due ') + shortDate(e.next); }
+  function face(pet) { return pet.photo ? '<span class="tb-face" role="img" aria-label="Photo of ' + esc(pet.name) + '">' + icon('camera', 20) + 'Photo</span>' : PetBadge(pet); }
+  function allergyText(pet) { return (pet.allergies || []).length ? pet.allergies : [{ what: 'No allergies recorded' }]; }
+  function VaccinationCard(p) {
+    var pet = p.pet, none = !(pet.allergies || []).length;
+    return '<article class="tb-vcard"><header class="tb-vtop tb-field-' + pet.color + '"><p class="tb-vlabel"><span>Vaccination card</span><span>Recorded by the owner</span></p><div class="tb-vwho">' + face(pet) + '<div><h1 class="tb-q">' + esc(pet.name) + '</h1><p>' + esc(pet.kind) + '</p>' + (pet.born ? '<p>Born ' + esc(pet.born) + '</p>' : '') + '</div></div></header><div class="tb-vbody">' +
+      allergyText(pet).map(function (a) { return '<div class="tb-vallergy' + (none ? ' none' : '') + '">' + (none ? '' : icon('alert', 22)) + '<div><b class="tb-h">' + esc(a.what) + '</b>' + (a.detail ? '<p class="tb-d">' + esc(a.detail) + '</p>' : '') + '</div></div>'; }).join('') +
+      '<ul class="tb-vitems">' + pet.items.map(function (e, k) {
+        return '<li>' + (e.photo ? '<button type="button" class="tb-vphoto" data-i="photo.' + k + '" aria-label="' + esc(e.item) + ', show the photo larger">' + icon('camera', 20) + '</button>' : '<span class="tb-vphoto none">No photo</span>') +
+          '<div><b class="tb-h">' + esc(e.item) + '</b><p class="tb-vdate">' + givenLine(e) + '</p><p class="tb-vdate">' + nextLine(e, p.today) + '</p><p class="tb-d">' + [e.product, e.batch && 'Batch ' + e.batch, e.vet].filter(Boolean).map(function (x, n, all) { return '<span>' + esc(x) + (n < all.length - 1 ? ',' : '') + '</span>'; }).join(' ') + '</p></div></li>';
+      }).join('') + '</ul><dl class="tb-vfacts">' + (pet.chip ? '<div><dt>Microchip</dt><dd>' + esc(pet.chip) + '</dd></div>' : '') + (pet.vet ? '<div><dt>Usual vet</dt><dd>' + esc(pet.vet.name) + (pet.vet.clinic ? '<br>' + esc(pet.vet.clinic) : '') + '</dd></div>' : '') + '</dl><p class="tb-vnote">Supports the paper booklet. Not an official certificate.</p></div></article>';
+  }
+  /* A4, 595 x 842 points. The facts come first. The photos stand below them, or on page 2 if there is no room. */
+  function pageItems(p) { return p.pet.items.filter(function (e) { return p.licence || !e.licence; }); }
+  function photoGrid(list) { return '<div class="pg-grid">' + list.map(function (e) { return '<p><i>' + icon('camera', 22) + '</i><strong>' + esc(e.item) + '</strong><br>' + givenLine(e) + '</p>'; }).join('') + '</div>'; }
+  function pageFoot(p) { return '<footer>Recorded by the owner. This card supports the paper booklet and is not an official certificate.<br>Made with TailDue on ' + longDate(p.today) + '. It does not update after that day.</footer></div>'; }
+  function photosFit(p) { var list = pageItems(p), rows = Math.ceil(list.filter(function (e) { return e.photo; }).length / 4); return rows * 201 + list.length * 39 <= 450; }
+  function CardPage(p) {
+    var pet = p.pet, items = pageItems(p), got = items.filter(function (e) { return e.photo; }), none = !(pet.allergies || []).length;
+    return '<div class="tb-page" role="img" aria-label="PDF page: vaccination card for ' + esc(pet.name) + '"><header class="tb-field-' + pet.color + '">' + face(pet) + '<div><b>' + esc(pet.name) + '</b><p>' + esc(pet.kind) + (pet.born ? '<br>Born ' + esc(pet.born) : '') + (pet.chip ? '<br>Microchip ' + esc(pet.chip) : '') + '</p></div><p class="pg-r"><strong>Vaccination card</strong><br>Recorded by the owner<br>' + longDate(p.today) + '</p></header>' +
+      '<p class="pg-al">' + (none ? '' : icon('alert', 18)) + '<span>' + allergyText(pet).map(function (a) { return '<strong>' + esc(a.what) + '</strong>' + (a.detail ? '. ' + esc(a.detail) : ''); }).join('<br>') + '</span></p>' +
+      '<table><thead><tr><th>Item</th><th>Given</th><th>Next due</th><th>Batch</th><th>Vet</th></tr></thead><tbody>' + items.map(function (e) {
+        return '<tr><td><strong>' + esc(e.item) + '</strong>' + (e.product ? '<br>' + esc(e.product) : '') + '</td><td>' + givenLine(e).replace(/^Given /, '') + '</td><td>' + nextLine(e, p.today).replace(/^Next due /, '') + '</td><td>' + esc(e.batch || '') + '</td><td>' + esc(e.vet || '') + '</td></tr>';
+      }).join('') + '</tbody></table>' + (pet.vet ? '<p class="pg-vet"><strong>Usual vet</strong> ' + esc([pet.vet.name, pet.vet.clinic, p.phone && pet.vet.phone].filter(Boolean).join(', ')) + '</p>' : '') +
+      (p.photos && got.length ? (photosFit(p) ? photoGrid(got) : '<p class="pg-vet">Sticker photos are on page 2.</p>') : '') + pageFoot(p);
+  }
+  function CardPhotos(p) {
+    return '<div class="tb-page" role="img" aria-label="PDF page 2: sticker photos for ' + esc(p.pet.name) + '"><p class="pg-title"><strong>' + esc(p.pet.name) + '</strong><br>Sticker photos, page 2</p>' + photoGrid(pageItems(p).filter(function (e) { return e.photo; })) + pageFoot(p);
+  }
+  function SwitchRow(p) { return '<button type="button" class="tb-switch" role="switch" aria-checked="' + !!p.on + '" data-i="' + p.i + '"><span><span class="tb-h">' + esc(p.title) + '</span>' + (p.detail ? '<span class="tb-d">' + esc(p.detail) + '</span>' : '') + '</span><i></i></button>'; }
+
   /* Tiny runner for the interaction previews: one state, one pure step function, one draw function. */
   function run(el, first, step, draw) {
     var state = first;
@@ -132,5 +168,5 @@
     });
     paint();
   }
-  window.TailDue = { icon: icon, StatusTag: StatusTag, PetBadge: PetBadge, Button: Button, DueCard: DueCard, TripCard: TripCard, DoseSticker: DoseSticker, DoseLine: DoseLine, OptionRow: Options, TextField: Field, StepHeader: StepHeader, WeightGraph: WeightGraph, WeightList: WeightList, weight: weight, longDate: longDate, weightRange: weightRange, bigChange: bigChange, Toast: Toast, ReminderPreview: ReminderPreview, EmptyState: EmptyState, Tabs: Tabs, Phone: Phone, run: run };
+  window.TailDue = { icon: icon, StatusTag: StatusTag, PetBadge: PetBadge, Button: Button, DueCard: DueCard, TripCard: TripCard, DoseSticker: DoseSticker, DoseLine: DoseLine, OptionRow: Options, TextField: Field, StepHeader: StepHeader, WeightGraph: WeightGraph, VaccinationCard: VaccinationCard, CardPage: CardPage, CardPhotos: CardPhotos, SwitchRow: SwitchRow, shortDate: shortDate, WeightList: WeightList, weight: weight, longDate: longDate, weightRange: weightRange, bigChange: bigChange, Toast: Toast, ReminderPreview: ReminderPreview, EmptyState: EmptyState, Tabs: Tabs, Phone: Phone, run: run };
 })();
