@@ -142,7 +142,7 @@
 .tb-stage{display:flex;flex-wrap:wrap;gap:var(--space-8);justify-content:center;padding:var(--space-6);background:var(--panel)}
 .tb-phone{position:relative;width:375px;height:760px;border-radius:44px;background:var(--ground);box-shadow:0 0 0 1px var(--line),var(--shadow-float);overflow:hidden;display:flex;flex-direction:column}
 .tb-status{flex:none;display:flex;justify-content:space-between;padding:16px 30px 6px;font-family:var(--font-rounded);font-weight:600;font-size:15px;line-height:20px}
-.tb-scroll{flex:1;overflow:auto;padding:var(--space-2) var(--space-5) 120px;scrollbar-width:none;display:grid;gap:var(--space-3);align-content:start}
+.tb-scroll{flex:1;overflow:auto;padding:var(--space-2) var(--space-5) 120px;scrollbar-width:none;display:grid;grid-auto-rows:max-content;gap:var(--space-3);align-content:start}
 .tb-scroll::-webkit-scrollbar{display:none}
 .tb-foot{position:absolute;left:0;right:0;bottom:0;padding:var(--space-4) var(--space-5) 30px;display:grid;gap:var(--space-1);background:var(--ground)}
 .tb-tabs{position:absolute;left:20px;right:20px;bottom:22px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-radius:var(--radius-full);box-shadow:0 0 0 1px var(--line),var(--shadow-float);padding:4px}
