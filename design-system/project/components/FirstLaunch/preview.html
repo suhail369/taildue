@@ -1,0 +1,80 @@
+<!-- @dsCard group="Interactions" height=820 subtitle="From opening the app to the first due date" -->
+<div class="tb tb-stage" id="r"></div>
+<script>
+(function(){var T=window.TailDue,r=document.getElementById("r"),today="2026-12-28";
+var colors=["sky","lilac","rose","sand","slate"],kinds=["Dog","Cat","Other"],items=["Rabies","Deworming","Tick and flea"],gaps=["3 weeks","1 month","1 year"];
+/* What is typed. Kept outside the state, because typing must not redraw the screen. */
+var typed={name:"",item:""},now;
+function esc(x){return x.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function pet(s){return s.at==="pet"||s.cur===null?{name:typed.name.trim()||"?",color:colors[s.color]}:s.pets[s.cur]}
+function item(s){return s.item===3?typed.item.trim():items[s.item]||""}
+function wheel(s){return s.when==="notyet"||s.gap==="pick"}
+function next(s){return wheel(s)?(s.dueSet?s.due:null):s.gap===null?null:T.addGap(s.given,gaps[s.gap])}
+/* What the button says when something is missing, or "" when the step is complete. */
+function missing(s){
+ if(s.at==="pet")return!typed.name.trim()?"Type a name first":s.kind===null?"Choose dog, cat or other":"";
+ if(s.at==="item")return!item(s)?(s.item===3?"Type the name first":"Choose what was given"):s.when===null?"Choose the date":s.when==="pick"&&!s.givenSet?"Set the date first":"";
+ if(s.at==="next"){if(wheel(s)&&!s.dueSet)return"Set the date first";if(next(s)&&s.when!=="notyet"&&next(s)<=s.given)return"The next date is too early"}
+ return""}
+function go(s){return s.at==="next"?(s.when==="notyet"?"Save "+item(s):"Record "+item(s)):"Next"}
+function press(s){var m=missing(s);return m?T.Button({label:m,disabled:true}):T.Button({label:go(s),act:"next"})}
+r.addEventListener("input",function(e){typed[e.target.id.slice(2)]=e.target.value;var f=r.querySelector(".tb-foot"),b=r.querySelector(".tb-live");if(f)f.innerHTML=press(now);if(b)b.textContent=(typed.name.trim()||"?").charAt(0)});
+var fresh={item:null,when:null,given:today,givenSet:false,gap:null,due:today,dueSet:false,page:false};
+/* pets: every pet named so far, with its photographed pages that have no dates yet. cur: the pet these steps are about. */
+T.run(r,Object.assign({at:"hello",color:0,kind:null,pets:[],cur:null,recs:[],rem:null,anim:false,was:null},fresh),function(s,a,i){
+ var n=Object.assign({},s),q=String(i).split(".");n.anim=false;
+ function use(k,clean){if(clean||k!==s.cur){Object.assign(n,fresh);typed.item=""}n.cur=k;n.color=colors.indexOf(s.pets[k].color);n.kind=s.pets[k].kind;typed.name=s.pets[k].name}
+ function pages(by){n.pets=n.pets.map(function(p,k){return k===n.cur?Object.assign({},p,{pages:p.pages+by}):p})}
+ function camera(){n.at=s.cam===true?"camera":s.cam===false?"nocam":"camask"}
+ if(a==="pick"){
+  if(q[0]==="color")n.color=+q[1];if(q[0]==="kind")n.kind=+q[1];if(q[0]==="item")n.item=+q[1];
+  if(q[0]==="when"&&q[1]!==s.when){n.when=q[1];n.given=today;n.givenSet=false;n.due=today;n.dueSet=false;n.gap=null}
+  if(q[0]==="gap"){var g=q[1]==="pick"?"pick":+q[1];n.gap=s.gap===g?null:g}
+  if(q[0]==="given"){n.given=T.shiftDay(s.given,q[1],+q[2]);n.givenSet=true;if(n.given>today)n.given=today}
+  if(q[0]==="due"){n.due=T.shiftDay(s.due,q[1],+q[2]);n.dueSet=true}
+  return n}
+ if(a==="next"){if(missing(s))return s;n.anim=true;
+  if(s.at==="pet"){var p={name:typed.name.trim(),color:colors[s.color],kind:s.kind,pages:s.cur===null?0:s.pets[s.cur].pages};
+   if(s.cur===null){n.pets=s.pets.concat([p]);n.cur=s.pets.length}else n.pets=s.pets.map(function(x,k){return k===s.cur?p:x});n.at="item"}
+  else if(s.at==="item")n.at="next";
+  else{n.was={recs:s.recs,pets:s.pets};n.recs=s.recs.concat([{k:s.cur,item:item(s),next:next(s)}]);if(s.page&&s.pets[s.cur].pages)pages(-1);n.at="done"}
+  return n}
+ if(a==="start"){n.at="pet";return n}
+ if(a==="back"){n.at={pet:s.pets.length&&s.cur===null?"due":"hello",item:"pet",next:"item"}[s.at];if(n.at==="hello"&&s.pets.length)n.at="due";return n}
+ if(a==="close"){n.at=s.pets.length?"due":"hello";return n}
+ if(a==="resume"){if(i!==null)use(+i);n.at="item";return n}
+ if(a==="more"||a==="dates"){use(+i,true);n.page=a==="dates";n.at="item";return n}
+ if(a==="page"){use(+i);camera();return n}
+ if(a==="photo"){camera();return n}
+ if(a==="camyes"){n.cam=true;n.at="camera";return n}
+ if(a==="camno"){n.cam=false;n.at="nocam";return n}
+ if(a==="shot"){pages(1);n.at="due";return n}
+ if(a==="undo"){n.recs=s.was.recs;n.pets=s.was.pets;n.at="next";return n}
+ if(a==="ask"){n.at=s.at==="due"?"dueask":"alert";return n}
+ if(a==="allow"||a==="deny"||a==="later"){n.rem={allow:"on",deny:"denied",later:"off"}[a];n.at="due";return n}
+ if(a==="due"){n.at="due";return n}
+ if(a==="newpet"){Object.assign(n,fresh);typed={name:"",item:""};n.kind=null;n.cur=null;n.color=s.pets.length%5;n.at="pet";return n}
+ if(a==="restore"){n.at="restore";return n}
+ if(a==="hello"){n.at="hello";return n}
+ return s},function(s){now=s;
+ function chip(x,key,on){return'<button type="button" class="tb-chip" data-i="'+key+'" aria-pressed="'+on+'">'+x+'</button>'}
+ function group(name,inner){return'<div class="tb-chips" role="group" aria-label="'+name+'">'+inner+'</div>'}
+ function sheet(name,x){return'<div class="tb-veil"><div class="tb-sheet" role="dialog" aria-label="'+name+'">'+x+'</div></div>'}
+ function alert(title,text,no,yes){return'<div class="tb-alert"><div role="alertdialog" aria-label="'+title+'"><b class="tb-h">'+title+'</b><p class="tb-d">'+text+'</p><div class="row"><button type="button" data-act="'+no[1]+'">'+no[0]+'</button><button type="button" data-act="'+yes[1]+'">'+yes[0]+'</button></div></div></div>'}
+ function step(k,q,body){return'<div class="tb-scroll">'+T.StepHeader({step:k,of:3})+'<div class="tb-stack'+(s.anim?" tb-enter":"")+'"><h1 class="tb-q">'+q+'</h1>'+body+'</div></div><div class="tb-foot">'+press(s)+'</div>'}
+ var p=pet(s),hello='<div class="tb-hello"><div class="top"><svg class="art" viewBox="0 0 375 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect x="-20" y="60" width="150" height="120" rx="20" fill="var(--pet-rose)"/><rect x="142" y="-20" width="260" height="150" rx="20" fill="var(--pet-sky)"/><rect x="-20" y="192" width="90" height="160" rx="20" fill="var(--ink)"/><rect x="82" y="142" width="320" height="210" rx="20" fill="var(--pet-sand)"/><rect x="122" y="172" width="196" height="136" rx="10" fill="var(--paper)"/><g transform="rotate(-7 220 240)" fill="none" stroke="var(--stamp)"><rect x="160" y="202" width="120" height="74" rx="11" stroke-width="5"/><rect x="152" y="194" width="136" height="90" rx="17" stroke-width="2"/><path d="M200 240l15 15 28-31" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g></svg><div class="words"><h1 class="tb-h1">Your pet\u2019s booklet, on your phone</h1><p>Start with one pet and its newest vaccine. No account, and your records stay on your phone.</p></div></div><div class="do">'+T.Button({label:"Start with one pet",kind:"deep",act:"start"})+T.Button({label:"Restore a backup",kind:"quiet",act:"restore"})+'</div></div>';
+ if(s.at==="hello")return T.Phone(hello);
+ if(s.at==="restore")return T.Phone(hello+sheet("Restore a backup",'<h2 class="tb-t">The iPhone\u2019s own file list</h2><p class="tb-p">The owner picks the backup file here, for example in iCloud Drive.</p>'+T.Button({label:"Back",kind:"second",act:"hello"})));
+ if(s.at==="pet")return T.Phone(step(1,"Who is the booklet for?",'<div class="tb-row"><span class="tb-pet l '+p.color+' tb-live" aria-hidden="true">'+p.name.charAt(0)+'</span><div style="flex:1;min-width:160px">'+T.TextField({id:"f-name",label:"Name",value:typed.name,lines:1})+'</div></div>'+group("Kind of animal",kinds.map(function(x,k){return chip(x,"kind."+k,s.kind===k)}).join(""))+'<div class="tb-field tb-sec"><b class="tb-h">Colour</b><div class="tb-swatches" role="radiogroup" aria-label="Colour">'+colors.map(function(x,k){return'<button type="button" class="tb-field-'+x+'" role="radio" aria-label="'+x+'" aria-checked="'+(s.color===k)+'" data-i="color.'+k+'">'+(s.color===k?T.icon("check",20):"")+'</button>'}).join("")+'</div></div><p class="tb-d">Photo, breed and birthday can wait.</p>'));
+ if(s.at==="item"||s.at==="camask"||s.at==="nocam"){var more=s.recs.some(function(e){return e.k===s.cur}),body=step(2,(more?"What is the next sticker in ":"What is the newest sticker in ")+esc(p.name)+"\u2019s booklet?",group("Item",items.concat(["Type the name"]).map(function(x,k){return chip(x,"item."+k,s.item===k)}).join(""))+(s.item===3?T.TextField({id:"f-item",label:"Name on the sticker",value:typed.item,lines:1}):"")+'<div class="tb-field tb-sec"><b class="tb-h">When was it given?</b>'+group("Date given",chip("Today","when.today",s.when==="today")+chip("Pick a date","when.pick",s.when==="pick")+chip("Not given yet","when.notyet",s.when==="notyet"))+(s.when==="pick"?T.DateWheel({d:s.given,key:"given",label:"Date given"}):"")+(s.when==="today"||s.givenSet?'<p class="tb-d">'+T.longDate(s.given)+'</p>':s.when==="pick"?'<p class="tb-d">Turn the wheel to the date on the sticker.</p>':"")+'</div>'+T.Button({label:"Photograph the page instead",kind:"quiet",icon:"camera",act:"photo"}));
+  return T.Phone(body+(s.at==="camask"?alert("TailDue would like to use the camera","To photograph booklet pages and vaccine stickers. Photos stay on your phone.",["Don\u2019t Allow","camno"],["Allow","camyes"]):s.at==="nocam"?sheet("No camera",'<h2 class="tb-t">TailDue cannot use the camera</h2><p class="tb-p">Choose a photo you already took, or allow the camera in Settings.</p>'+T.Button({label:"Choose a photo",act:"shot"})+T.Button({label:"Open Settings",kind:"second"})+T.Button({label:"Type it instead",kind:"quiet",act:"resume"})):""))}
+ if(s.at==="camera")return T.Phone('<div class="tb-zoom" role="dialog" aria-label="Camera"><button type="button" data-act="resume" aria-label="Close">'+T.icon("close")+'</button><div class="tb-photo">'+T.icon("camera",32)+'The iPhone\u2019s own camera</div>'+T.Button({label:"Take the photo",act:"shot"})+'</div>');
+ if(s.at==="next"){var d=next(s);return T.Phone(step(3,s.when==="notyet"?"When did the vet say to come?":"What next date did the vet write?",s.when==="notyet"?T.DateWheel({d:s.due,key:"due",label:"Due date"})+'<p class="tb-d">'+(d?T.longDate(d):"Turn the wheel to the date the vet gave you.")+'</p>':group("Next date",gaps.map(function(x,k){return chip(x,"gap."+k,s.gap===k)}).join("")+chip("Pick a date","gap.pick",s.gap==="pick"))+(s.gap==="pick"?T.DateWheel({d:s.due,key:"due",label:"Next date"}):"")+'<p class="tb-d">'+(s.gap==="pick"&&!d?"Turn the wheel to the date in the booklet.":d===null?"No date in the booklet? Record it and add the date later.":d<=s.given?"This is not after the date given, "+T.longDate(s.given)+".":T.longDate(d)+". Check it against the booklet.")+'</p>'))}
+ if(s.at==="done"||s.at==="alert"){
+  var e=s.recs[s.recs.length-1],st=T.dueState(e.next,today),far=st.n>14,late=st.n<1,given=s.when!=="notyet",ep=s.pets[e.k];
+  var top='<div class="tb-scroll"><div class="tb-nav"><span></span><button type="button" class="tb-link" data-act="undo">Undo</button></div>'+(given?T.DoseSticker({item:e.item,kind:ep.name,color:ep.color,photo:false,facts:[["Next due",e.next?T.shortDate(e.next):"Not entered"]],stamp:T.shortDate(s.given),land:s.at==="done"}):T.DoseLine({doses:[{kind:"next",date:T.longDate(e.next),detail:e.item+" for "+ep.name+", not given yet"}]}));
+  if(!e.next||s.rem)return T.Phone(top+'<h1 class="tb-t tb-sec">'+(e.next?"Next: "+T.longDate(e.next):"No next date yet")+'</h1><p class="tb-p">'+(e.next?"Reminders are "+(s.rem==="on"?"on":"off")+".":"Ask your vet, then add it here. Until then TailDue cannot remind you.")+'</p></div><div class="tb-foot">'+T.Button({label:"See the due list",act:"due"})+'</div>');
+  return T.Phone(top+'<h1 class="tb-t tb-sec">'+(late?"Want a reminder every week until "+(given?"the next dose?":"it is given?"):"Want a reminder before "+T.longDate(e.next)+"?")+'</h1><p class="tb-p">'+(!st.n?"It is due today.":late?"It was due on "+T.longDate(e.next)+".":far?"One 14 days before, one the day before and one on the day.":st.n>1?"One the day before and one on the day.":"One on the day.")+'</p>'+T.ReminderPreview({title:ep.name+": "+e.item+(late?" is overdue":far?" due in 14 days":st.n>1?" due tomorrow":" due today"),text:late?"It was due on "+T.longDate(e.next,today)+".":"Time to book the vet.",time:"9:00"})+'</div><div class="tb-foot">'+T.Button({label:"Turn on reminders",act:"ask"})+T.Button({label:"Not now",kind:"quiet",act:"later"})+'</div>'+(s.at==="alert"?alert("TailDue would like to send you notifications","Notifications may include alerts, sounds and icon badges.",["Don\u2019t Allow","deny"],["Allow","allow"]):""))}
+ return T.Phone('<div class="tb-scroll">'+T.FirstDue({records:s.recs.map(function(e){return{pet:s.pets[e.k],item:e.item,next:e.next}}),reminders:s.recs.some(function(e){return e.next})?s.rem:null,waiting:s.pets.map(function(x,k){return{pet:x,pages:x.pages,k:k}}).filter(function(w){return w.pages||!s.recs.some(function(e){return e.k===w.k})}),last:s.recs.length?{pet:s.pets[s.recs[s.recs.length-1].k],k:s.recs[s.recs.length-1].k}:null,today:today})+'</div>'+T.Tabs("Due")+(s.at==="dueask"?alert("TailDue would like to send you notifications","Notifications may include alerts, sounds and icon badges.",["Don\u2019t Allow","deny"],["Allow","allow"]):""))});
+})();
+</script>

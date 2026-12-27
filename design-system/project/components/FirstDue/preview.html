@@ -1,0 +1,14 @@
+<!-- @dsCard group="Screens" height=1640 subtitle="After the first record, in six situations" -->
+<div class="tb tb-stage" id="r"></div>
+<script>
+(function(){var T=window.TailDue,r=document.getElementById("r"),today="2026-12-28",bruno={name:"Bruno",color:"sky"},last={pet:bruno};
+function rec(item,next){return[{pet:bruno,item:item,next:next}]}
+r.innerHTML=[
+ {records:rec("Rabies","2027-03-14"),reminders:"on",last:last},
+ {records:rec("Rabies","2026-12-20"),reminders:"on",last:last},
+ {records:rec("Rabies",null),last:last},
+ {records:rec("Rabies","2027-03-14"),reminders:"off",last:last},
+ {waiting:[{pet:bruno,pages:3}]},
+ {waiting:[{pet:bruno,pages:0}]}].map(function(p){return T.Phone('<div class="tb-scroll">'+T.FirstDue(Object.assign({today:today},p))+'</div>'+T.Tabs("Due"))}).join("");
+})();
+</script>

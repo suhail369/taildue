@@ -217,6 +217,27 @@
 .tb-vpets{padding-block:var(--space-1)}
 .tb-vpets>div{display:flex;align-items:center;gap:var(--space-3);min-height:60px}.tb-vpets>div+div{border-top:1px solid var(--line)}.tb-vpets b{flex:1}
 
+/* First launch */
+.tb-hello{position:absolute;inset:0;background:var(--ink-deep);color:var(--on-deep);display:grid;grid-template-rows:minmax(0,1fr) auto}
+.tb-hello>.top{display:grid;grid-template-rows:minmax(0,1fr) auto;overflow:auto;padding:0}
+.tb-hello .words{padding:var(--space-5) var(--space-5) 0;display:grid;gap:var(--space-3)}
+.tb-hello svg.art{display:block;width:100%;height:100%;min-height:200px}
+.tb-hello>.do{padding:var(--space-4) var(--space-5) 30px;display:grid;gap:var(--space-3)}
+.tb-hello p{margin:0}
+.tb .tb-hello .tb-btn.quiet{color:var(--on-deep)}
+.tb-swatches{display:flex;gap:var(--space-2)}
+.tb .tb-swatches button{width:48px;height:48px;border-radius:var(--radius-full);display:grid;place-items:center;color:var(--text);box-shadow:inset 0 0 0 1.5px var(--line-strong)}
+.tb .tb-swatches button[aria-checked=true]{box-shadow:inset 0 0 0 3px var(--ink)}
+.tb-wheel{display:grid;grid-template-columns:1fr 1.6fr 1.1fr;background:var(--panel);border-radius:var(--radius-md);padding:var(--space-1) var(--space-3);text-align:center;font-variant-numeric:tabular-nums}
+.tb-wheel div{display:grid}
+.tb .tb-wheel button{padding:0;height:44px;color:var(--text-quiet)}
+.tb-wheel b{height:44px;display:grid;place-items:center;font-family:var(--font-rounded);font-weight:600;font-size:20px;border-block:1px solid var(--line-strong)}
+.tb-vallergy.off .tb-i{color:var(--text-quiet)}
+.tb-alert{position:absolute;inset:0;background:rgba(18,16,24,.45);display:grid;place-items:center;padding:0 50px}
+.tb-alert>div{background:var(--surface);border-radius:var(--radius-xl);padding:var(--space-5);display:grid;gap:var(--space-3)}
+.tb-alert .row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2)}
+.tb .tb-alert button{min-height:48px;border-radius:var(--radius-full);background:var(--panel);font-weight:600}
+
 /* CardPage: A4 at one pixel per point. Printed on white, so it always uses the light colours. */
 .tb-page{--text:#1E1A2E;--pet-sky:#CBE8FB;--pet-lilac:#E3D5FB;--pet-rose:#FAD3E4;--pet-sand:#EFE4CF;--pet-slate:#D8DEE9;position:relative;flex:none;width:595px;height:842px;padding:36px 40px;background:#fff;color:#1E1A2E;font:11px/15px var(--font-text);overflow:hidden}
 .tb .tb-page p{margin:0;font-size:11px;line-height:15px}
@@ -290,6 +311,10 @@
 .tb-xl .tb-actions{grid-template-columns:minmax(0,1fr)}.tb.tb-xl .tb-actions button{font-size:49px;line-height:58px;padding:12px}.tb-xl .tb-actions .tb-i{width:48px;height:48px}
 .tb-xl .tb-details dt{font-size:44px;line-height:52px}.tb-xl .tb-nav{flex-wrap:wrap}
 .tb-xl .tb-vpets>div{flex-direction:column;align-items:flex-start;gap:var(--space-1);padding:var(--space-3) 0}
+.tb-xl .tb-wheel{grid-template-columns:minmax(0,1fr)}.tb.tb-xl .tb-wheel button,.tb-xl .tb-wheel b{height:72px;font-size:49px}
+.tb-xl .tb-swatches{flex-wrap:wrap}.tb-xl .tb-alert{padding:0 16px}.tb-xl .tb-alert>div{max-height:660px;overflow:auto}.tb-xl .tb-alert .row{grid-template-columns:minmax(0,1fr)}
+.tb-xl .tb-notif{grid-template-columns:minmax(0,1fr)}.tb-xl .tb-notif p{font-size:44px;line-height:52px}.tb-xl .tb-notif time{font-size:38px;line-height:46px}
+.tb-xl .tb-hello svg.art{display:none}.tb-xl .tb-hello>.top{grid-template-rows:auto}.tb-xl .tb-hello .words{padding-top:56px}
 .tb-xl .tb-prow{flex-direction:column;align-items:flex-start}
 .tb-xl .tb-gapkey{flex-direction:column;align-items:flex-start}
 @media (prefers-reduced-motion:reduce){

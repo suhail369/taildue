@@ -42,15 +42,17 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
 - Weight graph and weight screen, drawn and approved on 2026-12-28: all five cases in the brief, light, dark and largest text size. The scale, dates and 30% rule were run through 1,259 made-up cases without an error.
 - Vaccination card, PDF page and sharing, drawn and approved on 2026-12-28: missing photos, long names, many items, a Hindi name, light, dark and largest text size. A script confirmed that the vet's phone number and the city licence stay out of the PDF unless switched on.
 - At the largest text size the bottom button used to hide the last line of the weight screen. Fixed on 2026-12-28.
-- Vet list, vet page and adding a vet, drawn on 2026-12-28 and waiting for the product owner's review: light, dark and largest text size. A script clicked through 20 situations, including cancelling Contacts, a number already saved, removing a vet and Undo.
+- Vet list, vet page and adding a vet, drawn and approved on 2026-12-28: light, dark and largest text size. A script clicked through 20 situations, including cancelling Contacts, a number already saved, removing a vet and Undo.
+- First launch, drawn on 2026-12-28 and waiting for the product owner's review: light, dark and largest text size. A script clicked through 9 routes, including leaving halfway, two pets, a refused camera, refused reminders, a missed first date and a next date that is too early.
 
 ## Not checked yet
 
 - Nothing has run on an iPhone. Sizes, the stamp's timing and the haptics need a real device in Stage 2.
-- The reminder preview and the empty screen at the largest text size.
+- The empty screen at the largest text size.
+- First launch with a real person and a stopwatch. The brief asks for a dose recorded in under 30 seconds.
 - VoiceOver wording is written down but not tested.
 - The Hindi in the previews is a draft and needs a fluent speaker.
 - Two pet colours next to each other may look alike to a colour-blind owner. The name is always beside the badge for that reason.
 - The PDF has not been printed or opened on another phone. Stage 2 checks that, and that its text can be read aloud.
-- Not drawn yet: Settings, first launch, the form for adding a pet, one item's history, and the Pets list with one, ten or archived pets. The pet page still needs its usual vet and notes. Editing a vet uses the "New vet" form, filled in. They follow with each feature.
+- Not drawn yet: Settings, the form for a pet's other details (photo, breed, birthday, allergies), one item's history, and the Pets list with one, ten or archived pets. The pet page still needs its usual vet and notes. Editing a vet uses the "New vet" form, filled in. They follow with each feature.
 - Editing a weight is not drawn. It would be the "Add a weight" sheet, filled in, with Delete.
