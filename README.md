@@ -1,0 +1,14 @@
+# TikaBook
+
+An iPhone app that keeps a pet's vaccination booklet: what is due and when, what was given before, and the photo that proves it. It records and reminds. It never gives veterinary advice.
+
+**Status:** planning. There is no app code yet.
+
+## What is here
+
+| Folder | What it holds |
+|---|---|
+| `design-system/project/` | Colours, type and spacing (`tokens.json`), the design rules (`README.md`), and one folder per component with a preview and guidelines |
+| `docs/DESIGN.md` | The idea behind the design, where it comes from, and what is not checked yet |
+
+The HTML and JavaScript in `design-system/` only draw previews. They will not be part of the app, which will be written in Swift.

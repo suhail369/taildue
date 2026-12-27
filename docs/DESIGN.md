@@ -1,0 +1,49 @@
+# Design
+
+Status: proposed on 2026-12-28, waiting for the product owner's yes.
+
+- To look at and click: https://claude.ai/artifact/7NPvoEjUaCdBiU8hn3NVei (private to the owner)
+- Source files: `design-system/project/`. `tokens.json` holds every value, `README.md` holds the rules, and each folder in `components/` holds one component with a preview and its guidelines.
+- The HTML and JavaScript there only draw previews. None of it goes into the app. In Stage 2 the tokens become Swift in the DesignSystem target.
+
+If the page and these files ever differ, the page wins, because it can be edited there. Copy the change back here.
+
+## The idea
+
+A pet's paper booklet, kept on a phone. Each dose looks like the label a vet pastes in, and recording it stamps it "Given". Everything around that sticker stays quiet.
+
+## What comes from Ahead
+
+Ahead is the iPhone app the product owner chose as inspiration. It was studied through Mobbin's flows and screens, not by using the app. The exact link needs a Mobbin sign-in, so screens outside those results have not been seen.
+
+| In Ahead | In TikaBook | Seen in |
+|---|---|---|
+| Mostly white screens, one violet action colour (measured #5C3AEE to #6743F5) | White screens, one action colour, deeper and bluer (#4A3BCB) | [Goal question](https://mobbin.com/screens/e4361a8e-e1b9-436f-b250-df7ecf4032cf) |
+| Pastel card for each journey | Pastel colour for each pet | [Pick your journeys](https://mobbin.com/screens/42686914-218f-46f3-b175-658050738515) |
+| One question per screen with a thin progress bar | Recording a visit in three questions | [Improve question](https://mobbin.com/screens/d0399d4e-86e1-4024-b0bb-2d77b0089531) |
+| The chosen answer steps forward | Same, plus a tick so it does not rely on colour | [Goal question](https://mobbin.com/screens/e4361a8e-e1b9-436f-b250-df7ecf4032cf) |
+| Drawing a tick to commit | Stamping a dose as given | [Making a commitment](https://mobbin.com/flows/096db674-45e6-4146-8011-2c8d0a84a79b) |
+| The notification is shown before asking for permission | Same, with the pet's real name and date | [Reminder](https://mobbin.com/screens/eb8fd62e-7c67-4349-af91-82ae380f5c0a) |
+| Numbered path of steps | Line of past doses and the next one | [Starting a journey](https://mobbin.com/flows/4298160c-5dac-4a5a-a687-248472e86d30) |
+| Bottom sheet after an answer | "Did you book it?" after a call | [Onboarding](https://mobbin.com/flows/57e41d19-30db-4443-ab36-b19c8c20dfe4) |
+
+## What is left out, and why
+
+- The ghost mascot. It is Ahead's own identity, and an owner may open TikaBook because a pet is ill or has died.
+- Streaks, badges, gifts and levels. The brief rules out guilt, and a vaccine once a year is not a daily habit.
+- A custom font. It would need a matching Hindi font and extra work to follow the owner's text size. The iPhone's rounded font gives a similar feel and does both.
+- Saved messages at the top of the screen. In Ahead they [cover the Back and Close buttons](https://mobbin.com/flows/17751ee8-97d7-42c4-b6ee-b6d6d58194ca). Ours sit at the bottom and carry Undo.
+- White text on pink and sky gradients, which is hard to read. Text on a pet colour is always dark in light mode and light in dark mode.
+
+## Checked
+
+- 45 colour pairs in light and dark, 90 checks: every text pair is at least 4.5:1, and every control border and icon at least 3:1. The closest is "Given" on its tag in light mode, at 4.93:1.
+- Previews drawn in light, in dark and at the largest iPhone text size, with nothing cut off.
+
+## Not checked yet
+
+- Nothing has run on an iPhone. Sizes, the stamp's timing and the haptics need a real device in Stage 2.
+- VoiceOver wording is written down but not tested.
+- The Hindi in the previews is a draft and needs a fluent speaker.
+- Two pet colours next to each other may look alike to a colour-blind owner. The name is always beside the badge for that reason.
+- The weight graph, vaccination card, vet pages and Settings are not drawn yet. They follow with each feature.

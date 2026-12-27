@@ -1,0 +1,10 @@
+<!-- @dsCard group="Lists" height=290 subtitle="One trip, several pets" -->
+<div class="tb tb-pad" id="r"></div>
+<script>
+(function(){var T=window.TikaBook,r=document.getElementById("r");
+var bruno={name:"Bruno",color:"sky"},mithu={name:"Mithu",color:"rose"},kaju={name:"Kaju",color:"sand"};
+
+bruno.item="Rabies";bruno.date="4 Jan";mithu.item="Deworming";mithu.date="9 Jan";
+r.innerHTML='<div style="max-width:375px">'+T.TripCard({title:"One trip could cover both",detail:"Two pets are due within 5 days",pets:[bruno,mithu],action:{label:"Call to book both",icon:"phone",kind:"second"}})+'</div>';
+})();
+</script>

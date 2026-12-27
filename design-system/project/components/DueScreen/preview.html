@@ -1,0 +1,11 @@
+<!-- @dsCard group="Screens" height=820 subtitle="Home" -->
+<div class="tb tb-stage" id="r"></div>
+<script>
+(function(){var T=window.TikaBook,r=document.getElementById("r");
+var bruno={name:"Bruno",color:"sky"},mithu={name:"Mithu",color:"rose"},kaju={name:"Kaju",color:"sand"};
+
+bruno.item="Rabies";bruno.date="23 Dec";mithu.item="Deworming";mithu.date="9 Jan";
+r.innerHTML=T.Phone('<div class="tb-scroll"><h1 class="tb-h1">Due</h1>'+T.DueCard({first:true,pet:kaju,item:"Rabies",detail:"Kaju, due 23 December",status:{state:"overdue",text:"Overdue by 5 days"},actions:[{label:"Call to book",icon:"phone"},{label:"Record as given",kind:"second"}]})+T.TripCard({title:"One trip could cover both",detail:"Two pets are due within 5 days",pets:[{name:"Bruno",color:"sky",item:"Rabies",date:"4 Jan"},{name:"Mithu",color:"rose",item:"Deworming",date:"9 Jan"}],action:{label:"Call to book both",icon:"phone",kind:"second"}})+T.DueCard({pet:bruno,item:"City licence",detail:"Bruno",status:{state:"later",text:"31 March 2027"}})+'</div>'+T.Tabs("Due"))+
+T.Phone('<div class="tb-scroll"><h1 class="tb-h1">Due</h1>'+T.EmptyState({title:"Start with one booklet",text:"Add a pet and its latest vaccine. It takes about 30 seconds.",action:{label:"Add a pet",icon:"plus"},icon:"book"})+'</div>'+T.Tabs("Due"));
+})();
+</script>

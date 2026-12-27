@@ -1,0 +1,21 @@
+<!-- @dsCard group="Interactions" height=820 subtitle="From overdue to booked" -->
+<div class="tb tb-stage" id="r"></div>
+<script>
+(function(){var T=window.TikaBook,r=document.getElementById("r");
+var bruno={name:"Bruno",color:"sky"},mithu={name:"Mithu",color:"rose"},kaju={name:"Kaju",color:"sand"};
+
+var D=["Mon 4 Jan","Tue 5 Jan","Thu 7 Jan"];
+T.run(r,{at:"due",date:null},function(s,a,i){
+ var go={call:"calling",back:"ask",later:"later",undo:"due",yes:"pick"};
+ if(a==="pick")return s.at==="ask"?{at:["pick","later","due"][+i],date:null}:{at:"booked",date:D[+i]};
+ return go[a]?{at:go[a],date:s.date}:s},function(s){
+ var tag=s.at==="booked"?{state:"booked",text:"Booked for "+s.date}:{state:"overdue",text:"Overdue by 5 days"};
+ var list='<div class="tb-scroll"><h1 class="tb-h1">Due</h1>'+T.DueCard({first:true,pet:bruno,item:"Rabies",detail:"Bruno, due 23 December",status:tag,actions:s.at==="booked"?[{label:"Record as given",kind:"second"}]:[{label:"Call to book",icon:"phone",act:"call"},{label:"Record as given",kind:"second"}]})+T.DueCard({pet:mithu,item:"Deworming",detail:"Mithu",status:{state:"soon",text:"Due in 12 days"}})+T.DueCard({pet:kaju,item:"Rabies",detail:"Kaju",status:{state:"later",text:"20 March 2027"}})+'</div>'+T.Tabs("Due"),over="";
+ if(s.at==="calling")over='<div class="tb-call"><p class="tb-t">Calling Lakeside Vet Clinic</p><p class="tb-p">This part is the iPhone\'s own Phone app.</p><div style="width:100%;margin-top:24px">'+T.Button({label:"End call, back to TikaBook",kind:"deep",act:"back"})+'</div></div>';
+ if(s.at==="ask")over='<div class="tb-veil"><div class="tb-sheet" role="dialog" aria-label="Did you book it?"><h2 class="tb-t">Did you book it?</h2>'+T.OptionRow({label:"Answer",items:[{title:"Yes, pick the date"},{title:"No answer",detail:"Remind me tomorrow"},{title:"Not yet"}]})+'</div></div>';
+ if(s.at==="pick")over='<div class="tb-veil"><div class="tb-sheet" role="dialog" aria-label="When is the visit?"><h2 class="tb-t">When is the visit?</h2>'+T.OptionRow({label:"Date",items:D.map(function(d){return{title:d}})})+'<p class="tb-d">In the app this is Apple\'s own date picker.</p></div></div>';
+ if(s.at==="booked")over='<div class="tb-float">'+T.Toast({text:"Booked for "+s.date,action:"Undo",enter:true})+'</div>';
+ if(s.at==="later")over='<div class="tb-float">'+T.Toast({text:"We'll remind you tomorrow at 9:00",action:"Undo",enter:true})+'</div>';
+ return T.Phone(list+over)});
+})();
+</script>

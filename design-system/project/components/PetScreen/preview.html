@@ -1,0 +1,9 @@
+<!-- @dsCard group="Screens" height=820 subtitle="One pet's booklet" -->
+<div class="tb tb-stage" id="r"></div>
+<script>
+(function(){var T=window.TikaBook,r=document.getElementById("r");
+var bruno={name:"Bruno",color:"sky"},mithu={name:"Mithu",color:"rose"},kaju={name:"Kaju",color:"sand"};
+
+r.innerHTML=T.Phone('<div class="tb-scroll"><div class="tb-first-top" style="align-items:center;margin:0">'+T.PetBadge({name:"Bruno",color:"sky",size:"l"})+'<div><h1 class="tb-h1">Bruno</h1><p class="tb-d">Dog, 4 years, 18.4 kg</p></div></div><div class="tb-card" style="display:flex;gap:12px;align-items:flex-start"><span style="color:var(--overdue)">'+T.icon("alert",24)+'</span><div><div class="tb-h">Allergic to penicillin</div><p class="tb-d">Swollen face, June 2025. Serious.</p></div></div><h2 class="tb-t tb-sec">Rabies</h2>'+T.DoseSticker({item:"Rabies",color:"sky",facts:[["Batch","A214B03"],["Next due","28 Dec 2027"]],stamp:"28 Dec 2026"})+T.DoseLine({doses:[{kind:"next",date:"28 December 2027",detail:"Next dose"},{kind:"given",date:"20 December 2025",detail:"Batch 88C1290"}]})+'</div>'+T.Tabs("Pets"));
+})();
+</script>

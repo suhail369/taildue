@@ -1,0 +1,14 @@
+<!-- @dsCard group="Actions" height=330 subtitle="The chosen answer steps forward" -->
+<div class="tb tb-pad" id="r"></div>
+<script>
+(function(){var T=window.TikaBook,r=document.getElementById("r");
+var bruno={name:"Bruno",color:"sky"},mithu={name:"Mithu",color:"rose"},kaju={name:"Kaju",color:"sand"};
+
+var one=[{title:"Yes, I booked it",detail:"Pick the date next"},{title:"No answer",detail:"Remind me tomorrow"},{title:"I'll go without booking"}],many=[{title:"Bruno",detail:"Rabies due 4 January",pet:bruno},{title:"Mithu",detail:"Deworming due 9 January",pet:mithu},{title:"Kaju",detail:"Nothing due",pet:kaju}];
+one[0].on=true;many[0].on=many[1].on=true;
+r.innerHTML='<div class="tb-cols"><div id="a"></div><div id="b"></div></div>';
+function draw(id,items,m){var e=document.getElementById(id);function p(){e.innerHTML=T.OptionRow({label:m?"Pets":"Answer",many:m,items:items})}p();e.onclick=function(v){var b=v.target.closest("[data-i]");if(!b)return;var i=+b.dataset.i;items.forEach(function(o,k){if(m){if(k===i)o.on=!o.on}else o.on=k===i});
+e.querySelectorAll(".tb-opt").forEach(function(n,k){n.setAttribute("aria-checked",!!items[k].on)})}}
+draw("a",one,false);draw("b",many,true);
+})();
+</script>

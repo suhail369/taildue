@@ -1,0 +1,16 @@
+<!-- @dsCard group="Lists" height=620 subtitle="Most urgent first" -->
+<div class="tb tb-pad" id="r"></div>
+<script>
+(function(){var T=window.TikaBook,r=document.getElementById("r");
+var bruno={name:"Bruno",color:"sky"},mithu={name:"Mithu",color:"rose"},kaju={name:"Kaju",color:"sand"};
+
+r.innerHTML='<div class="tb-cols"><div class="tb-stack">'+
+T.DueCard({first:true,pet:bruno,item:"Rabies",detail:"Bruno, due 23 December",status:{state:"overdue",text:"Overdue by 5 days"},actions:[{label:"Call to book",icon:"phone"},{label:"Record as given",kind:"second"}]})+
+T.DueCard({pet:mithu,item:"Deworming",detail:"Mithu",status:{state:"soon",text:"Due in 12 days"}})+
+T.DueCard({pet:kaju,item:"Rabies",detail:"Kaju, due 2 January",status:{state:"booked",text:"Booked for 4 January"}})+
+'</div><div class="tb-stack">'+
+T.DueCard({first:true,pet:mithu,item:"Rabies",detail:"Mithu, 23 दिसंबर को देनी थी",status:{state:"overdue",text:"5 दिन की देरी"},actions:[{label:"समय लेने के लिए कॉल करें",icon:"phone"},{label:"लग गया, दर्ज करें",kind:"second"}]})+
+T.DueCard({pet:kaju,item:"Deworming",detail:"Kaju",status:{state:"none",text:"No next date. Ask your vet"}})+
+'</div></div><p class="tb-note" style="margin-top:16px">The Hindi is a draft. A fluent speaker checks every line before release.</p>';
+})();
+</script>

@@ -1,0 +1,13 @@
+.DS_Store
+
+# Xcode and Swift packages
+DerivedData/
+.build/
+xcuserdata/
+*.xcuserstate
+
+# Secrets never belong in Git
+.env
+*.p8
+*.p12
+*.mobileprovision
