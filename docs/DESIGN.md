@@ -1,6 +1,6 @@
 # Design
 
-Status: proposed on 2026-12-28, waiting for the product owner's yes.
+Status: direction approved by the product owner on 2026-12-28. Screens that are not drawn yet get their own review.
 
 - To look at and click: https://claude.ai/artifact/7NPvoEjUaCdBiU8hn3NVei (private to the owner)
 - Source files: `design-system/project/`. `tokens.json` holds every value, `README.md` holds the rules, and each folder in `components/` holds one component with a preview and its guidelines.
