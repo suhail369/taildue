@@ -5,6 +5,7 @@
 var bruno={name:"Bruno",color:"sky"},mithu={name:"Mithu",color:"rose"},kaju={name:"Kaju",color:"sand"};
 
 r.innerHTML=T.Phone('<div class="tb-scroll"><h1 class="tb-h1">Due</h1>'+T.DueCard({first:true,pet:bruno,item:"Rabies",detail:"Bruno, due 23 December",status:{state:"overdue",text:"Overdue by 5 days"},actions:[{label:"Call to book",icon:"phone"},{label:"Record as given",kind:"second"}]})+T.DueCard({pet:mithu,item:"Deworming",detail:"Mithu",status:{state:"soon",text:"Due in 12 days"}})+'</div>')+
-T.Phone('<div class="tb-scroll">'+T.DoseSticker({item:"Rabies",color:"sky",facts:[["Batch","A214B03"],["Next due","28 Dec 2027"]],stamp:"28 Dec 2026"})+'</div>');
+T.Phone('<div class="tb-scroll">'+T.DoseSticker({item:"Rabies",color:"sky",facts:[["Batch","A214B03"],["Next due","28 Dec 2027"]],stamp:"28 Dec 2026"})+'</div>')+
+T.Phone('<div class="tb-scroll">'+T.StepHeader({step:1,of:3})+'<h2 class="tb-q">Which pets were seen?</h2>'+T.OptionRow({label:"Pets",many:true,items:[{title:"Bruno",detail:"Rabies overdue",pet:bruno,on:true},{title:"Kaju",detail:"Nothing due",pet:kaju}]})+'<div class="tb-chips"><button type="button" class="tb-chip" aria-pressed="true">Today</button><button type="button" class="tb-chip">Yesterday</button></div></div>');
 })();
 </script>

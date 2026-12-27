@@ -142,7 +142,7 @@
 .tb-stage{display:flex;flex-wrap:wrap;gap:var(--space-8);justify-content:center;padding:var(--space-6);background:var(--panel)}
 .tb-phone{position:relative;width:375px;height:760px;border-radius:44px;background:var(--ground);box-shadow:0 0 0 1px var(--line),var(--shadow-float);overflow:hidden;display:flex;flex-direction:column}
 .tb-status{flex:none;display:flex;justify-content:space-between;padding:16px 30px 6px;font-family:var(--font-rounded);font-weight:600;font-size:15px;line-height:20px}
-.tb-scroll{flex:1;overflow:auto;padding:var(--space-2) var(--space-5) 120px;scrollbar-width:none;display:grid;grid-auto-rows:max-content;gap:var(--space-3);align-content:start}
+.tb-scroll{flex:1;overflow:auto;padding:var(--space-2) var(--space-5) 120px;scrollbar-width:none;display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;gap:var(--space-3);align-content:start}
 .tb-scroll::-webkit-scrollbar{display:none}
 .tb-foot{position:absolute;left:0;right:0;bottom:0;padding:var(--space-4) var(--space-5) 30px;display:grid;gap:var(--space-1);background:var(--ground)}
 .tb-tabs{position:absolute;left:20px;right:20px;bottom:22px;display:grid;grid-template-columns:repeat(4,1fr);background:var(--surface);border-radius:var(--radius-full);box-shadow:0 0 0 1px var(--line),var(--shadow-float);padding:4px}
@@ -169,6 +169,15 @@
 .tb-xl .tb-btn .tb-i,.tb-xl .tb-photo .tb-i{width:48px;height:48px}
 .tb-xl .tb-photo{width:100%;padding:20px}.tb-xl .tb-stamp{margin:8px auto 12px}
 .tb-xl .tb-phone .tb-scroll{padding-bottom:40px}
+.tb-xl .tb-phone .tb-scroll:not(:last-child){padding-bottom:200px}
+.tb-xl .tb-trip-row,.tb-xl .tb-trip-row span:first-child{flex-direction:column;align-items:flex-start;gap:0}
+.tb-xl .tb-stack,.tb-xl .tb-options,.tb-xl .tb-step,.tb-xl .tb-field{grid-template-columns:minmax(0,1fr)}
+.tb.tb-xl .tb-opt{flex-wrap:wrap}.tb-xl .tb-opt>span:not(.tb-pet):not(.tb-tick){order:3;flex:1 0 100%}
+.tb-xl .tb-tick{width:44px;height:44px;margin-left:auto}.tb-xl .tb-tick .tb-i{width:28px;height:28px}.tb-xl .tb-opt[role=checkbox] .tb-tick{border-radius:12px}
+.tb.tb-xl .tb-chip{font-size:49px;line-height:58px;padding:12px 24px;border-radius:var(--radius-lg);text-align:left}
+.tb.tb-xl .tb-photo{font-size:44px;line-height:52px}.tb.tb-xl .tb-toast{font-size:49px;line-height:58px;flex-wrap:wrap}.tb.tb-xl .tb-toast button{font-size:49px;line-height:58px}
+.tb-xl .tb-step nav .tb-d{font-size:17px;line-height:22px}
+.tb-xl .tb-field label{font-size:53px;line-height:62px}.tb-xl .tb-field .tb-err{font-size:49px;line-height:58px}
 @media (prefers-reduced-motion:reduce){
  .tb *,.tb-stamp.land,.tb-sticker.hit,.tb-toast.in,.tb-enter,.tb-sheet{animation:none!important;transition:none!important}
 }

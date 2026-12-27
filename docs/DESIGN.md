@@ -38,11 +38,12 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
 ## Checked
 
 - 45 colour pairs in light and dark, 90 checks: every text pair is at least 4.5:1, and every control border and icon at least 3:1. The closest is "Given" on its tag in light mode, at 4.93:1.
-- Previews drawn in light, in dark and at the largest iPhone text size, with nothing cut off.
+- Previews drawn in light and in dark. The due list, booking, pet page, sticker and both record screens were also drawn at the largest iPhone text size, and text running off the edge was fixed on 2026-12-28.
 
 ## Not checked yet
 
 - Nothing has run on an iPhone. Sizes, the stamp's timing and the haptics need a real device in Stage 2.
+- Text fields, the reminder preview and the empty screen at the largest text size.
 - VoiceOver wording is written down but not tested.
 - The Hindi in the previews is a draft and needs a fluent speaker.
 - Two pet colours next to each other may look alike to a colour-blind owner. The name is always beside the badge for that reason.

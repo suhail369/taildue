@@ -4,7 +4,7 @@
 (function(){var T=window.TailDue,r=document.getElementById("r");
 var bruno={name:"Bruno",color:"sky"},mithu={name:"Mithu",color:"rose"},kaju={name:"Kaju",color:"sand"};
 
-var K=["3 weeks","1 month","1 year"],G=[["Today, 28 Dec","28 Dec 2026","28 December 2026"],["Yesterday","27 Dec 2026","27 December 2026"]],N=[["18 Jan 2027","28 Jan 2027","28 Dec 2027"],["17 Jan 2027","27 Jan 2027","27 Dec 2027"]];
+var K=["3 weeks","1 month","1 year"],G=[["Today","28 Dec 2026","28 December 2026"],["Yesterday","27 Dec 2026","27 December 2026"]],N=[["18 Jan 2027","28 Jan 2027","28 Dec 2027"],["17 Jan 2027","27 Jan 2027","27 Dec 2027"]];
 function chips(l,k,all,on){return'<div class="tb-chips" role="group" aria-label="'+l+'">'+all.map(function(x,i){return'<button type="button" class="tb-chip" data-i="'+k+"."+i+'" aria-pressed="'+(i===on)+'">'+x+'</button>'}).join("")+'<button type="button" class="tb-chip">Pick a date</button></div>'}
 T.run(r,{given:0,next:null,done:false},function(s,a,i){
  if(a==="pick"){var q=String(i).split(".");return q[0]==="g"?{given:+q[1],next:s.next,done:false}:{given:s.given,next:s.next===+q[1]?null:+q[1],done:false}}
@@ -14,7 +14,7 @@ T.run(r,{given:0,next:null,done:false},function(s,a,i){
  return T.Phone('<div class="tb-scroll"><h1 class="tb-h1">Rabies</h1><p class="tb-d">Bruno, was due 23 December</p>'+
  T.DoseSticker({item:"Rabies",color:"sky",facts:[["Batch","A214B03"],["Next due",d]],stamp:s.done?G[s.given][1]:"",land:s.done})+
  (s.done?'<div class="tb-sec">'+T.DoseLine({doses:[has?{kind:"next",date:"Next: "+d,detail:"First reminder 14 days before"}:{kind:"unknown",date:"No next date",detail:"Ask your vet, then add it here"},{kind:"given",date:G[s.given][2],detail:"Recorded just now"}]})+'</div>':
- '<div class="tb-field tb-sec"><b class="tb-h">When was it given?</b>'+chips("Date given","g",[G[0][0],G[1][0]],s.given)+'</div><div class="tb-field tb-sec"><b class="tb-h">What next date did the vet write?</b>'+chips("Next date","n",K,s.next)+'<p class="tb-d">'+(has?d+". Check it against the booklet.":"No date in the booklet? Record the dose and add it later.")+'</p></div>')+
+ '<div class="tb-field tb-sec"><b class="tb-h">When was it given?</b>'+chips("Date given","g",[G[0][0],G[1][0]],s.given)+'<p class="tb-d">'+G[s.given][2]+'</p></div><div class="tb-field tb-sec"><b class="tb-h">What next date did the vet write?</b>'+chips("Next date","n",K,s.next)+'<p class="tb-d">'+(has?d+". Check it against the booklet.":"No date in the booklet? Record the dose and add it later.")+'</p></div>')+
  '</div>'+(s.done?'<div class="tb-float low">'+T.Toast({text:"Rabies recorded for Bruno",action:"Undo",enter:true})+'</div>':'<div class="tb-foot">'+T.Button({label:"Record as given",act:"save"})+'</div>'))});
 })();
 </script>
