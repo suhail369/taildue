@@ -19,7 +19,7 @@ TikaBook is a pet's paper vaccination booklet, kept on a phone. It should feel f
 
 ## Type
 
-- Headings, buttons, dates and weights use the iPhone's rounded system font. Sentences use the normal system font. Both grow with the owner's text size. Hindi letters use Apple's own Devanagari font in both places, so check line height in Hindi on every screen.
+- Headings, buttons, dates and weights use a rounded font. Sentences use the phone's normal system font. Both grow with the owner's text size. Check line height in Hindi on every screen.
 - Ask one `question` per step screen. Use `title` only for the most urgent card and for sheets.
 - Dates and weights use `figure`, so digits line up.
 - At accessibility text sizes, everything side by side becomes top to bottom. Text wraps and is never cut off.
@@ -43,11 +43,27 @@ TikaBook is a pet's paper vaccination booklet, kept on a phone. It should feel f
 
 - Motion only confirms something the owner did. Nothing moves by itself.
 - The stamp appears after the record is saved, never before.
-- Haptics never carry a message alone. The same moment is always visible and spoken by VoiceOver.
+- Haptics never carry a message alone. The same moment is always visible and spoken by the screen reader.
 
 ## Icons
 
-Use Apple's SF Symbols in the app, at medium weight. The previews draw simple stand-ins. No emoji as icons, and no icon without a word except Back, Close and the arrow at the end of a row.
+Use the phone's own icon family at medium weight. The previews draw simple stand-ins. No emoji as icons, and no icon without a word except Back, Close and the arrow at the end of a row.
+
+## iPhone and Android
+
+Colours, sizes, spacing, wording, the dose sticker and the stamp are the same on both. These parts belong to each phone:
+
+| Part | iPhone | Android |
+|---|---|---|
+| Rounded font | The system's rounded font | An open font with Latin and Devanagari letters. Candidate: Baloo 2 |
+| Icons | SF Symbols | Material Symbols, rounded |
+| Tab bar, sheets, date picker | Apple's own | Android's own |
+| Back | Button at the top left, and swipe from the edge | The same button, and Android's back gesture |
+| Screen reader | VoiceOver | TalkBack |
+| Less motion | Reduce Motion | Remove animations |
+
+- Never use Apple's fonts or SF Symbols on Android. Their licence covers Apple platforms only.
+- Name a control by what it does, not by its name on one phone.
 
 ## Never
 
