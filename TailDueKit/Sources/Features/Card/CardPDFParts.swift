@@ -84,9 +84,9 @@ private struct CardColumns<Item: View, Given: View, Next: View, Vet: View>: View
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             item.frame(maxWidth: .infinity, alignment: .leading)
-            given.frame(width: 78, alignment: .leading)
-            if hasNext { next.frame(width: 110, alignment: .leading) }
-            vet.frame(width: 104, alignment: .leading)
+            given.frame(width: 76, alignment: .leading)
+            if hasNext { next.frame(width: 120, alignment: .leading) }
+            vet.frame(width: 100, alignment: .leading)
         }
         .monospacedDigit()
         .padding(.vertical, 5)

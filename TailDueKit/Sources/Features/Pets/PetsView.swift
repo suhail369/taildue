@@ -28,6 +28,7 @@ struct PetsView: View {
             .navigationDestination(for: OpenPhoto.self) { PhotoView(start: $0) }
             .navigationDestination(for: OpenWeights.self) { WeightView(id: $0.pet) }
             .navigationDestination(for: OpenVet.self) { VetView(id: $0.id) }
+            .navigationDestination(for: OpenCard.self) { CardView(id: $0.pet) }
         }
     }
 }
@@ -38,25 +39,29 @@ private struct PetRow: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
-        NavigationLink(value: pet.id) {
-            Labelled(badge: PetFace(pet)) {
-                Text(verbatim: pet.name).font(.rowTitle)
-                if let archived = pet.archived {
-                    Text("Archived \(archived.short)").font(.detail).foregroundStyle(Color.textQuiet)
-                } else if let entry = app.list.next(for: pet.id) {
-                    if entry.state == .later, let next = entry.next {
-                        Text("\(entry.item.title), \(next.short)").font(.detail).foregroundStyle(Color.textQuiet)
-                    } else {
-                        Text(verbatim: entry.item.title).font(.detail).foregroundStyle(Color.textQuiet)
-                        entry.state.tag
-                    }
-                } else {
-                    Text("No vaccine recorded yet").font(.detail).foregroundStyle(Color.textQuiet)
-                }
-            }
-            .card()
+        Beside {
+            NavigationLink(value: pet.id) { summary.contentShape(.rect) }.buttonStyle(.plain)
+            if pet.archived == nil { CardChip(pet: pet) }
         }
-        .buttonStyle(.plain)
+        .card()
+    }
+
+    private var summary: some View {
+        Labelled(badge: PetFace(pet)) {
+            Text(verbatim: pet.name).font(.rowTitle)
+            if let archived = pet.archived {
+                Text("Archived \(archived.short)").font(.detail).foregroundStyle(Color.textQuiet)
+            } else if let entry = app.list.next(for: pet.id) {
+                if entry.state == .later, let next = entry.next {
+                    Text("\(entry.item.title), \(next.short)").font(.detail).foregroundStyle(Color.textQuiet)
+                } else {
+                    Text(verbatim: entry.item.title).font(.detail).foregroundStyle(Color.textQuiet)
+                    entry.state.tag
+                }
+            } else {
+                Text("No vaccine recorded yet").font(.detail).foregroundStyle(Color.textQuiet)
+            }
+        }
     }
 }
 

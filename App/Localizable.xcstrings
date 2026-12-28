@@ -62,6 +62,16 @@
     "%@ stays on the list" : {
 
     },
+    "%@ vaccination card %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ vaccination card %2$@"
+          }
+        }
+      }
+    },
     "%@ will all have no usual vet until you choose one." : {
 
     },
@@ -87,6 +97,12 @@
           }
         }
       }
+    },
+    "%@, female" : {
+
+    },
+    "%@, male" : {
+
     },
     "%@: %@ due in %lld days" : {
       "localizations" : {
@@ -611,6 +627,9 @@
     "Born" : {
 
     },
+    "Born %@" : {
+
+    },
     "born today" : {
 
     },
@@ -648,6 +667,9 @@
 
     },
     "Cancel" : {
+
+    },
+    "Card" : {
 
     },
     "Cat" : {
@@ -888,6 +910,9 @@
     "Given" : {
 
     },
+    "Given %@" : {
+
+    },
     "Given by %@" : {
 
     },
@@ -927,6 +952,9 @@
     "It is shown as overdue. Reminders are off, so the phone will not remind you." : {
 
     },
+    "It may be a personal mobile, so this is off again next time." : {
+
+    },
     "It stays in view while you type." : {
 
     },
@@ -934,6 +962,9 @@
 
     },
     "It was due on %@." : {
+
+    },
+    "Item" : {
 
     },
     "Its doses stay in the booklet. You cannot get the photo back." : {
@@ -993,6 +1024,9 @@
     "Made on %@" : {
 
     },
+    "Made with TailDue on %@. It does not update after that day." : {
+
+    },
     "Main address" : {
 
     },
@@ -1021,6 +1055,9 @@
     "Making the file" : {
 
     },
+    "Making the PDF" : {
+
+    },
     "Male" : {
 
     },
@@ -1034,6 +1071,9 @@
 
     },
     "Microchip" : {
+
+    },
+    "Microchip %@" : {
 
     },
     "Microchip number" : {
@@ -1093,7 +1133,13 @@
     "Next due" : {
 
     },
+    "Next due %@" : {
+
+    },
     "Next on %@" : {
+
+    },
+    "No allergies recorded" : {
 
     },
     "No answer" : {
@@ -1115,6 +1161,9 @@
 
     },
     "No folder is chosen for new copies. You can choose one in Backup." : {
+
+    },
+    "No next date entered" : {
 
     },
     "No next date yet" : {
@@ -1285,6 +1334,16 @@
     "Own colour" : {
 
     },
+    "Page %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Page %1$lld of %2$lld"
+          }
+        }
+      }
+    },
     "Pets" : {
 
     },
@@ -1295,6 +1354,9 @@
 
     },
     "Photo of the dose of %@" : {
+
+    },
+    "Photo of the sticker for %@" : {
 
     },
     "Photo of this dose" : {
@@ -1334,6 +1396,12 @@
 
     },
     "Record what was given" : {
+
+    },
+    "Recorded by the owner" : {
+
+    },
+    "Recorded by the owner. This card supports the paper booklet and is not an official certificate." : {
 
     },
     "Remind me in a week" : {
@@ -1438,6 +1506,12 @@
     "Sex" : {
 
     },
+    "Share as PDF" : {
+
+    },
+    "Share PDF" : {
+
+    },
     "Sheep" : {
 
     },
@@ -1450,7 +1524,10 @@
     "Show 1 older" : {
 
     },
-    "Shown at the top of %@’s page." : {
+    "Shown at the top of %@’s page and on the vaccination card." : {
+
+    },
+    "Shows it large" : {
 
     },
     "Shows what you can do" : {
@@ -1478,7 +1555,16 @@
     "Sticker for %@" : {
 
     },
+    "Sticker photos" : {
+
+    },
+    "Sticker photos are on page %lld." : {
+
+    },
     "Stop saving copies" : {
+
+    },
+    "Supports the paper booklet. Not an official certificate." : {
 
     },
     "TailDue could not open your records" : {
@@ -1547,7 +1633,13 @@
     "The one you chose for TailDue, for example in iCloud Drive." : {
 
     },
+    "The PDF could not be made. Free up some space, then try again." : {
+
+    },
     "The phone holds only so many reminders. Opening the app sets the next ones." : {
+
+    },
+    "The photo is missing" : {
 
     },
     "The usual vet stays %@" : {
@@ -1738,7 +1830,19 @@
     "Usual vet: %@" : {
 
     },
+    "Vaccination card" : {
+
+    },
+    "Vaccination card for %@" : {
+
+    },
+    "Vaccination card, page %lld" : {
+
+    },
     "Vaccine" : {
+
+    },
+    "Vet" : {
 
     },
     "Vet details" : {
@@ -1747,7 +1851,13 @@
     "Vet’s name" : {
 
     },
+    "Vet’s phone number" : {
+
+    },
     "Vets" : {
+
+    },
+    "Was due %@" : {
 
     },
     "Was it given on %@?" : {

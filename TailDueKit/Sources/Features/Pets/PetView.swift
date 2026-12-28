@@ -25,11 +25,14 @@ struct PetView: View {
         // An archived pet's page can be read, not changed.
         let isHere = pet.archived == nil
         return VStack(alignment: .leading, spacing: Space.s4) {
-            Labelled(badge: PetFace(pet, size: .large)) {
-                Text(verbatim: pet.name).font(.screenTitle).accessibilityAddTraits(.isHeader)
-                // An archived pet does not keep getting older.
-                if isHere, let age = pet.birth?.age(on: app.today) { Text("\(Text(pet.kind.name)), \(age.words)").font(.detail).foregroundStyle(Color.textQuiet) }
-                else { Text(pet.kind.name).font(.detail).foregroundStyle(Color.textQuiet) }
+            Beside {
+                Labelled(badge: PetFace(pet, size: .large)) {
+                    Text(verbatim: pet.name).font(.screenTitle).accessibilityAddTraits(.isHeader)
+                    // An archived pet does not keep getting older.
+                    if isHere, let age = pet.birth?.age(on: app.today) { Text("\(Text(pet.kind.name)), \(age.words)").font(.detail).foregroundStyle(Color.textQuiet) }
+                    else { Text(pet.kind.name).font(.detail).foregroundStyle(Color.textQuiet) }
+                }
+                CardChip(pet: pet)
             }
             if let archived = pet.archived {
                 Text("Archived on \(archived.long). No reminders. Everything you recorded is still here.").card()

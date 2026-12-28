@@ -13,7 +13,7 @@ struct AllergyForm: View {
             LabelledField("What happened?", text: $model.draft.happened, kind: .text(lines: 1))
             ChoiceField(question: "How serious was it?", choices: [("Mild", .mild), ("Serious", .serious), ("Not sure", nil)], chosen: model.draft.level) { model.draft.level = $0 }
             if let pet = model.app.records.pets[model.draft.petID] {
-                Text("Shown at the top of \(pet.name)’s page.").font(.detail).foregroundStyle(Color.textQuiet)
+                Text("Shown at the top of \(pet.name)’s page and on the vaccination card.").font(.detail).foregroundStyle(Color.textQuiet)
             }
         }
         .onAppear { if model.form.isNew { isTyping = true } }

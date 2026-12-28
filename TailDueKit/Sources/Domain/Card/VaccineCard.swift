@@ -21,6 +21,7 @@ public struct VaccineCard: Equatable, Sendable {
         /// Nil for an archived pet, which has nothing coming up.
         public let next: Next?
         public var id: UUID { item.id }
+        public var photo: UUID? { dose?.photo }
     }
 
     /// A photo is shown once, also when several doses stand on that page.
@@ -55,10 +56,10 @@ public struct VaccineCard: Equatable, Sendable {
         .sorted { Line.order($0.item) < Line.order($1.item) }
         guard !lines.isEmpty else { return nil }
         (self.pet, made, allergies) = (pet, today, records.allergies(of: pet.id))
-        vet = records.usualVet(of: pet).map { UsualVet(name: $0.title, place: $0.place, phone: extras.vetPhone ? $0.phones.first?.number : nil) }
+        vet = records.usualVet(of: pet).map { UsualVet(name: $0.title, place: $0.place, phone: extras.vetPhone ? $0.call?.number : nil) }
         var photos: [Photo] = []
         for line in lines where extras.photos {
-            guard let id = line.dose?.photo else { continue }
+            guard let id = line.photo else { continue }
             if let index = photos.firstIndex(where: { $0.id == id }) { photos[index] = Photo(id: id, lines: photos[index].lines + [line]) } else { photos.append(Photo(id: id, lines: [line])) }
         }
         self.photos = photos
