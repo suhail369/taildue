@@ -74,7 +74,7 @@ A double tap or a late answer changes nothing, because the machine accepts only 
 
 ## One trip
 
-- `DueList.sharedTrip` works out the hint from today's list every time. Nothing is stored. The number of days is passed in, and nil means the owner has turned it off, so Settings only has to supply it.
+- `DueList.sharedTrip` works out the hint from today's list every time. Nothing is stored. The number of days is passed in from Settings, and nil means the owner has turned it off.
 - Of all possible trips it takes the one with the most pets, then the closest dates, and looks for another among the pets that are left. The card shows the earliest of these. A pet's other items that still fit are added, so nobody goes twice.
 - A pet without a usual vet can go along with any other. Two different usual vets are never one trip.
 - One call can be about several items. `BookingMachine` then asks which of them were booked before it asks for the day. Back goes one step at a time.
@@ -92,10 +92,18 @@ A double tap or a late answer changes nothing, because the machine accepts only 
 
 iOS keeps at most 64 waiting notifications per app and drops the rest without saying so. `ReminderPlan` combines everything on one day into one reminder and keeps the nearest ones. The last place goes to "Open TailDue to keep reminders running". The plan is made again after every change, and each time the app opens, the day changes or the time zone changes.
 
+## Settings
+
+- `AppSettings` in `Domain` holds every choice. `AppModel.change` is the only way to change one: it stores the choice, then works out the due list, the trip and the planned reminders again.
+- They are one small JSON text in the phone's preferences, not in the database and not in backups. A field that is missing or not understood falls back to its usual value on its own, so an update never loses the other choices.
+- `leadSince` is the day after the first reminder was last changed. When the new first day has already passed for an item, its reminder comes on that day instead, once. Without it, asking for more notice would silently drop the reminder.
+- The hour is a whole hour of the phone's own clock, so it stays the same after travelling.
+
 ## Tests
 
 - `DomainTests`: examples from `shared/test-cases/`, the adding flow, and 2,000 made-up histories, with booked visits and removed vets, in which reminders and due list must agree. `VetMachineTests` and `BookingMachineTests` cover double taps, late answers and failed saving. `VisitMachineTests` adds 600 made-up visits in which storing may fail: no dose may be missing, doubled or half stored, and Undo must bring back the exact records.
 - `SharedTripTests`: the examples in `shared/test-cases/shared-trips.json`, and 2,000 made-up homes in which no trip may break a rule and no pair of pets that is close enough may be missed.
+- `SettingsTests`: a first reminder that was moved, and stored choices that are damaged or from another version. The made-up histories in `ReminderTests` also use every first reminder. Examples are in `shared/test-cases/reminder-days.json`.
 - `WeightTests`: the examples in `shared/test-cases/` for typing, questions and graphs, and made-up histories in which every point must lie inside the graph.
 - `DetailsTests`: the examples in `shared/test-cases/` for ages and microchip numbers, and the form with double taps, late answers, failed saving and Undo.
 - `CardTests`: the examples in `shared/test-cases/vaccination-cards.json`, made-up cards in which nothing may be lost, doubled or below the end of a page, and sharing with late answers and failures.

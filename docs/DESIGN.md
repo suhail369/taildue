@@ -93,7 +93,11 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
   - "Booked for…" is there as well. Without a number to call it is the only button.
   - A tap on a line opens the sheet for that pet. What is on the card is not listed again below it.
   - It shows three faces at most. All names are in the lines.
-- Not drawn yet: Settings, one item's history, and the Pets list with one, ten or archived pets. Editing a vet uses the "New vet" form, filled in. They follow with each feature.
+- Settings was never drawn, except for its place as the fourth tab. The product owner has not reviewed it yet:
+  - Four cards: reminders, one trip, weights, and then Backup and Privacy as rows. The choices are the same tiles as the quick choices for a next date, and count at once.
+  - The hour is a list of 24 whole hours, in the same chip as the month of a birthday.
+  - The button to iOS says "Open the phone’s settings", also on the due list, because the app now has Settings of its own.
+- Not drawn yet: one item's history, and the Pets list with one, ten or archived pets. Editing a vet uses the "New vet" form, filled in. They follow with each feature.
 - Weight follows the approved drawings, with these differences. The product owner has not reviewed them in the app yet:
   - Changing a weight was not drawn. It is the "Add a weight" sheet, filled in, titled "Change the weight", with "Delete this weight".
   - The row on a pet's page is always there, also as "No weights yet".
