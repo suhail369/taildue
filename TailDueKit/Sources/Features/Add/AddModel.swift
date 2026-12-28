@@ -1,0 +1,37 @@
+import Domain
+import Foundation
+import Observation
+
+/// Carries out what `AddMachine` decides.
+@Observable public final class AddModel: Identifiable {
+    private(set) var state: AddMachine.State
+    let app: AppModel
+
+    init(_ start: AddMachine.State, app: AppModel) { (state, self.app) = (start, app) }
+
+    var missing: AddMachine.Missing? { AddMachine.missing(state, today: app.today) }
+    var isSaving: Bool { if case .saving = state.work { true } else { false } }
+
+    func send(_ event: AddMachine.Event) {
+        let (next, effects) = AddMachine.handle(event, in: state, context: .init(clock: app.clock, records: app.records))
+        state = next
+        for effect in effects {
+            switch effect {
+            case .store(let changes, let request):
+                Task {
+                    do {
+                        try await app.save(changes)
+                        send(.stored(request))
+                    } catch {
+                        send(.notStored(request))
+                    }
+                }
+            case .keepDraft(let draft, let pet): app.keep(draft, for: pet)
+            case .dropDraft(let pet): app.keep(nil, for: pet)
+            case .close: close()
+            }
+        }
+    }
+
+    func close() { app.adding = nil }
+}

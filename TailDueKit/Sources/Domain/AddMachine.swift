@@ -1,0 +1,228 @@
+import Foundation
+
+/// Adding a pet and recording a dose: who it is for, what was given and when, and the next date.
+///
+///     pet ──▶ sticker ──▶ next ──▶ saved
+///                record ──────────▶ saved     ("Record as given", where the item is known)
+///                next ────────────▶ saved     ("Add the next date", where the item and its doses are known)
+///
+/// Moving past `pet`, `next` and `record` waits for storage. If that fails, the step stays and says so.
+public enum AddMachine {
+    public enum Step: String, Codable, Sendable { case pet, sticker, next, record, saved }
+    public enum ItemChoice: String, CaseIterable, Codable, Sendable { case rabies, deworming, tickAndFlea, typed }
+    public enum Work: Equatable, Sendable { case idle, saving(UUID, then: Step), failed }
+    public enum Missing: Equatable, Sendable { case name, kind, item, itemName, dose(DoseDraft.Missing) }
+
+    public struct Saved: Equatable, Sendable {
+        public let item: TrackedItem
+        /// Empty when the owner only noted when the first dose is due.
+        public let given: Day?
+        public let next: Day?
+        let undo: [Records.Change]
+        let cameFrom: Step
+    }
+
+    public struct State: Equatable, Codable, Sendable {
+        public internal(set) var step: Step
+        let start: Step
+        let petID: UUID
+        public internal(set) var pet: Pet?
+        public internal(set) var name = ""
+        public internal(set) var kind: Pet.Kind?
+        public internal(set) var tint: Pet.Tint
+        /// Known from the start when recording a dose of something already tracked.
+        public internal(set) var item: TrackedItem?
+        public internal(set) var choice: ItemChoice?
+        public internal(set) var itemName = ""
+        public internal(set) var dose = DoseDraft()
+        public internal(set) var work = Work.idle
+        public internal(set) var saved: Saved?
+
+        /// Where the owner is, such as 2 of 3. Adding to a pet that exists has one step less.
+        public var progress: (step: Int, of: Int)? {
+            let all: [Step] = start == .pet ? [.pet, .sticker, .next] : start == .sticker ? [.sticker, .next] : []
+            return all.firstIndex(of: step).map { ($0 + 1, all.count) }
+        }
+
+        public var canGoBack: Bool { step != start && (step == .sticker || step == .next) }
+
+        /// Screens that open already filled in have nothing worth keeping, and must not touch the pet's draft.
+        var hasDraft: Bool { pet != nil && (start == .pet || start == .sticker) }
+
+        private enum CodingKeys: CodingKey { case step, start, petID, pet, name, kind, tint, item, choice, itemName, dose }
+    }
+
+    public struct Context: Sendable {
+        let today: Day
+        let now: Date
+        let records: Records
+        let newID: @Sendable () -> UUID
+
+        public init(clock: AppClock, records: Records) {
+            today = clock.today
+            now = clock.now()
+            newID = clock.newID
+            self.records = records
+        }
+    }
+
+    public enum Event: Equatable, Sendable {
+        case name(String), kind(Pet.Kind), tint(Pet.Tint)
+        case choose(ItemChoice), itemName(String)
+        case when(DoseDraft.When), next(DoseDraft.Next?)
+        case forward, back, undo
+        case stored(UUID), notStored(UUID)
+    }
+
+    public enum Effect: Equatable, Sendable {
+        case store([Records.Change], request: UUID)
+        case keepDraft(State, pet: UUID)
+        case dropDraft(pet: UUID)
+        case close
+    }
+
+    // MARK: Starting
+
+    public static func newPet(id: UUID, tint: Pet.Tint) -> State { State(step: .pet, start: .pet, petID: id, tint: tint) }
+
+    public static func newSticker(for pet: Pet) -> State {
+        State(step: .sticker, start: .sticker, petID: pet.id, pet: pet, name: pet.name, kind: pet.kind, tint: pet.tint)
+    }
+
+    public static func record(_ item: TrackedItem, for pet: Pet, today: Day) -> State {
+        State(step: .record, start: .record, petID: pet.id, pet: pet, name: pet.name, kind: pet.kind, tint: pet.tint, item: item, dose: DoseDraft(when: .today(today)))
+    }
+
+    /// Only the date changes: the vet gave it later, or moved it.
+    public static func nextDate(of item: TrackedItem, for pet: Pet) -> State {
+        State(step: .next, start: .next, petID: pet.id, pet: pet, name: pet.name, kind: pet.kind, tint: pet.tint, item: item, dose: DoseDraft(when: .notYet(due: nil)))
+    }
+
+    /// A draft from yesterday that said "Today" still means yesterday.
+    public static func resume(_ draft: State, pet: Pet, today: Day) -> State {
+        var state = draft
+        (state.pet, state.name, state.kind, state.tint) = (pet, pet.name, pet.kind, pet.tint)
+        if case .today(let day) = state.dose.when, day != today { state.dose.when = .picked(day) }
+        return state
+    }
+
+    // MARK: Running
+
+    public static func missing(_ state: State, today: Day) -> Missing? {
+        func dose(_ missing: DoseDraft.Missing?) -> Missing? { missing.map(Missing.dose) }
+        switch state.step {
+        case .pet: return state.name.trimmed.isEmpty ? .name : state.kind == nil ? .kind : nil
+        case .sticker:
+            guard let choice = state.choice else { return .item }
+            return choice == .typed && state.itemName.trimmed.isEmpty ? .itemName : dose(state.dose.missingWhen(today: today))
+        case .next: return dose(state.dose.missingNext())
+        case .record: return dose(state.dose.missingWhen(today: today) ?? state.dose.missingNext())
+        case .saved: return nil
+        }
+    }
+
+    public static func handle(_ event: Event, in old: State, context: Context) -> (State, [Effect]) {
+        var state = old
+        if case .saving(let request, let goal) = old.work {
+            // While saving, only the answer to that very request counts. Everything else is a double tap.
+            switch event {
+            case .stored(request):
+                state.work = .idle
+                state.step = goal
+                if goal == .saved { return (state, state.hasDraft ? [.dropDraft(pet: state.petID)] : []) }
+                state.saved = nil
+                return (state, keep(state))
+            case .notStored(request):
+                state.work = .failed
+                if old.step != .saved { state.saved = nil }
+                return (state, [])
+            default: return (old, [])
+            }
+        }
+        switch event {
+        case .stored, .notStored: return (old, [])
+        case .name(let name): state.name = name
+        case .kind(let kind): state.kind = kind
+        case .tint(let tint): state.tint = tint
+        case .choose(let choice): state.choice = choice
+        case .itemName(let name): state.itemName = name
+        case .when(let when):
+            // Changing between "given" and "not yet" makes the old next date meaningless.
+            if case .notYet = when, !state.dose.isNotYet { state.dose.next = nil }
+            state.dose.when = when
+        case .next(let next): state.dose.next = next
+        case .back:
+            switch state.step {
+            case .next: state.step = .sticker
+            case .sticker where state.start == .pet: state.step = .pet
+            default: return (old, [.close])
+            }
+        case .forward: return forward(state, context)
+        case .undo:
+            guard let saved = state.saved else { return (old, []) }
+            let request = context.newID()
+            state.work = .saving(request, then: saved.cameFrom)
+            return (state, [.store(saved.undo, request: request)])
+        }
+        state.work = .idle
+        return (state, keep(state))
+    }
+
+    private static func keep(_ state: State) -> [Effect] {
+        state.hasDraft && (state.step == .sticker || state.step == .next) ? [.keepDraft(state, pet: state.petID)] : []
+    }
+
+    private static func forward(_ old: State, _ context: Context) -> (State, [Effect]) {
+        guard missing(old, today: context.today) == nil else { return (old, []) }
+        var state = old
+        let request = context.newID()
+        switch old.step {
+        case .pet:
+            let pet = Pet(id: old.petID, name: old.name.trimmed, kind: old.kind ?? .other, tint: old.tint, added: old.pet?.added ?? context.now)
+            state.pet = pet
+            state.work = .saving(request, then: .sticker)
+            return (state, [.store([.savePet(pet)], request: request)])
+        case .sticker:
+            state.step = .next
+            state.work = .idle
+            return (state, keep(state))
+        case .next, .record:
+            let (saved, changes) = recording(old, context)
+            state.saved = saved
+            state.work = .saving(request, then: .saved)
+            return (state, [.store(changes, request: request)])
+        case .saved: return (old, [.close])
+        }
+    }
+
+    /// What to store, and how to take it back.
+    private static func recording(_ state: State, _ context: Context) -> (Saved, [Records.Change]) {
+        let (kind, name): (TrackedItem.Kind, String) = switch state.choice {
+        case .deworming: (.deworming, "")
+        case .tickAndFlea: (.tickAndFlea, "")
+        case .typed: (.vaccine, state.itemName.trimmed)
+        case .rabies, nil: (.vaccine, "Rabies")
+        }
+        let known = state.item ?? context.records.items(of: state.petID).first { $0.isSame(kind: kind, name: name) }
+        var item = known ?? TrackedItem(id: context.newID(), petID: state.petID, kind: kind, name: name)
+        let next = state.dose.nextDue
+        func saved(undo: [Records.Change]) -> Saved { Saved(item: item, given: state.dose.given, next: next, undo: undo, cameFrom: state.step) }
+
+        if let given = state.dose.given {
+            let dose = Dose(id: context.newID(), itemID: item.id, given: given, nextDue: next, recorded: context.now)
+            return known == nil ? (saved(undo: [.deleteItem(item.id)]), [.saveItem(item), .saveDose(dose)]) : (saved(undo: [.deleteDose(dose.id)]), [.saveDose(dose)])
+        }
+        // Not given yet, but there are older doses: the new date belongs to the newest of them.
+        if let known, let newest = context.records.doses(of: known.id).first {
+            var changed = newest
+            changed.nextDue = next
+            return (saved(undo: [.saveDose(newest)]), [.saveDose(changed)])
+        }
+        item.firstDue = next
+        return (saved(undo: [known.map(Records.Change.saveItem) ?? .deleteItem(item.id)]), [.saveItem(item)])
+    }
+}
+
+extension String {
+    var trimmed: String { trimmingCharacters(in: .whitespacesAndNewlines) }
+}

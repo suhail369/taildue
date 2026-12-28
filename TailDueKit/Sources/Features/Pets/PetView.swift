@@ -1,0 +1,80 @@
+import DesignSystem
+import Domain
+import SwiftUI
+
+/// A pet's page reads like its paper booklet.
+struct PetView: View {
+    let id: UUID
+    @Environment(AppModel.self) private var app
+    @Environment(\.dismiss) private var dismiss
+    @State private var isEditing = false
+    @State private var isArchiving = false
+    @State private var isDeleting = false
+    @State private var saveFailed = false
+
+    var body: some View {
+        ScrollView {
+            if let pet = app.records.pets[id] { page(pet).page() }
+        }
+        .background(Color.ground)
+        .inlineTitle()
+        .alert("Could not save. Nothing was changed.", isPresented: $saveFailed) {}
+    }
+
+    private func page(_ pet: Pet) -> some View {
+        VStack(alignment: .leading, spacing: Space.s4) {
+            Labelled(badge: PetBadge(name: pet.name, color: pet.archived == nil ? pet.tint.color : .panel, isLarge: true)) {
+                Text(verbatim: pet.name).font(.screenTitle).accessibilityAddTraits(.isHeader)
+                Text(pet.kind.name).font(.detail).foregroundStyle(Color.textQuiet)
+            }
+            if let archived = pet.archived {
+                Text("Archived on \(archived.long). No reminders. Everything you recorded is still here.").card()
+            }
+            // Something never given to an archived pet will not be given any more.
+            let items = app.records.items(of: id).filter { pet.archived == nil || !app.records.doses(of: $0.id).isEmpty }
+            if items.isEmpty { Text("No vaccine recorded yet").foregroundStyle(Color.textQuiet) }
+            ForEach(items) { ItemSection(item: $0, pet: pet) }
+            actions(pet).padding(.top, Space.s4)
+        }
+        .toolbar { if pet.archived == nil { ToolbarItem(placement: .primaryAction) { Button("Edit") { isEditing = true } } } }
+        .sheet(isPresented: $isEditing) { EditPetView(pet: pet).environment(app).tint(.ink) }
+        .confirmationDialog("Archive \(pet.name)?", isPresented: $isArchiving, titleVisibility: .visible) {
+            Button("Archive \(pet.name)") { save(pet, archived: app.today) }
+        } message: {
+            Text("For a pet that has died or lives somewhere else now. Reminders stop at once. The records stay, and you can bring \(pet.name) back.")
+        }
+        .confirmationDialog("Delete \(pet.name)?", isPresented: $isDeleting, titleVisibility: .visible) {
+            Button("Delete \(pet.name)", role: .destructive) { change([.deletePet(id)], then: { dismiss() }) }
+        } message: {
+            let count = app.records.items(of: id).reduce(0) { $0 + app.records.doses(of: $1.id).count }
+            count == 1 ? Text("This also deletes 1 dose. It cannot be undone.") : Text("This also deletes \(count) doses. It cannot be undone.")
+        }
+    }
+
+    @ViewBuilder private func actions(_ pet: Pet) -> some View {
+        VStack(spacing: Space.s2) {
+            if pet.archived == nil {
+                Button("Add a sticker", systemImage: "plus") { app.addSticker(for: pet) }.buttonStyle(.wide(.second))
+                Button("Archive \(pet.name)") { isArchiving = true }.buttonStyle(.wide(.quiet))
+            } else {
+                Button("Bring \(pet.name) back") { save(pet, archived: nil) }.buttonStyle(.wide(.second))
+            }
+            Button("Delete \(pet.name)") { isDeleting = true }.buttonStyle(.wide(.quiet))
+        }
+    }
+
+    private func save(_ pet: Pet, archived: Day?) {
+        var changed = pet
+        changed.archived = archived
+        change([.savePet(changed)])
+    }
+
+    private func change(_ changes: [Records.Change], then done: @escaping () -> Void = {}) {
+        Task {
+            do {
+                try await app.save(changes)
+                done()
+            } catch { saveFailed = true }
+        }
+    }
+}

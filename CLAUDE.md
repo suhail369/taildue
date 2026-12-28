@@ -1,0 +1,38 @@
+# TailDue
+
+An iPhone app that keeps a pet's vaccination booklet. It records and reminds. It never gives veterinary advice.
+The product owner is a UX/UI designer, not an iOS developer. Explain in plain language. Say so before building when an idea is weak, risky or likely to be rejected by Apple.
+
+Read `docs/PROGRESS.md` first. The product and engineering briefs are in `docs/BRIEF.md`, the structure in `docs/ARCHITECTURE.md`, big decisions in `docs/decisions/`.
+
+## Commands
+
+```bash
+cd TailDueKit && swift test        # all rules and storage tests, no simulator needed
+./scripts/update-text.sh           # after adding or changing visible text
+python3 design-system/make_swift_tokens.py   # after changing tokens.json
+xcodebuild build -project TailDue.xcodeproj -scheme TailDue -destination 'platform=iOS Simulator,name=iPhone 17'
+```
+
+## Rules
+
+- iOS 18 and later, Swift 6, SwiftUI, SwiftData. Apple's frameworks only. Ask before adding a package, a permission or a paid service.
+- No server, account, analytics, ads or AI service in version 1.
+- `Domain` knows nothing about Apple beyond Foundation, and never reads the clock, makes an ID or touches storage itself. They are passed in.
+- A feature never imports another feature. Views use `DesignSystem` colours, spacing and fonts, never raw values.
+- A flow with three or more states, or one that waits for something outside, is a pure state machine in `Domain` with tests. Replies carry a request ID.
+- Dates are whole days (`Day`), stored as `2027-12-28`. Never store a due date as a moment in time.
+- Rules that Android will need too get their examples in `shared/test-cases/`.
+- Never edit `SchemaV1`. Once the app is on anybody's phone, add a new version with a migration.
+- All visible text goes through the String Catalog. Write whole sentences, with separate texts for 1 and for many. Never build a sentence from pieces.
+- An item without a next date is never shown as up to date. An archived pet has no reminders and shows nothing coming up.
+- Ask for a permission only at the moment it is used, after explaining why.
+- No dead buttons and no unfinished screens. Leave a button out until it works.
+- Files up to about 300 lines, named after what they hold. No Utils, Helpers, Common or Managers.
+- Comments explain why, not what.
+
+## Before saying something is done
+
+- `swift test` passes and the build has no warnings from our code.
+- Looked at in the simulator: light, dark and the largest text size.
+- `docs/PROGRESS.md` is current. Commit after each working step and say why in the message.

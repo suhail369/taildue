@@ -1,0 +1,475 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ and %lld more" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ and %2$lld more"
+          }
+        }
+      }
+    },
+    "%@ for %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ for %2$@"
+          }
+        }
+      }
+    },
+    "%@ for %@, not given yet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ for %2$@, not given yet"
+          }
+        }
+      }
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "%@, due %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, due %2$@"
+          }
+        }
+      }
+    },
+    "%@: %@ due in %lld days" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@ due in %3$lld days"
+          }
+        }
+      }
+    },
+    "%@: %@ due today" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@ due today"
+          }
+        }
+      }
+    },
+    "%@: %@ due tomorrow" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@ due tomorrow"
+          }
+        }
+      }
+    },
+    "%@: %@ is overdue" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@ is overdue"
+          }
+        }
+      }
+    },
+    "%@. Check it against the booklet." : {
+
+    },
+    "1 month" : {
+
+    },
+    "1 year" : {
+
+    },
+    "3 weeks" : {
+
+    },
+    "Add" : {
+
+    },
+    "Add a pet" : {
+
+    },
+    "Add a sticker" : {
+
+    },
+    "Add the newest sticker" : {
+
+    },
+    "Add the next date" : {
+
+    },
+    "Adds the next date" : {
+
+    },
+    "Archive %@" : {
+
+    },
+    "Archive %@?" : {
+
+    },
+    "Archived %@" : {
+
+    },
+    "Archived on %@. No reminders. Everything you recorded is still here." : {
+
+    },
+    "Archived pets" : {
+
+    },
+    "Archived pets have no reminders. Add a pet to start a new booklet." : {
+
+    },
+    "Ask your vet, then add it here. Until then TailDue cannot remind you." : {
+
+    },
+    "Back" : {
+
+    },
+    "Blue" : {
+
+    },
+    "Bring %@ back" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Cat" : {
+
+    },
+    "Change the date" : {
+
+    },
+    "Choose dog, cat or other" : {
+
+    },
+    "Choose the date" : {
+
+    },
+    "Choose what was given" : {
+
+    },
+    "Close" : {
+
+    },
+    "Colour" : {
+
+    },
+    "Continue" : {
+
+    },
+    "Could not save. Nothing was changed." : {
+
+    },
+    "Could not save. Nothing was recorded. Try again." : {
+
+    },
+    "Could not undo. Try again." : {
+
+    },
+    "Date" : {
+
+    },
+    "Delete %@" : {
+
+    },
+    "Delete %@?" : {
+
+    },
+    "Details" : {
+
+    },
+    "Deworming" : {
+
+    },
+    "Dog" : {
+
+    },
+    "Due" : {
+
+    },
+    "Due in %lld days" : {
+
+    },
+    "Due in 1 day" : {
+
+    },
+    "Due on %@." : {
+
+    },
+    "Due today" : {
+
+    },
+    "Edit" : {
+
+    },
+    "For a pet that has died or lives somewhere else now. Reminders stop at once. The records stay, and you can bring %@ back." : {
+
+    },
+    "Given" : {
+
+    },
+    "Grey" : {
+
+    },
+    "It is due today." : {
+
+    },
+    "It was due on %@." : {
+
+    },
+    "Kind of animal" : {
+
+    },
+    "Later" : {
+
+    },
+    "Name" : {
+
+    },
+    "Name on the sticker" : {
+
+    },
+    "New pet" : {
+
+    },
+    "Next" : {
+
+    },
+    "Next due" : {
+
+    },
+    "Next: %@" : {
+
+    },
+    "No date in the booklet? Record it and add the date later." : {
+
+    },
+    "No next date yet" : {
+
+    },
+    "No next date. Ask your vet" : {
+
+    },
+    "No reminders for these pets. Their records stay here." : {
+
+    },
+    "No vaccine recorded yet" : {
+
+    },
+    "Not entered" : {
+
+    },
+    "Not given yet" : {
+
+    },
+    "Not now" : {
+
+    },
+    "Nothing due" : {
+
+    },
+    "Nothing was changed or deleted. This can happen when the phone has no free space. Free up some space, then try again." : {
+
+    },
+    "One 14 days before, one the day before and one on the day." : {
+
+    },
+    "One on the day." : {
+
+    },
+    "One the day before and one on the day." : {
+
+    },
+    "Open Settings" : {
+
+    },
+    "Open TailDue to keep reminders running" : {
+
+    },
+    "Other" : {
+
+    },
+    "Overdue by %lld days" : {
+
+    },
+    "Overdue by 1 day" : {
+
+    },
+    "Pets" : {
+
+    },
+    "Pick a date" : {
+
+    },
+    "Pink" : {
+
+    },
+    "Purple" : {
+
+    },
+    "Rabies" : {
+
+    },
+    "Record as given" : {
+
+    },
+    "Records a dose" : {
+
+    },
+    "Reminders are off" : {
+
+    },
+    "Reminders are off." : {
+
+    },
+    "Sand" : {
+
+    },
+    "Save" : {
+
+    },
+    "Save details" : {
+
+    },
+    "See the due list" : {
+
+    },
+    "Set the date first" : {
+
+    },
+    "Start with one pet" : {
+
+    },
+    "Start with one pet and its newest vaccine. No account, and your records stay on your phone." : {
+
+    },
+    "Step %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Step %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Sticker for %@" : {
+
+    },
+    "TailDue could not open your records" : {
+
+    },
+    "The next date is too early" : {
+
+    },
+    "The phone holds only so many reminders. Opening the app sets the next ones." : {
+
+    },
+    "This also deletes %lld doses. It cannot be undone." : {
+
+    },
+    "This also deletes 1 dose. It cannot be undone." : {
+
+    },
+    "This date is in the future" : {
+
+    },
+    "This is not after the date given, %@." : {
+
+    },
+    "This list still works, but the phone will not tell you when something is due." : {
+
+    },
+    "Tick and flea" : {
+
+    },
+    "Time to book the vet." : {
+
+    },
+    "Today" : {
+
+    },
+    "Treatment" : {
+
+    },
+    "Try again" : {
+
+    },
+    "Turn on reminders" : {
+
+    },
+    "Turn the wheel to the date in the booklet." : {
+
+    },
+    "Turn the wheel to the date on the sticker." : {
+
+    },
+    "Turn the wheel to the date the vet gave you." : {
+
+    },
+    "Type a name first" : {
+
+    },
+    "Type the name" : {
+
+    },
+    "Undo" : {
+
+    },
+    "Vaccine" : {
+
+    },
+    "Want a reminder before %@?" : {
+
+    },
+    "Want a reminder every week until it is given?" : {
+
+    },
+    "Want a reminder every week until the next dose?" : {
+
+    },
+    "What is the newest sticker in %@’s booklet?" : {
+
+    },
+    "What is the next sticker in %@’s booklet?" : {
+
+    },
+    "What next date did the vet write?" : {
+
+    },
+    "When did the vet say to come?" : {
+
+    },
+    "When was it given?" : {
+
+    },
+    "Who is the booklet for?" : {
+
+    },
+    "Your pet’s booklet, on your phone" : {
+
+    }
+  },
+  "version" : "1.0"
+}

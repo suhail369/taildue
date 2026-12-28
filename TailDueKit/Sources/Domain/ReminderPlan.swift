@@ -14,6 +14,10 @@ public struct PlannedReminder: Equatable, Sendable {
         public let item: TrackedItem
         public let due: Day
         public let reason: Reason
+
+        public init(pet: String, item: TrackedItem, due: Day, reason: Reason) {
+            (self.pet, self.item, self.due, self.reason) = (pet, item, due, reason)
+        }
     }
 
     public let day: Day

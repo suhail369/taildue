@@ -1,0 +1,123 @@
+import Domain
+import Foundation
+import Observation
+
+/// What every screen shares: the records, today, and whether reminders are on.
+@Observable public final class AppModel {
+    enum Phase: Equatable { case loading, ready, failed }
+
+    private(set) var phase = Phase.loading
+    private(set) var records = Records()
+    private(set) var list: DueList
+    private(set) var today: Day
+    private(set) var permission = ReminderPermission.notAsked
+    private(set) var drafts: [UUID: AddMachine.State] = [:]
+    /// The adding or recording flow that is open, if any.
+    var adding: AddModel?
+
+    let clock: AppClock
+    @ObservationIgnored private let openStore: () throws -> any RecordStore
+    @ObservationIgnored private var store: (any RecordStore)?
+    @ObservationIgnored private let draftStore: any DraftStore
+    @ObservationIgnored private let reminders: any ReminderCenter
+    @ObservationIgnored private let preferences: any Preferences
+    @ObservationIgnored private var scheduling: Task<Void, Never>?
+
+    public init(openStore: @escaping () throws -> any RecordStore, drafts: any DraftStore, reminders: any ReminderCenter, preferences: any Preferences, clock: AppClock) {
+        (self.openStore, draftStore, self.reminders, self.preferences, self.clock) = (openStore, drafts, reminders, preferences, clock)
+        today = clock.today
+        list = DueList(Records(), today: clock.today)
+    }
+
+    // MARK: Opening
+
+    func open() async {
+        phase = .loading
+        do {
+            let store = try self.store ?? openStore()
+            self.store = store
+            records = try await store.load()
+            drafts = draftStore.load()
+            phase = .ready
+            await refresh()
+        } catch {
+            phase = .failed
+        }
+    }
+
+    /// A new day, a new time zone or a changed permission can each change what is due and which reminders should exist.
+    func refresh() async {
+        guard phase == .ready else { return }
+        permission = await reminders.permission()
+        update()
+    }
+
+    // MARK: Changing
+
+    func save(_ changes: [Records.Change]) async throws {
+        guard let store else { throw CancellationError() }
+        try await store.save(changes)
+        records.apply(changes)
+        for case .deletePet(let id) in changes { keep(nil, for: id) }
+        update()
+    }
+
+    private func update() {
+        today = clock.today
+        list = DueList(records, today: today)
+        schedule()
+    }
+
+    func keep(_ draft: AddMachine.State?, for pet: UUID) {
+        drafts[pet] = draft
+        draftStore.save(drafts)
+    }
+
+    // MARK: Reminders
+
+    /// Something has a date, but the phone will stay silent.
+    var remindersAreMissing: Bool { permission != .on && list.entries.contains { $0.next != nil } }
+
+    var shouldOfferReminders: Bool { permission == .notAsked && !preferences.reminderOfferAnswered }
+
+    func answerOffer(turnOn: Bool) async {
+        preferences.reminderOfferAnswered = true
+        guard turnOn else { return }
+        permission = await reminders.ask()
+        schedule()
+    }
+
+    private func schedule() {
+        guard permission == .on else { return }
+        let settings = ReminderSettings()
+        let hourHasPassed = clock.now() >= today.date(hour: settings.hour, in: clock.timeZone())
+        let plan = ReminderPlan(list, earliest: hourHasPassed ? today.adding(days: 1) : today, settings: settings, limit: reminders.limit)
+        let notices = plan.reminders.map { $0.notice(hour: plan.hour) }
+        // One after another, so an older plan can never overwrite a newer one.
+        scheduling = Task { [scheduling, reminders] in
+            await scheduling?.value
+            await reminders.replaceAll(with: notices)
+        }
+    }
+
+    // MARK: Opening the adding flow
+
+    func addPet() {
+        let used = Set(records.pets.values.filter { $0.archived == nil }.map(\.tint))
+        let tint = Pet.Tint.allCases.first { !used.contains($0) } ?? Pet.Tint.allCases[records.pets.count % Pet.Tint.allCases.count]
+        adding = AddModel(AddMachine.newPet(id: clock.newID(), tint: tint), app: self)
+    }
+
+    func addSticker(for pet: Pet) {
+        let start = drafts[pet.id].map { AddMachine.resume($0, pet: pet, today: today) } ?? AddMachine.newSticker(for: pet)
+        adding = AddModel(start, app: self)
+    }
+
+    func setDate(of item: TrackedItem, for pet: Pet) {
+        adding = AddModel(AddMachine.nextDate(of: item, for: pet), app: self)
+    }
+
+    func record(_ item: TrackedItem, for pet: Pet) {
+        adding = AddModel(AddMachine.record(item, for: pet, today: today), app: self)
+    }
+}
