@@ -33,6 +33,7 @@ import Observation
 
     let clock: AppClock
     let photos: PhotoAlbum
+    let files: any SharedFiles
     @ObservationIgnored private(set) lazy var backup = BackupModel(app: self, place: backupPlace, preferences: preferences)
     @ObservationIgnored private let backupPlace: any BackupPlace
     @ObservationIgnored private let openStore: () async throws -> any RecordStore
@@ -43,8 +44,8 @@ import Observation
     @ObservationIgnored private var scheduling: Task<Void, Never>?
     @ObservationIgnored private var opening: Task<Void, Never>?
 
-    public init(openStore: @escaping () async throws -> any RecordStore, drafts: any DraftStore, photos: any PhotoStore, backups: any BackupPlace, reminders: any ReminderCenter, preferences: any Preferences, clock: AppClock) {
-        (self.openStore, draftStore, backupPlace, self.reminders, self.preferences, self.clock) = (openStore, drafts, backups, reminders, preferences, clock)
+    public init(openStore: @escaping () async throws -> any RecordStore, drafts: any DraftStore, photos: any PhotoStore, files: any SharedFiles, backups: any BackupPlace, reminders: any ReminderCenter, preferences: any Preferences, clock: AppClock) {
+        (self.openStore, draftStore, self.files, backupPlace, self.reminders, self.preferences, self.clock) = (openStore, drafts, files, backups, reminders, preferences, clock)
         self.photos = PhotoAlbum(store: photos)
         today = clock.today
         list = DueList(Records(), today: clock.today)
@@ -71,6 +72,7 @@ import Observation
             (drafts, visits) = (draftStore.load(), draftStore.loadVisits())
             // Before the first screen, so a pet never shows its animal for a moment and then its photo.
             await photos.open(records)
+            await files.removeAll()
             phase = .ready
             await refresh()
             backup.copyIfNeeded()

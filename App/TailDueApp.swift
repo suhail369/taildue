@@ -13,6 +13,7 @@ import SwiftUI
         },
         drafts: FileDraftStore(folder: .applicationSupportDirectory),
         photos: TailDueApp.photos,
+        files: TemporaryFiles(temporary: .temporaryDirectory),
         backups: PhoneBackups(photos: photos, home: .applicationSupportDirectory, temporary: .temporaryDirectory),
         reminders: PhoneReminders(),
         preferences: PhonePreferences(),

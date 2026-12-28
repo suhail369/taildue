@@ -4,6 +4,7 @@ import Foundation
 import ImageIO
 import Observation
 import SwiftUI
+import UniformTypeIdentifiers
 
 /// The pets' pictures, ready to draw. They stay in memory, so no screen ever waits for a file.
 /// Booklet photos are larger and there are more of them, so only small ones stay, and only once they were seen.
@@ -55,6 +56,23 @@ import SwiftUI
     func page(_ id: UUID) async -> CGImage? {
         guard let data = await store.picture(id) else { return nil }
         return await PhotoAlbum.decode(data, longestSide: 2400)
+    }
+
+    // MARK: Vaccination card
+
+    /// For a PDF: large enough to zoom in on a batch number, small enough to send ten of them.
+    func paper(_ id: UUID, longestSide: Int = 1600) async -> CGImage? {
+        guard let data = await store.picture(id), let image = await PhotoAlbum.decode(data, longestSide: longestSide) else { return nil }
+        return await PhotoAlbum.packed(image)
+    }
+
+    /// As a JPEG, because a PDF keeps one as it is and stores any other picture many times larger.
+    @concurrent private nonisolated static func packed(_ image: CGImage) async -> CGImage? {
+        let file = NSMutableData()
+        guard let end = CGImageDestinationCreateWithData(file, UTType.jpeg.identifier as CFString, 1, nil) else { return nil }
+        CGImageDestinationAddImage(end, image, [kCGImageDestinationLossyCompressionQuality: 0.7] as CFDictionary)
+        guard CGImageDestinationFinalize(end), let source = CGDataProvider(data: file) else { return nil }
+        return CGImage(jpegDataProviderSource: source, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
     }
 
     // MARK: Reminders

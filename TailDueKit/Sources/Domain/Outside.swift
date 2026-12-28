@@ -29,6 +29,13 @@ public protocol PhotoStore: Sendable {
     func removeAll(except used: Set<UUID>) async
 }
 
+/// Files that are only there while the owner sends them somewhere.
+public protocol SharedFiles: Sendable {
+    /// Takes the place of the one before it.
+    func write(_ file: Data, named name: String) async throws -> URL
+    func removeAll() async
+}
+
 public enum ReminderPermission: Equatable, Sendable { case notAsked, on, off }
 
 public struct Notice: Equatable, Sendable {

@@ -14,6 +14,7 @@ let package = Package(
         .target(name: "Features", dependencies: ["Domain", "DesignSystem"], swiftSettings: onMainActor),
         .testTarget(name: "DomainTests", dependencies: ["Domain"]),
         .testTarget(name: "ServicesTests", dependencies: ["Services", "Domain"]),
+        .testTarget(name: "FeaturesTests", dependencies: ["Features", "Domain"], swiftSettings: onMainActor),
     ],
     swiftLanguageModes: [.v6]
 )
