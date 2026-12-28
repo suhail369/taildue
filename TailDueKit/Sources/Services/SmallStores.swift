@@ -1,19 +1,24 @@
 import Domain
 import Foundation
 
-/// Half-finished additions in one small file.
+/// Half-finished additions in one small file, and half-finished visits in another.
 public struct FileDraftStore: DraftStore {
-    let file: URL
+    let file: URL, visits: URL
 
-    public init(folder: URL) { file = folder.appending(path: "drafts.json") }
+    public init(folder: URL) { (file, visits) = (folder.appending(path: "drafts.json"), folder.appending(path: "visits.json")) }
+
+    public func load() -> [UUID: AddMachine.State] { read(file) ?? [:] }
+    public func save(_ drafts: [UUID: AddMachine.State]) { write(drafts, to: file) }
+
+    public func loadVisits() -> [VisitMachine.State] { read(visits) ?? [] }
+    public func save(visits drafts: [VisitMachine.State]) { write(drafts, to: visits) }
 
     /// A draft that cannot be read is only a few taps lost, so it is ignored.
-    public func load() -> [UUID: AddMachine.State] {
-        guard let data = try? Data(contentsOf: file) else { return [:] }
-        return (try? JSONDecoder().decode([UUID: AddMachine.State].self, from: data)) ?? [:]
+    private func read<Drafts: Decodable>(_ file: URL) -> Drafts? {
+        (try? Data(contentsOf: file)).flatMap { try? JSONDecoder().decode(Drafts.self, from: $0) }
     }
 
-    public func save(_ drafts: [UUID: AddMachine.State]) {
+    private func write(_ drafts: some Encodable, to file: URL) {
         try? FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
         try? JSONEncoder().encode(drafts).write(to: file, options: .atomic)
     }

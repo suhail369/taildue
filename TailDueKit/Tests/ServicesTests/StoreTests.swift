@@ -171,6 +171,11 @@ struct StoreTests {
         #expect(drafts.load().isEmpty)
         drafts.save([pet.id: AddMachine.newSticker(for: pet)])
         #expect(drafts.load()[pet.id]?.name == "Bruno")
+        let records = Records(pets: [pet], items: [], doses: []), today = Day(2026, 12, 28)
+        let visit = VisitMachine.new(id: UUID(), list: DueList(records, today: today), records: records, today: today)
+        #expect(drafts.loadVisits().isEmpty)
+        drafts.save(visits: [visit])
+        #expect(drafts.loadVisits() == [visit] && drafts.load().count == 1)
         try Data("oops".utf8).write(to: folder.appending(path: "drafts.json"))
         #expect(drafts.load().isEmpty)
     }

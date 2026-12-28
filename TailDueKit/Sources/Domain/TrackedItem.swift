@@ -20,11 +20,23 @@ public struct TrackedItem: Identifiable, Hashable, Codable, Sendable {
         self.firstDue = firstDue
     }
 
+    public var treatment: Treatment { Treatment(kind, name) }
+
     /// The same treatment written slightly differently is still one item, so "rabies " does not start a second history.
-    public func isSame(kind: Kind, name: String) -> Bool {
-        func plain(_ text: String) -> String { text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
-        return self.kind == kind && plain(self.name) == plain(name)
-    }
+    public func isSame(kind: Kind, name: String) -> Bool { treatment.isSame(as: Treatment(kind, name)) }
+}
+
+/// What can be given, without saying to which pet.
+public struct Treatment: Hashable, Codable, Sendable {
+    public let kind: TrackedItem.Kind
+    public let name: String
+
+    public init(_ kind: TrackedItem.Kind, _ name: String = "") { (self.kind, self.name) = (kind, name) }
+
+    /// Offered for every pet, because a different list for one of them would look like advice.
+    public static let usual = [Treatment(.vaccine, "Rabies"), Treatment(.deworming), Treatment(.tickAndFlea)]
+
+    public func isSame(as other: Treatment) -> Bool { kind == other.kind && name.trimmed.lowercased() == other.name.trimmed.lowercased() }
 }
 
 public struct Dose: Identifiable, Hashable, Codable, Sendable {

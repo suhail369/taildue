@@ -1,0 +1,8 @@
+[
+  { "why": "one pet, today", "today": "2026-12-28", "visit": "2026-12-28", "usual": ["Mehta"], "vet": "Mehta" },
+  { "why": "both pets have the same usual vet", "today": "2026-12-28", "visit": "2026-12-28", "usual": ["Mehta", "Mehta"], "vet": "Mehta" },
+  { "why": "a pet without a vet came along", "today": "2026-12-28", "visit": "2026-12-28", "usual": ["Mehta", null], "vet": "Mehta" },
+  { "why": "the pets have different vets, so the owner has to say", "today": "2026-12-28", "visit": "2026-12-28", "usual": ["Mehta", "Rao"], "vet": null },
+  { "why": "not today, so it may have been another vet", "today": "2026-12-28", "visit": "2026-12-27", "usual": ["Mehta", "Mehta"], "vet": null },
+  { "why": "no vet saved for them", "today": "2026-12-28", "visit": "2026-12-28", "usual": [null, null], "vet": null }
+]

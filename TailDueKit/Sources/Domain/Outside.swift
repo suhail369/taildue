@@ -8,10 +8,12 @@ public protocol RecordStore: Sendable {
     func save(_ changes: [Records.Change]) async throws
 }
 
-/// Half-finished additions, one per pet, so closing the app halfway loses nothing.
+/// Half-finished additions, one per pet, and half-finished visits, so closing the app halfway loses nothing.
 public protocol DraftStore: Sendable {
     func load() -> [UUID: AddMachine.State]
     func save(_ drafts: [UUID: AddMachine.State])
+    func loadVisits() -> [VisitMachine.State]
+    func save(visits: [VisitMachine.State])
 }
 
 /// A page keeps more detail, because its batch numbers have to stay readable.

@@ -40,6 +40,9 @@ public struct DueEntry: Identifiable, Equatable, Sendable {
     public var id: UUID { item.id }
     public var isUrgent: Bool { state.isUrgent || unanswered != nil }
 
+    /// Likely part of a visit that took place now. Something booked for a later day is not.
+    public var isExpected: Bool { if case .booked(_, let days) = state, days > 0 { false } else { isUrgent } }
+
     init(pet: Pet, item: TrackedItem, next: Day?, plan: VisitPlan?, today: Day) {
         (self.pet, self.item, self.next, self.plan) = (pet, item, next, plan)
         let booked = plan?.booked
