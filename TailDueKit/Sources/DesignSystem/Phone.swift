@@ -19,6 +19,29 @@ extension View {
     }
 }
 
+/// The phone's own list of places to send or store a file.
+public struct ShareSheet: View {
+    let file: URL
+
+    public init(_ file: URL) { self.file = file }
+
+    public var body: some View {
+        #if canImport(UIKit)
+        Sheet(file: file).ignoresSafeArea().presentationDetents([.medium, .large])
+        #else
+        EmptyView()
+        #endif
+    }
+
+    #if canImport(UIKit)
+    private struct Sheet: UIViewControllerRepresentable {
+        let file: URL
+        func makeUIViewController(context: Context) -> UIActivityViewController { UIActivityViewController(activityItems: [file], applicationActivities: nil) }
+        func updateUIViewController(_ sheet: UIActivityViewController, context: Context) {}
+    }
+    #endif
+}
+
 public enum PhoneSettings {
     public static var notifications: URL? {
         #if canImport(UIKit)

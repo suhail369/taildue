@@ -31,12 +31,16 @@ final class TestPhone {
     private func send(_ event: BackupMachine.Event) async {
         let (next, effects) = BackupMachine.handle(event, in: state, newID: { UUID() })
         state = next
-        for case .save(let job) in effects {
-            do throws(BackupMachine.Trouble) {
-                let saved = try await backups.save(backup, for: job)
-                await send(.saved(job.id, file: saved.file, made: backup.made, folder: saved.folder, need))
-            } catch {
-                await send(.notSaved(job.id, error, need))
+        for effect in effects {
+            switch effect {
+            case .look(let copy, let folder): if await backups.isGone(copy, with: records.photos, from: folder) { await send(.gone(copy, need)) }
+            case .save(let job):
+                do throws(BackupMachine.Trouble) {
+                    let saved = try await backups.save(backup, for: job)
+                    await send(.saved(job.id, file: saved.file, made: backup.made, folder: saved.folder, need))
+                } catch {
+                    await send(.notSaved(job.id, error, need))
+                }
             }
         }
     }

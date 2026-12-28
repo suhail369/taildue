@@ -6,6 +6,8 @@ public protocol BackupPlace: Sendable {
     func remember(_ folder: URL) async throws -> BackupMachine.Folder
     /// Saves the copy of one day and reads it back.
     func save(_ backup: Backup, for job: BackupMachine.Job) async throws(BackupMachine.Trouble) -> (file: String, folder: BackupMachine.Folder)
+    /// Whether the copy or one of these photos has certainly been deleted. False when that cannot be seen.
+    func isGone(_ copy: BackupMachine.Copy, with photos: Set<UUID>, from folder: BackupMachine.Folder) async -> Bool
     /// One file with everything in it, photos included, for the owner to send or store.
     func makeFile(of backup: Backup) async throws -> URL
     func open(_ source: RestoreMachine.Source, _ copy: BackupName?) async -> RestoreMachine.Opened

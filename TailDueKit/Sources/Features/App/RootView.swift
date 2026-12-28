@@ -23,9 +23,13 @@ public struct RootView: View {
         .tint(.ink)
         .foregroundStyle(Color.text)
         .cover($app.adding) { AddView(model: $0).tint(.ink).foregroundStyle(Color.text) }
+        .cover(Bindable(app.backup).page) { BackupPages(page: $0).tint(.ink).foregroundStyle(Color.text) }
         .environment(app)
         .task { await app.open() }
-        .onChange(of: scenePhase) { _, phase in if phase == .active { Task { await app.refresh() } } }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { Task { await app.refresh() } }
+            if phase == .background { app.backup.copyIfNeeded() }
+        }
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: RunLoop.main)) { _ in Task { await app.refresh() } }
         .onReceive(NotificationCenter.default.publisher(for: .NSSystemTimeZoneDidChange).receive(on: RunLoop.main)) { _ in Task { await app.refresh() } }
     }
@@ -64,9 +68,11 @@ struct WelcomeView: View {
                 words
                 ScrollView { words }
             }
-            Button("Start with one pet") { app.addPet() }
-                .buttonStyle(.wide(.onDeep))
-                .padding(Space.s5)
+            VStack(spacing: Space.s2) {
+                Button("Start with one pet") { app.addPet() }.buttonStyle(.wide(.onDeep))
+                Button("Restore a backup") { app.backup.page = .restore }.buttonStyle(.wide(.quietOnDeep))
+            }
+            .padding(Space.s5)
         }
         .foregroundStyle(Color.onDeep)
         .background(Color.inkDeep)

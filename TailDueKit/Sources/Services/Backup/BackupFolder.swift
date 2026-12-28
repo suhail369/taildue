@@ -13,6 +13,8 @@ struct BackupFolder {
         return FileManager.default.fileExists(atPath: url.path, isDirectory: &isFolder) && isFolder.boolValue && !url.pathComponents.contains(".Trash")
     }
 
+    func has(_ file: String) throws -> Bool { try PickedFile.names(in: url).contains(file) }
+
     // MARK: Saving
 
     func save(_ backup: Backup, on day: Day, replacing last: String?, photos: FilePhotoStore) throws -> String {

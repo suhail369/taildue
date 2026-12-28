@@ -9,12 +9,14 @@ struct DueView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.s3) {
+                    BackupTroubleCard()
                     if app.remindersAreMissing { RemindersOffCard() }
                     if app.list.entries.isEmpty && app.list.waiting.isEmpty { NothingDue() }
                     ForEach(app.list.entries) { entry in
                         if entry.id == app.list.entries.first?.id && entry.state.isUrgent { FirstDueCard(entry: entry) } else { DueRow(entry: entry) }
                     }
                     ForEach(app.list.waiting) { WaitingCard(pet: $0) }
+                    if app.backup.shouldOffer { BackupOfferCard() }
                 }
                 .page()
             }

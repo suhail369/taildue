@@ -94,7 +94,31 @@
     "%@. Check it against the booklet." : {
 
     },
+    "%lld doses" : {
+
+    },
+    "%lld photos are in it too." : {
+
+    },
+    "%lld photos are not in this backup. Those pets will show their animal instead." : {
+
+    },
+    "%lld photos were not in the backup." : {
+
+    },
+    "1 dose" : {
+
+    },
     "1 month" : {
+
+    },
+    "1 photo is in it too." : {
+
+    },
+    "1 photo is not in this backup. That pet will show its animal instead." : {
+
+    },
+    "1 photo was not in the backup." : {
 
     },
     "1 year" : {
@@ -116,6 +140,18 @@
 
     },
     "6 months" : {
+
+    },
+    "A copy is saved when you open or leave the app and something has changed. If the folder is in iCloud Drive, the phone uploads it by itself. The app cannot see when that is done." : {
+
+    },
+    "A file in iCloud Drive may have to be downloaded first." : {
+
+    },
+    "A file you made yourself. Its name starts with TailDue and ends with zip." : {
+
+    },
+    "A folder in iCloud Drive is best, because it is still there if the phone is lost. A folder on this phone only helps if the app is deleted." : {
 
     },
     "A newer dose is already in the booklet, so the next date stays as it was." : {
@@ -145,6 +181,9 @@
     "Adds the next date" : {
 
     },
+    "All records and photos, for example to move to a new phone." : {
+
+    },
     "Already passed" : {
 
     },
@@ -172,7 +211,19 @@
     "Ask your vet, then add it here. Until then TailDue cannot remind you." : {
 
     },
+    "Automatic copies" : {
+
+    },
     "Back" : {
+
+    },
+    "Backup" : {
+
+    },
+    "Backup files are not locked. Anyone who has one can read it, so keep them somewhere private." : {
+
+    },
+    "Before the last restore" : {
 
     },
     "Bird" : {
@@ -182,6 +233,9 @@
 
     },
     "Bring %@ back" : {
+
+    },
+    "Bring records back" : {
 
     },
     "Cancel" : {
@@ -202,6 +256,18 @@
     "Chicken" : {
 
     },
+    "Choose a folder" : {
+
+    },
+    "Choose a folder once, and the app saves a copy there whenever something has changed." : {
+
+    },
+    "Choose another day" : {
+
+    },
+    "Choose another folder" : {
+
+    },
     "Choose the animal" : {
 
     },
@@ -218,6 +284,9 @@
 
     },
     "Continue" : {
+
+    },
+    "Could not restore. Nothing was changed. Free up some space, then try again." : {
 
     },
     "Could not save. Nothing was changed." : {
@@ -250,6 +319,9 @@
     "Dog" : {
 
     },
+    "Done" : {
+
+    },
     "Duck" : {
 
     },
@@ -269,6 +341,12 @@
 
     },
     "Edit" : {
+
+    },
+    "First you see what is in it. Nothing changes until you agree." : {
+
+    },
+    "First you see what is in the backup. Nothing changes until you agree." : {
 
     },
     "Fish" : {
@@ -292,6 +370,9 @@
     "Horse" : {
 
     },
+    "If the app is deleted or the phone is lost, a copy brings your records back." : {
+
+    },
     "It is due today. You get a reminder every week until the next dose is recorded." : {
 
     },
@@ -304,7 +385,13 @@
     "It was due on %@." : {
 
     },
+    "Keep a copy of your records" : {
+
+    },
     "Kind of animal" : {
+
+    },
+    "Last copy: %@" : {
 
     },
     "Later" : {
@@ -316,6 +403,18 @@
     "Look for the newest sticker or date in the paper booklet." : {
 
     },
+    "Look somewhere else" : {
+
+    },
+    "Made on %@" : {
+
+    },
+    "Make a backup file" : {
+
+    },
+    "Making the file" : {
+
+    },
     "Mouse" : {
 
     },
@@ -323,6 +422,9 @@
 
     },
     "Name on the sticker" : {
+
+    },
+    "New copies are saved in the folder “%@”." : {
 
     },
     "New dose for %@" : {
@@ -337,7 +439,16 @@
     "Next due" : {
 
     },
+    "No copy saved yet" : {
+
+    },
     "No date in the booklet? Record it and add the date later." : {
+
+    },
+    "No dose recorded yet" : {
+
+    },
+    "No folder is chosen for new copies. You can choose one in Backup." : {
 
     },
     "No next date yet" : {
@@ -367,13 +478,25 @@
     "Nothing was changed or deleted. This can happen when the phone has no free space. Free up some space, then try again." : {
 
     },
+    "One backup file" : {
+
+    },
+    "One file with everything" : {
+
+    },
     "One reminder tomorrow, on the day." : {
+
+    },
+    "Open Backup" : {
 
     },
     "Open Settings" : {
 
     },
     "Open TailDue to keep reminders running" : {
+
+    },
+    "Opening the backup" : {
 
     },
     "Opens a list of animals" : {
@@ -424,7 +547,25 @@
     "Reminders are off, so the phone will not tell you when it is due." : {
 
     },
+    "Reminders are off. You can turn them on in the due list." : {
+
+    },
+    "Reminders are set again." : {
+
+    },
     "Remove photo" : {
+
+    },
+    "Replace with this backup" : {
+
+    },
+    "Restore a backup" : {
+
+    },
+    "Restore this backup" : {
+
+    },
+    "Restoring" : {
 
     },
     "Sand" : {
@@ -442,10 +583,16 @@
     "Saved" : {
 
     },
+    "Saving a copy" : {
+
+    },
     "See the due list" : {
 
     },
     "Set the date first" : {
+
+    },
+    "Set up backup" : {
 
     },
     "Sheep" : {
@@ -476,6 +623,9 @@
     "Sticker for %@" : {
 
     },
+    "Stop saving copies" : {
+
+    },
     "TailDue could not open your records" : {
 
     },
@@ -488,10 +638,46 @@
     "Tap the next date in the booklet." : {
 
     },
+    "The app could not use that folder. Choose another one." : {
+
+    },
+    "The backup could not be opened. If it is in iCloud Drive, check your connection, then try again." : {
+
+    },
+    "The copy did not reach the folder. Try again, or choose another folder." : {
+
+    },
+    "The copy of %@ cannot be read" : {
+
+    },
+    "The file could not be made. Free up some space, then try again." : {
+
+    },
+    "The folder is no longer there, or the app may not use it any more. Choose a folder again." : {
+
+    },
+    "The folder with automatic copies" : {
+
+    },
+    "The last copy was not saved" : {
+
+    },
     "The next date is too early" : {
 
     },
+    "The one you chose for TailDue, for example in iCloud Drive." : {
+
+    },
     "The phone holds only so many reminders. Opening the app sets the next ones." : {
+
+    },
+    "There are no TailDue copies in this folder. Choose the folder that has files such as “2026-12-28 TailDue”." : {
+
+    },
+    "There is no space left for the copy. Free up some space, then try again." : {
+
+    },
+    "They are only on this phone. If the app is deleted or the phone is lost, you can lose them all." : {
 
     },
     "This also deletes %lld doses. It cannot be undone." : {
@@ -500,19 +686,40 @@
     "This also deletes 1 dose. It cannot be undone." : {
 
     },
+    "This backup is damaged. Nothing was changed. Try an older one." : {
+
+    },
+    "This backup was made by a newer version of TailDue. Update the app, then try again. Nothing was changed." : {
+
+    },
+    "This copy cannot be read" : {
+
+    },
     "This date has already passed" : {
 
     },
     "This date is in the future" : {
 
     },
+    "This file is not a TailDue backup. Nothing was changed." : {
+
+    },
     "This is how it will look" : {
+
+    },
+    "This is in the backup" : {
 
     },
     "This list still works, but the phone will not tell you when something is due." : {
 
     },
     "This photo could not be added. Try another one." : {
+
+    },
+    "This replaces everything on this phone, including %@. What is here now is kept, and you can bring it back in Backup." : {
+
+    },
+    "This replaces everything on this phone, including your %lld pets. What is here now is kept, and you can bring it back in Backup." : {
 
     },
     "Three reminders for %@: 14 days before, the day before and on the day." : {
@@ -522,6 +729,9 @@
 
     },
     "Time to book the vet." : {
+
+    },
+    "To get the photos too, choose the folder instead of the file." : {
 
     },
     "Today" : {
@@ -551,6 +761,9 @@
     "Undo" : {
 
     },
+    "Undo the last restore" : {
+
+    },
     "Vaccine" : {
 
     },
@@ -569,6 +782,9 @@
     "When was it given?" : {
 
     },
+    "Where is your backup?" : {
+
+    },
     "Which animal?" : {
 
     },
@@ -579,6 +795,15 @@
 
     },
     "Your pet’s booklet, on your phone" : {
+
+    },
+    "Your records are back" : {
+
+    },
+    "Your records are only on this phone" : {
+
+    },
+    "Your records are only on this phone. Apart from the phone’s own backup, a copy is the only way to get them back if the app is deleted or the phone is lost." : {
 
     }
   },

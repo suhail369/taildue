@@ -6,7 +6,7 @@ struct PetsView: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
-        let pets = app.records.pets.values.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
+        let pets = app.records.petsByName
         let here = pets.filter { $0.archived == nil }, archived = pets.filter { $0.archived != nil }
         NavigationStack {
             ScrollView {
@@ -18,6 +18,7 @@ struct PetsView: View {
                         Text("No reminders for these pets. Their records stay here.").font(.detail).foregroundStyle(Color.textQuiet)
                         ForEach(archived) { PetRow(pet: $0) }
                     }
+                    BackupRow().padding(.top, Space.s4)
                 }
                 .page()
             }
@@ -48,6 +49,29 @@ private struct PetRow: View {
                     }
                 } else {
                     Text("No vaccine recorded yet").font(.detail).foregroundStyle(Color.textQuiet)
+                }
+            }
+            .card()
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// Until there is a Settings screen, this is where backup lives.
+private struct BackupRow: View {
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        let copies = app.backup.copies
+        Button { app.backup.page = .overview } label: {
+            Labelled(badge: SymbolBadge("folder.fill", color: .ink, fill: .inkSoft)) {
+                Text("Backup").font(.rowTitle)
+                if copies.folder == nil {
+                    Text("Your records are only on this phone").font(.detail).foregroundStyle(Color.textQuiet)
+                } else if copies.trouble != nil, !copies.isSaving {
+                    StatusTag(Text("The last copy was not saved"), icon: "exclamationmark.circle", tone: .overdue)
+                } else {
+                    copies.status.font(.detail).foregroundStyle(Color.textQuiet)
                 }
             }
             .card()

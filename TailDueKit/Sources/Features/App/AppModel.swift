@@ -17,6 +17,8 @@ import Observation
 
     let clock: AppClock
     let photos: PhotoAlbum
+    @ObservationIgnored private(set) lazy var backup = BackupModel(app: self, place: backupPlace, preferences: preferences)
+    @ObservationIgnored private let backupPlace: any BackupPlace
     @ObservationIgnored private let openStore: () throws -> any RecordStore
     @ObservationIgnored private var store: (any RecordStore)?
     @ObservationIgnored private let draftStore: any DraftStore
@@ -24,8 +26,8 @@ import Observation
     @ObservationIgnored private let preferences: any Preferences
     @ObservationIgnored private var scheduling: Task<Void, Never>?
 
-    public init(openStore: @escaping () throws -> any RecordStore, drafts: any DraftStore, photos: any PhotoStore, reminders: any ReminderCenter, preferences: any Preferences, clock: AppClock) {
-        (self.openStore, draftStore, self.reminders, self.preferences, self.clock) = (openStore, drafts, reminders, preferences, clock)
+    public init(openStore: @escaping () throws -> any RecordStore, drafts: any DraftStore, photos: any PhotoStore, backups: any BackupPlace, reminders: any ReminderCenter, preferences: any Preferences, clock: AppClock) {
+        (self.openStore, draftStore, backupPlace, self.reminders, self.preferences, self.clock) = (openStore, drafts, backups, reminders, preferences, clock)
         self.photos = PhotoAlbum(store: photos)
         today = clock.today
         list = DueList(Records(), today: clock.today)
@@ -41,9 +43,10 @@ import Observation
             records = try await store.load()
             drafts = draftStore.load()
             // Before the first screen, so a pet never shows its animal for a moment and then its photo.
-            await photos.open(Set(records.pets.values.compactMap(\.photo)))
+            await photos.open(records.photos)
             phase = .ready
             await refresh()
+            backup.copyIfNeeded()
         } catch {
             phase = .failed
         }
@@ -65,6 +68,19 @@ import Observation
         records.apply(changes)
         for (id, pet) in old { if let photo = pet.photo, records.pets[id]?.photo != photo { await photos.remove(photo) } }
         for case .deletePet(let id) in changes { keep(nil, for: id) }
+        update()
+    }
+
+    /// A backup takes the place of everything. Its photos are on the phone already.
+    func replaceAll(with new: Records) async throws {
+        guard let store else { throw CancellationError() }
+        let changes = records.changes(to: new)
+        try await store.save(changes)
+        records.apply(changes)
+        // Something half added goes on if its pet is still there.
+        drafts = drafts.filter { records.pets[$0.key]?.archived == nil && records.pets[$0.key] != nil }
+        draftStore.save(drafts)
+        await photos.open(records.photos)
         update()
     }
 

@@ -88,6 +88,22 @@ struct BackupFileTests {
         #expect(await phone.backups.open(.folder(phone.folder), nil).content == .failure(.cannotOpen))
     }
 
+    /// Nothing was recorded meanwhile, so only looking for the files can tell.
+    @Test func whatTheOwnerDeletedIsNoticed() async throws {
+        let phone = try TestPhone()
+        _ = try await phone.addPet("Bruno", photo: 0.2)
+        try await phone.pickFolder()
+        let files = try phone.files
+        for deleted in ["2026-12-28 TailDue.json", "TailDue photos"] {
+            try FileManager.default.removeItem(at: phone.folder.appending(path: deleted))
+            await phone.leaveApp()
+            #expect(try phone.files == files && phone.state.trouble == nil, "saved again")
+        }
+        try FileManager.default.removeItem(at: phone.folder)
+        await phone.leaveApp()
+        #expect(phone.state.trouble == .folderGone)
+    }
+
     @Test func aFolderThatRefusesKeepsTheEarlierCopy() async throws {
         let phone = try TestPhone()
         _ = try await phone.addPet("Bruno")

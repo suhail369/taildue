@@ -3,10 +3,10 @@
 ```
 App            starts the app and connects the real parts
 └ TailDueKit   one local Swift package
-  ├ Features      screens: Add, Due, Pets, how a pet looks, plus the shared AppModel
+  ├ Features      screens: Add, Due, Pets, Backup, how a pet looks, plus the shared AppModel
   ├ DesignSystem  colours, spacing, buttons, sticker, tags
-  ├ Services      SwiftData storage, photo files, notifications, drafts
-  └ Domain        the rules: dates, due list, reminder plan, adding flow
+  ├ Services      SwiftData storage, photo files, backup files, notifications, drafts
+  └ Domain        the rules: dates, due list, reminder plan, adding flow, backup and restore
 ```
 
 `Domain` depends on nothing. `Services` depends on `Domain`. `Features` depends on `Domain` and `DesignSystem`, and never on `Services`. Only `App` sees everything. The package manifest enforces this, so a wrong import does not compile.
@@ -32,6 +32,15 @@ A double tap or a late answer changes nothing, because the machine accepts only 
 - A pet's colour is stored as a name such as `sky`, or as `#1E90FF` when the owner mixed it. The text on a mixed colour turns black or white, whichever is easier to read.
 - A half-finished addition is kept per pet in `drafts.json`.
 
+## Backup and restore
+
+- `BackupMachine` decides when a copy is saved to the owner's folder: one at a time, never from an empty app, and only when something changed. `RestoreMachine` decides what may be restored. `BackupModel` carries both out, and `PhoneBackups` does the work with files.
+- When nothing changed, the app still looks whether the last copy is in the folder. Vaccinations can be a year apart, and all that time the owner counts on that copy.
+- A file is written, read back and compared. If that fails, the earlier file returns.
+- The app only writes over the file it wrote itself, and never over one that holds what a restore replaced. Such a day gets a second file, `2026-12-28 TailDue (2).json`.
+- A restore has a fixed order: bring the photos, keep the present records in `Before restore.zip`, and only then change the records, all or none. The app can be closed at any point without losing either side.
+- The format is described in `shared/backups/README.md`, with samples that Android will have to open too.
+
 ## Reminders
 
 iOS keeps at most 64 waiting notifications per app and drops the rest without saying so. `ReminderPlan` combines everything on one day into one reminder and keeps the nearest ones. The last place goes to "Open TailDue to keep reminders running". The plan is made again after every change, and each time the app opens, the day changes or the time zone changes.
@@ -39,5 +48,6 @@ iOS keeps at most 64 waiting notifications per app and drops the rest without sa
 ## Tests
 
 - `DomainTests`: examples from `shared/test-cases/`, the adding flow, and 2,000 made-up histories in which reminders and due list must agree.
-- `ServicesTests`: random changes on real storage, closed and opened again, must equal what the app holds.
+- `BackupWorld`: 3,000 made-up phones where files, answers and failures come in any order, the owner deletes copies, and the app is closed halfway. No replaced records may be lost, and the last copy must equal the phone.
+- `ServicesTests`: backups with real files, damaged at every byte, in a full or missing folder, and moved to a new phone. Also random changes on real storage, closed and opened again, must equal what the app holds.
 - There are no automatic screen tests yet. Screens are checked by hand in the simulator.

@@ -28,15 +28,33 @@ public struct PhoneBackups: BackupPlace {
         do { return try result.get() } catch { throw .init(error) }
     }
 
+    public func isGone(_ copy: BackupMachine.Copy, with wanted: Set<UUID>, from folder: BackupMachine.Folder) async -> Bool {
+        do {
+            return try inFolder(folder) { folder, _, _ in
+                // A photo that is not on the phone either cannot be saved again.
+                try !folder.has(copy.file) || wanted.contains { !folder.photosThere.contains($0) && photos.has($0) }
+            }
+        } catch {
+            return BackupMachine.Trouble(error) == .folderGone
+        }
+    }
+
     private func saveNow(_ backup: Backup, for job: BackupMachine.Job) throws -> (file: String, folder: BackupMachine.Folder) {
-        var isOld = false
-        guard let url = try? URL(resolvingBookmarkData: job.folder.bookmark, bookmarkDataIsStale: &isOld) else { throw BackupMachine.Trouble.folderGone }
-        return try PickedFile.withAccess(to: url) {
-            let folder = BackupFolder(url: url)
-            guard folder.isThere else { throw BackupMachine.Trouble.folderGone }
+        try inFolder(job.folder) { folder, url, isOld in
             let file = try folder.save(backup, on: job.day, replacing: job.replacing, photos: photos)
             let bookmark = isOld ? (try? url.bookmarkData()) ?? job.folder.bookmark : job.folder.bookmark
             return (file, .init(bookmark: bookmark, name: url.lastPathComponent))
+        }
+    }
+
+    /// `isOld` says that the bookmark still works but has to be made again.
+    private func inFolder<Result>(_ picked: BackupMachine.Folder, _ work: (BackupFolder, URL, _ isOld: Bool) throws -> Result) throws -> Result {
+        var isOld = false
+        guard let url = try? URL(resolvingBookmarkData: picked.bookmark, bookmarkDataIsStale: &isOld) else { throw BackupMachine.Trouble.folderGone }
+        return try PickedFile.withAccess(to: url) {
+            let folder = BackupFolder(url: url)
+            guard folder.isThere else { throw BackupMachine.Trouble.folderGone }
+            return try work(folder, url, isOld)
         }
     }
 

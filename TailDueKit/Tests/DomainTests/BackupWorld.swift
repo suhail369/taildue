@@ -5,6 +5,7 @@ import Foundation
 struct BackupWorld {
     enum Waiting {
         case save(BackupMachine.Job, Backup)
+        case look(BackupMachine.Copy, Data)
         case open(RestoreMachine.Source, BackupName?, UUID)
         case replace(RestoreMachine.Source, Backup, UUID)
     }
@@ -44,7 +45,12 @@ struct BackupWorld {
     mutating func send(_ event: BackupMachine.Event) {
         let (next, effects) = BackupMachine.handle(event, in: backup, newID: { UUID() })
         backup = next
-        for case .save(let job) in effects { waiting.append(.save(job, Backup(of: records, made: today.date(in: .gmt)))) }
+        for effect in effects {
+            switch effect {
+            case .save(let job): waiting.append(.save(job, Backup(of: records, made: today.date(in: .gmt))))
+            case .look(let copy, let folder): waiting.append(.look(copy, folder.bookmark))
+            }
+        }
         if waiting.count(where: { if case .save = $0 { true } else { false } }) > 1 { broken.append("two copies at once") }
     }
 
@@ -69,7 +75,7 @@ struct BackupWorld {
     mutating func live() {
         // Restores are where records can be lost, so the owner of this phone finishes most of them.
         if restore.content != nil, restore.step == .found, chance(2) { return send(.replace) }
-        switch Int.random(in: 0..<20, using: &random) {
+        switch Int.random(in: 0..<21, using: &random) {
         // The adding flow cannot be opened while the restore screen is replacing.
         case 0...4: if !restore.isReplacing { records.apply([ReminderTests.change(to: records, today: today, using: &random)]) }
         case 5, 6, 7: send(.asked(need))
@@ -81,7 +87,17 @@ struct BackupWorld {
         case 14: if let copy = restore.copies.randomElement(using: &random) { send(.pickedCopy(copy)) }
         case 15: send(.replace)
         case 16: send(.back)
+        case 17: deleteFiles()
         default: answerOne()
+        }
+    }
+
+    /// The owner tidies up in the Files app, and the app does not hear about it.
+    private mutating func deleteFiles() {
+        let folder = BackupWorld.folders.randomElement(using: &random)!, all = chance(2)
+        for file in files[folder]!.keys.sorted() where all || chance(2) {
+            files[folder]![file] = nil
+            promises.removeAll { $0.folder == folder && $0.file == file }
         }
     }
 
@@ -91,7 +107,7 @@ struct BackupWorld {
             switch work {
             case .save(let job, let copy): _ = write(copy, for: job)
             case .replace(_, let backup, _): replace(with: backup)
-            case .open: break
+            case .open, .look: break
             }
         }
         waiting = []
@@ -108,6 +124,8 @@ struct BackupWorld {
         switch work {
         case .save(let job, let copy):
             send(fails ? .notSaved(job.id, .noRoom, need) : .saved(job.id, file: write(copy, for: job), made: copy.made, folder: job.folder, need))
+        // Without a clear answer the copy counts as still there.
+        case .look(let copy, let folder): if !fails, files[folder]![copy.file] == nil { send(.gone(copy, need)) }
         case .open(let source, let copy, let id): send(.opened(id, fails ? .init(content: .failure(.cannotOpen)) : open(source, copy)))
         case .replace(let source, let backup, let id):
             if fails {

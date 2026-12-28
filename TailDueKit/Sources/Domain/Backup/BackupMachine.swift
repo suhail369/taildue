@@ -3,6 +3,7 @@ import Foundation
 /// Copies to the folder the owner picked.
 ///
 ///     no folder ──chosen──▶ idle ──asked, and something changed──▶ saving ──▶ idle, with the last copy or with what went wrong
+///                           idle ──asked, nothing changed──▶ look for the last copy ──gone──▶ saving
 ///
 /// One copy is saved at a time, and what changed meanwhile is saved right after. The phone's records are only ever read here.
 public enum BackupMachine {
@@ -67,6 +68,8 @@ public enum BackupMachine {
         case chosen(Folder, Need), notChosen, turnedOff
         /// The app was opened, was left, or the owner tapped "Try again".
         case asked(Need)
+        /// The copy that was looked for is no longer in the folder.
+        case gone(Copy, Need)
         /// `folder` is the same folder, which may have a new name or need a new bookmark.
         case saved(UUID, file: String, made: Date, folder: Folder, Need)
         case notSaved(UUID, Trouble, Need)
@@ -76,7 +79,11 @@ public enum BackupMachine {
         case restored(Need)
     }
 
-    public enum Effect: Equatable, Sendable { case save(Job) }
+    public enum Effect: Equatable, Sendable {
+        case save(Job)
+        /// Only needs an answer if the copy is gone.
+        case look(for: Copy, in: Folder)
+    }
 
     public static func handle(_ event: Event, in old: State, newID: () -> UUID) -> (State, [Effect]) {
         var state = old
@@ -86,7 +93,14 @@ public enum BackupMachine {
             return ask(need, state, newID)
         case .notChosen: state.trouble = .notUsable
         case .turnedOff: (state.folder, state.last, state.trouble) = (nil, nil, nil)
-        case .asked(let need): return ask(need, state, newID)
+        case .asked(let need):
+            let (next, effects) = ask(need, state, newID)
+            // Months can pass without a change, and all that time the owner counts on a copy that may have been deleted.
+            guard effects.isEmpty, next.work == .idle, let folder = next.folder, let last = next.last else { return (next, effects) }
+            return (next, [.look(for: last, in: folder)])
+        case .gone(let copy, let need):
+            guard state.last == copy else { return (old, []) }
+            return ask(need, state, newID, again: true)
         case .restoring:
             state.isRestoring = true
             state.last?.isKept = true
@@ -116,11 +130,11 @@ public enum BackupMachine {
         return (state, [])
     }
 
-    private static func ask(_ need: Need, _ old: State, _ newID: () -> UUID) -> (State, [Effect]) {
+    private static func ask(_ need: Need, _ old: State, _ newID: () -> UUID, again: Bool = false) -> (State, [Effect]) {
         // An empty app never saves a copy, so a new phone cannot replace a good one.
         guard let folder = old.folder, old.work == .idle, !old.isRestoring, !need.isEmpty else { return (old, []) }
         // After a problem the copy is saved again even if nothing changed, because only that shows whether the problem is over.
-        guard old.last?.fingerprint != need.fingerprint || old.trouble != nil else { return (old, []) }
+        guard old.last?.fingerprint != need.fingerprint || old.trouble != nil || again else { return (old, []) }
         let job = Job(id: newID(), folder: folder, day: need.day, replacing: old.last?.isKept == true ? nil : old.last?.file, fingerprint: need.fingerprint)
         var state = old
         state.work = .saving(job)

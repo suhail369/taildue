@@ -32,7 +32,7 @@ struct BackupMachineTests {
         func send(_ event: BackupMachine.Event) -> BackupMachine.Job? {
             let (next, effects) = BackupMachine.handle(event, in: state, newID: { UUID() })
             state = next
-            return effects.first.map { if case .save(let job) = $0 { job } else { fatalError() } }
+            return effects.lazy.compactMap { if case .save(let job) = $0 { job } else { nil } }.first
         }
         #expect(send(.chosen(safe, need())) == nil)
         let bruno = need("Bruno")
@@ -52,6 +52,23 @@ struct BackupMachineTests {
         #expect(state.trouble == .folderGone && effects.isEmpty && state.last == nil)
         (state, effects) = BackupMachine.handle(.asked(need("Bruno")), in: state, newID: { UUID() })
         #expect(effects.count == 1)
+    }
+
+    /// Vaccinations can be a year apart, so an owner would trust a deleted copy for a long time.
+    @Test func aCopyThatIsGoneIsSavedAgainWithoutAnyChange() throws {
+        let bruno = need("Bruno")
+        var (state, effects) = BackupMachine.handle(.chosen(safe, bruno), in: .init(), newID: { UUID() })
+        guard case .save(let job) = effects.first else { throw CancellationError() }
+        (state, effects) = BackupMachine.handle(.saved(job.id, file: "2026-12-28 TailDue.json", made: .now, folder: safe, bruno), in: state, newID: { UUID() })
+        #expect(effects.isEmpty, "it was just written")
+        (state, effects) = BackupMachine.handle(.asked(bruno), in: state, newID: { UUID() })
+        let last = try #require(state.last)
+        #expect(effects == [.look(for: last, in: safe)] && !state.isSaving)
+        let (saving, saves) = BackupMachine.handle(.gone(last, bruno), in: state, newID: { UUID() })
+        #expect(saving.isSaving && saves.count == 1)
+        // Late, about a copy in a folder that is not used any more.
+        let (off, _) = BackupMachine.handle(.turnedOff, in: state, newID: { UUID() })
+        #expect(BackupMachine.handle(.gone(last, bruno), in: off, newID: { UUID() }) == (off, []))
     }
 
     // MARK: Restoring
