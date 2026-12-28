@@ -81,4 +81,11 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
 - Two pet colours next to each other may look alike to a colour-blind owner. The name is always beside the badge for that reason.
 - The PDF has not been printed or opened on another phone. Stage 2 checks that, and that its text can be read aloud.
 - Not drawn yet: Settings, the form for a pet's other details (photo, breed, birthday, allergies), one item's history, and the Pets list with one, ten or archived pets. The pet page still needs its notes. Editing a vet uses the "New vet" form, filled in. They follow with each feature.
-- Editing a weight is not drawn. It would be the "Add a weight" sheet, filled in, with Delete.
+- Weight follows the approved drawings, with these differences. The product owner has not reviewed them in the app yet:
+  - Changing a weight was not drawn. It is the "Add a weight" sheet, filled in, titled "Change the weight", with "Delete this weight".
+  - The row on a pet's page is always there, also as "No weights yet".
+  - With fewer than two weights the choice of time is hidden, because it would change nothing.
+  - "Is 42 kg right?" has its two buttons right under the question, not at the bottom of the screen.
+  - The chosen date stands above the calendar. Below it, the button hid it.
+  - The button says "Type the weight first" until there is a number.
+  - A number too long for its field gets smaller, so that no digit is out of sight.

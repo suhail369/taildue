@@ -3,10 +3,10 @@
 ```
 App            starts the app and connects the real parts
 └ TailDueKit   one local Swift package
-  ├ Features      screens: Add, Visit, Due, Pets, Vets, Booking, Booklet, Backup, how a pet looks, plus the shared AppModel
+  ├ Features      screens: Add, Visit, Due, Pets, Weight, Vets, Booking, Booklet, Backup, how a pet looks, plus the shared AppModel
   ├ DesignSystem  colours, spacing, buttons, sticker, tags
   ├ Services      SwiftData storage, photo files, backup files, notifications, drafts
-  └ Domain        the rules: dates, due list, reminder plan, adding flow, visits, booklet photos, vets and booking, backup and restore
+  └ Domain        the rules: dates, due list, reminder plan, adding flow, visits, weights and their graph, booklet photos, vets and booking, backup and restore
 ```
 
 `Domain` depends on nothing. `Services` depends on `Domain`. `Features` depends on `Domain` and `DesignSystem`, and never on `Services`. Only `App` sees everything. The package manifest enforces this, so a wrong import does not compile.
@@ -23,11 +23,12 @@ A double tap or a late answer changes nothing, because the machine accepts only 
 
 ## Data
 
-- `Records` holds pets, items, doses, booklet photos, vets and booked visits as plain values. The due list and reminders are always worked out from it and never stored, so they cannot disagree.
+- `Records` holds pets, items, doses, booklet photos, weights, vets and booked visits as plain values. The due list and reminders are always worked out from it and never stored, so they cannot disagree.
 - An item's next date is the one on its newest dose. If it has no dose, it is the first date the vet gave.
 - A due date is a day without a time zone. Travelling does not move it, and reminders ring at 9:00 wherever the owner is.
+- The store works away from the screen's thread. SwiftData's `@ModelActor` does not on iOS 27: it runs on the thread that asks, and a slow save froze the screen. `SwiftDataStore` is therefore a plain actor. Do not change it back.
 - SwiftData is only a storage format. A date that cannot be read stops loading with a message, because a silently missing due date would look like "nothing due".
-- The stored format has versions. `SchemaV2` added the pet's photo, `SchemaV3` the booklet photos, and `SchemaV4` the vets and booked visits. A new version is always added beside the old one with a migration, and a test opens records of the first version.
+- The stored format has versions. `SchemaV2` added the pet's photo, `SchemaV3` the booklet photos, `SchemaV4` the vets and booked visits, and `SchemaV5` the weights. A new version is always added beside the old one with a migration, and a test opens records of the first version.
 - A pet's photo is a JPEG file in `Photos`, and the pet holds only its name. The file is written before the pet is saved. Photos that no pet uses are cleared when the app opens, after the records were read successfully.
 - A booklet photo belongs to the pet, and a dose only points at it. It is in the booklet from the moment it is chosen, so Undo, closing halfway or deleting a dose never loses it. Several doses can point at one page.
 - `BookletImport` adds chosen photos one after another. One that fails is counted and the others go on.
@@ -41,6 +42,13 @@ A double tap or a late answer changes nothing, because the machine accepts only 
 - All doses of a visit are stored in one change. Undo takes back exactly that change and keeps the answers.
 - A visit that is opened again is checked against the records first, because a pet may have been archived or deleted, or a dose recorded, in the meantime.
 - The questions about the day, the vet and the next date are the same for a visit and for a single dose. They are in `Features/Dose` and take plain values, so neither flow knows the other.
+
+## Weights
+
+- `WeightMachine` leads through adding, changing or deleting one weight, with the question about a surprising one, and `WeightModel` carries it out.
+- `WeightGraph` works out everything the graph shows as places between 0 and 1: points, side numbers, dates and gaps. `LineGraph` in the design system only draws them. Android can use the same numbers from `shared/test-cases/weight-graphs.json`.
+- A weight is stored in whole grams. The unit is only how it is typed and shown, and a number that was not touched keeps its grams when the unit is pounds.
+- `toastAboveBar()` is for a page with a button of its own at the bottom. Without it, the message with Undo covers that button.
 
 ## Vets and booking
 
@@ -66,6 +74,7 @@ iOS keeps at most 64 waiting notifications per app and drops the rest without sa
 ## Tests
 
 - `DomainTests`: examples from `shared/test-cases/`, the adding flow, and 2,000 made-up histories, with booked visits and removed vets, in which reminders and due list must agree. `VetMachineTests` and `BookingMachineTests` cover double taps, late answers and failed saving. `VisitMachineTests` adds 600 made-up visits in which storing may fail: no dose may be missing, doubled or half stored, and Undo must bring back the exact records.
+- `WeightTests`: the examples in `shared/test-cases/` for typing, questions and graphs, and made-up histories in which every point must lie inside the graph.
 - `BookletTests`: 200 made-up rounds of adding photos in which files and storing fail. No photo may be forgotten.
 - `BackupWorld`: 3,000 made-up phones where files, answers and failures come in any order, the owner deletes copies, and the app is closed halfway. No replaced records may be lost, and the last copy must equal the phone.
 - `ServicesTests`: backups with real files, damaged at every byte, in a full or missing folder, and moved to a new phone. Also random changes on real storage, closed and opened again, must equal what the app holds.
