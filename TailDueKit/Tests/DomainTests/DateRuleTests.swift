@@ -1,0 +1,58 @@
+import Domain
+import Foundation
+import Testing
+
+struct DateRuleTests {
+    struct Step: Decodable { let from: Day, step: String, to: Day }
+    struct State: Decodable { let today: Day, next: Day?, state: String, days: Int? }
+
+    @Test func shortcutsOnlyDoArithmetic() throws {
+        for step in try SharedCases.read("day-steps", as: Step.self) {
+            let next: DoseDraft.Next = step.step == "threeWeeks" ? .threeWeeks : step.step == "oneMonth" ? .oneMonth : .oneYear
+            #expect(DoseDraft(when: .picked(step.from), next: next).nextDue == step.to, "\(step.from.iso) \(step.step)")
+        }
+    }
+
+    @Test func dueStates() throws {
+        for example in try SharedCases.read("due-states", as: State.self) {
+            let expected: DueState = switch example.state {
+            case "noDate": .noDate
+            case "later": .later
+            case "today": .today
+            case "soon": .soon(days: example.days!)
+            default: .overdue(days: example.days!)
+            }
+            #expect(DueState(next: example.next, today: example.today) == expected)
+        }
+    }
+
+    @Test func everyDayComesBackFromItsOwnText() {
+        var day = Day(1999, 12, 25)
+        for _ in 0..<20_000 {
+            #expect(Day(iso: day.iso) == day)
+            #expect(day.days(until: day.adding(days: 1)) == 1)
+            day = day.adding(days: 1)
+        }
+        #expect(Day(iso: "2027-02-29") == nil)
+        #expect(Day(iso: "yesterday") == nil)
+    }
+
+    @Test func travellingMovesNoDueDate() throws {
+        let india = try #require(TimeZone(identifier: "Asia/Kolkata")), us = try #require(TimeZone(identifier: "America/Los_Angeles"))
+        let due = Day(2027, 3, 14)
+        #expect(Day(due.date(hour: 9, in: india), in: india) == due)
+        #expect(Day(due.date(hour: 9, in: us), in: us) == due)
+    }
+
+    @Test func untouchedDateWheelIsNotAnAnswer() {
+        let today = Day(2026, 12, 28)
+        #expect(DoseDraft().missingWhen(today: today) == .when)
+        #expect(DoseDraft(when: .picked(nil)).missingWhen(today: today) == .date)
+        #expect(DoseDraft(when: .picked(today.adding(days: 1))).missingWhen(today: today) == .dateInFuture)
+        #expect(DoseDraft(when: .today(today), next: .picked(nil)).missingNext() == .nextDate)
+        #expect(DoseDraft(when: .today(today), next: .picked(today)).missingNext() == .nextTooEarly)
+        #expect(DoseDraft(when: .today(today)).missingNext() == nil, "the next date may be left out")
+        #expect(DoseDraft(when: .notYet(due: nil)).missingNext() == .nextDate)
+        #expect(DoseDraft(when: .notYet(due: today.adding(days: -9))).missingNext() == nil, "a first date may already be missed")
+    }
+}

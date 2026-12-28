@@ -1,0 +1,9 @@
+[
+  { "today": "2026-12-28", "next": null, "state": "noDate" },
+  { "today": "2026-12-28", "next": "2027-01-28", "state": "later" },
+  { "today": "2026-12-28", "next": "2027-01-27", "state": "soon", "days": 30 },
+  { "today": "2026-12-28", "next": "2026-12-29", "state": "soon", "days": 1 },
+  { "today": "2026-12-28", "next": "2026-12-28", "state": "today" },
+  { "today": "2026-12-28", "next": "2026-12-27", "state": "overdue", "days": 1 },
+  { "today": "2026-12-28", "next": "2026-10-28", "state": "overdue", "days": 61 }
+]

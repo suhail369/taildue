@@ -1,0 +1,13 @@
+[
+  { "about": "far away: 14 days before, the day before, the day, then weekly", "earliest": "2026-12-28", "due": ["2027-03-14"], "limit": 64,
+    "days": ["2027-02-28", "2027-03-13", "2027-03-14", "2027-03-21", "2027-03-28", "2027-04-04", "2027-04-11"], "openApp": "2027-04-18" },
+  { "about": "5 days away: no 14 days before", "earliest": "2026-12-28", "due": ["2027-01-02"], "limit": 64,
+    "days": ["2027-01-01", "2027-01-02", "2027-01-09", "2027-01-16", "2027-01-23", "2027-01-30"], "openApp": "2027-02-06" },
+  { "about": "overdue by 61 days: weekly from the due date", "earliest": "2026-12-28", "due": ["2026-10-28"], "limit": 64,
+    "days": ["2026-12-30", "2027-01-06", "2027-01-13", "2027-01-20"], "openApp": "2027-01-27" },
+  { "about": "two on the same day become one reminder", "earliest": "2027-03-13", "due": ["2027-03-14", "2027-03-14"], "limit": 64,
+    "days": ["2027-03-13", "2027-03-14", "2027-03-21", "2027-03-28", "2027-04-04", "2027-04-11"], "openApp": "2027-04-18" },
+  { "about": "too many for the phone: nearest ones, then a reminder to open the app", "earliest": "2026-12-28", "due": ["2027-01-02"], "limit": 4,
+    "days": ["2027-01-01", "2027-01-02", "2027-01-09"], "openApp": "2027-01-16" },
+  { "about": "nothing with a date: no reminders at all", "earliest": "2026-12-28", "due": [], "limit": 64, "days": [], "openApp": null }
+]

@@ -1,0 +1,45 @@
+import Foundation
+
+/// One vaccine or treatment for one pet, such as rabies for Bruno. Its doses are the history.
+public struct TrackedItem: Identifiable, Hashable, Codable, Sendable {
+    public enum Kind: String, Codable, Sendable { case vaccine, deworming, tickAndFlea }
+
+    public let id: UUID
+    public let petID: UUID
+    public var kind: Kind
+    /// As printed on the sticker. Empty for deworming and tick and flea, which the screens name in the owner's language.
+    public var name: String
+    /// For an item that has no dose yet, such as a kitten whose vet said "come back on the 12th".
+    public var firstDue: Day?
+
+    public init(id: UUID, petID: UUID, kind: Kind, name: String, firstDue: Day? = nil) {
+        self.id = id
+        self.petID = petID
+        self.kind = kind
+        self.name = name
+        self.firstDue = firstDue
+    }
+
+    /// The same treatment written slightly differently is still one item, so "rabies " does not start a second history.
+    public func isSame(kind: Kind, name: String) -> Bool {
+        func plain(_ text: String) -> String { text.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() }
+        return self.kind == kind && plain(self.name) == plain(name)
+    }
+}
+
+public struct Dose: Identifiable, Hashable, Codable, Sendable {
+    public let id: UUID
+    public let itemID: UUID
+    public var given: Day
+    /// As the vet wrote it. The app never works this out by itself.
+    public var nextDue: Day?
+    public let recorded: Date
+
+    public init(id: UUID, itemID: UUID, given: Day, nextDue: Day?, recorded: Date) {
+        self.id = id
+        self.itemID = itemID
+        self.given = given
+        self.nextDue = nextDue
+        self.recorded = recorded
+    }
+}
