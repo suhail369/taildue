@@ -44,7 +44,7 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
 - At the largest text size the bottom button used to hide the last line of the weight screen. Fixed on 2026-12-28.
 - Vet list, vet page and adding a vet, drawn and approved on 2026-12-28: light, dark and largest text size. A script clicked through 20 situations, including cancelling Contacts, a number already saved, removing a vet and Undo.
 - First launch, drawn and approved on 2026-12-28: light, dark and largest text size. A script clicked through 9 routes, including leaving halfway, two pets, a refused camera, refused reminders, a missed first date and a next date that is too early.
-- Pets list, pet page, editing a pet, allergies, notes, archiving and deleting: drawn on 2026-12-28 but not reviewed by the product owner, and not checked by script or at the largest text size. Drawing stopped here because the product owner asked to build the app instead. The files are `PetsList`, `PetPage` and `PetsScreen`, in this repository only.
+- Pets list, pet page, editing a pet, allergies, notes, archiving and deleting: drawn on 2026-12-28 but not reviewed by the product owner, and not checked by script or at the largest text size. Drawing stopped here because the product owner asked to build the app instead. The app has been checked at that size since. The files are `PetsList`, `PetPage` and `PetsScreen`, in this repository only.
 
 ## Not checked yet
 
@@ -80,7 +80,7 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
   - The offer of reminders shows a reminder on the pet's colour, with the same words and picture as the real one.
 - Two pet colours next to each other may look alike to a colour-blind owner. The name is always beside the badge for that reason.
 - The PDF has not been printed or opened on another phone. Stage 2 checks that, and that its text can be read aloud.
-- Not drawn yet: Settings, the form for a pet's other details (photo, breed, birthday, allergies), one item's history, and the Pets list with one, ten or archived pets. The pet page still needs its notes. Editing a vet uses the "New vet" form, filled in. They follow with each feature.
+- Not drawn yet: Settings, one item's history, and the Pets list with one, ten or archived pets. Editing a vet uses the "New vet" form, filled in. They follow with each feature.
 - Weight follows the approved drawings, with these differences. The product owner has not reviewed them in the app yet:
   - Changing a weight was not drawn. It is the "Add a weight" sheet, filled in, titled "Change the weight", with "Delete this weight".
   - The row on a pet's page is always there, also as "No weights yet".
@@ -89,3 +89,12 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
   - The chosen date stands above the calendar. Below it, the button hid it.
   - The button says "Type the weight first" until there is a number.
   - A number too long for its field gets smaller, so that no digit is out of sight.
+- Pet details, allergies and notes follow drawings that the product owner had not reviewed either, with these differences:
+  - "Month and year" asks for the year first, and the month can stay "Not known". The drawing needed both.
+  - Sex can also be "Not known". The drawing had only "Female" and "Male", which could not be taken back.
+  - "Not known" for sex and birthday, and "Not sure" for an allergy, are ticked at first. In the drawing nothing was ticked.
+  - "Shown at the top of Bruno's page." The drawing also named the vaccination card, which does not exist yet.
+  - "Add a sticker" stays a wide button at the end of the page. The list below it offers only what the pet does not have, and another allergy.
+  - "What happened?" starts with one line and grows, because the question below it was hidden by the keyboard.
+  - The page shows three notes and then "Show 3 older".
+  - The buttons say "Delete this allergy" and "Delete this note", as everywhere else in the app. The drawing said "Remove allergy" and "Remove note".
