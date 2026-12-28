@@ -83,6 +83,7 @@ struct WeightView: View {
 private struct WeightList: View {
     let weights: [Weight]
     let edit: ((Weight) -> Void)?
+    @Environment(AppModel.self) private var app
     @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
@@ -102,7 +103,7 @@ private struct WeightList: View {
     private func row(_ weight: Weight, isButton: Bool) -> some View {
         Beside {
             Text(verbatim: weight.day.long).frame(maxWidth: .infinity, alignment: .leading)
-            Text(verbatim: WeightUnit.ofThisPhone.text(weight.grams)).font(.figure)
+            Text(verbatim: app.unit.text(weight.grams)).font(.figure)
             if isButton, !textSize.isAccessibilitySize { Image(systemName: "chevron.forward").font(.detail.weight(.semibold)).foregroundStyle(Color.textQuiet).accessibilityHidden(true) }
         }
         .padding(.vertical, Space.s2)

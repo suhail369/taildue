@@ -13,12 +13,12 @@ import Observation
     private static var separator: String { Locale.autoupdatingCurrent.decimalSeparator ?? "." }
 
     init(for pet: Pet, app: AppModel, done: @escaping (WeightMachine.Outcome) -> Void) {
-        state = WeightMachine.new(id: app.clock.newID(), for: pet.id, today: app.today, unit: .ofThisPhone, separator: WeightModel.separator)
+        state = WeightMachine.new(id: app.clock.newID(), for: pet.id, today: app.today, unit: app.unit, separator: WeightModel.separator)
         (self.app, self.done) = (app, done)
     }
 
     init(changing weight: Weight, app: AppModel, done: @escaping (WeightMachine.Outcome) -> Void) {
-        state = WeightMachine.change(weight, unit: .ofThisPhone, separator: WeightModel.separator)
+        state = WeightMachine.change(weight, unit: app.unit, separator: WeightModel.separator)
         (self.app, self.done) = (app, done)
     }
 

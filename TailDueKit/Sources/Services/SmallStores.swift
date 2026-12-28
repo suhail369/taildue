@@ -25,21 +25,32 @@ public struct FileDraftStore: DraftStore {
 }
 
 public struct PhonePreferences: Preferences {
-    public init() {}
+    /// Apple documents it as safe to use from anywhere, but has not marked it so for Swift.
+    nonisolated(unsafe) let defaults: UserDefaults
+
+    public init(_ defaults: UserDefaults = .standard) { self.defaults = defaults }
 
     public var reminderOfferAnswered: Bool {
-        get { UserDefaults.standard.bool(forKey: "reminderOfferAnswered") }
-        nonmutating set { UserDefaults.standard.set(newValue, forKey: "reminderOfferAnswered") }
+        get { defaults.bool(forKey: "reminderOfferAnswered") }
+        nonmutating set { defaults.set(newValue, forKey: "reminderOfferAnswered") }
     }
 
     public var backupOfferAnswered: Bool {
-        get { UserDefaults.standard.bool(forKey: "backupOfferAnswered") }
-        nonmutating set { UserDefaults.standard.set(newValue, forKey: "backupOfferAnswered") }
+        get { defaults.bool(forKey: "backupOfferAnswered") }
+        nonmutating set { defaults.set(newValue, forKey: "backupOfferAnswered") }
     }
 
     /// If this cannot be read, the owner is asked for a folder again. The copies in the old one stay.
     public var backup: BackupMachine.State {
-        get { UserDefaults.standard.data(forKey: "backup").flatMap { try? JSONDecoder().decode(BackupMachine.State.self, from: $0) } ?? .init() }
-        nonmutating set { UserDefaults.standard.set(try? JSONEncoder().encode(newValue), forKey: "backup") }
+        get { read("backup") ?? .init() }
+        nonmutating set { write(newValue, "backup") }
     }
+
+    public var settings: AppSettings {
+        get { read("settings") ?? .init() }
+        nonmutating set { write(newValue, "settings") }
+    }
+
+    private func read<Value: Decodable>(_ key: String) -> Value? { defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(Value.self, from: $0) } }
+    private func write(_ value: some Encodable, _ key: String) { defaults.set(try? JSONEncoder().encode(value), forKey: key) }
 }

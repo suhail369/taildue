@@ -9,5 +9,15 @@
     "days": ["2027-03-13", "2027-03-14", "2027-03-21", "2027-03-28", "2027-04-04", "2027-04-11"], "openApp": "2027-04-18" },
   { "about": "too many for the phone: nearest ones, then a reminder to open the app", "earliest": "2026-12-28", "due": ["2027-01-02"], "limit": 4,
     "days": ["2027-01-01", "2027-01-02", "2027-01-09"], "openApp": "2027-01-16" },
-  { "about": "nothing with a date: no reminders at all", "earliest": "2026-12-28", "due": [], "limit": 64, "days": [], "openApp": null }
+  { "about": "nothing with a date: no reminders at all", "earliest": "2026-12-28", "due": [], "limit": 64, "days": [], "openApp": null },
+  { "about": "the owner chose 30 days", "earliest": "2026-12-28", "due": ["2027-03-14"], "limit": 64, "lead": 30,
+    "days": ["2027-02-12", "2027-03-13", "2027-03-14", "2027-03-21", "2027-03-28", "2027-04-04", "2027-04-11"], "openApp": "2027-04-18" },
+  { "about": "changed to 30 days, 20 days before: the first reminder comes the day after the change", "earliest": "2026-12-28", "due": ["2027-01-17"], "limit": 64, "lead": 30, "leadSince": "2026-12-29",
+    "days": ["2026-12-29", "2027-01-16", "2027-01-17", "2027-01-24", "2027-01-31", "2027-02-07", "2027-02-14"], "openApp": "2027-02-21" },
+  { "about": "and does not come again every day", "earliest": "2026-12-30", "due": ["2027-01-17"], "limit": 64, "lead": 30, "leadSince": "2026-12-29",
+    "days": ["2027-01-16", "2027-01-17", "2027-01-24", "2027-01-31", "2027-02-07", "2027-02-14"], "openApp": "2027-02-21" },
+  { "about": "changed to 7 days, 20 days before: nothing is due to be said yet", "earliest": "2026-12-28", "due": ["2027-01-17"], "limit": 64, "lead": 7, "leadSince": "2026-12-29",
+    "days": ["2027-01-10", "2027-01-16", "2027-01-17", "2027-01-24", "2027-01-31", "2027-02-07", "2027-02-14"], "openApp": "2027-02-21" },
+  { "about": "changed for something overdue: weekly, as before", "earliest": "2026-12-28", "due": ["2026-12-26"], "limit": 64, "lead": 30, "leadSince": "2026-12-29",
+    "days": ["2027-01-02", "2027-01-09", "2027-01-16", "2027-01-23"], "openApp": "2027-01-30" }
 ]

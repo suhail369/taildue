@@ -3,9 +3,6 @@ import Foundation
 /// Pets that are due close together, so one trip to the vet could cover them. It holds the dates and nothing else.
 /// Whether something can be given earlier or later is for the vet to say, so the app never picks a day.
 public struct SharedTrip: Equatable, Sendable {
-    /// From the first date to the last, until the owner can change it in Settings.
-    public static let usualLimit = 14
-
     /// By date. A pet can have more than one.
     public let entries: [DueEntry]
     /// The one vet to call. Nil when no usual vet is chosen for any of these pets.

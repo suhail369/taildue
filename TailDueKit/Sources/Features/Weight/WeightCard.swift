@@ -14,7 +14,7 @@ struct WeightCard: View {
     @Environment(AppModel.self) private var app
     @Environment(\.dynamicTypeSize) private var textSize
 
-    private var unit: WeightUnit { .ofThisPhone }
+    private var unit: WeightUnit { app.unit }
 
     var body: some View {
         let picked = shown.first { $0.id == chosen }, last = all[all.count - 1]

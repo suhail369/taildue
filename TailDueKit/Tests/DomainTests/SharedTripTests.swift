@@ -24,7 +24,7 @@ struct SharedTripTests {
                     if let day = animal.booked?[name] { records.apply([records.booking(item.id, on: day)]) }
                 }
             }
-            let list = DueList(records, today: example.today), trip = list.sharedTrip(records, today: example.today, within: example.limit ?? SharedTrip.usualLimit)
+            let list = DueList(records, today: example.today), trip = list.sharedTrip(records, today: example.today, within: example.limit ?? AppSettings().trip.days)
             #expect(trip.map(words) == example.trip, "\(example.why)")
             #expect(trip?.days == example.days && trip?.vet?.name == example.vet, "\(example.why)")
             #expect(list.sharedTrip(records, today: example.today, within: nil) == nil, "turned off")

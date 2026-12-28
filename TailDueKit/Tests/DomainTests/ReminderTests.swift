@@ -3,7 +3,7 @@ import Foundation
 import Testing
 
 struct ReminderTests {
-    struct Example: Decodable { let about: String, earliest: Day, due: [Day], limit: Int, days: [Day], openApp: Day? }
+    struct Example: Decodable { let about: String, earliest: Day, due: [Day], limit: Int, lead: Int?, leadSince: Day?, days: [Day], openApp: Day? }
 
     struct Visit: Decodable { let about: String, earliest: Day, due: Day?, booked: Day?, again: Day?, days: [[String]] }
 
@@ -41,7 +41,10 @@ struct ReminderTests {
     @Test func sharedExamples() throws {
         for example in try SharedCases.read("reminder-days", as: Example.self) {
             let list = DueList(Self.records(due: example.due), today: example.earliest)
-            let plan = ReminderPlan(list, earliest: example.earliest, settings: ReminderSettings(), limit: example.limit)
+            var settings = ReminderSettings()
+            // The day before `leadSince` is the day of the change.
+            if let lead = example.lead { settings.choose(lead: lead, today: (example.leadSince ?? example.earliest).adding(days: -1)) }
+            let plan = ReminderPlan(list, earliest: example.earliest, settings: settings, limit: example.limit)
             #expect(plan.reminders.filter { !$0.isLast }.map(\.day) == example.days, "\(example.about)")
             #expect(plan.reminders.last { $0.isLast }?.day == example.openApp, "\(example.about)")
         }
@@ -71,7 +74,9 @@ struct ReminderTests {
                 if Int.random(in: 0..<4, using: &random) == 0 { today = today.adding(days: Int.random(in: 1...40, using: &random)) }
             }
             let list = DueList(records, today: today)
-            let plan = ReminderPlan(list, earliest: today, settings: ReminderSettings(), limit: 64)
+            var settings = ReminderSettings()
+            settings.choose(lead: ReminderSettings.leads.randomElement(using: &random)!, today: today.adding(days: -Int.random(in: 0...30, using: &random)))
+            let plan = ReminderPlan(list, earliest: today, settings: settings, limit: 64)
             let reminded = Set(plan.reminders.flatMap(\.lines).map(\.item.id))
             let dated = Set(list.entries.filter { $0.next != nil || $0.plan?.booked != nil || $0.plan?.again.map { $0 >= today } == true }.map(\.id))
             #expect(reminded.isSubset(of: dated), "seed \(seed)")

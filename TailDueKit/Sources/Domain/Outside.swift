@@ -83,6 +83,7 @@ public protocol Preferences: Sendable {
     /// The same for the question about a backup folder.
     var backupOfferAnswered: Bool { get nonmutating set }
     var backup: BackupMachine.State { get nonmutating set }
+    var settings: AppSettings { get nonmutating set }
 }
 
 public struct AppClock: Sendable {

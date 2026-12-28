@@ -7,6 +7,15 @@ extension ReminderReply {
     }
 }
 
+extension ReminderSettings {
+    /// Such as "9:00" or "9:00 AM", as the phone writes it. Without a time zone, because on the night when clocks change one hour is missing.
+    static func words(for hour: Int) -> String {
+        var style = Date.FormatStyle(date: .omitted, time: .shortened)
+        style.timeZone = .gmt
+        return Day(2026, 1, 1).date(hour: hour, in: .gmt).formatted(style)
+    }
+}
+
 extension PlannedReminder {
     /// The pet's picture stands beside a reminder about one pet. With several pets there is one picture too few, so each name gets its animal.
     func notice(hour: Int, picture: (Pet) -> Data?) -> Notice {

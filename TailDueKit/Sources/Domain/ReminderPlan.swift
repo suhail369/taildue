@@ -1,12 +1,5 @@
 import Foundation
 
-public struct ReminderSettings: Equatable, Codable, Sendable {
-    /// Time to book a visit.
-    public var leadDays = 14
-    public var hour = 9
-    public init() {}
-}
-
 public struct PlannedReminder: Equatable, Sendable {
     public enum Reason: Equatable, Sendable {
         case ahead(days: Int), tomorrow, today, overdue
@@ -43,7 +36,7 @@ public struct ReminderPlan: Equatable, Sendable {
         hour = settings.hour
         var lines: [Day: [PlannedReminder.Line]] = [:]
         for entry in list.entries {
-            for (day, reason) in ReminderPlan.days(of: entry, earliest: earliest, lead: settings.leadDays) {
+            for (day, reason) in ReminderPlan.days(of: entry, earliest: earliest, settings) {
                 lines[day, default: []].append(.init(pet: entry.pet, item: entry.item, due: entry.next, reason: reason))
             }
         }
@@ -61,13 +54,13 @@ public struct ReminderPlan: Equatable, Sendable {
     }
 
     /// A booked visit replaces every reminder up to its day. "Remind me later" keeps the phone quiet until that day.
-    private static func days(of entry: DueEntry, earliest: Day, lead: Int) -> [(Day, PlannedReminder.Reason)] {
+    private static func days(of entry: DueEntry, earliest: Day, _ settings: ReminderSettings) -> [(Day, PlannedReminder.Reason)] {
         let due = entry.next, booked = entry.plan?.booked
         let again = entry.plan?.again.flatMap { day in booked.map { day <= $0 } == true ? nil : day }
         var days = Set([again].compactMap(\.self))
         if let booked { days.formUnion(ReminderPlan.days(ofVisit: booked, earliest: earliest)) }
         if let due {
-            let usual = [due.adding(days: -max(lead, 0)), due.adding(days: -min(max(lead, 0), 1)), due]
+            let usual = [settings.first(for: due), due.adding(days: -1), due]
             days.formUnion(usual.filter { day in booked.map { day > $0 } ?? true })
         }
         // Weekly while nothing is recorded: the next four. The app sets new ones whenever it is opened.

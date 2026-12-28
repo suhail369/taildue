@@ -5,7 +5,7 @@ import Observation
 /// What every screen shares: the records, today, and whether reminders are on.
 @Observable public final class AppModel {
     enum Phase: Equatable { case loading, ready, failed }
-    enum Place { case due, pets, vets }
+    enum Place { case due, pets, vets, settings }
 
     private(set) var phase = Phase.loading
     private(set) var records = Records()
@@ -14,6 +14,9 @@ import Observation
     private(set) var trip: SharedTrip?
     private(set) var today: Day
     private(set) var permission = ReminderPermission.notAsked
+    private(set) var settings: AppSettings
+    /// The next one the phone will show. Nil while reminders are off, and when nothing has a date.
+    private(set) var nextReminder: PlannedReminder?
     private(set) var drafts: [UUID: AddMachine.State] = [:]
     private(set) var visits: [VisitMachine.State] = []
     /// The tab in front.
@@ -49,6 +52,7 @@ import Observation
     public init(openStore: @escaping () async throws -> any RecordStore, drafts: any DraftStore, photos: any PhotoStore, files: any SharedFiles, backups: any BackupPlace, reminders: any ReminderCenter, preferences: any Preferences, clock: AppClock) {
         (self.openStore, draftStore, self.files, backupPlace, self.reminders, self.preferences, self.clock) = (openStore, drafts, files, backups, reminders, preferences, clock)
         self.photos = PhotoAlbum(store: photos)
+        settings = preferences.settings
         today = clock.today
         list = DueList(Records(), today: clock.today)
         reminders.listen(titles: ReminderReply.titles) { [weak self] in await self?.answer($0) }
@@ -121,8 +125,17 @@ import Observation
     private func update() {
         today = clock.today
         list = DueList(records, today: today)
-        trip = list.sharedTrip(records, today: today, within: SharedTrip.usualLimit)
+        trip = list.sharedTrip(records, today: today, within: settings.trip.days)
         schedule()
+    }
+
+    /// Counts at once, for the due list and for every reminder that is still to come.
+    func change(_ change: (inout AppSettings) -> Void) {
+        let old = settings
+        change(&settings)
+        guard settings != old else { return }
+        preferences.settings = settings
+        if phase == .ready { update() }
     }
 
     func keep(_ draft: AddMachine.State?, for pet: UUID) {
@@ -156,8 +169,9 @@ import Observation
     }
 
     private func schedule() {
-        guard permission == .on else { return }
-        let plan = ReminderPlan(list, earliest: firstReminderDay, settings: ReminderSettings(), limit: reminders.limit)
+        guard permission == .on else { return nextReminder = nil }
+        let plan = ReminderPlan(list, earliest: firstReminderDay, settings: settings.reminders, limit: reminders.limit)
+        nextReminder = plan.reminders.first { !$0.isLast }
         let notices = plan.reminders.map { $0.notice(hour: plan.hour, picture: photos.file) }
         // One after another, so an older plan can never overwrite a newer one.
         scheduling = Task { [scheduling, reminders] in
@@ -168,13 +182,16 @@ import Observation
 
     /// Today, or tomorrow when today's reminder hour has passed.
     var firstReminderDay: Day {
-        clock.now() >= today.date(hour: ReminderSettings().hour, in: clock.timeZone()) ? today.adding(days: 1) : today
+        clock.now() >= today.date(hour: settings.reminders.hour, in: clock.timeZone()) ? today.adding(days: 1) : today
     }
 
     /// The phone has the newest reminders. Matters when it woke the app only for a button on one.
     func finishScheduling() async { await scheduling?.value }
 
-    var usualHour: String { today.date(hour: ReminderSettings().hour, in: clock.timeZone()).formatted(date: .omitted, time: .shortened) }
+    var usualHour: String { ReminderSettings.words(for: settings.reminders.hour) }
+
+    /// What weights are typed and shown in.
+    var unit: WeightUnit { settings.unit ?? .ofThisPhone }
 
     // MARK: Opening the adding flow
 
