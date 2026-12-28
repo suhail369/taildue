@@ -1,0 +1,23 @@
+[
+  { "why": "a kitten born today", "born": "2026-12-28", "today": "2026-12-28", "count": 0, "unit": "day", "about": false },
+  { "why": "six days", "born": "2026-12-22", "today": "2026-12-28", "count": 6, "unit": "day", "about": false },
+  { "why": "a week", "born": "2026-12-21", "today": "2026-12-28", "count": 1, "unit": "week", "about": false },
+  { "why": "a day short of two months", "born": "2026-10-29", "today": "2026-12-28", "count": 8, "unit": "week", "about": false },
+  { "why": "two months", "born": "2026-10-28", "today": "2026-12-28", "count": 2, "unit": "month", "about": false },
+  { "why": "born on the 31st, in a shorter month", "born": "2026-08-31", "today": "2026-11-30", "count": 3, "unit": "month", "about": false },
+  { "why": "a day before the first birthday", "born": "2025-12-29", "today": "2026-12-28", "count": 11, "unit": "month", "about": false },
+  { "why": "the first birthday", "born": "2025-12-28", "today": "2026-12-28", "count": 1, "unit": "year", "about": false },
+  { "why": "born on 29 February, a day before the birthday", "born": "2024-02-29", "today": "2026-02-27", "count": 1, "unit": "year", "about": false },
+  { "why": "born on 29 February, in a year without one", "born": "2024-02-29", "today": "2026-02-28", "count": 2, "unit": "year", "about": false },
+  { "why": "an old tortoise", "born": "1932-05-01", "today": "2026-12-28", "count": 94, "unit": "year", "about": false },
+  { "why": "only the month is known, and it is this one", "born": "2026-12", "today": "2026-12-28", "count": 0, "unit": "month", "about": true },
+  { "why": "last month, even on its last day", "born": "2026-11", "today": "2026-12-01", "count": 1, "unit": "month", "about": true },
+  { "why": "eleven months", "born": "2026-01", "today": "2026-12-28", "count": 11, "unit": "month", "about": true },
+  { "why": "the same month a year ago", "born": "2025-12", "today": "2026-12-01", "count": 1, "unit": "year", "about": true },
+  { "why": "four years and a half", "born": "2022-06", "today": "2026-12-28", "count": 4, "unit": "year", "about": true },
+  { "why": "only the year is known, and it is this one", "born": "2026", "today": "2026-12-28", "count": 0, "unit": "year", "about": true },
+  { "why": "only the year is known", "born": "2022", "today": "2026-01-02", "count": 4, "unit": "year", "about": true },
+  { "why": "born tomorrow", "born": "2026-12-29", "today": "2026-12-28", "count": null, "unit": null, "about": null },
+  { "why": "next month", "born": "2027-01", "today": "2026-12-28", "count": null, "unit": null, "about": null },
+  { "why": "next year", "born": "2027", "today": "2026-12-28", "count": null, "unit": null, "about": null }
+]

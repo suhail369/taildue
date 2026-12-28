@@ -21,10 +21,12 @@ public actor SwiftDataStore: RecordStore {
 
     public func load() throws -> Records {
         let pets = try modelContext.fetch(FetchDescriptor<PetRecord>())
-        var items: [TrackedItem] = [], doses: [Dose] = [], booklet: [BookletPhoto] = [], weights: [Weight] = [], plans: [VisitPlan] = []
+        var items: [TrackedItem] = [], doses: [Dose] = [], booklet: [BookletPhoto] = [], weights: [Weight] = [], allergies: [Allergy] = [], notes: [PetNote] = [], plans: [VisitPlan] = []
         for pet in pets {
             booklet += (pet.booklet ?? []).map { $0.value(of: pet.id) }
             weights += try (pet.weights ?? []).map { try $0.value(of: pet.id) }
+            allergies += (pet.allergies ?? []).map { $0.value(of: pet.id) }
+            notes += try (pet.notes ?? []).map { try $0.value(of: pet.id) }
             for item in pet.items ?? [] {
                 items.append(try item.value(of: pet.id))
                 if let plan = item.plan { plans.append(try plan.value(of: item.id)) }
@@ -32,7 +34,7 @@ public actor SwiftDataStore: RecordStore {
             }
         }
         let vets = try modelContext.fetch(FetchDescriptor<VetRecord>()).map { try $0.value() }
-        return Records(pets: try pets.map { try $0.value() }, items: items, doses: doses, booklet: booklet, weights: weights, vets: vets, plans: plans)
+        return Records(pets: try pets.map { try $0.value() }, items: items, doses: doses, booklet: booklet, weights: weights, allergies: allergies, notes: notes, vets: vets, plans: plans)
     }
 
     public func save(_ changes: [Records.Change]) throws {
@@ -77,6 +79,18 @@ public actor SwiftDataStore: RecordStore {
             record.take(weight)
             record.pet = owner
         case .deleteWeight(let id): if let record = try find(weight: id) { modelContext.delete(record) }
+        case .saveAllergy(let allergy):
+            guard let owner = try find(pet: allergy.petID) else { return }
+            let record = try find(allergy: allergy.id) ?? inserted(AllergyRecord())
+            record.take(allergy)
+            record.pet = owner
+        case .deleteAllergy(let id): if let record = try find(allergy: id) { modelContext.delete(record) }
+        case .saveNote(let note):
+            guard let owner = try find(pet: note.petID) else { return }
+            let record = try find(note: note.id) ?? inserted(NoteRecord())
+            record.take(note)
+            record.pet = owner
+        case .deleteNote(let id): if let record = try find(note: id) { modelContext.delete(record) }
         case .deletePet(let id): if let record = try find(pet: id) { modelContext.delete(record) }
         case .deleteItem(let id): if let record = try find(item: id) { modelContext.delete(record) }
         case .deleteDose(let id): if let record = try find(dose: id) { modelContext.delete(record) }
@@ -107,6 +121,8 @@ public actor SwiftDataStore: RecordStore {
     private func find(item id: UUID) throws -> ItemRecord? { try modelContext.fetch(FetchDescriptor<ItemRecord>(predicate: #Predicate { $0.id == id })).first }
     private func find(photo id: UUID) throws -> PhotoRecord? { try modelContext.fetch(FetchDescriptor<PhotoRecord>(predicate: #Predicate { $0.id == id })).first }
     private func find(weight id: UUID) throws -> WeightRecord? { try modelContext.fetch(FetchDescriptor<WeightRecord>(predicate: #Predicate { $0.id == id })).first }
+    private func find(allergy id: UUID) throws -> AllergyRecord? { try modelContext.fetch(FetchDescriptor<AllergyRecord>(predicate: #Predicate { $0.id == id })).first }
+    private func find(note id: UUID) throws -> NoteRecord? { try modelContext.fetch(FetchDescriptor<NoteRecord>(predicate: #Predicate { $0.id == id })).first }
     private func find(vet id: UUID) throws -> VetRecord? { try modelContext.fetch(FetchDescriptor<VetRecord>(predicate: #Predicate { $0.id == id })).first }
     private func find(dose id: UUID) throws -> DoseRecord? { try modelContext.fetch(FetchDescriptor<DoseRecord>(predicate: #Predicate { $0.id == id })).first }
 }

@@ -11,5 +11,9 @@
   { "why": "a puppy that lost more than 30%", "before": 4000, "grams": 2799, "day": "2026-12-28", "born": "2026-08-01", "asks": true },
   { "why": "the day before the first birthday", "before": 4000, "grams": 6000, "day": "2026-12-28", "born": "2025-12-29", "asks": false },
   { "why": "the first birthday", "before": 4000, "grams": 6000, "day": "2026-12-28", "born": "2025-12-28", "asks": true },
-  { "why": "an old page of a grown dog, from when it was young", "before": 4000, "grams": 6000, "day": "2020-03-01", "born": "2019-11-10", "asks": false }
+  { "why": "an old page of a grown dog, from when it was young", "before": 4000, "grams": 6000, "day": "2020-03-01", "born": "2019-11-10", "asks": false },
+  { "why": "only the month is known, and its last day is less than a year ago", "before": 4000, "grams": 6000, "day": "2026-12-28", "born": "2025-12", "asks": false },
+  { "why": "only the month is known, and all of it is over a year ago", "before": 4000, "grams": 6000, "day": "2026-12-28", "born": "2025-11", "asks": true },
+  { "why": "only the year is known, and it may be less than a year ago", "before": 4000, "grams": 6000, "day": "2026-12-28", "born": "2025", "asks": false },
+  { "why": "only the year is known, and it is long ago", "before": 4000, "grams": 6000, "day": "2026-12-28", "born": "2022", "asks": true }
 ]

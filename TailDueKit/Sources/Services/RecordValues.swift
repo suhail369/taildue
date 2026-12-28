@@ -11,11 +11,14 @@ func day(_ text: String?) throws -> Day? {
 extension PetRecord {
     func take(_ pet: Pet) {
         (id, name, kind, tint, photo, archived, added) = (pet.id, pet.name, pet.kind.rawValue, pet.tint.text, pet.photo, pet.archived?.iso, pet.added)
-        usualVet = pet.usualVet
+        (usualVet, breed, sex, birth, chip) = (pet.usualVet, pet.breed, pet.sex?.rawValue, pet.birth?.text, pet.chip)
     }
 
     func value() throws -> Pet {
-        Pet(id: id, name: name, kind: Pet.Kind(rawValue: kind) ?? .other, tint: PetTint(text: tint) ?? .slate, photo: photo, archived: try day(archived), added: added, vets: Set((vets ?? []).map(\.id)), usualVet: usualVet)
+        let born = birth.flatMap(Birth.init)
+        if let birth, born == nil { throw SwiftDataStore.Problem.unreadable(birth) }
+        return Pet(id: id, name: name, kind: Pet.Kind(rawValue: kind) ?? .other, tint: PetTint(text: tint) ?? .slate, photo: photo, archived: try day(archived), added: added, vets: Set((vets ?? []).map(\.id)), usualVet: usualVet,
+                   breed: breed, sex: sex.flatMap(Pet.Sex.init), birth: born, chip: chip)
     }
 }
 
@@ -48,6 +51,21 @@ extension WeightRecord {
     func value(of pet: UUID) throws -> Weight {
         guard let day = Day(iso: day) else { throw SwiftDataStore.Problem.unreadable(day) }
         return Weight(id: id, petID: pet, day: day, grams: grams, recorded: recorded)
+    }
+}
+
+extension AllergyRecord {
+    func take(_ allergy: Allergy) { (id, what, happened, level, added) = (allergy.id, allergy.what, allergy.happened, allergy.level?.rawValue, allergy.added) }
+
+    func value(of pet: UUID) -> Allergy { Allergy(id: id, petID: pet, what: what, happened: happened, level: level.flatMap(Allergy.Level.init), added: added) }
+}
+
+extension NoteRecord {
+    func take(_ note: PetNote) { (id, day, text, recorded) = (note.id, note.day.iso, note.text, note.recorded) }
+
+    func value(of pet: UUID) throws -> PetNote {
+        guard let day = Day(iso: day) else { throw SwiftDataStore.Problem.unreadable(day) }
+        return PetNote(id: id, petID: pet, day: day, text: text, recorded: recorded)
     }
 }
 

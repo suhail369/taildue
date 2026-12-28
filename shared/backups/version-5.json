@@ -1,0 +1,80 @@
+{
+  "format" : "TailDue backup",
+  "made" : 1798450860123,
+  "pets" : [
+    {
+      "added" : 1767225600800,
+      "allergies" : [
+        {
+          "added" : 1798450000800,
+          "happened" : "Swollen face, June 2025",
+          "id" : "00000000-0000-4000-8000-000000000602",
+          "level" : "serious",
+          "to" : "penicillin"
+        },
+        {
+          "added" : 1798450000700,
+          "happened" : "Itchy skin",
+          "id" : "00000000-0000-4000-8000-000000000601",
+          "level" : "mild",
+          "to" : "chicken"
+        },
+        {
+          "added" : 1798450000900,
+          "id" : "00000000-0000-4000-8000-000000000603",
+          "to" : "शैम्पू"
+        }
+      ],
+      "animal" : "dog",
+      "born" : "2022-06",
+      "breed" : "Indie",
+      "colour" : "sky",
+      "id" : "00000000-0000-4000-8000-000000000006",
+      "items" : [
+
+      ],
+      "microchip" : "900 000 000 000 001",
+      "name" : "Bruno",
+      "notes" : [
+        {
+          "day" : "2026-12-28",
+          "id" : "00000000-0000-4000-8000-000000000702",
+          "recorded" : 1798450001000,
+          "text" : "Paw looks better.\nCone stays on after dinner."
+        },
+        {
+          "day" : "2026-10-04",
+          "id" : "00000000-0000-4000-8000-000000000701",
+          "recorded" : 1798440000000,
+          "text" : "Changed food to the salmon one."
+        }
+      ],
+      "sex" : "male"
+    },
+    {
+      "added" : 1767225600900,
+      "animal" : "cat",
+      "born" : "2026-08-01",
+      "colour" : "rose",
+      "id" : "00000000-0000-4000-8000-000000000007",
+      "items" : [
+
+      ],
+      "name" : "Mithu"
+    },
+    {
+      "added" : 1767225601000,
+      "animal" : "cat",
+      "archived" : "2025-03-03",
+      "born" : "2011",
+      "colour" : "slate",
+      "id" : "00000000-0000-4000-8000-000000000008",
+      "items" : [
+
+      ],
+      "name" : "Simba",
+      "sex" : "female"
+    }
+  ],
+  "version" : 5
+}

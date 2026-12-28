@@ -6,13 +6,14 @@ import Foundation
 /// Raise `version` only when an older app would misunderstand the file.
 struct BackupLayout: Codable {
     static let format = "TailDue backup"
-    /// 2 added the booklet photos. 3 added vets, booked visits and "remind me later". 4 added weights.
-    static let version = 4
+    /// 2 added the booklet photos. 3 added vets, booked visits and "remind me later". 4 added weights. 5 added a pet's details, allergies and notes.
+    static let version = 5
 
     struct Header: Decodable { let format: String, version: Int }
 
     struct PetRow: Codable {
         let id: UUID, name: String, animal: Pet.Kind, colour: String, photo: UUID?, archived: Day?, added: Moment, items: [ItemRow], booklet: [PhotoRow]?, weights: [WeightRow]?, vets: [UUID]?, usualVet: UUID?
+        let breed: String?, sex: Pet.Sex?, born: Birth?, microchip: String?, allergies: [AllergyRow]?, notes: [NoteRow]?
     }
     struct ItemRow: Codable {
         let id: UUID, kind: TrackedItem.Kind, name: String, firstDue: Day?, doses: [DoseRow], visit: VisitRow?
@@ -25,6 +26,12 @@ struct BackupLayout: Codable {
     }
     struct WeightRow: Codable {
         let id: UUID, day: Day, grams: Int, recorded: Moment
+    }
+    struct AllergyRow: Codable {
+        let id: UUID, to: String, happened: String?, level: Allergy.Level?, added: Moment
+    }
+    struct NoteRow: Codable {
+        let id: UUID, day: Day, text: String, recorded: Moment
     }
     struct VisitRow: Codable {
         let after: UUID?, booked: Day?, remind: Day?
@@ -62,8 +69,11 @@ struct BackupLayout: Codable {
             let booklet = records.booklet(of: pet.id).map { PhotoRow(id: $0.id, added: Moment($0.added), done: $0.isDone) }
             let weights = records.weights(of: pet.id).map { WeightRow(id: $0.id, day: $0.day, grams: $0.grams, recorded: Moment($0.recorded)) }
             let vets = pet.vets.sorted { $0.uuidString < $1.uuidString }
+            let allergies = records.allergies(of: pet.id).map { AllergyRow(id: $0.id, to: $0.what, happened: given($0.happened), level: $0.level, added: Moment($0.added)) }
+            let notes = records.notes(of: pet.id).map { NoteRow(id: $0.id, day: $0.day, text: $0.text, recorded: Moment($0.recorded)) }
             return PetRow(id: pet.id, name: pet.name, animal: pet.kind, colour: pet.tint.text, photo: pet.photo, archived: pet.archived, added: Moment(pet.added),
-                          items: records.items(of: pet.id).map { row(of: $0, in: records) }, booklet: booklet.isEmpty ? nil : booklet, weights: weights.isEmpty ? nil : weights, vets: vets.isEmpty ? nil : vets, usualVet: pet.usualVet)
+                          items: records.items(of: pet.id).map { row(of: $0, in: records) }, booklet: booklet.isEmpty ? nil : booklet, weights: weights.isEmpty ? nil : weights, vets: vets.isEmpty ? nil : vets, usualVet: pet.usualVet,
+                          breed: given(pet.breed), sex: pet.sex, born: pet.birth, microchip: given(pet.chip), allergies: allergies.isEmpty ? nil : allergies, notes: notes.isEmpty ? nil : notes)
         }
     }
 
@@ -74,7 +84,6 @@ struct BackupLayout: Codable {
     }
 
     static func vets(of records: Records) -> [VetRow]? {
-        func given(_ text: String) -> String? { text.isEmpty ? nil : text }
         let rows = records.vets.values.sorted { $0.id.uuidString < $1.id.uuidString }.map { vet in
             VetRow(id: vet.id, name: given(vet.name), clinic: given(vet.clinic), phones: vet.phones.map { .init(number: $0.number, label: given($0.label), mobile: $0.isMobile ? true : nil) },
                    addresses: vet.addresses, email: given(vet.email), note: given(vet.note), copied: vet.copied)
@@ -82,8 +91,11 @@ struct BackupLayout: Codable {
         return rows.isEmpty ? nil : rows
     }
 
+    private static func given(_ text: String) -> String? { text.isEmpty ? nil : text }
+
     /// The lowest version that knows everything in these records. An older app would drop the rest without a word.
     static func version(for records: Records) -> Int {
+        if !records.allergies.isEmpty || !records.notes.isEmpty || records.pets.values.contains(where: { !$0.breed.isEmpty || $0.sex != nil || $0.birth != nil || !$0.chip.isEmpty }) { return 5 }
         if !records.weights.isEmpty { return 4 }
         if !records.vets.isEmpty || !records.plans.isEmpty || records.doses.values.contains(where: { $0.vet != nil }) { return 3 }
         return records.booklet.isEmpty ? 1 : 2
@@ -102,25 +114,28 @@ extension Backup {
         guard header.version <= BackupLayout.version else { throw .tooNew }
         guard let layout = try? decoder.decode(BackupLayout.self, from: file) else { throw .damaged }
 
-        var pets: [Pet] = [], items: [TrackedItem] = [], doses: [Dose] = [], booklet: [BookletPhoto] = [], weights: [Weight] = [], plans: [VisitPlan] = []
+        var pets: [Pet] = [], items: [TrackedItem] = [], doses: [Dose] = [], booklet: [BookletPhoto] = [], weights: [Weight] = [], allergies: [Allergy] = [], notes: [PetNote] = [], plans: [VisitPlan] = []
         let vets = (layout.vets ?? []).map { row in
             Vet(id: row.id, name: row.name ?? "", clinic: row.clinic ?? "", phones: row.phones.map { Vet.Phone($0.number, label: $0.label ?? "", isMobile: $0.mobile ?? false) },
                 addresses: row.addresses, email: row.email ?? "", note: row.note ?? "", copied: row.copied)
         }
         for pet in layout.pets {
             guard let tint = PetTint(text: pet.colour) else { throw .damaged }
-            pets.append(Pet(id: pet.id, name: pet.name, kind: pet.animal, tint: tint, photo: pet.photo, archived: pet.archived, added: pet.added.date, vets: Set(pet.vets ?? []), usualVet: pet.usualVet))
+            pets.append(Pet(id: pet.id, name: pet.name, kind: pet.animal, tint: tint, photo: pet.photo, archived: pet.archived, added: pet.added.date, vets: Set(pet.vets ?? []), usualVet: pet.usualVet,
+                            breed: pet.breed ?? "", sex: pet.sex, birth: pet.born, chip: pet.microchip ?? ""))
             booklet += (pet.booklet ?? []).map { BookletPhoto(id: $0.id, petID: pet.id, added: $0.added.date, isDone: $0.done) }
             weights += (pet.weights ?? []).map { Weight(id: $0.id, petID: pet.id, day: $0.day, grams: $0.grams, recorded: $0.recorded.date) }
+            allergies += (pet.allergies ?? []).map { Allergy(id: $0.id, petID: pet.id, what: $0.to, happened: $0.happened ?? "", level: $0.level, added: $0.added.date) }
+            notes += (pet.notes ?? []).map { PetNote(id: $0.id, petID: pet.id, day: $0.day, text: $0.text, recorded: $0.recorded.date) }
             for item in pet.items {
                 items.append(TrackedItem(id: item.id, petID: pet.id, kind: item.kind, name: item.name, firstDue: item.firstDue))
                 doses += item.doses.map { Dose(id: $0.id, itemID: item.id, given: $0.given, nextDue: $0.nextDue, recorded: $0.recorded.date, photo: $0.photo, vet: $0.vet) }
                 if let visit = item.visit { plans.append(VisitPlan(itemID: item.id, after: visit.after, booked: visit.booked, again: visit.remind)) }
             }
         }
-        let records = Records(pets: pets, items: items, doses: doses, booklet: booklet, weights: weights, vets: vets, plans: plans)
+        let records = Records(pets: pets, items: items, doses: doses, booklet: booklet, weights: weights, allergies: allergies, notes: notes, vets: vets, plans: plans)
         // The app never saves an empty copy, and restoring one would only delete. Something listed twice would silently lose one of the two.
-        guard !pets.isEmpty, records.pets.count == pets.count, records.items.count == items.count, records.doses.count == doses.count, records.booklet.count == booklet.count, records.weights.count == weights.count, records.vets.count == vets.count else { throw .damaged }
+        guard !pets.isEmpty, records.pets.count == pets.count, records.items.count == items.count, records.doses.count == doses.count, records.booklet.count == booklet.count, records.weights.count == weights.count, records.allergies.count == allergies.count, records.notes.count == notes.count, records.vets.count == vets.count else { throw .damaged }
         guard weights.allSatisfy({ Weight.possible.contains($0.grams) }) else { throw .damaged }
         // A dose that points at a photo of nobody would lose it without a word, and a pet its vet.
         guard doses.allSatisfy({ records.doses[$0.id] == $0 }), pets.allSatisfy({ records.pets[$0.id] == $0 }) else { throw .damaged }

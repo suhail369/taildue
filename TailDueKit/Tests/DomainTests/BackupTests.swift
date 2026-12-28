@@ -5,16 +5,19 @@ import Testing
 struct BackupTests {
     struct Name: Decodable { let why: String, file: String, day: Day?, number: Int? }
 
-    let bruno = Pet(id: UUID(), name: "Bruno", kind: .dog, tint: .own(OwnColor(red: 30, green: 144, blue: 255)), photo: UUID(), archived: Day(2026, 11, 2), added: Date(timeIntervalSince1970: 1.5))
+    let bruno = Pet(id: UUID(), name: "Bruno", kind: .dog, tint: .own(OwnColor(red: 30, green: 144, blue: 255)), photo: UUID(), archived: Day(2026, 11, 2), added: Date(timeIntervalSince1970: 1.5),
+                    breed: "Indie", sex: .male, birth: .month(6, year: 2022), chip: "900 000 000 000 001")
 
     var records: Records {
         let rabies = TrackedItem(id: UUID(), petID: bruno.id, kind: .vaccine, name: "Rabies", firstDue: Day(2027, 2, 28))
         let page = BookletPhoto(id: UUID(), petID: bruno.id, added: Date(timeIntervalSince1970: 2.5), isDone: true)
         let vet = Vet(id: UUID(), name: "Dr Mehta", clinic: "City Pet Clinic", phones: [.init("98765 43210", label: "mobile", isMobile: true)], addresses: ["Pune"], email: "a@b.in", note: "Sunday", copied: Day(2026, 12, 20))
         let weight = Weight(id: UUID(), petID: bruno.id, day: Day(2026, 12, 28), grams: 24_350, recorded: Date(timeIntervalSince1970: 3.5))
+        let allergy = Allergy(id: UUID(), petID: bruno.id, what: "penicillin", happened: "Swollen face", level: .serious, added: Date(timeIntervalSince1970: 4.5))
+        let note = PetNote(id: UUID(), petID: bruno.id, day: Day(2026, 10, 4), text: "Changed food", recorded: Date(timeIntervalSince1970: 5.5))
         var pet = bruno
         (pet.vets, pet.usualVet) = ([vet.id], vet.id)
-        return Records(pets: [pet], items: [rabies], doses: [Dose(id: UUID(), itemID: rabies.id, given: Day(2026, 12, 28), nextDue: Day(2027, 12, 28), recorded: Date(timeIntervalSince1970: 1_798_450_860.123), photo: page.id, vet: "Dr Rao")], booklet: [page], weights: [weight], vets: [vet], plans: [VisitPlan(itemID: rabies.id, after: UUID(), booked: Day(2027, 1, 4), again: Day(2027, 1, 5))])
+        return Records(pets: [pet], items: [rabies], doses: [Dose(id: UUID(), itemID: rabies.id, given: Day(2026, 12, 28), nextDue: Day(2027, 12, 28), recorded: Date(timeIntervalSince1970: 1_798_450_860.123), photo: page.id, vet: "Dr Rao")], booklet: [page], weights: [weight], allergies: [allergy], notes: [note], vets: [vet], plans: [VisitPlan(itemID: rabies.id, after: UUID(), booked: Day(2027, 1, 4), again: Day(2027, 1, 5))])
     }
 
     func sample(_ name: String) throws -> Data {
@@ -30,9 +33,10 @@ struct BackupTests {
     @Test func nothingTheAppStoresIsForgotten() throws {
         let item = try #require(records.items.values.first), dose = try #require(records.doses.values.first), page = try #require(records.booklet.values.first)
         let vet = try #require(records.vets.values.first), plan = try #require(records.plans.values.first), weight = try #require(records.weights.values.first)
-        #expect([Mirror(reflecting: bruno), Mirror(reflecting: item), Mirror(reflecting: dose), Mirror(reflecting: page)].map(\.children.count) == [9, 5, 7, 4])
-        #expect([Mirror(reflecting: vet), Mirror(reflecting: vet.phones[0]), Mirror(reflecting: plan), Mirror(reflecting: weight)].map(\.children.count) == [8, 3, 4, 5])
-        #expect(Mirror(reflecting: records).children.count == 7)
+        let allergy = try #require(records.allergies.values.first), note = try #require(records.notes.values.first)
+        #expect([Mirror(reflecting: bruno), Mirror(reflecting: item), Mirror(reflecting: dose), Mirror(reflecting: page)].map(\.children.count) == [13, 5, 7, 4])
+        #expect([Mirror(reflecting: vet), Mirror(reflecting: vet.phones[0]), Mirror(reflecting: plan), Mirror(reflecting: weight), Mirror(reflecting: allergy), Mirror(reflecting: note)].map(\.children.count) == [8, 3, 4, 5, 6, 5])
+        #expect(Mirror(reflecting: records).children.count == 9)
     }
 
     @Test func theSampleOfVersion1IsReadAndWrittenAsBefore() throws {
@@ -80,7 +84,30 @@ struct BackupTests {
         }
     }
 
+    @Test func theSampleOfVersion5IsReadAndWrittenAsBefore() throws {
+        let file = try sample("version-5.json"), backup = try Backup(file: file), records = backup.records, pets = records.petsByName
+        #expect(pets.map(\.name) == ["Bruno", "Mithu", "Simba"] && pets.map(\.birth) == [.month(6, year: 2022), .day(Day(2026, 8, 1)), .year(2011)] && pets.map(\.sex) == [.male, nil, .female])
+        #expect(records.allergies(of: pets[0].id).map(\.what) == ["penicillin", "chicken", "शैम्पू"] && records.allergies(of: pets[0].id).map(\.level) == [.serious, .mild, nil])
+        #expect(records.notes(of: pets[0].id).map(\.day) == [Day(2026, 12, 28), Day(2026, 10, 4)] && pets[0].chip == "900 000 000 000 001" && pets[0].breed == "Indie")
+        #expect(String(decoding: try backup.file(), as: UTF8.self) + "\n" == String(decoding: file, as: UTF8.self))
+        for (old, new) in [("\"2022-06\"", "\"2022-13\""), ("\"serious\"", "\"deadly\""), ("\"male\"", "\"maybe\""), ("000000000602", "000000000601"), ("000000000702", "000000000701")] {
+            let wrong = String(decoding: file, as: UTF8.self).replacingOccurrences(of: old, with: new)
+            #expect(throws: Backup.Problem.damaged, "\(old) became \(new)") { try Backup(file: Data(wrong.utf8)) }
+        }
+    }
+
+    @Test func eachDetailAloneRaisesTheVersion() throws {
+        let plain = Pet(id: UUID(), name: "Loki", kind: .cat, tint: .sand, added: .distantPast)
+        func version(_ change: (inout Pet) -> Void) throws -> Bool {
+            var pet = plain
+            change(&pet)
+            return String(decoding: try Backup(of: Records(pets: [pet], items: [], doses: []), made: .distantPast).file(), as: UTF8.self).contains("\"version\" : 5")
+        }
+        #expect(try !version { _ in } && version { $0.breed = "Persian" } && version { $0.sex = .female } && version { $0.birth = .year(2020) } && version { $0.chip = "1" })
+    }
+
     @Test func theVersionIsRaisedOnlyWhenItHasTo() throws {
+        let bruno = Pet(id: UUID(), name: "Bruno", kind: .dog, tint: .sky, added: .distantPast)
         func version(_ records: Records) throws -> Bool { String(decoding: try Backup(of: records, made: .distantPast).file(), as: UTF8.self).contains("\"version\" : 3") }
         let item = TrackedItem(id: UUID(), petID: bruno.id, kind: .vaccine, name: "Rabies")
         func with(vet: String?) -> Records { Records(pets: [bruno], items: [item], doses: [Dose(id: UUID(), itemID: item.id, given: Day(2026, 12, 28), nextDue: nil, recorded: .distantPast, vet: vet)]) }
@@ -107,7 +134,7 @@ struct BackupTests {
     @Test func fingerprintFollowsTheRecords() {
         var changed = records
         let before = changed.fingerprint
-        #expect(Records(pets: Array(changed.pets.values), items: Array(changed.items.values), doses: Array(changed.doses.values), booklet: Array(changed.booklet.values), weights: Array(changed.weights.values), vets: Array(changed.vets.values), plans: Array(changed.plans.values)).fingerprint == before)
+        #expect(Records(pets: Array(changed.pets.values), items: Array(changed.items.values), doses: Array(changed.doses.values), booklet: Array(changed.booklet.values), weights: Array(changed.weights.values), allergies: Array(changed.allergies.values), notes: Array(changed.notes.values), vets: Array(changed.vets.values), plans: Array(changed.plans.values)).fingerprint == before)
         var pet = bruno
         pet.photo = UUID()
         changed.apply([.savePet(pet)])
@@ -121,6 +148,11 @@ struct BackupTests {
         let end = changed.fingerprint
         changed.apply(changed.weights.keys.map(Records.Change.deleteWeight))
         #expect(changed.fingerprint != end)
+        for change in [Records.Change.savePet(bruno)] + changed.allergies.keys.map(Records.Change.deleteAllergy) + changed.notes.keys.map(Records.Change.deleteNote) {
+            let before = changed.fingerprint
+            if case .savePet(var pet) = change { pet.birth = .year(2022); changed.apply([.savePet(pet)]) } else { changed.apply([change]) }
+            #expect(changed.fingerprint != before)
+        }
     }
 
     // MARK: Names

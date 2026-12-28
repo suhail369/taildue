@@ -7,6 +7,8 @@ public struct Records: Equatable, Sendable {
     public private(set) var doses: [UUID: Dose] = [:]
     public private(set) var booklet: [UUID: BookletPhoto] = [:]
     public private(set) var weights: [UUID: Weight] = [:]
+    public private(set) var allergies: [UUID: Allergy] = [:]
+    public private(set) var notes: [UUID: PetNote] = [:]
     public private(set) var vets: [UUID: Vet] = [:]
     /// By item. Ask `plan(of:)` whether one still counts.
     public private(set) var plans: [UUID: VisitPlan] = [:]
@@ -23,6 +25,10 @@ public struct Records: Equatable, Sendable {
         case deletePhoto(UUID)
         case saveWeight(Weight)
         case deleteWeight(UUID)
+        case saveAllergy(Allergy)
+        case deleteAllergy(UUID)
+        case saveNote(PetNote)
+        case deleteNote(UUID)
         case saveVet(Vet)
         /// Pets lose the link. Doses keep the vet's name.
         case deleteVet(UUID)
@@ -32,8 +38,9 @@ public struct Records: Equatable, Sendable {
 
     public init() {}
 
-    public init(pets: [Pet], items: [TrackedItem], doses: [Dose], booklet: [BookletPhoto] = [], weights: [Weight] = [], vets: [Vet] = [], plans: [VisitPlan] = []) {
-        apply(vets.map(Change.saveVet) + pets.map(Change.savePet) + booklet.map(Change.savePhoto) + weights.map(Change.saveWeight) + items.map(Change.saveItem) + doses.map(Change.saveDose) + plans.map(Change.savePlan))
+    public init(pets: [Pet], items: [TrackedItem], doses: [Dose], booklet: [BookletPhoto] = [], weights: [Weight] = [], allergies: [Allergy] = [], notes: [PetNote] = [], vets: [Vet] = [], plans: [VisitPlan] = []) {
+        apply(vets.map(Change.saveVet) + pets.map(Change.savePet) + booklet.map(Change.savePhoto) + weights.map(Change.saveWeight))
+        apply(allergies.map(Change.saveAllergy) + notes.map(Change.saveNote) + items.map(Change.saveItem) + doses.map(Change.saveDose) + plans.map(Change.savePlan))
     }
 
     public mutating func apply(_ changes: [Change]) {
@@ -51,6 +58,10 @@ public struct Records: Equatable, Sendable {
         case .savePhoto(let photo): if pets[photo.petID] != nil { booklet[photo.id] = photo }
         case .saveWeight(let weight): if pets[weight.petID] != nil { weights[weight.id] = weight }
         case .deleteWeight(let id): weights[id] = nil
+        case .saveAllergy(let allergy): if pets[allergy.petID] != nil { allergies[allergy.id] = allergy }
+        case .deleteAllergy(let id): allergies[id] = nil
+        case .saveNote(let note): if pets[note.petID] != nil { notes[note.id] = note }
+        case .deleteNote(let id): notes[id] = nil
         case .saveDose(var dose):
             guard let item = items[dose.itemID] else { return }
             // A dose never points at a photo that is not in its own pet's booklet.
@@ -68,6 +79,8 @@ public struct Records: Equatable, Sendable {
             for item in items.values where item.petID == id { apply(.deleteItem(item.id)) }
             booklet = booklet.filter { $0.value.petID != id }
             weights = weights.filter { $0.value.petID != id }
+            allergies = allergies.filter { $0.value.petID != id }
+            notes = notes.filter { $0.value.petID != id }
             pets[id] = nil
         case .saveVet(let vet): vets[vet.id] = vet
         case .deleteVet(let id):
@@ -84,6 +97,8 @@ public struct Records: Equatable, Sendable {
             + other.pets.values.filter { pets[$0.id] != $0 }.map(Change.savePet)
             + other.booklet.values.filter { booklet[$0.id] != $0 }.map(Change.savePhoto)
             + other.weights.values.filter { weights[$0.id] != $0 }.map(Change.saveWeight)
+            + other.allergies.values.filter { allergies[$0.id] != $0 }.map(Change.saveAllergy)
+            + other.notes.values.filter { notes[$0.id] != $0 }.map(Change.saveNote)
             + other.items.values.filter { items[$0.id] != $0 }.map(Change.saveItem)
             + other.doses.values.filter { doses[$0.id] != $0 }.map(Change.saveDose)
             + other.plans.values.filter { plans[$0.itemID] != $0 }.map(Change.savePlan)
@@ -91,6 +106,8 @@ public struct Records: Equatable, Sendable {
             + doses.keys.filter { other.doses[$0] == nil }.map(Change.deleteDose)
             + items.keys.filter { other.items[$0] == nil }.map(Change.deleteItem)
             + weights.keys.filter { other.weights[$0] == nil }.map(Change.deleteWeight)
+            + allergies.keys.filter { other.allergies[$0] == nil }.map(Change.deleteAllergy)
+            + notes.keys.filter { other.notes[$0] == nil }.map(Change.deleteNote)
             + booklet.keys.filter { other.booklet[$0] == nil }.map(Change.deletePhoto)
             + pets.keys.filter { other.pets[$0] == nil }.map(Change.deletePet)
             + vets.keys.filter { other.vets[$0] == nil }.map(Change.deleteVet)

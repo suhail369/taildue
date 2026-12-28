@@ -47,7 +47,8 @@ struct StoreTests {
 
     func changes(to records: Records, step: Int, using random: inout Seeded) -> [Records.Change] {
         let pet = pick(records.pets, using: &random), item = pick(records.items, using: &random), dose = pick(records.doses, using: &random), photo = pick(records.booklet, using: &random), vet = pick(records.vets, using: &random), weight = pick(records.weights, using: &random)
-        switch Int.random(in: 0..<23, using: &random) {
+        let allergy = pick(records.allergies, using: &random), note = pick(records.notes, using: &random)
+        switch Int.random(in: 0..<28, using: &random) {
         case 0, 1, 2:
             if let item { return [.saveDose(Dose(id: random.id(), itemID: item.id, given: today.adding(days: -step), nextDue: step.isMultiple(of: 3) ? nil : today, recorded: Date(timeIntervalSince1970: Double(step)), photo: photo?.id, vet: vet?.title))] }
         case 3, 4: if let pet { return [.saveItem(TrackedItem(id: random.id(), petID: pet.id, kind: .vaccine, name: "Rabies \(step)", firstDue: today))] }
@@ -65,6 +66,11 @@ struct StoreTests {
         case 19, 20: if let pet { return [.saveWeight(Weight(id: random.id(), petID: pet.id, day: today.adding(days: -step), grams: 4200 + step, recorded: Date(timeIntervalSince1970: Double(step))))] }
         case 21: if var weight { (weight.day, weight.grams) = (today, step + 1); return [.saveWeight(weight)] }
         case 22: if let weight { return [.deleteWeight(weight.id)] }
+        case 23: if var pet { (pet.breed, pet.sex, pet.birth, pet.chip) = ("Indie \(step)", step.isMultiple(of: 2) ? .female : nil, [.day(today), .month(6, year: 2022), .year(2020), nil][step % 4], "9000 \(step)"); return [.savePet(pet)] }
+        case 24: if let pet { return [.saveAllergy(Allergy(id: random.id(), petID: pet.id, what: "chicken \(step)", happened: "Itchy", level: step.isMultiple(of: 2) ? .serious : nil, added: Date(timeIntervalSince1970: Double(step))))] }
+        case 25: if var allergy, step.isMultiple(of: 2) { allergy.level = .mild; return [.saveAllergy(allergy)] } else if let allergy { return [.deleteAllergy(allergy.id)] }
+        case 26: if let pet { return [.saveNote(PetNote(id: random.id(), petID: pet.id, day: today.adding(days: -step), text: "पहला\n\(step)", recorded: Date(timeIntervalSince1970: Double(step))))] }
+        case 27: if var note, step.isMultiple(of: 2) { note.text = "changed"; return [.saveNote(note)] } else if let note { return [.deleteNote(note.id)] }
         default: if let pet, step.isMultiple(of: 5) { return [.deletePet(pet.id)] }
         }
         return [.savePet(Pet(id: random.id(), name: "Pet \(step)", kind: .cat, tint: .sand, added: Date(timeIntervalSince1970: Double(step))))]
@@ -189,11 +195,41 @@ struct StoreTests {
         #expect(try await SwiftDataStore.open(at: file).load() == records && records.weights(of: pet) == [weight])
     }
 
-    @Test func aDateThatCannotBeReadIsNeverSilentlyDropped() async throws {
+    @Test func recordsOfTheFifthVersionSurviveTheUpdate() async throws {
+        let folder = try newFolder(), file = folder.appending(path: "records.store")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let pet = UUID(), item = UUID(), dose = UUID(), weight = UUID()
+        do {
+            let schema = Schema(versionedSchema: SchemaV5.self)
+            let context = ModelContext(try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema, url: file, cloudKitDatabase: .none)))
+            let loki = SchemaV5.PetRecord(), deworming = SchemaV5.ItemRecord(), given = SchemaV5.DoseRecord(), weighed = SchemaV5.WeightRecord()
+            (loki.id, loki.name, loki.kind, loki.tint) = (pet, "Loki", "cat", "sand")
+            (deworming.id, deworming.kind) = (item, "deworming")
+            (given.id, given.given, given.nextDue) = (dose, "2026-12-09", "2027-01-09")
+            (weighed.id, weighed.day, weighed.grams) = (weight, "2026-12-28", 4200)
+            for record in [loki, deworming, given, weighed] as [any PersistentModel] { context.insert(record) }
+            (deworming.pet, given.item, weighed.pet) = (loki, deworming, loki)
+            try context.save()
+        }
+        let store = try await SwiftDataStore.open(at: file)
+        var records = try await store.load()
+        #expect(records.pets[pet] == Pet(id: pet, name: "Loki", kind: .cat, tint: .sand, added: .distantPast) && records.weights[weight]?.grams == 4200 && records.doses[dose]?.nextDue == Day(2027, 1, 9))
+        #expect(records.allergies.isEmpty && records.notes.isEmpty)
+
+        // What is new works on the old records.
+        var changed = try #require(records.pets[pet])
+        (changed.breed, changed.sex, changed.birth, changed.chip) = ("Persian", .male, .month(6, year: 2022), "900000000000001")
+        let changes = [Records.Change.savePet(changed), .saveAllergy(Allergy(id: UUID(), petID: pet, what: "chicken", level: .mild, added: .distantPast)), .saveNote(PetNote(id: UUID(), petID: pet, day: today, text: "Hello", recorded: .distantPast))]
+        records.apply(changes)
+        try await store.save(changes)
+        #expect(try await SwiftDataStore.open(at: file).load() == records && records.pets[pet]?.birth == .month(6, year: 2022))
+    }
+
+    @Test(arguments: [\PetRecord.archived, \.birth]) func aDateThatCannotBeReadIsNeverSilentlyDropped(date: ReferenceWritableKeyPath<PetRecord, String?> & Sendable) async throws {
         let store = try await SwiftDataStore.open(inMemory: true)
         let pet = Pet(id: UUID(), name: "Bruno", kind: .dog, tint: .sky, added: .distantPast)
         try await store.save([.savePet(pet)])
-        try await store.damageArchivedDate()
+        try await store.damage(date)
         await #expect(throws: SwiftDataStore.Problem.self) { try await store.load() }
     }
 
@@ -220,8 +256,8 @@ struct StoreTests {
 }
 
 extension SwiftDataStore {
-    func damageArchivedDate() throws {
-        for pet in try modelContext.fetch(FetchDescriptor<PetRecord>()) { pet.archived = "2027-02-31" }
+    func damage(_ date: ReferenceWritableKeyPath<PetRecord, String?> & Sendable) throws {
+        for pet in try modelContext.fetch(FetchDescriptor<PetRecord>()) { pet[keyPath: date] = "2027-02-31" }
         try modelContext.save()
     }
 

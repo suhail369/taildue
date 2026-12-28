@@ -3,7 +3,7 @@ import Foundation
 import Testing
 
 struct WeightTests {
-    struct Check: Decodable { let why: String, before: Int, grams: Int, day: Day, born: Day?, asks: Bool }
+    struct Check: Decodable { let why: String, before: Int, grams: Int, day: Day, born: Birth?, asks: Bool }
     struct Typing: Decodable { let why: String, was: String, new: String, unit: WeightUnit, point: String, text: String, grams: Int? }
     struct Graph: Decodable {
         struct Entry: Decodable {
@@ -143,6 +143,18 @@ struct WeightTests {
         #expect(back.step == .form && back.text == "42" && records.weights.count == 1, "the number is still there")
         let (_, outcome) = run(asked, &records, .keep)
         #expect(outcome != nil && records.weights(of: pet.id).map(\.grams) == [4300, 42_000])
+    }
+
+    @Test func aKittenMayGrowFast() {
+        var kitten = pet
+        kitten.birth = .month(8, year: 2026)
+        let before = weight(Day(2026, 11, 28), 1000)
+        for (typed, asks) in [("1.9", false), ("2.1", true), ("0.6", true)] {
+            var records = Records(pets: [kitten], items: [], doses: [], weights: [before])
+            #expect((run(new(), &records, .type(typed), .save).1 == nil) == asks, "\(typed) kg")
+            records = Records(pets: [pet], items: [], doses: [], weights: [before])
+            #expect(run(new(), &records, .type(typed), .save).1 == nil, "without a birthday every one of these is asked about")
+        }
     }
 
     @Test func aWeightIsComparedWithTheOneBeforeItsOwnDay() {

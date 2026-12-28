@@ -88,8 +88,8 @@ public enum WeightMachine {
         case (.save, .form):
             guard let grams = old.grams else { return (old, []) }
             if old.old != nil, !old.isChanged { return (old, [.finish(.unchanged)]) }
-            // TailDue does not know a pet's birthday yet, so every pet gets the rule for a grown one.
-            if let before = context.records.weight(of: old.pet, before: old.day, except: old.id), Weight.isSurprising(grams, after: before.grams, on: old.day) {
+            if let before = context.records.weight(of: old.pet, before: old.day, except: old.id),
+               Weight.isSurprising(grams, after: before.grams, on: old.day, born: context.records.pets[old.pet]?.birth) {
                 state.step = .checking(grams: grams, before: before)
                 return (state, [])
             }

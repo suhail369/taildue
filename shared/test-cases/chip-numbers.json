@@ -1,0 +1,14 @@
+[
+  { "why": "nothing typed", "typed": "", "doubt": null, "digits": null },
+  { "why": "fifteen digits", "typed": "900000000000001", "doubt": null, "digits": null },
+  { "why": "with spaces, as on the paper", "typed": "900 000 000 000 001", "doubt": null, "digits": null },
+  { "why": "with hyphens", "typed": "900-0000-0000-0001", "doubt": null, "digits": null },
+  { "why": "an older chip with nine", "typed": "123456789", "doubt": null, "digits": null },
+  { "why": "an older chip with ten", "typed": "0123456789", "doubt": null, "digits": null },
+  { "why": "one digit is missing", "typed": "90000000000001", "doubt": "length", "digits": 14 },
+  { "why": "one digit too many", "typed": "9000000000000011", "doubt": "length", "digits": 16 },
+  { "why": "only one digit", "typed": "9", "doubt": "length", "digits": 1 },
+  { "why": "a letter O in place of a zero", "typed": "9OO000000000001", "doubt": "letters", "digits": null },
+  { "why": "digits of a Hindi keyboard", "typed": "९०००००००००००००१", "doubt": null, "digits": null },
+  { "why": "words", "typed": "on the left side", "doubt": "letters", "digits": null }
+]

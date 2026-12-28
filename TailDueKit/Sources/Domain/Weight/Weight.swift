@@ -18,8 +18,8 @@ public struct Weight: Identifiable, Equatable, Sendable {
 
     /// Whether to ask "Is 42 kg right?" before saving: more than 30% away from the weight before it.
     /// In its first year an animal grows fast, so then only when it more than doubled or lost more than 30%.
-    public static func isSurprising(_ grams: Int, after before: Int, on day: Day, born: Day? = nil) -> Bool {
-        if let born, day < born.adding(months: 12) { return grams > before * 2 || (before - grams) * 10 > before * 3 }
+    public static func isSurprising(_ grams: Int, after before: Int, on day: Day, born: Birth? = nil) -> Bool {
+        if let born, day < born.latest.adding(months: 12) { return grams > before * 2 || (before - grams) * 10 > before * 3 }
         return abs(grams - before) * 10 > before * 3
     }
 }
