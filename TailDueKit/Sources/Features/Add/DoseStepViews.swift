@@ -63,13 +63,15 @@ struct NextStepView: View {
 
 /// "Record as given" on something already in the list. Nothing is recorded until the owner taps the button.
 struct RecordStepView: View {
+    /// So the page can scroll to it.
+    static let nextQuestion = "next question"
     let model: AddModel
 
     var body: some View {
         StepPage(model: model, question: Text("New dose for \(model.state.name)"), action: Text("Record as given")) {
             StickerPreview(model: model)
             GivenField(model: model, allowsNotYet: false)
-            Text("What next date did the vet write?").font(.rowTitle).accessibilityAddTraits(.isHeader).padding(.top, Space.s3)
+            Text("What next date did the vet write?").font(.rowTitle).accessibilityAddTraits(.isHeader).padding(.top, Space.s3).id(Self.nextQuestion)
             NextField(model: model)
         }
     }

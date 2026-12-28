@@ -61,6 +61,12 @@ struct StepPage<Content: View>: View {
             .onChange(of: model.state.dose.openCalendar) { _, place in
                 if let place { withAnimation { page.scrollTo(place, anchor: .bottom) } }
             }
+            // The calendar also hides the next-date question. Without this it is easy to save without an answer.
+            .onChange(of: model.state.dose.when) { _, when in
+                if case .picked(_?) = when, model.state.dose.nextDue == nil {
+                    withAnimation { page.scrollTo(RecordStepView.nextQuestion, anchor: .top) }
+                }
+            }
             // The warning stands below the calendar, where the button would hide it.
             .onChange(of: model.isMissed) { _, isMissed in
                 if isMissed { withAnimation { page.scrollTo(PassedNote.place, anchor: .bottom) } }
