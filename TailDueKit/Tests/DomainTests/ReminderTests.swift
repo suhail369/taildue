@@ -96,7 +96,7 @@ struct ReminderTests {
         let dose = records.doses.values.sorted { ($0.given, $0.recorded) < ($1.given, $1.recorded) }.randomElement(using: &random)
         let number = Int.random(in: 0..<1_000_000, using: &random)
         let vet = records.vets.values.sorted { $0.name < $1.name }.randomElement(using: &random)
-        switch Int.random(in: 0..<15, using: &random) {
+        switch Int.random(in: 0..<17, using: &random) {
         case 0, 1: return .savePet(Pet(id: UUID(), name: "Pet \(number)", kind: .cat, tint: .rose, added: .distantPast))
         case 2, 3: if let pet { return .saveItem(TrackedItem(id: UUID(), petID: pet.id, kind: .vaccine, name: "Item \(number)", firstDue: Bool.random(using: &random) ? day(-60...90) : nil)) }
         case 4, 5, 6: if let item { return .saveDose(Dose(id: UUID(), itemID: item.id, given: day(-400...0), nextDue: Bool.random(using: &random) ? day(-60...400) : nil, recorded: Date(timeIntervalSince1970: Double(number)))) }
@@ -107,6 +107,8 @@ struct ReminderTests {
         case 11: return .saveVet(Vet(id: UUID(), name: "Vet \(number)"))
         case 12: if let vet, let pet { return records.linking(vet.id, to: [pet.id]).first ?? .saveVet(vet) }
         case 13: if let vet { return .deleteVet(vet.id) }
+        case 14: if let pet { return .saveWeight(Weight(id: UUID(), petID: pet.id, day: day(-400...0), grams: number + 1, recorded: Date(timeIntervalSince1970: Double(number)))) }
+        case 15: if let weight = records.weights.values.min(by: { $0.recorded < $1.recorded }) { return .deleteWeight(weight.id) }
         default: if let pet, number % 3 == 0 { return .deletePet(pet.id) }
         }
         return .savePet(Pet(id: UUID(), name: "Pet \(number)", kind: .dog, tint: .sky, added: .distantPast))

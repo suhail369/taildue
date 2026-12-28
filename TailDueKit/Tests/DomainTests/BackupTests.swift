@@ -11,9 +11,10 @@ struct BackupTests {
         let rabies = TrackedItem(id: UUID(), petID: bruno.id, kind: .vaccine, name: "Rabies", firstDue: Day(2027, 2, 28))
         let page = BookletPhoto(id: UUID(), petID: bruno.id, added: Date(timeIntervalSince1970: 2.5), isDone: true)
         let vet = Vet(id: UUID(), name: "Dr Mehta", clinic: "City Pet Clinic", phones: [.init("98765 43210", label: "mobile", isMobile: true)], addresses: ["Pune"], email: "a@b.in", note: "Sunday", copied: Day(2026, 12, 20))
+        let weight = Weight(id: UUID(), petID: bruno.id, day: Day(2026, 12, 28), grams: 24_350, recorded: Date(timeIntervalSince1970: 3.5))
         var pet = bruno
         (pet.vets, pet.usualVet) = ([vet.id], vet.id)
-        return Records(pets: [pet], items: [rabies], doses: [Dose(id: UUID(), itemID: rabies.id, given: Day(2026, 12, 28), nextDue: Day(2027, 12, 28), recorded: Date(timeIntervalSince1970: 1_798_450_860.123), photo: page.id, vet: "Dr Rao")], booklet: [page], vets: [vet], plans: [VisitPlan(itemID: rabies.id, after: UUID(), booked: Day(2027, 1, 4), again: Day(2027, 1, 5))])
+        return Records(pets: [pet], items: [rabies], doses: [Dose(id: UUID(), itemID: rabies.id, given: Day(2026, 12, 28), nextDue: Day(2027, 12, 28), recorded: Date(timeIntervalSince1970: 1_798_450_860.123), photo: page.id, vet: "Dr Rao")], booklet: [page], weights: [weight], vets: [vet], plans: [VisitPlan(itemID: rabies.id, after: UUID(), booked: Day(2027, 1, 4), again: Day(2027, 1, 5))])
     }
 
     func sample(_ name: String) throws -> Data {
@@ -28,10 +29,10 @@ struct BackupTests {
     /// A field added to the app but forgotten in the file would be lost by every restore. When this fails, add it to `BackupLayout` and to the samples.
     @Test func nothingTheAppStoresIsForgotten() throws {
         let item = try #require(records.items.values.first), dose = try #require(records.doses.values.first), page = try #require(records.booklet.values.first)
-        let vet = try #require(records.vets.values.first), plan = try #require(records.plans.values.first)
+        let vet = try #require(records.vets.values.first), plan = try #require(records.plans.values.first), weight = try #require(records.weights.values.first)
         #expect([Mirror(reflecting: bruno), Mirror(reflecting: item), Mirror(reflecting: dose), Mirror(reflecting: page)].map(\.children.count) == [9, 5, 7, 4])
-        #expect([Mirror(reflecting: vet), Mirror(reflecting: vet.phones[0]), Mirror(reflecting: plan)].map(\.children.count) == [8, 3, 4])
-        #expect(Mirror(reflecting: records).children.count == 6)
+        #expect([Mirror(reflecting: vet), Mirror(reflecting: vet.phones[0]), Mirror(reflecting: plan), Mirror(reflecting: weight)].map(\.children.count) == [8, 3, 4, 5])
+        #expect(Mirror(reflecting: records).children.count == 7)
     }
 
     @Test func theSampleOfVersion1IsReadAndWrittenAsBefore() throws {
@@ -67,6 +68,18 @@ struct BackupTests {
         #expect(throws: Backup.Problem.damaged, "a pet points at a vet that is not there") { try Backup(file: Data(wrong.utf8)) }
     }
 
+    @Test func theSampleOfVersion4IsReadAndWrittenAsBefore() throws {
+        let file = try sample("version-4.json"), backup = try Backup(file: file), records = backup.records
+        let mithu = try #require(records.petsByName.first), weights = records.weights(of: mithu.id)
+        #expect(weights.map(\.grams) == [4500, 4200, 4250] && weights.map(\.day) == [Day(2026, 10, 4), Day(2026, 12, 28), Day(2026, 12, 28)], "two on one day stay in the order in which they were typed")
+        #expect(String(decoding: try backup.file(), as: UTF8.self) + "\n" == String(decoding: file, as: UTF8.self))
+
+        for grams in ["0", "-4200", "4200.5", "99999999"] {
+            let wrong = String(decoding: file, as: UTF8.self).replacingOccurrences(of: "\"grams\" : 4200", with: "\"grams\" : \(grams)")
+            #expect(throws: Backup.Problem.damaged, "\(grams) grams") { try Backup(file: Data(wrong.utf8)) }
+        }
+    }
+
     @Test func theVersionIsRaisedOnlyWhenItHasTo() throws {
         func version(_ records: Records) throws -> Bool { String(decoding: try Backup(of: records, made: .distantPast).file(), as: UTF8.self).contains("\"version\" : 3") }
         let item = TrackedItem(id: UUID(), petID: bruno.id, kind: .vaccine, name: "Rabies")
@@ -94,7 +107,7 @@ struct BackupTests {
     @Test func fingerprintFollowsTheRecords() {
         var changed = records
         let before = changed.fingerprint
-        #expect(Records(pets: Array(changed.pets.values), items: Array(changed.items.values), doses: Array(changed.doses.values), booklet: Array(changed.booklet.values), vets: Array(changed.vets.values), plans: Array(changed.plans.values)).fingerprint == before)
+        #expect(Records(pets: Array(changed.pets.values), items: Array(changed.items.values), doses: Array(changed.doses.values), booklet: Array(changed.booklet.values), weights: Array(changed.weights.values), vets: Array(changed.vets.values), plans: Array(changed.plans.values)).fingerprint == before)
         var pet = bruno
         pet.photo = UUID()
         changed.apply([.savePet(pet)])
@@ -105,6 +118,9 @@ struct BackupTests {
         let last = changed.fingerprint
         changed.apply(changed.vets.values.map { var vet = $0; vet.note = "Open at night"; return .saveVet(vet) })
         #expect(changed.fingerprint != last)
+        let end = changed.fingerprint
+        changed.apply(changed.weights.keys.map(Records.Change.deleteWeight))
+        #expect(changed.fingerprint != end)
     }
 
     // MARK: Names

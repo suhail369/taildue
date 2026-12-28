@@ -46,8 +46,8 @@ struct StoreTests {
     }
 
     func changes(to records: Records, step: Int, using random: inout Seeded) -> [Records.Change] {
-        let pet = pick(records.pets, using: &random), item = pick(records.items, using: &random), dose = pick(records.doses, using: &random), photo = pick(records.booklet, using: &random), vet = pick(records.vets, using: &random)
-        switch Int.random(in: 0..<19, using: &random) {
+        let pet = pick(records.pets, using: &random), item = pick(records.items, using: &random), dose = pick(records.doses, using: &random), photo = pick(records.booklet, using: &random), vet = pick(records.vets, using: &random), weight = pick(records.weights, using: &random)
+        switch Int.random(in: 0..<23, using: &random) {
         case 0, 1, 2:
             if let item { return [.saveDose(Dose(id: random.id(), itemID: item.id, given: today.adding(days: -step), nextDue: step.isMultiple(of: 3) ? nil : today, recorded: Date(timeIntervalSince1970: Double(step)), photo: photo?.id, vet: vet?.title))] }
         case 3, 4: if let pet { return [.saveItem(TrackedItem(id: random.id(), petID: pet.id, kind: .vaccine, name: "Rabies \(step)", firstDue: today))] }
@@ -62,6 +62,9 @@ struct StoreTests {
         case 16: if let vet { return [.deleteVet(vet.id)] }
         case 17: if let item { return [step.isMultiple(of: 2) ? records.booking(item.id, on: today.adding(days: step)) : records.reminding(item.id, on: today)] }
         case 18: if let item { return [.deletePlan(item: item.id)] }
+        case 19, 20: if let pet { return [.saveWeight(Weight(id: random.id(), petID: pet.id, day: today.adding(days: -step), grams: 4200 + step, recorded: Date(timeIntervalSince1970: Double(step))))] }
+        case 21: if var weight { (weight.day, weight.grams) = (today, step + 1); return [.saveWeight(weight)] }
+        case 22: if let weight { return [.deleteWeight(weight.id)] }
         default: if let pet, step.isMultiple(of: 5) { return [.deletePet(pet.id)] }
         }
         return [.savePet(Pet(id: random.id(), name: "Pet \(step)", kind: .cat, tint: .sand, added: Date(timeIntervalSince1970: Double(step))))]
@@ -155,6 +158,35 @@ struct StoreTests {
         records.apply(link)
         try await store.save(link)
         #expect(try await SwiftDataStore.open(at: file).load() == records && records.plan(of: item)?.booked == Day(2027, 1, 4) && records.pets[pet]?.usualVet == vet.id)
+    }
+
+    @Test func recordsOfTheFourthVersionSurviveTheUpdate() async throws {
+        let folder = try newFolder(), file = folder.appending(path: "records.store")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let pet = UUID(), item = UUID(), dose = UUID(), vet = UUID()
+        do {
+            let schema = Schema(versionedSchema: SchemaV4.self)
+            let context = ModelContext(try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema, url: file, cloudKitDatabase: .none)))
+            let loki = SchemaV4.PetRecord(), deworming = SchemaV4.ItemRecord(), given = SchemaV4.DoseRecord(), mehta = SchemaV4.VetRecord(), plan = SchemaV4.PlanRecord()
+            (loki.id, loki.name, loki.kind, loki.tint, loki.usualVet) = (pet, "Loki", "cat", "sand", vet)
+            (deworming.id, deworming.kind) = (item, "deworming")
+            (given.id, given.given, given.nextDue, given.vet) = (dose, "2026-12-09", "2027-01-09", "Dr Mehta")
+            (mehta.id, mehta.name) = (vet, "Dr Mehta")
+            (plan.after, plan.booked) = (dose, "2027-01-04")
+            for record in [loki, deworming, given, mehta, plan] as [any PersistentModel] { context.insert(record) }
+            (deworming.pet, given.item, plan.item, loki.vets) = (loki, deworming, deworming, [mehta])
+            try context.save()
+        }
+        let store = try SwiftDataStore.open(at: file)
+        var records = try await store.load()
+        #expect(records.doses[dose] == Dose(id: dose, itemID: item, given: Day(2026, 12, 9), nextDue: Day(2027, 1, 9), recorded: .distantPast, vet: "Dr Mehta"))
+        #expect(records.pets[pet]?.usualVet == vet && records.plan(of: item)?.booked == Day(2027, 1, 4) && records.weights.isEmpty)
+
+        // What is new works on the old records.
+        let weight = Weight(id: UUID(), petID: pet, day: Day(2026, 12, 28), grams: 4200, recorded: .distantPast)
+        records.apply([.saveWeight(weight)])
+        try await store.save([.saveWeight(weight)])
+        #expect(try await SwiftDataStore.open(at: file).load() == records && records.weights(of: pet) == [weight])
     }
 
     @Test func aDateThatCannotBeReadIsNeverSilentlyDropped() async throws {

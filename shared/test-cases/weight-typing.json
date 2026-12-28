@@ -1,0 +1,20 @@
+[
+  { "why": "a cat", "was": "4.", "new": "4.2", "unit": "kg", "point": ".", "text": "4.2", "grams": 4200 },
+  { "why": "a comma where the region uses one", "was": "4", "new": "4,", "unit": "kg", "point": ",", "text": "4,", "grams": 4000 },
+  { "why": "a point where the region uses a comma", "was": "4", "new": "4.", "unit": "kg", "point": ",", "text": "4,", "grams": 4000 },
+  { "why": "a kitten", "was": "0.8", "new": "0.85", "unit": "kg", "point": ".", "text": "0.85", "grams": 850 },
+  { "why": "a mouse, down to the gram", "was": "0.02", "new": "0.023", "unit": "kg", "point": ".", "text": "0.023", "grams": 23 },
+  { "why": "a fourth digit after the point", "was": "0.023", "new": "0.0235", "unit": "kg", "point": ".", "text": "0.023", "grams": 23 },
+  { "why": "a second point", "was": "4.2", "new": "4.2.", "unit": "kg", "point": ".", "text": "4.2", "grams": 4200 },
+  { "why": "starting with the point", "was": "", "new": ".", "unit": "kg", "point": ".", "text": "0.", "grams": null },
+  { "why": "a zero that means nothing", "was": "0", "new": "05", "unit": "kg", "point": ".", "text": "5", "grams": 5000 },
+  { "why": "only zeros", "was": "0", "new": "00", "unit": "kg", "point": ".", "text": "0", "grams": null },
+  { "why": "nothing", "was": "4", "new": "", "unit": "kg", "point": ".", "text": "", "grams": null },
+  { "why": "a letter", "was": "4", "new": "4k", "unit": "kg", "point": ".", "text": "4", "grams": 4000 },
+  { "why": "below zero", "was": "", "new": "-4", "unit": "kg", "point": ".", "text": "", "grams": null },
+  { "why": "Hindi digits", "was": "", "new": "४.२", "unit": "kg", "point": ".", "text": "4.2", "grams": 4200 },
+  { "why": "a bull", "was": "110", "new": "1100", "unit": "kg", "point": ".", "text": "1100", "grams": 1100000 },
+  { "why": "a fifth digit before the point", "was": "1100", "new": "11000", "unit": "kg", "point": ".", "text": "1100", "grams": 1100000 },
+  { "why": "pounds", "was": "9.2", "new": "9.25", "unit": "lb", "point": ".", "text": "9.25", "grams": 4196 },
+  { "why": "a third digit after the point, in pounds", "was": "9.25", "new": "9.255", "unit": "lb", "point": ".", "text": "9.25", "grams": 4196 }
+]

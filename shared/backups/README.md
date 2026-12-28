@@ -19,7 +19,7 @@ This folder describes the backup format and holds samples of it. The iPhone test
 | Field | Meaning |
 |---|---|
 | `format` | Always `TailDue backup` |
-| `version` | `3` when there are vets, vet names on doses or booked visits, otherwise `2` when there are booklet photos, otherwise `1`. An app that meets a higher number than it knows says so and changes nothing. |
+| `version` | `4` when there are weights, otherwise `3` when there are vets, vet names on doses or booked visits, otherwise `2` when there are booklet photos, otherwise `1`. An app that meets a higher number than it knows says so and changes nothing. |
 | `made` | When the copy was made |
 | `pets` | At least one. Each pet holds its `items`, and each item its `doses`. |
 | `pets.animal` | `dog`, `cat`, `rabbit`, `hamster`, `bird`, `fish`, `turtle`, `mouse`, `lizard`, `snake`, `horse`, `cow`, `goat`, `sheep`, `pig`, `chicken`, `duck` or `other` |
@@ -29,6 +29,9 @@ This folder describes the backup format and holds samples of it. The iPhone test
 | `pets.booklet` | From version 2: photos of booklet pages and stickers, oldest first. Left out when there are none. |
 | `booklet.id` | ID of the photo |
 | `booklet.done` | `true` when the owner says that everything on it was typed in |
+| `pets.weights` | From version 4: every weight, oldest first. Left out when there are none. |
+| `weights.day` | The day the pet was weighed |
+| `weights.grams` | Whole grams, from 1 to 9,999,999, also when the owner types pounds |
 | `pets.vets` | From version 3: IDs of the vets that see this pet |
 | `pets.usualVet` | From version 3: which of them is called to book |
 | `items.kind` | `vaccine`, `deworming` or `tickAndFlea` |
@@ -48,14 +51,15 @@ This folder describes the backup format and holds samples of it. The iPhone test
 
 Days are written as `2027-12-28` and have no time zone. A field without a value is left out.
 
-A file is damaged when it cannot be read as above, when it holds no pet, when an ID appears twice, when a dose names a photo that is not in its pet's `booklet`, or when a pet names a vet that is not in `vets`. A photo whose file is missing is not damage: the owner is told how many are missing. A damaged file is never restored in part.
+A file is damaged when it cannot be read as above, when it holds no pet, when an ID appears twice, when a weight is outside its limits, when a dose names a photo that is not in its pet's `booklet`, or when a pet names a vet that is not in `vets`. A photo whose file is missing is not damage: the owner is told how many are missing. A damaged file is never restored in part.
 
-**Changing the format:** a new field must be optional, so older files stay readable. Raise `version` only when an older app would misunderstand the file, and add a sample here each time. Version 2 was raised because an app that only knows version 1 would drop the booklet photos without a word, and version 3 because an older app would drop the vets.
+**Changing the format:** a new field must be optional, so older files stay readable. Raise `version` only when an older app would misunderstand the file, and add a sample here each time. Version 2 was raised because an app that only knows version 1 would drop the booklet photos without a word, version 3 because an older app would drop the vets, and version 4 because it would drop the weights.
 
 ## Samples
 
 - `version-1.json` and `version-1.zip`: two pets with everything that version 1 can hold. The zip also has the photo.
 - `version-2.json` and `version-2.zip`: a pet with three booklet photos: one that two doses came from, one without dates and one marked as done.
 - `version-3.json`: two pets, a vet with two numbers and one without any, a booked visit, a later reminder, and a dose from a vet that is not saved any more.
+- `version-4.json`: a pet with three weights, two of them on one day, and no vaccine.
 - `newer-version.json`: from a version that does not exist yet.
 - `names.json`: which file names belong to the app, and which ones are removed.

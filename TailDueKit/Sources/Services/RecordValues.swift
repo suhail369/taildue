@@ -42,6 +42,15 @@ extension PhotoRecord {
     func value(of pet: UUID) -> BookletPhoto { BookletPhoto(id: id, petID: pet, added: added, isDone: isDone) }
 }
 
+extension WeightRecord {
+    func take(_ weight: Weight) { (id, day, grams, recorded) = (weight.id, weight.day.iso, weight.grams, weight.recorded) }
+
+    func value(of pet: UUID) throws -> Weight {
+        guard let day = Day(iso: day) else { throw SwiftDataStore.Problem.unreadable(day) }
+        return Weight(id: id, petID: pet, day: day, grams: grams, recorded: recorded)
+    }
+}
+
 extension VetRecord {
     func take(_ vet: Vet) throws {
         (id, name, clinic, phones, addresses) = (vet.id, vet.name, vet.clinic, try JSONEncoder().encode(vet.phones), vet.addresses)

@@ -14,9 +14,10 @@ import SwiftData
 
     public func load() throws -> Records {
         let pets = try modelContext.fetch(FetchDescriptor<PetRecord>())
-        var items: [TrackedItem] = [], doses: [Dose] = [], booklet: [BookletPhoto] = [], plans: [VisitPlan] = []
+        var items: [TrackedItem] = [], doses: [Dose] = [], booklet: [BookletPhoto] = [], weights: [Weight] = [], plans: [VisitPlan] = []
         for pet in pets {
             booklet += (pet.booklet ?? []).map { $0.value(of: pet.id) }
+            weights += try (pet.weights ?? []).map { try $0.value(of: pet.id) }
             for item in pet.items ?? [] {
                 items.append(try item.value(of: pet.id))
                 if let plan = item.plan { plans.append(try plan.value(of: item.id)) }
@@ -24,7 +25,7 @@ import SwiftData
             }
         }
         let vets = try modelContext.fetch(FetchDescriptor<VetRecord>()).map { try $0.value() }
-        return Records(pets: try pets.map { try $0.value() }, items: items, doses: doses, booklet: booklet, vets: vets, plans: plans)
+        return Records(pets: try pets.map { try $0.value() }, items: items, doses: doses, booklet: booklet, weights: weights, vets: vets, plans: plans)
     }
 
     public func save(_ changes: [Records.Change]) throws {
@@ -63,6 +64,12 @@ import SwiftData
             let record = try find(photo: photo.id) ?? inserted(PhotoRecord())
             record.take(photo)
             record.pet = owner
+        case .saveWeight(let weight):
+            guard let owner = try find(pet: weight.petID) else { return }
+            let record = try find(weight: weight.id) ?? inserted(WeightRecord())
+            record.take(weight)
+            record.pet = owner
+        case .deleteWeight(let id): if let record = try find(weight: id) { modelContext.delete(record) }
         case .deletePet(let id): if let record = try find(pet: id) { modelContext.delete(record) }
         case .deleteItem(let id): if let record = try find(item: id) { modelContext.delete(record) }
         case .deleteDose(let id): if let record = try find(dose: id) { modelContext.delete(record) }
@@ -92,6 +99,7 @@ import SwiftData
     private func find(pet id: UUID) throws -> PetRecord? { try modelContext.fetch(FetchDescriptor<PetRecord>(predicate: #Predicate { $0.id == id })).first }
     private func find(item id: UUID) throws -> ItemRecord? { try modelContext.fetch(FetchDescriptor<ItemRecord>(predicate: #Predicate { $0.id == id })).first }
     private func find(photo id: UUID) throws -> PhotoRecord? { try modelContext.fetch(FetchDescriptor<PhotoRecord>(predicate: #Predicate { $0.id == id })).first }
+    private func find(weight id: UUID) throws -> WeightRecord? { try modelContext.fetch(FetchDescriptor<WeightRecord>(predicate: #Predicate { $0.id == id })).first }
     private func find(vet id: UUID) throws -> VetRecord? { try modelContext.fetch(FetchDescriptor<VetRecord>(predicate: #Predicate { $0.id == id })).first }
     private func find(dose id: UUID) throws -> DoseRecord? { try modelContext.fetch(FetchDescriptor<DoseRecord>(predicate: #Predicate { $0.id == id })).first }
 }
