@@ -10,7 +10,7 @@ struct ReminderCard: View {
         VStack(alignment: .leading, spacing: Space.s4) {
             Text("Reminders").font(.cardTitle).accessibilityAddTraits(.isHeader)
             status
-            if app.permission != .on { TurnOnReminders() }
+            if app.remindersAreOff { TurnOnReminders() }
             VStack(alignment: .leading, spacing: Space.s3) {
                 question(Text("First reminder"), detail: Text("This many days before something is due, so there is time to book."))
                 Choices(ReminderSettings.leads, chosen: app.settings.reminders.leadDays, narrowest: 68) { Text("\($0) days") } choose: { days in
@@ -33,14 +33,14 @@ struct ReminderCard: View {
     }
 
     @ViewBuilder private var status: some View {
-        if app.permission != .on {
+        if app.remindersAreOff {
             Labelled(badge: SymbolBadge("bell.slash", color: .ink, fill: .inkSoft)) {
                 Text("Reminders are off").font(.rowTitle)
                 (app.permission == .notAsked ? Text("The phone will not tell you when something is due.") : Text("You can turn them on in the phone’s settings, under Notifications."))
                     .font(.detail).foregroundStyle(Color.textQuiet)
             }
             .accessibilityElement(children: .combine)
-        } else {
+        } else if app.permission == .on {
             Labelled(badge: SymbolBadge("bell.fill", color: .ink, fill: .inkSoft)) {
                 if let next = app.nextReminder {
                     Text("Next: \(next.day.visit) at \(app.usualHour)").font(.rowTitle)

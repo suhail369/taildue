@@ -13,7 +13,8 @@ import Observation
     /// Pets that one visit could cover, said on the due list.
     private(set) var trip: SharedTrip?
     private(set) var today: Day
-    private(set) var permission = ReminderPermission.notAsked
+    /// Nil until the phone has answered, which takes seconds when it was just started. Until then nothing says that reminders are off.
+    private(set) var permission: ReminderPermission?
     private(set) var settings: AppSettings
     /// Nil follows the phone.
     private(set) var language: AppLanguage?
@@ -85,6 +86,8 @@ import Observation
             // Before the first screen, so a pet never shows its animal for a moment and then its photo.
             await photos.open(records)
             await files.removeAll()
+            // Before the first screen, or it says that nothing is due for as long as the phone takes to answer.
+            look()
             phase = .ready
             await refresh()
             backup.copyIfNeeded()
@@ -96,6 +99,7 @@ import Observation
     /// A new day, a new time zone or a changed permission can each change what is due and which reminders should exist.
     func refresh() async {
         guard phase == .ready else { return }
+        look()
         permission = await reminders.permission()
         update()
     }
@@ -129,10 +133,15 @@ import Observation
     }
 
     private func update() {
+        look()
+        schedule()
+    }
+
+    /// What is due today, for the screens.
+    private func look() {
         today = clock.today
         list = DueList(records, today: today)
         trip = list.sharedTrip(records, today: today, within: settings.trip.days)
-        schedule()
     }
 
     /// Counts at once, for the due list and for every reminder that is still to come.
@@ -172,8 +181,10 @@ import Observation
 
     // MARK: Reminders
 
+    var remindersAreOff: Bool { permission == .notAsked || permission == .off }
+
     /// Something has a date, but the phone will stay silent.
-    var remindersAreMissing: Bool { permission != .on && list.entries.contains { $0.next != nil } }
+    var remindersAreMissing: Bool { remindersAreOff && list.entries.contains { $0.next != nil } }
 
     var shouldOfferReminders: Bool { permission == .notAsked && !preferences.reminderOfferAnswered }
 
