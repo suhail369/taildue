@@ -82,11 +82,17 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
 - The PDF has not been printed, opened on another phone or read aloud yet.
 - The vaccination card follows the approved drawings, with these differences. The product owner has not reviewed them in the app yet:
   - The table has no "Batch" column, because the app does not store batch numbers.
-  - The switch for the city licence is missing, because licences do not exist yet. A switch is only there when it changes something, so a pet without photos has none for photos.
+  - A switch is only there when it changes something, so a pet without photos has none for photos, and one without a licence has none for that.
+  - "Sticker photos" is called "Photos", because the licence's photo is one of them, and it stands last. It can appear when the licence is switched on, and no other switch may move under the finger then.
   - How serious an allergy is has its own line on the screen, so it is not lost in a long sentence.
   - Every page after the first begins with the pet's name and "Vaccination card, page 2", because printed pages get separated.
   - A tap on a page shows it large, to read it before it is sent.
   - Photos are shown whole in the PDF, with a quiet edge, because a batch number can stand at the side of a sticker.
+- The city licence was drawn only as a sticker. The product owner has not reviewed it in the app yet:
+  - The stamp says "Added" with the day it was typed in, not "Renewed", because the app does not ask when the city renewed it.
+  - The sticker has no number. It is on the photo.
+  - The form is one page: the calendar, then the photo. A date that has passed has a red note, and the button then says "Save anyway".
+  - Older licences stand below the sticker with a tick, as older doses do.
 - The card for one trip follows the approved drawing, with these differences. The product owner has not reviewed them in the app yet:
   - It says "Due 5 days apart". "Due within 5 days" can be read as the next five days.
   - Overdue and due today have their tag beside the date, because a date alone does not say that it has passed.

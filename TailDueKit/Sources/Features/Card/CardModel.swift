@@ -19,7 +19,7 @@ import SwiftUI
     init(for pet: UUID, app: AppModel) {
         (self.pet, self.app) = (pet, app)
         var all = VaccineCard.Extras()
-        all.vetPhone = true
+        (all.vetPhone, all.licence) = (true, true)
         whole = app.records.pets[pet].flatMap { VaccineCard(of: $0, in: app.records, on: app.today, with: all) }
     }
 

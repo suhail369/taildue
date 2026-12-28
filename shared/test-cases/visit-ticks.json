@@ -6,5 +6,6 @@
   { "why": "nobody knows when it is due", "today": "2026-12-28", "next": null, "booked": null, "ticked": false },
   { "why": "booked for today, although it is due much later", "today": "2026-12-28", "next": "2027-03-14", "booked": "2026-12-28", "ticked": true },
   { "why": "booked for another day, so this visit was not the one", "today": "2026-12-28", "next": "2026-12-23", "booked": "2027-01-04", "ticked": false },
-  { "why": "the booked day has passed and nobody said whether it was given", "today": "2026-12-28", "next": "2027-03-14", "booked": "2026-12-26", "ticked": true }
+  { "why": "the booked day has passed and nobody said whether it was given", "today": "2026-12-28", "next": "2027-03-14", "booked": "2026-12-26", "ticked": true },
+  { "why": "a vet does not renew a city licence", "today": "2026-12-28", "kind": "licence", "next": "2026-12-23", "booked": null, "ticked": false }
 ]

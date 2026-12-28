@@ -6,8 +6,8 @@ import Foundation
 /// Raise `version` only when an older app would misunderstand the file.
 struct BackupLayout: Codable {
     static let format = "TailDue backup"
-    /// 2 added the booklet photos. 3 added vets, booked visits and "remind me later". 4 added weights. 5 added a pet's details, allergies and notes.
-    static let version = 5
+    /// 2 added the booklet photos. 3 added vets, booked visits and "remind me later". 4 added weights. 5 added a pet's details, allergies and notes. 6 added the city licence.
+    static let version = 6
 
     struct Header: Decodable { let format: String, version: Int }
 
@@ -95,6 +95,7 @@ struct BackupLayout: Codable {
 
     /// The lowest version that knows everything in these records. An older app would drop the rest without a word.
     static func version(for records: Records) -> Int {
+        if records.items.values.contains(where: \.isLicence) { return 6 }
         if !records.allergies.isEmpty || !records.notes.isEmpty || records.pets.values.contains(where: { !$0.breed.isEmpty || $0.sex != nil || $0.birth != nil || !$0.chip.isEmpty }) { return 5 }
         if !records.weights.isEmpty { return 4 }
         if !records.vets.isEmpty || !records.plans.isEmpty || records.doses.values.contains(where: { $0.vet != nil }) { return 3 }

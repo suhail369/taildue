@@ -49,7 +49,7 @@ extension BackupName {
 
 extension Records {
     func doseCount(of pet: UUID) -> Text {
-        let count = items(of: pet).reduce(0) { $0 + doses(of: $1.id).count }
+        let count = treatments(of: pet).reduce(0) { $0 + doses(of: $1.id).count }
         return count == 0 ? Text("No dose recorded yet") : count == 1 ? Text("1 dose") : Text("\(count) doses")
     }
 

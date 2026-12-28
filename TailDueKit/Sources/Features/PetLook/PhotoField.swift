@@ -3,22 +3,37 @@ import Domain
 import PhotosUI
 import SwiftUI
 
-/// The pet's picture with a button to choose a photo. The phone's own picker runs outside the app,
-/// so TailDue gets the one chosen photo and needs no permission for the rest.
+/// The pet's picture with a button to choose a photo.
 struct PhotoField: View {
     let draft: PhotoDraft
     let kind: Pet.Kind?
     let color: PetColor
     let send: (PhotoDraft.Event) -> Void
-    @Environment(AppModel.self) private var app
-    @State private var chosen: PhotosPickerItem?
 
     var body: some View {
         VStack(spacing: Space.s2) {
             PetFace(kind: kind, photo: draft.photo, color: color, size: .large)
                 .opacity(draft.isAdding ? 0.4 : 1)
                 .overlay { if draft.isAdding { ProgressView() } }
-            ChipRows(isCentred: true) {
+            PhotoButtons(draft: draft, use: .pet, isCentred: true, send: send)
+        }
+        .frame(maxWidth: .infinity)
+    }
+}
+
+/// Chooses, changes and removes one photo. The phone's own picker runs outside the app,
+/// so TailDue gets the one chosen photo and needs no permission for the rest.
+struct PhotoButtons: View {
+    let draft: PhotoDraft
+    let use: PhotoUse
+    var isCentred = false
+    let send: (PhotoDraft.Event) -> Void
+    @Environment(AppModel.self) private var app
+    @State private var chosen: PhotosPickerItem?
+
+    var body: some View {
+        VStack(alignment: isCentred ? .center : .leading, spacing: Space.s2) {
+            ChipRows(isCentred: isCentred) {
                 PhotosPicker(selection: $chosen, matching: .images) {
                     Label(draft.photo == nil ? "Add a photo" : "Change photo", systemImage: "photo.badge.plus")
                 }
@@ -29,7 +44,6 @@ struct PhotoField: View {
                 Text("This photo could not be added. Try another one.").font(.detail).foregroundStyle(Color.overdue)
             }
         }
-        .frame(maxWidth: .infinity)
         .onChange(of: chosen) { _, item in if let item { add(item) } }
     }
 
@@ -39,7 +53,7 @@ struct PhotoField: View {
         send(.chosen(request: request))
         Task {
             let picture = try? await item.loadTransferable(type: Data.self)
-            let isKept = if let picture { await app.photos.keep(picture, as: photo) } else { false }
+            let isKept = if let picture { use == .pet ? await app.photos.keep(picture, as: photo) : await app.photos.keepPage(picture, as: photo) } else { false }
             send(isKept ? .kept(photo: photo, request: request) : .notKept(request: request))
         }
     }

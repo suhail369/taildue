@@ -3,7 +3,7 @@ import Foundation
 import Testing
 
 struct BookletTests {
-    struct Example: Decodable { let why: String, doses: Int, done: Bool, archived: Bool?, note: String, onDueList: Bool }
+    struct Example: Decodable { let why: String, doses: Int, licence: Bool?, done: Bool, archived: Bool?, note: String, onDueList: Bool }
 
     let today = Day(2026, 12, 28)
     let bruno = Pet(id: UUID(), name: "Bruno", kind: .dog, tint: .sky, added: .distantPast)
@@ -20,8 +20,13 @@ struct BookletTests {
 
     @Test func whatIsSaidAboutAPhoto() throws {
         for example in try SharedCases.read("booklet-photos", as: Example.self) {
-            let photo = photo(done: example.done), records = records(doses: example.doses, photo: photo, archived: example.archived == true)
-            let note: BookletPhoto.Note = switch example.note { case "done": .done; case "doses": .doses(example.doses); default: .noDates }
+            let photo = photo(done: example.done)
+            var records = records(doses: example.doses, photo: photo, archived: example.archived == true)
+            if example.licence == true {
+                let licence = TrackedItem(id: UUID(), petID: bruno.id, kind: .licence, name: "")
+                records.apply([.saveItem(licence), .saveDose(Dose(id: UUID(), itemID: licence.id, given: today, nextDue: today, recorded: .distantPast, photo: page))])
+            }
+            let note: BookletPhoto.Note = switch example.note { case "done": .done; case "doses": .doses(example.doses); case "licence": .licence; default: .noDates }
             #expect(records.note(on: photo) == note, "\(example.why)")
             #expect(DueList(records, today: today).undated.isEmpty != example.onDueList, "\(example.why)")
         }

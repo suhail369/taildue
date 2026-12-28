@@ -14,12 +14,17 @@ extension VaccineCard.Line {
 
     var nextText: Text? {
         switch next {
+        case .due(let day) where item.isLicence: Text("Runs out \(day.short)")
+        case .wasDue(let day) where item.isLicence: Text("Ran out \(day.short)")
         case .due(let day): Text("Next due \(day.short)")
         case .wasDue(let day): Text("Was due \(day.short)")
         case .notEntered: Text("No next date entered")
         case nil: nil
         }
     }
+
+    /// Below its photo.
+    var photoText: Text? { item.isLicence ? nextText : givenText }
 }
 
 extension Pet {

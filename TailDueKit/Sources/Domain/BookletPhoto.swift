@@ -14,7 +14,11 @@ public struct BookletPhoto: Identifiable, Hashable, Codable, Sendable {
         (self.id, self.petID, self.added, self.isDone) = (id, petID, added, isDone)
     }
 
-    public enum Note: Equatable, Sendable { case noDates, doses(Int), done }
+    public enum Note: Equatable, Sendable {
+        case noDates, doses(Int), done
+        /// It shows the city licence and no vaccine, so there is nothing to type in from it.
+        case licence
+    }
 }
 
 /// A pet's photos of which nothing was typed in yet. The app cannot remind of what only stands on a photo.

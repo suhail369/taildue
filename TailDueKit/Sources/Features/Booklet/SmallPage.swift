@@ -35,6 +35,7 @@ extension BookletPhoto.Note {
         case .doses(1): Text("1 dose added")
         case .doses(let count): Text("\(count) doses added")
         case .done: Text("Done")
+        case .licence: Text("City licence")
         }
     }
 
@@ -43,6 +44,7 @@ extension BookletPhoto.Note {
         case .noDates: nil
         case .doses: "checkmark"
         case .done: "checkmark.circle.fill"
+        case .licence: Treatment(.licence).symbol
         }
     }
 
@@ -52,6 +54,23 @@ extension BookletPhoto.Note {
             if let symbol { Image(systemName: symbol).imageScale(.small).accessibilityHidden(true) }
             text
         }
+    }
+}
+
+/// The way from a record to its photo.
+struct PhotoRow: View {
+    let title: Text
+    let photo: UUID
+    let dose: UUID
+
+    var body: some View {
+        NavigationLink(value: OpenPhoto(photo: photo, dose: dose)) {
+            Labelled(badge: SmallPage(id: photo).frame(width: 64, height: 64)) {
+                title.font(.rowTitle)
+                Text("Tap to read it").font(.detail).foregroundStyle(Color.textQuiet)
+            }
+        }
+        .buttonStyle(.plain)
     }
 }
 

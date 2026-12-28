@@ -112,9 +112,11 @@ struct CardTableLine: View {
         CardColumns(hasNext: line.next != nil) {
             Text(verbatim: line.item.title).fontWeight(.semibold).lineLimit(5)
         } given: {
-            if let dose = line.dose { Text(verbatim: dose.given.short) } else { Text("Not given yet") }
+            // Of a licence the app knows only when it was typed in, which nobody asks for.
+            if line.item.isLicence { EmptyView() } else if let dose = line.dose { Text(verbatim: dose.given.short) } else { Text("Not given yet") }
         } next: {
             switch line.next {
+            case _ where line.item.isLicence: line.nextText
             case .due(let day): Text(verbatim: day.short)
             case .wasDue(let day): Text("Was due \(day.short)")
             case .notEntered: Text("No next date entered")
@@ -159,7 +161,7 @@ struct CardPhotoRow: View {
                         // A page with more stickers than this has them all in the table.
                         ForEach(photo.lines.prefix(6)) { line in
                             Text(verbatim: line.item.title).fontWeight(.semibold).lineLimit(2)
-                            line.givenText
+                            line.photoText
                         }
                     }
                 }

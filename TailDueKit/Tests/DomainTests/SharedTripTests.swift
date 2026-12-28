@@ -4,7 +4,7 @@ import Testing
 
 struct SharedTripTests {
     struct Example: Decodable {
-        struct Animal: Decodable { let name: String, vet: String?, archived: Day?, due: [String: Day?], booked: [String: Day]? }
+        struct Animal: Decodable { let name: String, vet: String?, archived: Day?, due: [String: Day?], booked: [String: Day]?, licence: Day? }
         let why: String, today: Day, limit: Int?, pets: [Animal], trip: [String]?, days: Int?, vet: String?
     }
 
@@ -18,6 +18,7 @@ struct SharedTripTests {
                 let vet = animal.vet.flatMap { vets[$0]?.id }
                 let pet = Pet(id: UUID(), name: animal.name, kind: .dog, tint: .sky, archived: animal.archived, added: .distantPast, vets: Set([vet].compactMap(\.self)), usualVet: vet)
                 records.apply(vets.values.map { .saveVet($0) } + [.savePet(pet)])
+                if let end = animal.licence { records.apply([.saveItem(TrackedItem(id: UUID(), petID: pet.id, kind: .licence, name: "", firstDue: end))]) }
                 for (name, due) in animal.due {
                     let item = TrackedItem(id: UUID(), petID: pet.id, kind: .vaccine, name: name, firstDue: due)
                     records.apply([.saveItem(item)])
@@ -43,13 +44,13 @@ struct SharedTripTests {
                 let pet = Pet(id: UUID(), name: "Pet \(index)", kind: .cat, tint: .rose, archived: Int.random(in: 0..<8, using: &random) == 0 ? today : nil, added: .distantPast, usualVet: vet)
                 records.apply([.savePet(pet)])
                 for number in 0..<Int.random(in: 0...3, using: &random) {
-                    let item = TrackedItem(id: UUID(), petID: pet.id, kind: .vaccine, name: "\(number)", firstDue: Int.random(in: 0..<6, using: &random) == 0 ? nil : today.adding(days: .random(in: -40...70, using: &random)))
+                    let item = TrackedItem(id: UUID(), petID: pet.id, kind: Int.random(in: 0..<6, using: &random) == 0 ? .licence : .vaccine, name: "\(number)", firstDue: Int.random(in: 0..<6, using: &random) == 0 ? nil : today.adding(days: .random(in: -40...70, using: &random)))
                     records.apply([.saveItem(item)])
                     if Int.random(in: 0..<8, using: &random) == 0 { records.apply([records.booking(item.id, on: today.adding(days: .random(in: -3...20, using: &random)))]) }
                 }
             }
             let list = DueList(records, today: today), trip = list.sharedTrip(records, today: today, within: limit)
-            let busy = Set(list.entries.filter { $0.plan?.booked != nil }.map(\.pet.id)), free = list.entries.filter { $0.next != nil && !busy.contains($0.pet.id) }
+            let busy = Set(list.entries.filter { $0.plan?.booked != nil }.map(\.pet.id)), free = list.entries.filter { $0.next != nil && !$0.item.isLicence && !busy.contains($0.pet.id) }
             guard let trip else {
                 let pair = free.contains { one in free.contains { other in
                     let vets = Set([one.pet.usualVet, other.pet.usualVet].compactMap(\.self))

@@ -54,7 +54,7 @@ private struct DueRow: View {
     @Environment(AppModel.self) private var app
 
     /// Nothing can be booked or recorded sensibly before the vet has said when.
-    private var needsDate: Bool { entry.state == .noDate && entry.unanswered == nil }
+    private var needsDate: Bool { entry.state == .noDate && entry.unanswered == nil && !entry.item.isLicence }
 
     var body: some View {
         Button { needsDate ? app.setDate(of: entry.item, for: entry.pet) : app.openVisit(for: entry) } label: {

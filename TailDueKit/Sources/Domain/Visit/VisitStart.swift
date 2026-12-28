@@ -37,7 +37,7 @@ extension VisitMachine {
     }
 
     private static func order(_ list: DueList, _ records: Records) -> [UUID] {
-        unique(list.entries.filter(\.isUrgent).map(\.pet.id) + records.petsByName.filter { $0.archived == nil }.map(\.id))
+        unique(list.entries.filter { $0.isUrgent && !$0.item.isLicence }.map(\.pet.id) + records.petsByName.filter { $0.archived == nil }.map(\.id))
     }
 
     private static func unique(_ ids: [UUID]) -> [UUID] {
@@ -49,7 +49,7 @@ extension VisitMachine {
 
     /// What the pet gets already, then what most pets get, then what was typed for this visit.
     public static func treatments(for pet: UUID, in state: State, _ records: Records) -> [Treatment] {
-        (records.items(of: pet).map(\.treatment) + Treatment.usual + state.given.filter { $0.id.pet == pet }.map(\.id.treatment)).reduce(into: []) { list, one in
+        (records.treatments(of: pet).map(\.treatment) + Treatment.usual + state.given.filter { $0.id.pet == pet }.map(\.id.treatment)).reduce(into: []) { list, one in
             if !list.contains(where: one.isSame) { list.append(one) }
         }
     }
@@ -70,7 +70,7 @@ extension VisitMachine {
     /// The day of the newest dose already recorded of the same treatment.
     public static func newest(_ id: Given.ID, _ records: Records) -> Day? { item(id, records).flatMap { records.doses(of: $0.id).first?.given } }
 
-    public static func item(_ id: Given.ID, _ records: Records) -> TrackedItem? { records.items(of: id.pet).first { $0.treatment.isSame(as: id.treatment) } }
+    public static func item(_ id: Given.ID, _ records: Records) -> TrackedItem? { records.treatments(of: id.pet).first { $0.treatment.isSame(as: id.treatment) } }
 
     /// The one vet of the visit. The usual vet is filled in only for a visit of today, and only when the pets do not have different ones.
     public static func vet(of state: State, today: Day, records: Records) -> Vet? {

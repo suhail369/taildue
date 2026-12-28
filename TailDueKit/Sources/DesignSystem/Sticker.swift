@@ -22,16 +22,18 @@ public struct DoseSticker<Lead: View>: View {
     let detail: Text
     let symbol: String?
     let color: PetColor
+    let dueTitle: Text
     let nextDue: StickerText
+    let stampTitle: Text
     let mark: StickerMark
     let lands: Bool
     let lead: Lead
     @Environment(\.dynamicTypeSize) private var textSize
     @State private var stripHeight: CGFloat = 0
 
-    public init(title: StickerText, detail: Text, symbol: String? = nil, color: PetColor, nextDue: StickerText, mark: StickerMark, lands: Bool = false, @ViewBuilder lead: () -> Lead) {
+    public init(title: StickerText, detail: Text, symbol: String? = nil, color: PetColor, dueTitle: Text = Text("Next due"), nextDue: StickerText, stampTitle: Text = Text("Given"), mark: StickerMark, lands: Bool = false, @ViewBuilder lead: () -> Lead) {
         (self.title, self.detail, self.symbol, self.color) = (title, detail, symbol, color)
-        (self.nextDue, self.mark, self.lands, self.lead) = (nextDue, mark, lands, lead())
+        (self.dueTitle, self.nextDue, self.stampTitle, self.mark, self.lands, self.lead) = (dueTitle, nextDue, stampTitle, mark, lands, lead())
     }
 
     public var body: some View {
@@ -75,7 +77,7 @@ public struct DoseSticker<Lead: View>: View {
     @ViewBuilder private var due: some View {
         if case .none = nextDue {} else {
             VStack(alignment: .leading, spacing: 2) {
-                Text("Next due").font(.footnote).foregroundStyle(Color.onPaperQuiet)
+                dueTitle.font(.footnote).foregroundStyle(Color.onPaperQuiet)
                 written(nextDue, font: .figure, line: .onPaperQuiet).foregroundStyle(Color.onPaper)
             }
         }
@@ -94,9 +96,9 @@ public struct DoseSticker<Lead: View>: View {
 
     @ViewBuilder private var stamp: some View {
         switch mark {
-        case .given(let day): Stamp(day: day, lands: lands)
+        case .given(let day): Stamp(title: stampTitle, day: day, lands: lands)
         case .toStamp(let day):
-            StampFace(day: day).foregroundStyle(Color.onPaperQuiet)
+            StampFace(title: stampTitle, day: day).foregroundStyle(Color.onPaperQuiet)
                 .overlay { RoundedRectangle(cornerRadius: Radius.sm).strokeBorder(Color.onPaperQuiet, style: .init(lineWidth: 1.5, dash: [5, 4])) }
                 .padding(3)
                 .rotationEffect(.degrees(-7))
@@ -110,11 +112,12 @@ public struct DoseSticker<Lead: View>: View {
 }
 
 private struct StampFace: View {
+    let title: Text
     let day: Text?
 
     var body: some View {
         VStack(spacing: 0) {
-            Text("Given").font(.cardTitle)
+            title.font(.cardTitle)
             (day ?? Text(verbatim: "· · · · · ·")).font(.tag)
         }
         .padding(.horizontal, Space.s4)
@@ -123,13 +126,14 @@ private struct StampFace: View {
 }
 
 private struct Stamp: View {
+    let title: Text
     let day: Text
     let lands: Bool
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isDown = false
 
     var body: some View {
-        StampFace(day: day)
+        StampFace(title: title, day: day)
             .foregroundStyle(Color.stamp)
             .overlay { RoundedRectangle(cornerRadius: Radius.sm).strokeBorder(Color.stamp, lineWidth: 2) }
             .padding(3)

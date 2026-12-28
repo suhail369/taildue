@@ -42,21 +42,26 @@ struct AddToPage: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            row(app.records.allergies(of: pet.id).isEmpty ? "An allergy" : "Another allergy") { .allergy(of: pet, app: app) }
+            row(app.records.allergies(of: pet.id).isEmpty ? "An allergy" : "Another allergy") { open(.allergy(of: pet, app: app)) }
             if app.records.notes(of: pet.id).isEmpty {
                 Divider().overlay(Color.line)
-                row("A note") { .note(of: pet, app: app) }
+                row("A note") { open(.note(of: pet, app: app)) }
+            }
+            // For every kind of animal, because the app knows no city's rules.
+            if app.records.licence(of: pet.id) == nil {
+                Divider().overlay(Color.line)
+                row("A city licence") { app.renewLicence(of: pet) }
             }
             if !pet.hasDetails {
                 Divider().overlay(Color.line)
-                row("Breed, birthday and more") { .details(of: pet, app: app) }
+                row("Breed, birthday and more") { open(.details(of: pet, app: app)) }
             }
         }
         .rowsCard()
     }
 
-    private func row(_ title: LocalizedStringKey, form: @escaping () -> PetForm) -> some View {
-        Button { open(form()) } label: {
+    private func row(_ title: LocalizedStringKey, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
             HStack(spacing: Space.s2) {
                 Text(title).font(.rowTitle).multilineTextAlignment(.leading).frame(maxWidth: .infinity, alignment: .leading)
                 Image(systemName: "plus").font(.rowTitle).foregroundStyle(Color.ink).accessibilityHidden(true)

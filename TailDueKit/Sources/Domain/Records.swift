@@ -126,6 +126,11 @@ public struct Records: Equatable, Sendable {
         items.values.filter { $0.petID == pet }.sorted { ($0.name, $0.id.uuidString) < ($1.name, $1.id.uuidString) }
     }
 
+    /// What a vet gives. The city licence is not one of them.
+    public func treatments(of pet: UUID) -> [TrackedItem] { items(of: pet).filter { !$0.isLicence } }
+
+    public func licence(of pet: UUID) -> TrackedItem? { items(of: pet).first(where: \.isLicence) }
+
     /// Newest first. Two doses on one day keep the order they were recorded in.
     public func doses(of item: UUID) -> [Dose] {
         doses.values.filter { $0.itemID == item }
@@ -149,7 +154,8 @@ public struct Records: Equatable, Sendable {
     }
 
     public func note(on photo: BookletPhoto) -> BookletPhoto.Note {
-        let doses = doses(from: photo.id).count
+        let all = doses(from: photo.id), doses = all.filter { items[$0.itemID]?.isLicence == false }.count
+        if doses == 0 && !all.isEmpty { return .licence }
         return photo.isDone ? .done : doses == 0 ? .noDates : .doses(doses)
     }
 }

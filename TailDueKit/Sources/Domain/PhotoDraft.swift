@@ -1,6 +1,6 @@
 import Foundation
 
-/// The pet's photo while its details are being filled in. A big picture, or one that is still in iCloud, takes a moment.
+/// A photo while the form around it is being filled in: of a pet, or of its city licence. A big picture, or one that is still in iCloud, takes a moment.
 public struct PhotoDraft: Equatable, Sendable {
     public enum Work: Equatable, Sendable { case idle, adding(UUID), failed }
     public enum Event: Equatable, Sendable {

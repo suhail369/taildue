@@ -185,15 +185,15 @@ struct VisitMachineTests {
         #expect(run.records.doses(from: page.id).map(\.itemID) == [rabies.id])
     }
 
-    struct Tick: Decodable { let why: String, today: Day, next: Day?, booked: Day?, ticked: Bool }
+    struct Tick: Decodable { let why: String, today: Day, kind: TrackedItem.Kind?, next: Day?, booked: Day?, ticked: Bool }
     struct VetCase: Decodable { let why: String, today: Day, visit: Day, usual: [String?], vet: String? }
 
     @Test func onlyWhatIsExpectedIsTicked() throws {
         for example in try SharedCases.read("visit-ticks", as: Tick.self) {
-            var records = Records(pets: [bruno, kaju], items: [TrackedItem(id: rabies.id, petID: bruno.id, kind: .vaccine, name: "Rabies", firstDue: example.next)], doses: [])
+            var records = Records(pets: [bruno, kaju], items: [TrackedItem(id: rabies.id, petID: bruno.id, kind: example.kind ?? .vaccine, name: example.kind == nil ? "Rabies" : "", firstDue: example.next)], doses: [])
             if let booked = example.booked { records.apply([records.booking(rabies.id, on: booked)]) }
             let visit = VisitMachine.new(id: UUID(), list: DueList(records, today: example.today), records: records, today: example.today)
-            #expect(visit.pets.contains(bruno.id) == example.ticked && visit.has(rabies.treatment, bruno.id) == example.ticked, "\(example.why)")
+            #expect(visit.pets.contains(bruno.id) == example.ticked && visit.has(records.items[rabies.id]!.treatment, bruno.id) == example.ticked, "\(example.why)")
         }
     }
 

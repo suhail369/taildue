@@ -3,10 +3,10 @@
 ```
 App            starts the app and connects the real parts
 └ TailDueKit   one local Swift package
-  ├ Features      screens: Add, Visit, Due, Pets, Details, Weight, Vets, Booking, Booklet, Card, Backup, how a pet looks, plus the shared AppModel
+  ├ Features      screens: Add, Visit, Due, Pets, Details, Licence, Weight, Vets, Booking, Booklet, Card, Backup, how a pet looks, plus the shared AppModel
   ├ DesignSystem  colours, spacing, buttons, sticker, tags
   ├ Services      SwiftData storage, photo files, backup files, notifications, drafts
-  └ Domain        the rules: dates, due list, reminder plan, adding flow, visits, weights and their graph, birthdays, allergies and notes, booklet photos, vets and booking, the vaccination card and its pages, backup and restore
+  └ Domain        the rules: dates, due list, reminder plan, adding flow, visits, weights and their graph, birthdays, allergies and notes, city licences, booklet photos, vets and booking, the vaccination card and its pages, backup and restore
 ```
 
 `Domain` depends on nothing. `Services` depends on `Domain`. `Features` depends on `Domain` and `DesignSystem`, and never on `Services`. Only `App` sees everything. The package manifest enforces this, so a wrong import does not compile.
@@ -56,9 +56,17 @@ A double tap or a late answer changes nothing, because the machine accepts only 
 - `Birth` holds a day, a month or only a year, stored as `2022-06-14`, `2022-06` or `2022`. `BirthDraft` is what the form shows while it is not complete yet. Android can use the ages in `shared/test-cases/pet-ages.json` and the numbers in `chip-numbers.json`.
 - A pet photo that was replaced is kept until the app opens again, because Undo may bring it back.
 
+## City licence
+
+- A licence is a `TrackedItem` of the kind `licence`, and every paper is one of its doses: `nextDue` is the day it runs out, `given` the day it was typed in. The due list, reminders and Undo therefore work for it as they are, and the stored format did not change.
+- Whatever is only about health leaves licences out, with `Records.treatments(of:)` or `TrackedItem.isLicence`: visits, trips, the first sticker and the card.
+- `LicenceDraft` is the form, and `FormMachine` leads through it. A new paper is always recorded after the last one, even when the phone's clock was wrong, because the newest one counts.
+- A backup with a licence has version 6, so an older app refuses it instead of showing the licence as a vaccine. Without a licence the version stays as it was.
+- `ReminderReply.Buttons` says which buttons a reminder has. When a vaccine and a licence share a reminder, it has the buttons for doses, and those leave the licence alone.
+
 ## Vaccination card
 
-- `VaccineCard` holds everything the card says, for the screen and for the PDF. The vet's phone number is not in it unless it was asked for, so nothing that draws a card can show it by mistake.
+- `VaccineCard` holds everything the card says, for the screen and for the PDF. The vet's phone number and the city licence are not in it unless they were asked for, so nothing that draws a card can show it by mistake.
 - `CardShare` leads through sharing. A switch asks for a new drawing, a late drawing is ignored, and only the pages on the screen can be sent.
 - `CardLayout` decides what stands on which page. It gets heights that were measured before, so 3,000 made-up cards can be tested without drawing. `CardPDF` measures and draws the parts.
 - The text in the PDF is real text. Photos are put in as JPEG, because a PDF stores any other picture many times larger. Copying a Hindi name out of the PDF can lose letters, although it looks right.
@@ -116,6 +124,7 @@ iOS keeps at most 64 waiting notifications per app and drops the rest without sa
 - `LanguageTests` and `SpeechTests`: which language a phone gets, and that dates and lists follow a change while the region stays.
 - `WeightTests`: the examples in `shared/test-cases/` for typing, questions and graphs, and made-up histories in which every point must lie inside the graph.
 - `DetailsTests`: the examples in `shared/test-cases/` for ages and microchip numbers, and the form with double taps, late answers, failed saving and Undo.
+- `LicenceTests`: the examples in `shared/test-cases/licence-dates.json`, renewing, changing, deleting and Undo, and a phone with a wrong date.
 - `CardTests`: the examples in `shared/test-cases/vaccination-cards.json`, made-up cards in which nothing may be lost, doubled or below the end of a page, and sharing with late answers and failures.
 - `FeaturesTests`: makes real PDFs, opens them again and reads what is written in them.
 - `BookletTests`: 200 made-up rounds of adding photos in which files and storing fail. No photo may be forgotten.

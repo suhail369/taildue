@@ -13,7 +13,7 @@ struct DueTags: View {
     let entry: DueEntry
 
     var body: some View {
-        if entry.state != .later && (entry.state != .noDate || entry.unanswered == nil) { entry.state.tag }
+        if entry.state != .later && (entry.state != .noDate || entry.unanswered == nil) { entry.tag }
         if let day = entry.unanswered { StatusTag(Text("Was it given on \(day.visit)?"), icon: "questionmark.circle", tone: .booked) }
     }
 }
@@ -48,9 +48,9 @@ struct DueCard: View {
         HStack(spacing: Space.s2) {
             Labelled(badge: PetFace(kind: entry.pet.kind, photo: entry.pet.photo, color: .ready(.surface))) {
                 Text(verbatim: entry.item.title).font(.cardTitle)
-                if let next = entry.next { Text("\(entry.pet.name), due \(next.long)").font(.detail) } else { Text(verbatim: entry.pet.name).font(.detail) }
+                entry.about.font(.detail)
                 DueTags(entry: entry)
-                if model != nil, let vet { Label(vet.place.map { "\(vet.title), \($0)" } ?? vet.title, systemImage: "stethoscope").font(.detail).padding(.top, Space.s1) }
+                if model != nil, !entry.item.isLicence, let vet { Label(vet.place.map { "\(vet.title), \($0)" } ?? vet.title, systemImage: "stethoscope").font(.detail).padding(.top, Space.s1) }
             }
             if model == nil, !textSize.isAccessibilitySize { Image(systemName: "chevron.forward").font(.detail.weight(.semibold)).accessibilityHidden(true) }
         }
@@ -63,7 +63,10 @@ struct DueCard: View {
     // MARK: Buttons
 
     @ViewBuilder private var buttons: some View {
-        if entry.unanswered != nil {
+        if entry.item.isLicence {
+            Button("Record renewal") { open { app.renewLicence(of: entry.pet) } }.buttonStyle(.wide(main))
+            if model != nil { Button("Change the licence") { open { app.changeLicence(entry.item) } }.buttonStyle(.wide(second)) }
+        } else if entry.unanswered != nil {
             Button("Yes, record it") { record() }.buttonStyle(.wide(main))
             Button("No, not given") { model.map { $0.send(.notBooked(entry.id)) } ?? app.notGiven(entry) }.buttonStyle(.wide(second))
         } else if entry.isBooked {
@@ -75,7 +78,7 @@ struct DueCard: View {
             booking
             Button("Record as given") { record() }.buttonStyle(.wide(second))
         }
-        if let model { more(model) }
+        if let model, !entry.item.isLicence { more(model) }
     }
 
     @ViewBuilder private var booking: some View {
@@ -98,6 +101,12 @@ struct DueCard: View {
             // Many owners book in a chat or at the desk.
             Button(entry.unanswered == nil ? "Booked for…" : "Booked for another day…") { model.send(.pickDay(entry.id)) }.buttonStyle(.wide(second))
         }
+    }
+
+    /// The form waits until the sheet this card is on has closed.
+    private func open(_ form: () -> Void) {
+        form()
+        app.booking = nil
     }
 
     private func record() { model.map { $0.send(.record(entry.id)) } ?? app.record(entry) }

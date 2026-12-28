@@ -64,6 +64,47 @@
     "lines": [{ "item": "Rabies", "given": "2025-11-01", "nothingComing": true }],
     "photos": []
   },
+  {
+    "why": "the city licence stays out, because its photo may show an address",
+    "today": "2026-12-28",
+    "items": [
+      { "kind": "licence", "doses": [{ "given": "2026-12-28", "next": "2027-03-31", "photo": "a" }] },
+      { "kind": "vaccine", "name": "Rabies", "doses": [{ "given": "2026-06-01", "next": "2027-06-01", "photo": "b" }] }
+    ],
+    "lines": [{ "item": "Rabies", "given": "2026-06-01", "due": "2027-06-01" }],
+    "photos": [["Rabies"]]
+  },
+  {
+    "why": "when the owner asks for it, it comes last",
+    "today": "2026-12-28",
+    "withLicence": true,
+    "items": [
+      { "kind": "licence", "doses": [{ "given": "2026-12-28", "next": "2027-03-31", "photo": "a" }, { "given": "2026-01-10", "next": "2026-03-31", "photo": "c" }] },
+      { "kind": "tickAndFlea", "firstDue": "2027-01-12" },
+      { "kind": "vaccine", "name": "Rabies", "doses": [{ "given": "2026-06-01", "next": "2027-06-01", "photo": "b" }] }
+    ],
+    "lines": [{ "item": "Rabies", "given": "2026-06-01", "due": "2027-06-01" }, { "item": "tickAndFlea", "due": "2027-01-12" }, { "item": "licence", "given": "2026-12-28", "due": "2027-03-31" }],
+    "photos": [["Rabies"], ["licence"]]
+  },
+  {
+    "why": "a licence alone is not a vaccination card",
+    "today": "2026-12-28",
+    "withLicence": true,
+    "items": [{ "kind": "licence", "doses": [{ "given": "2026-12-28", "next": "2027-03-31" }] }],
+    "photos": []
+  },
+  {
+    "why": "the licence of an archived pet does not run out any more",
+    "today": "2026-12-28",
+    "archived": "2026-12-20",
+    "withLicence": true,
+    "items": [
+      { "kind": "licence", "doses": [{ "given": "2026-12-01", "next": "2027-03-31" }] },
+      { "kind": "vaccine", "name": "Rabies", "doses": [{ "given": "2025-11-01", "next": "2026-11-01" }] }
+    ],
+    "lines": [{ "item": "Rabies", "given": "2025-11-01", "nothingComing": true }],
+    "photos": []
+  },
   { "why": "there is no card while nothing is recorded", "today": "2026-12-28", "items": [], "photos": [] },
   { "why": "nor for an archived pet that never got anything", "today": "2026-12-28", "archived": "2026-12-20", "items": [{ "kind": "vaccine", "name": "Rabies", "firstDue": "2027-01-12" }], "photos": [] }
 ]

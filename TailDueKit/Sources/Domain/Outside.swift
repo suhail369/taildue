@@ -47,20 +47,43 @@ public struct Notice: Equatable, Sendable {
     public let picture: Data?
     /// What it is about, for its buttons. Empty on the one that only asks to open the app.
     public let items: [UUID]
+    public let buttons: ReminderReply.Buttons
 
-    public init(day: Day, hour: Int, title: String, body: String, picture: Data? = nil, items: [UUID] = []) {
+    public init(day: Day, hour: Int, title: String, body: String, picture: Data? = nil, items: [UUID] = [], buttons: ReminderReply.Buttons = .dose) {
         self.day = day
         self.hour = hour
         self.title = title
         self.body = body
         self.picture = picture
         self.items = items
+        self.buttons = buttons
     }
 }
 
 /// What the owner tapped on a reminder. Swiping one away says nothing and changes nothing.
 public struct ReminderReply: Equatable, Sendable {
-    public enum Action: String, CaseIterable, Sendable { case open, given, booked, inAWeek }
+    public enum Action: String, CaseIterable, Sendable {
+        case open, given, booked, inAWeek
+        /// Only for a city licence.
+        case renewed
+
+        /// One reminder can be about a vaccine and a licence at once, and then a button answers only for what it fits.
+        public func fits(_ item: TrackedItem) -> Bool {
+            switch self {
+            case .open, .inAWeek: true
+            case .given, .booked: !item.isLicence
+            case .renewed: item.isLicence
+            }
+        }
+    }
+
+    /// The buttons a reminder comes with. The phone wants to know each set beforehand, by name.
+    public enum Buttons: String, CaseIterable, Sendable {
+        case dose = "due", licence
+
+        public var actions: [Action] { self == .dose ? [.given, .booked, .inAWeek] : [.renewed, .inAWeek] }
+    }
+
     public let action: Action
     public let items: [UUID]
 

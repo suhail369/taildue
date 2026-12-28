@@ -43,6 +43,7 @@ extension Treatment {
         case .vaccine: name
         case .deworming: String(spoken: "Deworming")
         case .tickAndFlea: String(spoken: "Tick and flea")
+        case .licence: String(spoken: "City licence")
         }
     }
 
@@ -51,6 +52,7 @@ extension Treatment {
         case .vaccine: "syringe.fill"
         case .deworming: "pills.fill"
         case .tickAndFlea: "ladybug.fill"
+        case .licence: "building.columns.fill"
         }
     }
 }

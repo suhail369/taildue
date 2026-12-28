@@ -6,7 +6,7 @@ import Foundation
 public final class PhoneReminders: NSObject, ReminderCenter {
     /// iOS keeps the 64 nearest and drops the rest without saying so.
     public let limit = 64
-    private static let category = "due", itemsKey = "items"
+    private static let itemsKey = "items"
     @MainActor private var answer: (@MainActor @Sendable (ReminderReply) async -> Void)?
 
     public func permission() async -> ReminderPermission {
@@ -31,7 +31,7 @@ public final class PhoneReminders: NSObject, ReminderCenter {
             content.body = notice.body
             content.sound = .default
             if !notice.items.isEmpty {
-                content.categoryIdentifier = PhoneReminders.category
+                content.categoryIdentifier = notice.buttons.rawValue
                 content.userInfo = [PhoneReminders.itemsKey: notice.items.map(\.uuidString)]
             }
             if let picture = notice.picture, let attachment = attachment(picture) { content.attachments = [attachment] }
@@ -51,11 +51,12 @@ public final class PhoneReminders: NSObject, ReminderCenter {
     // MARK: Buttons
 
     @MainActor public func name(buttons titles: [ReminderReply.Action: String]) {
-        let buttons = [ReminderReply.Action.given, .booked, .inAWeek].compactMap { action in
+        let sets = ReminderReply.Buttons.allCases.map { set in
             // Only "Remind me in a week" needs no screen. The others open the app, because the owner has to check or choose something.
-            titles[action].map { UNNotificationAction(identifier: action.rawValue, title: $0, options: action == .inAWeek ? [] : [.foreground]) }
+            let buttons = set.actions.compactMap { action in titles[action].map { UNNotificationAction(identifier: action.rawValue, title: $0, options: action == .inAWeek ? [] : [.foreground]) } }
+            return UNNotificationCategory(identifier: set.rawValue, actions: buttons, intentIdentifiers: [])
         }
-        UNUserNotificationCenter.current().setNotificationCategories([UNNotificationCategory(identifier: PhoneReminders.category, actions: buttons, intentIdentifiers: [])])
+        UNUserNotificationCenter.current().setNotificationCategories(Set(sets))
     }
 
     @MainActor public func listen(answer: @escaping @MainActor @Sendable (ReminderReply) async -> Void) {

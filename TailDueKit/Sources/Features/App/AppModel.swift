@@ -29,6 +29,8 @@ import Observation
     var visit: VisitModel?
     /// The sheet about something due, if it is open.
     var booking: BookingModel?
+    /// The form for a pet's city licence, if it is open.
+    var licence: FormModel<LicenceDraft>?
     /// What was just saved or removed, with a way back.
     var toast: Toast?
     /// The page in front, if it shows the toast itself.
@@ -236,7 +238,7 @@ import Observation
 
     // MARK: One screen at a time
 
-    private var isBusy: Bool { adding != nil || visit != nil || booking != nil || backup.page != nil || !held.isEmpty }
+    private var isBusy: Bool { adding != nil || visit != nil || booking != nil || licence != nil || backup.page != nil || !held.isEmpty }
 
     /// At once, or when the screen that is open now has closed.
     func openNext(_ open: @escaping () -> Void) {

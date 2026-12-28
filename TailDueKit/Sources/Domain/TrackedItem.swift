@@ -1,13 +1,15 @@
 import Foundation
 
 /// One vaccine or treatment for one pet, such as rabies for Bruno. Its doses are the history.
+///
+/// A city licence is one too, because it also has a date to be reminded of. Each paper is a "dose", and no vet is involved.
 public struct TrackedItem: Identifiable, Hashable, Codable, Sendable {
-    public enum Kind: String, Codable, Sendable { case vaccine, deworming, tickAndFlea }
+    public enum Kind: String, Codable, Sendable { case vaccine, deworming, tickAndFlea, licence }
 
     public let id: UUID
     public let petID: UUID
     public var kind: Kind
-    /// As printed on the sticker. Empty for deworming and tick and flea, which the screens name in the owner's language.
+    /// As printed on the sticker. Empty for every other kind, which the screens name in the owner's language.
     public var name: String
     /// For an item that has no dose yet, such as a kitten whose vet said "come back on the 12th".
     public var firstDue: Day?
@@ -21,6 +23,9 @@ public struct TrackedItem: Identifiable, Hashable, Codable, Sendable {
     }
 
     public var treatment: Treatment { Treatment(kind, name) }
+
+    /// Nothing about vets may be said or asked of it: no call, no visit, no "given".
+    public var isLicence: Bool { kind == .licence }
 
     /// The same treatment written slightly differently is still one item, so "rabies " does not start a second history.
     public func isSame(kind: Kind, name: String) -> Bool { treatment.isSame(as: Treatment(kind, name)) }
@@ -42,8 +47,9 @@ public struct Treatment: Hashable, Codable, Sendable {
 public struct Dose: Identifiable, Hashable, Codable, Sendable {
     public let id: UUID
     public let itemID: UUID
+    /// Of a licence: the day on which the owner typed it in. The paper's own first day is not asked for.
     public var given: Day
-    /// As the vet wrote it. The app never works this out by itself.
+    /// As the vet wrote it, and of a licence the day it runs out. The app never works this out by itself.
     public var nextDue: Day?
     public let recorded: Date
     /// The booklet photo it can be checked against. Several doses can stand on one page.

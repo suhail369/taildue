@@ -44,7 +44,7 @@ struct StickerStepView: View {
     }
 
     /// The newest sticker is enough to start. After that the owner may add anything, also an older one.
-    private var isFirst: Bool { model.app.records.items(of: model.state.petID).isEmpty }
+    private var isFirst: Bool { model.app.records.treatments(of: model.state.petID).isEmpty }
 
     private var question: Text {
         isFirst ? Text("What was \(model.state.name)’s last vaccine or treatment?") : Text("What do you want to add for \(model.state.name)?")

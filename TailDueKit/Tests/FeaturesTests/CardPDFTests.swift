@@ -25,15 +25,16 @@ struct CardPDFTests {
         return CGImage(jpegDataProviderSource: CGDataProvider(data: file)!, decode: nil, shouldInterpolate: true, intent: .defaultIntent)!
     }()
 
-    func pdf(name: String = "Bruno", items: [String], photos: Int = 0, allergies: [(String, String)] = [], archived: Day? = nil, phone: Bool = false) throws -> PDFDocument {
+    func pdf(name: String = "Bruno", items: [String], photos: Int = 0, allergies: [(String, String)] = [], archived: Day? = nil, phone: Bool = false, licence: Bool? = nil) throws -> PDFDocument {
         let vet = Vet(id: UUID(), name: "Dr Mehta", clinic: "City Pet Clinic", phones: [.init("+91 98765 43210")])
         let pet = Pet(id: UUID(), name: name, kind: .dog, tint: .sky, archived: archived, added: .distantPast, vets: [vet.id], usualVet: vet.id, breed: "Labrador", sex: .male, birth: .month(6, year: 2022), chip: "985 112 003 456 789")
         let pages = (0..<photos).map { BookletPhoto(id: UUID(), petID: pet.id, added: Date(timeIntervalSince1970: Double($0))) }
-        let tracked = items.map { TrackedItem(id: UUID(), petID: pet.id, kind: .vaccine, name: $0) }
-        let doses = tracked.enumerated().map { Dose(id: UUID(), itemID: $1.id, given: Day(2026, 3, 14), nextDue: Day(2027, 3, 14), recorded: .distantPast, photo: $0 < photos ? pages[$0].id : nil, vet: "Dr Lakshmi") }
+        let tracked = items.map { TrackedItem(id: UUID(), petID: pet.id, kind: .vaccine, name: $0) } + (licence == nil ? [] : [TrackedItem(id: UUID(), petID: pet.id, kind: .licence, name: "")])
+        let doses = tracked.enumerated().map { Dose(id: UUID(), itemID: $1.id, given: Day(2026, 3, 14), nextDue: $1.isLicence ? Day(2027, 3, 31) : Day(2027, 3, 14), recorded: .distantPast, photo: $0 < photos ? pages[$0].id : nil, vet: "Dr Lakshmi") }
         let records = Records(pets: [pet], items: tracked, doses: doses, booklet: pages, allergies: allergies.map { Allergy(id: UUID(), petID: pet.id, what: $0.0, happened: $0.1, level: .serious, added: .distantPast) }, vets: [vet])
         var extras = VaccineCard.Extras()
         extras.vetPhone = phone
+        extras.licence = licence ?? false
         let card = try #require(VaccineCard(of: pet, in: records, on: today, with: extras))
         // The last photo has no file.
         let data = try #require(CardPDF(card: card, face: .paw, photos: Dictionary(uniqueKeysWithValues: pages.dropLast().map { ($0.id, CardPDFTests.noise) })).data(title: card.fileName))
@@ -61,6 +62,13 @@ struct CardPDFTests {
         #expect(text(try pdf(items: ["Rabies"], phone: true)).contains("+91 98765 43210"))
     }
 
+    /// Its photo may show where the owner lives.
+    @Test func aCityLicenceIsOnlyInItWhenTheOwnerAsks() throws {
+        let without = text(try pdf(items: ["Rabies"], photos: 1, licence: false)), with = text(try pdf(items: ["Rabies"], licence: true))
+        #expect(without.contains("Rabies") && !without.contains("licence") && !without.contains(Day(2027, 3, 31).short))
+        #expect(with.contains("City licence") && with.contains("Runs out") && with.contains(Day(2027, 3, 31).short))
+    }
+
     /// Forty items and long words: nothing may be lost where a page ends.
     @Test func manyItemsGoOnOnTheNextPage() throws {
         let items = (10..<50).map { "Item \($0) " + String(repeating: "as printed on the sticker ", count: $0 % 4) }
@@ -73,7 +81,7 @@ struct CardPDFTests {
             let page = try #require(pdf.page(at: page)?.string)
             #expect(page.contains("Maharaja") && page.contains("not an official certificate"))
         }
-        #expect(text.contains("Page 1 of \(pdf.pageCount)") && text.contains("Sticker photos are on page"))
+        #expect(text.contains("Page 1 of \(pdf.pageCount)") && text.contains("The photos are on page"))
     }
 
     @Test func anArchivedPetHasNothingComingUp() throws {

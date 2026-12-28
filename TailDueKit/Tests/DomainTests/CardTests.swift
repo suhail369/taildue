@@ -7,7 +7,7 @@ struct CardTests {
         struct Item: Decodable { let kind: TrackedItem.Kind, name: String?, firstDue: Day?, doses: [Given]? }
         struct Given: Decodable { let given: Day, next: Day?, photo: String? }
         struct Line: Decodable { let item: String, given: Day?, due: Day?, wasDue: Day?, nothingComing: Bool? }
-        let why: String, today: Day, archived: Day?, items: [Item], lines: [Line]?, photos: [[String]]
+        let why: String, today: Day, archived: Day?, withLicence: Bool?, items: [Item], lines: [Line]?, photos: [[String]]
     }
 
     let today = Day(2026, 12, 28)
@@ -28,7 +28,9 @@ struct CardTests {
                     doses.append(Dose(id: UUID(), itemID: item.id, given: dose.given, nextDue: dose.next, recorded: Date(timeIntervalSince1970: Double(index)), photo: dose.photo.flatMap { photos[$0]?.id }))
                 }
             }
-            let card = VaccineCard(of: pet, in: Records(pets: [pet], items: items, doses: doses, booklet: Array(photos.values)), on: example.today)
+            var extras = VaccineCard.Extras()
+            extras.licence = example.withLicence ?? false
+            let card = VaccineCard(of: pet, in: Records(pets: [pet], items: items, doses: doses, booklet: Array(photos.values)), on: example.today, with: extras)
             guard let expected = example.lines else {
                 #expect(card == nil, "\(example.why)")
                 continue
@@ -141,9 +143,9 @@ struct CardTests {
 
     @Test func theNumberIsLeftOutAgainTheNextTime() {
         var extras = VaccineCard.Extras()
-        (extras.vetPhone, extras.photos) = (true, false)
+        (extras.vetPhone, extras.licence, extras.photos) = (true, true, false)
         let (share, effects) = share { [.opened, .drawn(pdf, request: $0), .changed(extras), .drawn(pdf, request: $0), .share, .written(file, request: $0), .changed(.init()), .handedOver] }
-        extras.vetPhone = false
+        (extras.vetPhone, extras.licence) = (false, false)
         #expect(share.extras == extras && !share.canShare, "a new one is drawn first")
         #expect(effects.last.map { if case .draw(extras, _) = $0 { true } else { false } } == true)
     }

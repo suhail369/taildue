@@ -60,6 +60,16 @@
         }
       }
     },
+    "%@ has already passed. The licence will be shown as run out until you record a renewal." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ बीत चुकी है। नया लाइसेंस दर्ज होने तक इसे खत्म हुआ दिखाया जाएगा।"
+          }
+        }
+      }
+    },
     "%@ is now %@’s usual vet" : {
       "localizations" : {
         "en" : {
@@ -214,6 +224,54 @@
         }
       }
     },
+    "%@, ran out %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, ran out %2$@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@, %2$@ को खत्म हुआ"
+          }
+        }
+      }
+    },
+    "%@, runs out %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, runs out %2$@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@, %2$@ को खत्म होगा"
+          }
+        }
+      }
+    },
+    "%@, until %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, until %2$@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@, %2$@ तक"
+          }
+        }
+      }
+    },
     "%@: %@ due in %lld days" : {
       "localizations" : {
         "en" : {
@@ -278,6 +336,22 @@
         }
       }
     },
+    "%@: %@ has run out" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@ has run out"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: %2$@ खत्म हो गया है"
+          }
+        }
+      }
+    },
     "%@: %@ is booked for today" : {
       "localizations" : {
         "en" : {
@@ -326,6 +400,54 @@
         }
       }
     },
+    "%@: %@ runs out in %lld days" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@ runs out in %3$lld days"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: %2$@ %3$lld दिन में खत्म होगा"
+          }
+        }
+      }
+    },
+    "%@: %@ runs out today" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@ runs out today"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: %2$@ आज खत्म हो रहा है"
+          }
+        }
+      }
+    },
+    "%@: %@ runs out tomorrow" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@ runs out tomorrow"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: %2$@ कल खत्म होगा"
+          }
+        }
+      }
+    },
     "%@: Was %@ given on %@?" : {
       "localizations" : {
         "en" : {
@@ -348,6 +470,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%@। इसे पुस्तिका से मिलाकर देखें।"
+          }
+        }
+      }
+    },
+    "%@. Check it against the licence." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@। इसे लाइसेंस से मिलाकर देखें।"
           }
         }
       }
@@ -904,6 +1036,26 @@
         }
       }
     },
+    "A city licence" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नगर निगम का लाइसेंस"
+          }
+        }
+      }
+    },
+    "A city licence stays off the vaccination card unless you switch it on." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नगर निगम का लाइसेंस टीकाकरण कार्ड पर तभी आता है, जब आप उसे चालू करें।"
+          }
+        }
+      }
+    },
     "A copy is saved when you open or leave the app and something has changed. If the folder is in iCloud Drive, the phone uploads it by itself. The app cannot see when that is done." : {
       "localizations" : {
         "hi" : {
@@ -1250,6 +1402,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "अपने डॉक्टर को जोड़ें"
+          }
+        }
+      }
+    },
+    "Added" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जोड़ा गया"
           }
         }
       }
@@ -2038,6 +2200,16 @@
         }
       }
     },
+    "Change the licence" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लाइसेंस बदलें"
+          }
+        }
+      }
+    },
     "Change the usual vet" : {
       "localizations" : {
         "hi" : {
@@ -2238,6 +2410,16 @@
         }
       }
     },
+    "Choose the date first" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पहले तारीख चुनें"
+          }
+        }
+      }
+    },
     "Choose the usual vet" : {
       "localizations" : {
         "hi" : {
@@ -2264,6 +2446,56 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "चुनें कि क्या दिया गया"
+          }
+        }
+      }
+    },
+    "City licence" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नगर निगम का लाइसेंस"
+          }
+        }
+      }
+    },
+    "City licence added" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नगर निगम का लाइसेंस जोड़ा गया"
+          }
+        }
+      }
+    },
+    "City licence deleted" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नगर निगम का लाइसेंस मिटाया गया"
+          }
+        }
+      }
+    },
+    "City licence for %@" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ के लिए नगर निगम का लाइसेंस"
+          }
+        }
+      }
+    },
+    "City licence saved" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नगर निगम का लाइसेंस सेव हुआ"
           }
         }
       }
@@ -2454,6 +2686,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "यह एलर्जी मिटाएँ"
+          }
+        }
+      }
+    },
+    "Delete this licence" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह लाइसेंस मिटाएँ"
           }
         }
       }
@@ -2974,6 +3216,36 @@
         }
       }
     },
+    "It may show your address, so it stays off the vaccination card unless you switch it on." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसमें आपका पता दिख सकता है, इसलिए यह टीकाकरण कार्ड पर तभी आता है, जब आप इसे चालू करें।"
+          }
+        }
+      }
+    },
+    "It ran out on %@." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह %@ को खत्म हो गया।"
+          }
+        }
+      }
+    },
+    "It runs out on %@." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह %@ को खत्म होगा।"
+          }
+        }
+      }
+    },
     "It stays in view while you type." : {
       "localizations" : {
         "hi" : {
@@ -3020,6 +3292,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "इसकी डोज़ पुस्तिका में रहेंगी। फ़ोटो वापस नहीं मिल सकती।"
+          }
+        }
+      }
+    },
+    "Its photo may show your address, so this is off again next time." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसकी फ़ोटो में आपका पता दिख सकता है, इसलिए अगली बार यह फिर बंद रहेगा।"
           }
         }
       }
@@ -3180,6 +3462,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "1 साल से कम"
+          }
+        }
+      }
+    },
+    "Licence" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लाइसेंस"
           }
         }
       }
@@ -4056,6 +4348,16 @@
         }
       }
     },
+    "Older licence" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पुराना लाइसेंस"
+          }
+        }
+      }
+    },
     "One backup file" : {
       "localizations" : {
         "hi" : {
@@ -4362,12 +4664,32 @@
         }
       }
     },
+    "Photo of an older licence" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पुराने लाइसेंस की फ़ोटो"
+          }
+        }
+      }
+    },
     "Photo of the dose of %@" : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%@ की डोज़ की फ़ोटो"
+          }
+        }
+      }
+    },
+    "Photo of the licence" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लाइसेंस की फ़ोटो"
           }
         }
       }
@@ -4482,6 +4804,46 @@
         }
       }
     },
+    "Ran out" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "खत्म हुआ"
+          }
+        }
+      }
+    },
+    "Ran out %@" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को खत्म हुआ"
+          }
+        }
+      }
+    },
+    "Ran out %lld days ago" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld दिन पहले खत्म हुआ"
+          }
+        }
+      }
+    },
+    "Ran out 1 day ago" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 दिन पहले खत्म हुआ"
+          }
+        }
+      }
+    },
     "Record %lld doses" : {
       "localizations" : {
         "hi" : {
@@ -4528,6 +4890,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "इसे दर्ज करें, या किसी और दिन की बुकिंग करें।"
+          }
+        }
+      }
+    },
+    "Record renewal" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नया लाइसेंस दर्ज करें"
           }
         }
       }
@@ -4692,6 +5064,26 @@
         }
       }
     },
+    "Renewal recorded" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नया लाइसेंस दर्ज हो गया"
+          }
+        }
+      }
+    },
+    "Renewed licence for %@" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ का नया लाइसेंस"
+          }
+        }
+      }
+    },
     "Replace from Contacts" : {
       "localizations" : {
         "hi" : {
@@ -4742,6 +5134,56 @@
         }
       }
     },
+    "Runs out" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "खत्म होगा"
+          }
+        }
+      }
+    },
+    "Runs out %@" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को खत्म होगा"
+          }
+        }
+      }
+    },
+    "Runs out in %lld days" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld दिन में खत्म होगा"
+          }
+        }
+      }
+    },
+    "Runs out in 1 day" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 दिन में खत्म होगा"
+          }
+        }
+      }
+    },
+    "Runs out today" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आज खत्म हो रहा है"
+          }
+        }
+      }
+    },
     "Sand" : {
       "localizations" : {
         "hi" : {
@@ -4782,6 +5224,16 @@
         }
       }
     },
+    "Save anyway" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फिर भी सेव करें"
+          }
+        }
+      }
+    },
     "Save as overdue" : {
       "localizations" : {
         "hi" : {
@@ -4798,6 +5250,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "जानकारी सेव करें"
+          }
+        }
+      }
+    },
+    "Save licence" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लाइसेंस सेव करें"
           }
         }
       }
@@ -5088,26 +5550,6 @@
         }
       }
     },
-    "Sticker photos" : {
-      "localizations" : {
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "स्टिकर की फ़ोटो"
-          }
-        }
-      }
-    },
-    "Sticker photos are on page %lld." : {
-      "localizations" : {
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "स्टिकर की फ़ोटो पेज %lld पर हैं।"
-          }
-        }
-      }
-    },
     "Stop saving copies" : {
       "localizations" : {
         "hi" : {
@@ -5184,6 +5626,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "स्टिकर पर लिखी तारीख पर टैप करें।"
+          }
+        }
+      }
+    },
+    "Tap the date that stands on the licence. To get to another year, tap the name of the month." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लाइसेंस पर लिखी तारीख पर टैप करें। दूसरे साल पर जाने के लिए महीने के नाम पर टैप करें।"
           }
         }
       }
@@ -5278,6 +5730,16 @@
         }
       }
     },
+    "The city licence is deleted too." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नगर निगम का लाइसेंस भी मिट जाएगा।"
+          }
+        }
+      }
+    },
     "The copy did not reach the folder. Try again, or choose another folder." : {
       "localizations" : {
         "hi" : {
@@ -5358,6 +5820,26 @@
         }
       }
     },
+    "The licence before it: until %@." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इससे पहले का लाइसेंस: %@ तक।"
+          }
+        }
+      }
+    },
+    "The licence itself stays. You cannot get the photo back." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लाइसेंस बना रहेगा। फ़ोटो वापस नहीं आ सकती।"
+          }
+        }
+      }
+    },
     "The next date is too early" : {
       "localizations" : {
         "hi" : {
@@ -5424,6 +5906,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "फ़ोटो नहीं मिली"
+          }
+        }
+      }
+    },
+    "The photos are on page %lld." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोटो पेज %lld पर हैं।"
           }
         }
       }
@@ -5694,6 +6186,16 @@
         }
       }
     },
+    "This is off again next time." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अगली बार यह फिर बंद रहेगा।"
+          }
+        }
+      }
+    },
     "This list still works, but the phone will not tell you when something is due." : {
       "localizations" : {
         "hi" : {
@@ -5836,6 +6338,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "डॉक्टर से समय लेने का वक़्त है।"
+          }
+        }
+      }
+    },
+    "Time to renew it. It runs out on %@." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसे रिन्यू कराने का वक़्त है। यह %@ को खत्म होगा।"
           }
         }
       }
@@ -5996,6 +6508,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "अधूरी विज़िट"
+          }
+        }
+      }
+    },
+    "Until %@" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ तक"
           }
         }
       }
@@ -6392,6 +6914,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "डॉक्टर ने कब आने को कहा है?"
+          }
+        }
+      }
+    },
+    "When does it run out?" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह कब खत्म होगा?"
           }
         }
       }

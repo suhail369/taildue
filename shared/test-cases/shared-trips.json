@@ -110,5 +110,16 @@
     "why": "something without a date is never part of it",
     "today": "2026-12-28",
     "pets": [{ "name": "Bruno", "due": { "Rabies": "2027-01-04" } }, { "name": "Mithu", "due": { "Rabies": null } }]
+  },
+  {
+    "why": "nobody goes to the vet for a city licence",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Bruno", "due": { "Rabies": "2027-01-04" } }, { "name": "Mithu", "due": {}, "licence": "2027-01-05" }]
+  },
+  {
+    "why": "nor is it named among what a trip covers",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Bruno", "due": { "Rabies": "2027-01-04" }, "licence": "2027-01-04" }, { "name": "Mithu", "due": { "Rabies": "2027-01-05" }, "licence": "2027-01-02" }],
+    "trip": ["Bruno Rabies 2027-01-04", "Mithu Rabies 2027-01-05"], "days": 1
   }
 ]

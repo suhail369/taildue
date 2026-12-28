@@ -24,6 +24,8 @@ public struct PlannedReminder: Equatable, Sendable {
     /// Empty on the very last one, which only asks the owner to open the app so new reminders can be set.
     public let lines: [Line]
     public var isLast: Bool { lines.isEmpty }
+    /// With a vaccine on it too, the buttons are about that. The licence can still be opened by tapping the reminder.
+    public var buttons: ReminderReply.Buttons { !isLast && lines.allSatisfy(\.item.isLicence) ? .licence : .dose }
 }
 
 /// Which reminders should exist. The phone's limit is passed in, because Android has a different one.

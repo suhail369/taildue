@@ -6,12 +6,12 @@ public protocol Fillable: Equatable, Sendable {
     var tidy: Self { get }
     /// Enough is there to save it.
     var isComplete: Bool { get }
-    var save: Records.Change { get }
+    var save: [Records.Change] { get }
     /// Nil for something that this form cannot delete.
-    var delete: Records.Change? { get }
+    var delete: [Records.Change]? { get }
 }
 
-/// Filling in one form and saving it: a pet's details, an allergy or a note.
+/// Filling in one form and saving it: a pet's details, an allergy, a note or a city licence.
 ///
 ///     filling in ──▶ saving ──▶ finished
 ///         ▲            │
@@ -59,15 +59,15 @@ public struct FormMachine<Draft: Fillable>: Equatable, Sendable {
         case .save where canSave:
             return isNew || isChanged ? store(draft.tidy.save, isNew ? .added : .saved, newID()) : [.finish(.unchanged)]
         case .delete:
-            if !isNew, let change = start.delete { return store(change, .deleted, newID()) }
+            if !isNew, let changes = start.delete { return store(changes, .deleted, newID()) }
         default: break
         }
         return []
     }
 
-    private mutating func store(_ change: Records.Change, _ outcome: Outcome, _ request: UUID) -> [Effect] {
+    private mutating func store(_ changes: [Records.Change], _ outcome: Outcome, _ request: UUID) -> [Effect] {
         work = .saving(request, outcome)
-        return [.store([change], request: request)]
+        return [.store(changes, request: request)]
     }
 }
 
@@ -78,8 +78,8 @@ extension Allergy: Fillable {
         return tidy
     }
     public var isComplete: Bool { !what.isEmpty }
-    public var save: Records.Change { .saveAllergy(self) }
-    public var delete: Records.Change? { .deleteAllergy(id) }
+    public var save: [Records.Change] { [.saveAllergy(self)] }
+    public var delete: [Records.Change]? { [.deleteAllergy(id)] }
 }
 
 extension PetNote: Fillable {
@@ -89,8 +89,8 @@ extension PetNote: Fillable {
         return tidy
     }
     public var isComplete: Bool { !text.isEmpty }
-    public var save: Records.Change { .saveNote(self) }
-    public var delete: Records.Change? { .deleteNote(id) }
+    public var save: [Records.Change] { [.saveNote(self)] }
+    public var delete: [Records.Change]? { [.deleteNote(id)] }
 }
 
 /// Everything on the "Details" form.
@@ -108,11 +108,11 @@ public struct DetailsDraft: Fillable {
         return tidy
     }
     public var isComplete: Bool { !pet.name.isEmpty && !photo.isAdding && !birth.isUnfinished }
-    public var save: Records.Change {
+    public var save: [Records.Change] {
         var pet = pet
         (pet.photo, pet.birth) = (photo.photo, birth.birth)
-        return .savePet(pet)
+        return [.savePet(pet)]
     }
     /// A pet is deleted on its own page, after a question.
-    public var delete: Records.Change? { nil }
+    public var delete: [Records.Change]? { nil }
 }

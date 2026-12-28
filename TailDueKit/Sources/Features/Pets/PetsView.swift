@@ -55,7 +55,7 @@ private struct PetRow: View {
                     Text("\(entry.item.title), \(next.short)").font(.detail).foregroundStyle(Color.textQuiet)
                 } else {
                     Text(verbatim: entry.item.title).font(.detail).foregroundStyle(Color.textQuiet)
-                    entry.state.tag
+                    entry.tag
                 }
             } else {
                 Text("No vaccine recorded yet").font(.detail).foregroundStyle(Color.textQuiet)

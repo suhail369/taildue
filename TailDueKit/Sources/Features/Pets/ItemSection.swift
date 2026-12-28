@@ -28,7 +28,7 @@ struct ItemSection: View {
             if let vet = doses.first?.vet { Label("Given by \(vet)", systemImage: "stethoscope").font(.detail).foregroundStyle(Color.textQuiet) }
             let entry = app.list.entries.first { $0.item.id == item.id }
             if let entry, entry.state != .later || entry.unanswered != nil { DueTags(entry: entry) }
-            if let newest = doses.first, let photo = newest.photo { photoRow(photo, of: newest) }
+            if let newest = doses.first, let photo = newest.photo { PhotoRow(title: Text("Photo of this dose"), photo: photo, dose: newest.id) }
             AdderNote(state: adder.state)
             // An empty list would still take up room.
             if doses.count > 1 { older(Array(doses.dropFirst())) }
@@ -72,16 +72,6 @@ struct ItemSection: View {
     }
 
     // MARK: Photos
-
-    private func photoRow(_ photo: UUID, of dose: Dose) -> some View {
-        NavigationLink(value: OpenPhoto(photo: photo, dose: dose.id)) {
-            Labelled(badge: SmallPage(id: photo).frame(width: 64, height: 64)) {
-                Text("Photo of this dose").font(.rowTitle)
-                Text("Tap to read it").font(.detail).foregroundStyle(Color.textQuiet)
-            }
-        }
-        .buttonStyle(.plain)
-    }
 
     private func choose(for dose: Dose) { (self.dose, isChoosing) = (dose, true) }
 

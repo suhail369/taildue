@@ -40,9 +40,10 @@ struct PetView: View {
             AllergyCards(pet: pet, edit: isHere ? { form = .allergy($0, of: pet, app: app) } : nil)
             WeightRow(pet: pet)
             // Something never given to an archived pet will not be given any more.
-            let items = app.records.items(of: id).filter { isHere || !app.records.doses(of: $0.id).isEmpty }
+            let items = app.records.treatments(of: id).filter { isHere || !app.records.doses(of: $0.id).isEmpty }
             if items.isEmpty { Text("No vaccine recorded yet").foregroundStyle(Color.textQuiet) }
             ForEach(items) { ItemSection(item: $0, pet: pet) }
+            if let licence = app.records.licence(of: id) { LicenceSection(item: licence, pet: pet) }
             BookletSection(pet: pet).padding(.top, Space.s4)
             PetVets(pet: pet).padding(.top, Space.s4)
             NotesSection(pet: pet, add: { form = .note(of: pet, app: app) }, edit: isHere ? { form = .note($0, of: pet, app: app) } : nil).padding(.top, Space.s4)
@@ -88,13 +89,14 @@ struct PetView: View {
             .confirmationDialog("Delete \(pet.name)?", isPresented: $isDeleting, titleVisibility: .visible) {
                 Button("Delete \(pet.name)", role: .destructive) { change([.deletePet(id)], then: { dismiss() }) }
             } message: {
-                let doses = app.records.items(of: id).reduce(0) { $0 + app.records.doses(of: $1.id).count }, photos = app.records.booklet(of: id).count, weights = app.records.weights(of: id).count
+                let doses = app.records.treatments(of: id).reduce(0) { $0 + app.records.doses(of: $1.id).count }, photos = app.records.booklet(of: id).count, weights = app.records.weights(of: id).count
                 let allergies = app.records.allergies(of: id).count, notes = app.records.notes(of: id).count
                 Text(verbatim: [doses == 0 ? nil : doses == 1 ? String(spoken: "This also deletes 1 dose.") : String(spoken: "This also deletes \(doses) doses."),
                                 photos == 0 ? nil : photos == 1 ? String(spoken: "1 booklet photo is deleted too.") : String(spoken: "\(photos) booklet photos are deleted too."),
                                 weights == 0 ? nil : weights == 1 ? String(spoken: "1 weight is deleted too.") : String(spoken: "\(weights) weights are deleted too."),
                                 allergies == 0 ? nil : allergies == 1 ? String(spoken: "1 allergy is deleted too.") : String(spoken: "\(allergies) allergies are deleted too."),
                                 notes == 0 ? nil : notes == 1 ? String(spoken: "1 note is deleted too.") : String(spoken: "\(notes) notes are deleted too."),
+                                app.records.licence(of: id) == nil ? nil : String(spoken: "The city licence is deleted too."),
                                 String(spoken: "It cannot be undone.")].compactMap(\.self).joined(separator: " "))
             }
     }

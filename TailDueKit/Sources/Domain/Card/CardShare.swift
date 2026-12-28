@@ -50,9 +50,8 @@ public struct CardShare: Equatable, Sendable {
         case (.notWritten(let request), .writing(let asked)) where request == asked: work = .failed
         case (.handedOver, .handing):
             work = .idle
-            // One yes is not a yes for the next person.
-            guard extras.vetPhone else { return nil }
-            extras.vetPhone = false
+            guard extras != extras.forNextPerson else { return nil }
+            extras = extras.forNextPerson
             return draw(newID())
         default: break
         }

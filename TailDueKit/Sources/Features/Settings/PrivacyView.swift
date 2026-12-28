@@ -15,6 +15,7 @@ struct PrivacyView: View {
                 ])
                 part("What leaves the phone", [
                     "Only what you send yourself: a backup, a vaccination card, or a call, message or directions to a vet.",
+                    "A city licence stays off the vaccination card unless you switch it on.",
                     "If the phone makes its own backup, for example to iCloud, your records are part of it.",
                 ])
                 part("Photos", [

@@ -106,6 +106,14 @@ struct BackupTests {
         #expect(try !version { _ in } && version { $0.breed = "Persian" } && version { $0.sex = .female } && version { $0.birth = .year(2020) } && version { $0.chip = "1" })
     }
 
+    @Test func theSampleOfVersion6IsReadAndWrittenAsBefore() throws {
+        let file = try sample("version-6.json"), backup = try Backup(file: file), records = backup.records
+        let loki = try #require(records.petsByName.first), licence = try #require(records.licence(of: loki.id)), papers = records.doses(of: licence.id)
+        #expect(papers.map(\.nextDue) == [Day(2027, 3, 31), Day(2026, 3, 31)] && papers.map(\.photo) == [records.booklet(of: loki.id).first?.id, nil])
+        #expect(records.treatments(of: loki.id).map(\.name) == ["Rabies"] && DueList(records, today: Day(2026, 12, 28)).entries.map(\.state) == [.later, .later])
+        #expect(String(decoding: try backup.file(), as: UTF8.self) + "\n" == String(decoding: file, as: UTF8.self))
+    }
+
     @Test func theVersionIsRaisedOnlyWhenItHasTo() throws {
         let bruno = Pet(id: UUID(), name: "Bruno", kind: .dog, tint: .sky, added: .distantPast)
         func version(_ records: Records) throws -> Bool { String(decoding: try Backup(of: records, made: .distantPast).file(), as: UTF8.self).contains("\"version\" : 3") }

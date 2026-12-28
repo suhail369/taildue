@@ -51,14 +51,14 @@ struct PhotoView: View {
                 ScrollView(.horizontal) {
                     HStack(spacing: Space.s2) {
                         ForEach(doses) { dose in
-                            if let item = app.records.items[dose.itemID] { StatusTag(Text("\(item.title), \(dose.given.short)"), icon: "checkmark", tone: .plain) }
+                            if let item = app.records.items[dose.itemID] { StatusTag(words(for: dose, of: item), icon: "checkmark", tone: .plain) }
                         }
                     }
                 }
                 .scrollIndicators(.hidden)
                 .scrollClipDisabled()
             }
-            if pet.archived == nil, !missing.contains(photo.id) {
+            if pet.archived == nil, !missing.contains(photo.id), app.records.note(on: photo) != .licence {
                 Button("Add a dose from this photo") { app.addDose(from: photo) }.buttonStyle(.wide(.onDeep))
             }
         }
@@ -71,16 +71,24 @@ struct PhotoView: View {
         .background(Color.inkDeep)
     }
 
+    private func words(for dose: Dose, of item: TrackedItem) -> Text {
+        if item.isLicence, let end = dose.nextDue { return Text("\(item.title), until \(end.short)") }
+        return Text("\(item.title), \(dose.given.short)")
+    }
+
     // MARK: Changing
 
     private func menu(_ photo: BookletPhoto, _ all: [BookletPhoto]) -> some View {
-        Menu("More", systemImage: "ellipsis.circle") {
-            Button(photo.isDone ? "Mark as not done" : "Mark as done", systemImage: photo.isDone ? "circle" : "checkmark.circle") {
-                var changed = photo
-                changed.isDone.toggle()
-                save([.savePhoto(changed)])
+        let isLicence = app.records.note(on: photo) == .licence
+        return Menu("More", systemImage: "ellipsis.circle") {
+            if !isLicence {
+                Button(photo.isDone ? "Mark as not done" : "Mark as done", systemImage: photo.isDone ? "circle" : "checkmark.circle") {
+                    var changed = photo
+                    changed.isDone.toggle()
+                    save([.savePhoto(changed)])
+                }
             }
-            if let dose = start.dose.flatMap({ app.records.doses[$0] }), dose.photo == photo.id {
+            if !isLicence, let dose = start.dose.flatMap({ app.records.doses[$0] }), dose.photo == photo.id {
                 Button("Remove from the dose of \(dose.given.long)", systemImage: "minus.circle") {
                     var changed = dose
                     changed.photo = nil
@@ -94,7 +102,7 @@ struct PhotoView: View {
             Button("Cancel", role: .cancel) {}
             Button("Delete photo", role: .destructive) { delete(photo, all) }
         } message: {
-            app.records.doses(from: photo.id).isEmpty ? Text("You cannot get it back.") : Text("Its doses stay in the booklet. You cannot get the photo back.")
+            isLicence ? Text("The licence itself stays. You cannot get the photo back.") : app.records.doses(from: photo.id).isEmpty ? Text("You cannot get it back.") : Text("Its doses stay in the booklet. You cannot get the photo back.")
         }
     }
 

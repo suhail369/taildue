@@ -65,6 +65,18 @@ struct ReminderTests {
         #expect(plan.reminders.dropLast() == all.reminders.prefix(63), "the nearest ones are kept")
     }
 
+    /// "Given" and "Booked for…" make no sense for a licence, and "Record renewal" none for a vaccine.
+    @Test func everyButtonFitsSomethingOnItsReminder() {
+        let pet = Pet(id: UUID(), name: "Loki", kind: .cat, tint: .sand, added: .distantPast), day = Day(2026, 12, 28)
+        let rabies = TrackedItem(id: UUID(), petID: pet.id, kind: .vaccine, name: "Rabies", firstDue: day), licence = TrackedItem(id: UUID(), petID: pet.id, kind: .licence, name: "", firstDue: day)
+        for (items, buttons) in [([rabies], ReminderReply.Buttons.dose), ([licence], .licence), ([rabies, licence], .dose)] {
+            let plan = ReminderPlan(DueList(Records(pets: [pet], items: items, doses: []), today: day), earliest: day, settings: ReminderSettings(), limit: 64)
+            #expect(plan.reminders.first?.lines.count == items.count && plan.reminders.first?.buttons == buttons && plan.reminders.last?.buttons == .dose)
+            #expect(buttons.actions.allSatisfy { items.contains(where: $0.fits) })
+        }
+        #expect(ReminderReply.Action.open.fits(licence) && ReminderReply.Action.inAWeek.fits(licence) && !ReminderReply.Action.renewed.fits(rabies))
+    }
+
     /// Whatever the owner does, reminders and due list agree: same items, no archived pet, never over the limit.
     @Test func thousandsOfRandomDays() {
         for seed in 0..<2_000 {
@@ -103,7 +115,7 @@ struct ReminderTests {
         let vet = records.vets.values.sorted { $0.name < $1.name }.randomElement(using: &random)
         switch Int.random(in: 0..<17, using: &random) {
         case 0, 1: return .savePet(Pet(id: UUID(), name: "Pet \(number)", kind: .cat, tint: .rose, added: .distantPast))
-        case 2, 3: if let pet { return .saveItem(TrackedItem(id: UUID(), petID: pet.id, kind: .vaccine, name: "Item \(number)", firstDue: Bool.random(using: &random) ? day(-60...90) : nil)) }
+        case 2, 3: if let pet { return .saveItem(TrackedItem(id: UUID(), petID: pet.id, kind: number % 5 == 0 ? .licence : .vaccine, name: "Item \(number)", firstDue: Bool.random(using: &random) ? day(-60...90) : nil)) }
         case 4, 5, 6: if let item { return .saveDose(Dose(id: UUID(), itemID: item.id, given: day(-400...0), nextDue: Bool.random(using: &random) ? day(-60...400) : nil, recorded: Date(timeIntervalSince1970: Double(number)))) }
         case 7: if var pet { pet.archived = pet.archived == nil ? today : nil; return .savePet(pet) }
         case 8: if let dose { return .deleteDose(dose.id) }

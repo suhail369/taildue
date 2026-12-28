@@ -41,7 +41,7 @@ public struct DueEntry: Identifiable, Equatable, Sendable {
     public var isUrgent: Bool { state.isUrgent || unanswered != nil }
 
     /// Likely part of a visit that took place now. Something booked for a later day is not.
-    public var isExpected: Bool { if case .booked(_, let days) = state, days > 0 { false } else { isUrgent } }
+    public var isExpected: Bool { if item.isLicence { false } else if case .booked(_, let days) = state, days > 0 { false } else { isUrgent } }
 
     init(pet: Pet, item: TrackedItem, next: Day?, plan: VisitPlan?, today: Day) {
         (self.pet, self.item, self.next, self.plan) = (pet, item, next, plan)
@@ -55,9 +55,9 @@ public struct DueEntry: Identifiable, Equatable, Sendable {
 }
 
 public struct DueList: Equatable, Sendable {
-    /// Earliest date first. Items without a date come last but are never left out.
+    /// Earliest date first, and on the same day a vaccine before a licence. Items without a date come last but are never left out.
     public let entries: [DueEntry]
-    /// Pets with nothing recorded yet.
+    /// Pets without any vaccine or treatment yet, also when they have a city licence.
     public let waiting: [Pet]
     /// Photos that nobody typed anything in from. They belong here, because what is on them gets no reminder.
     public let undated: [UndatedPhotos]
@@ -70,12 +70,12 @@ public struct DueList: Equatable, Sendable {
             }
         }.sorted { DueList.order($0) < DueList.order($1) }
         let inOrder = here.sorted { ($0.added, $0.id.uuidString) < ($1.added, $1.id.uuidString) }
-        waiting = inOrder.filter { records.items(of: $0.id).isEmpty }
+        waiting = inOrder.filter { records.treatments(of: $0.id).isEmpty }
         undated = inOrder.map { pet in UndatedPhotos(pet: pet, photos: records.booklet(of: pet.id).filter { records.note(on: $0) == .noDates }) }.filter { !$0.photos.isEmpty }
     }
 
-    private static func order(_ entry: DueEntry) -> (Int, Day, String, String) {
-        (entry.day == nil ? 1 : 0, entry.day ?? Day(9999, 1, 1), entry.pet.name, entry.item.id.uuidString)
+    private static func order(_ entry: DueEntry) -> (Int, Day, Int, String, String) {
+        (entry.day == nil ? 1 : 0, entry.day ?? Day(9999, 1, 1), entry.item.isLicence ? 1 : 0, entry.pet.name, entry.item.id.uuidString)
     }
 
     /// The pet's nearest item, for its row in the list of pets.

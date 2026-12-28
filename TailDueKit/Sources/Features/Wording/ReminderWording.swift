@@ -3,7 +3,7 @@ import Foundation
 
 extension ReminderReply {
     static var titles: [Action: String] {
-        [.given: String(spoken: "Record as given"), .booked: String(spoken: "Booked for…"), .inAWeek: String(spoken: "Remind me in a week")]
+        [.given: String(spoken: "Record as given"), .booked: String(spoken: "Booked for…"), .inAWeek: String(spoken: "Remind me in a week"), .renewed: String(spoken: "Record renewal")]
     }
 }
 
@@ -24,20 +24,21 @@ extension PlannedReminder {
         }
         let pets = lines.map(\.pet).reduce(into: [Pet]()) { if !$0.contains($1) { $0.append($1) } }, items = lines.map(\.item.id)
         if lines.count == 1 {
-            return Notice(day: day, hour: hour, title: lines[0].text(for: pets[0].name), body: lines[0].advice, picture: picture(pets[0]), items: items)
+            return Notice(day: day, hour: hour, title: lines[0].text(for: pets[0].name), body: lines[0].advice, picture: picture(pets[0]), items: items, buttons: buttons)
         }
         if pets.count == 1 {
-            return Notice(day: day, hour: hour, title: pets[0].name, body: lines.map { $0.text(for: pets[0].name) }.joined(separator: "\n"), picture: picture(pets[0]), items: items)
+            return Notice(day: day, hour: hour, title: pets[0].name, body: lines.map { $0.text(for: pets[0].name) }.joined(separator: "\n"), picture: picture(pets[0]), items: items, buttons: buttons)
         }
         let names = pets.map(\.label)
         let title = names.count > 3 ? String(spoken: "\(names.prefix(3).joined(separator: ", ")) and \(names.count - 3) more") : names.spoken
-        return Notice(day: day, hour: hour, title: title, body: lines.map { $0.text(for: $0.pet.label) }.joined(separator: "\n"), items: items)
+        return Notice(day: day, hour: hour, title: title, body: lines.map { $0.text(for: $0.pet.label) }.joined(separator: "\n"), items: items, buttons: buttons)
     }
 }
 
 extension PlannedReminder.Line {
     func text(for pet: String) -> String {
-        switch reason {
+        if item.isLicence { return licenceText(for: pet) }
+        return switch reason {
         case .ahead(let days): String(spoken: "\(pet): \(item.title) due in \(days) days")
         case .tomorrow: String(spoken: "\(pet): \(item.title) due tomorrow")
         case .today: String(spoken: "\(pet): \(item.title) due today")
@@ -51,7 +52,8 @@ extension PlannedReminder.Line {
 
     /// Only on a reminder about one thing. There is always a date to say, except for something without one.
     var advice: String {
-        switch reason {
+        if item.isLicence { return licenceAdvice }
+        return switch reason {
         case .ahead: String(spoken: "Time to book the vet.")
         case .visitTomorrow, .visitToday: String(spoken: "Take the paper booklet with you.")
         case .unanswered: String(spoken: "Record it, or book another day.")

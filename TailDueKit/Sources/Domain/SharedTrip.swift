@@ -20,11 +20,11 @@ public struct SharedTrip: Equatable, Sendable {
 extension DueList {
     /// The nearest trip that could be shared. Nil when the owner has turned this off.
     ///
-    /// A pet with a booked visit is left out, because its trip is planned, and so is one whose visit has passed without an answer.
+    /// A city licence is not a reason to see the vet. A pet with a booked visit is left out, because its trip is planned, and so is one whose visit has passed without an answer.
     public func sharedTrip(_ records: Records, today: Day, within limit: Int?) -> SharedTrip? {
         guard let limit else { return nil }
         let planned = Set(entries.filter { $0.plan?.booked != nil }.map(\.pet.id))
-        var free = entries.filter { $0.next != nil && !planned.contains($0.pet.id) }, trips: [SharedTrip] = []
+        var free = entries.filter { $0.next != nil && !$0.item.isLicence && !planned.contains($0.pet.id) }, trips: [SharedTrip] = []
         while let trip = DueList.best(of: free, records, today, limit) {
             trips.append(trip)
             let covered = Set(trip.entries.map(\.pet.id))

@@ -40,12 +40,21 @@ struct CardShareSheet: View {
     }
 
     @ViewBuilder private var switches: some View {
-        let hasPhotos = model.whole?.photos.isEmpty == false, hasPhone = model.whole?.vet?.phone != nil
-        if hasPhotos || hasPhone {
+        let photos = model.whole?.photos.flatMap(\.lines) ?? [], hasPhone = model.whole?.vet?.phone != nil, hasLicence = model.whole?.lines.contains(where: \.item.isLicence) == true
+        // The photo of the licence counts only while the licence itself is on.
+        let hasPhotos = photos.contains { !$0.item.isLicence || model.share.extras.licence }
+        if hasPhotos || hasPhone || hasLicence {
             VStack(spacing: 0) {
-                if hasPhotos { SwitchRow(Text("Sticker photos"), isOn: extra(\.photos)) }
-                if hasPhotos, hasPhone { Divider().overlay(Color.line) }
                 if hasPhone { SwitchRow(Text("Vet’s phone number"), detail: Text("It may be a personal mobile, so this is off again next time."), isOn: extra(\.vetPhone)) }
+                if hasPhone, hasLicence { Divider().overlay(Color.line) }
+                if hasLicence {
+                    SwitchRow(Text("City licence"), detail: photos.contains(where: \.item.isLicence) ? Text("Its photo may show your address, so this is off again next time.") : Text("This is off again next time."), isOn: extra(\.licence))
+                }
+                // Last, because it can appear when the licence is switched on, and then no other switch may move under the finger.
+                if hasPhotos {
+                    if hasPhone || hasLicence { Divider().overlay(Color.line) }
+                    SwitchRow(Text("Photos"), isOn: extra(\.photos))
+                }
             }
             .rowsCard()
         }
