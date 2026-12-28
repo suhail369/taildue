@@ -72,6 +72,13 @@ A double tap or a late answer changes nothing, because the machine accepts only 
 - Two numbers count as the same when their last eight digits or more agree, so `098765 43210` and `+91 98765 43210` do.
 - `ReminderAnswers` handles a tap on a reminder or its buttons, also when that tap started the app. Only one screen opens at a time: `AppModel.openNext` waits until an open form has closed. A sheet that a page opens by itself says so with `holdsTheScreen()`.
 
+## One trip
+
+- `DueList.sharedTrip` works out the hint from today's list every time. Nothing is stored. The number of days is passed in, and nil means the owner has turned it off, so Settings only has to supply it.
+- Of all possible trips it takes the one with the most pets, then the closest dates, and looks for another among the pets that are left. The card shows the earliest of these. A pet's other items that still fit are added, so nobody goes twice.
+- A pet without a usual vet can go along with any other. Two different usual vets are never one trip.
+- One call can be about several items. `BookingMachine` then asks which of them were booked before it asks for the day. Back goes one step at a time.
+
 ## Backup and restore
 
 - `BackupMachine` decides when a copy is saved to the owner's folder: one at a time, never from an empty app, and only when something changed. `RestoreMachine` decides what may be restored. `BackupModel` carries both out, and `PhoneBackups` does the work with files.
@@ -88,6 +95,7 @@ iOS keeps at most 64 waiting notifications per app and drops the rest without sa
 ## Tests
 
 - `DomainTests`: examples from `shared/test-cases/`, the adding flow, and 2,000 made-up histories, with booked visits and removed vets, in which reminders and due list must agree. `VetMachineTests` and `BookingMachineTests` cover double taps, late answers and failed saving. `VisitMachineTests` adds 600 made-up visits in which storing may fail: no dose may be missing, doubled or half stored, and Undo must bring back the exact records.
+- `SharedTripTests`: the examples in `shared/test-cases/shared-trips.json`, and 2,000 made-up homes in which no trip may break a rule and no pair of pets that is close enough may be missed.
 - `WeightTests`: the examples in `shared/test-cases/` for typing, questions and graphs, and made-up histories in which every point must lie inside the graph.
 - `DetailsTests`: the examples in `shared/test-cases/` for ages and microchip numbers, and the form with double taps, late answers, failed saving and Undo.
 - `CardTests`: the examples in `shared/test-cases/vaccination-cards.json`, made-up cards in which nothing may be lost, doubled or below the end of a page, and sharing with late answers and failures.

@@ -87,6 +87,12 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
   - Every page after the first begins with the pet's name and "Vaccination card, page 2", because printed pages get separated.
   - A tap on a page shows it large, to read it before it is sent.
   - Photos are shown whole in the PDF, with a quiet edge, because a batch number can stand at the side of a sticker.
+- The card for one trip follows the approved drawing, with these differences. The product owner has not reviewed them in the app yet:
+  - It says "Due 5 days apart". "Due within 5 days" can be read as the next five days.
+  - Overdue and due today have their tag beside the date, because a date alone does not say that it has passed.
+  - "Booked for…" is there as well. Without a number to call it is the only button.
+  - A tap on a line opens the sheet for that pet. What is on the card is not listed again below it.
+  - It shows three faces at most. All names are in the lines.
 - Not drawn yet: Settings, one item's history, and the Pets list with one, ten or archived pets. Editing a vet uses the "New vet" form, filled in. They follow with each feature.
 - Weight follows the approved drawings, with these differences. The product owner has not reviewed them in the app yet:
   - Changing a weight was not drawn. It is the "Add a weight" sheet, filled in, titled "Change the weight", with "Delete this weight".
