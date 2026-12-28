@@ -11,9 +11,15 @@ public struct FilePhotoStore: PhotoStore {
 
     public init(folder: URL) { self.folder = folder.appending(path: "Photos") }
 
+    /// As small as a photo can be and still do its work. Measured on 2026-12-28 with made-up booklets that Apple's text reader had to read:
+    /// one step smaller, or one step more compressed, and print of 5 points gets lost in a blurred, dark photo. Batch numbers are about that small.
+    /// The app shows a pet at 540 pixels at most. The rest is for a larger picture later, because the original is not kept.
+    static func longestSide(for use: PhotoUse) -> Int { use == .pet ? 800 : 1600 }
+    private static let quality = 0.5
+
     /// Drawing the picture again leaves out everything that is not the picture, such as the place it was taken.
     public func keep(_ picture: Data, as id: UUID, for use: PhotoUse) async throws {
-        let small = try FilePhotoStore.smaller(picture, longestSide: use == .pet ? 1000 : 2400)
+        let small = try FilePhotoStore.smaller(picture, longestSide: FilePhotoStore.longestSide(for: use))
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         try small.write(to: file(id), options: .atomic)
     }
@@ -55,7 +61,7 @@ public struct FilePhotoStore: PhotoStore {
         guard let source = CGImageSourceCreateWithData(picture as CFData, nil),
               let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options),
               let file = CGImageDestinationCreateWithData(result, UTType.jpeg.identifier as CFString, 1, nil) else { throw Problem.notAPicture }
-        CGImageDestinationAddImage(file, image, [kCGImageDestinationLossyCompressionQuality: 0.85] as CFDictionary)
+        CGImageDestinationAddImage(file, image, [kCGImageDestinationLossyCompressionQuality: quality] as CFDictionary)
         guard CGImageDestinationFinalize(file) else { throw Problem.notAPicture }
         return result as Data
     }

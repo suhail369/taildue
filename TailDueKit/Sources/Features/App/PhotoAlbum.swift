@@ -52,7 +52,8 @@ import UniformTypeIdentifiers
         pages[id] = Image(decorative: image, scale: 1)
     }
 
-    /// Large enough to read a batch number. It takes a lot of memory, so the screen that shows it lets go of it afterwards.
+    /// Everything that is in the file. Before 2026-12-28 pages were kept at 2400, and an old backup can still bring one.
+    /// It takes a lot of memory, so the screen that shows it lets go of it afterwards.
     func page(_ id: UUID) async -> CGImage? {
         guard let data = await store.picture(id) else { return nil }
         return await PhotoAlbum.decode(data, longestSide: 2400)
@@ -62,8 +63,15 @@ import UniformTypeIdentifiers
 
     /// For a PDF: large enough to zoom in on a batch number, small enough to send ten of them.
     func paper(_ id: UUID, longestSide: Int = 1600) async -> CGImage? {
-        guard let data = await store.picture(id), let image = await PhotoAlbum.decode(data, longestSide: longestSide) else { return nil }
+        guard let data = await store.picture(id) else { return nil }
+        // Packing it a second time would make it larger and less clear.
+        if let kept = PhotoAlbum.asKept(data), max(kept.width, kept.height) <= longestSide { return kept }
+        guard let image = await PhotoAlbum.decode(data, longestSide: longestSide) else { return nil }
         return await PhotoAlbum.packed(image)
+    }
+
+    private nonisolated static func asKept(_ data: Data) -> CGImage? {
+        CGDataProvider(data: data as CFData).flatMap { CGImage(jpegDataProviderSource: $0, decode: nil, shouldInterpolate: true, intent: .defaultIntent) }
     }
 
     /// As a JPEG, because a PDF keeps one as it is and stores any other picture many times larger.
@@ -71,8 +79,8 @@ import UniformTypeIdentifiers
         let file = NSMutableData()
         guard let end = CGImageDestinationCreateWithData(file, UTType.jpeg.identifier as CFString, 1, nil) else { return nil }
         CGImageDestinationAddImage(end, image, [kCGImageDestinationLossyCompressionQuality: 0.7] as CFDictionary)
-        guard CGImageDestinationFinalize(end), let source = CGDataProvider(data: file) else { return nil }
-        return CGImage(jpegDataProviderSource: source, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+        guard CGImageDestinationFinalize(end) else { return nil }
+        return asKept(file as Data)
     }
 
     // MARK: Reminders
