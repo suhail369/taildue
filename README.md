@@ -2,11 +2,11 @@
 
 An iPhone app that keeps a pet's vaccination booklet: what is due and when, what was given before, and the photo that proves it. It records and reminds. It never gives veterinary advice. Android follows after iPhone.
 
-**Status:** in development. The first part works in the simulator: adding pets, recording doses, the due list and reminders.
+**Status:** in development. The features planned for version 1 work in the simulator. A real iPhone is next.
 
 ## Run it
 
-Open `TailDue.xcodeproj` in Xcode 27.2 or later, choose an iPhone simulator and press Run. To run the tests:
+Open `TailDue.xcodeproj` in Xcode 27.2 or later, choose an iPhone simulator and press Run. For a real iPhone, see `docs/iphone-check.md`. To run the tests:
 
 ```bash
 cd TailDueKit && swift test
@@ -21,6 +21,7 @@ cd TailDueKit && swift test
 | `shared/test-cases/` | Examples of the date and reminder rules, to be reused for Android |
 | `design-system/project/` | Colours, type and spacing (`tokens.json`), the design rules (`README.md`), and one folder per component with a preview and guidelines |
 | `docs/PROGRESS.md` | Where the project stands, what is decided and what is open. Start here |
+| `docs/iphone-check.md` | How to put the app on a real iPhone, and what to try there |
 | `docs/BRIEF.md` | What the app should be and how it is built, with the answers so far |
 | `docs/decisions/` | Big decisions and the reasons for them |
 | `docs/research/` | The guide and invite for the five owner sessions, and the name check |
