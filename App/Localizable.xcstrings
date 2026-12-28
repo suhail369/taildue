@@ -196,6 +196,9 @@
     "%lld photos were not in the backup." : {
 
     },
+    "%lld vets are in it too." : {
+
+    },
     "1 booklet photo" : {
 
     },
@@ -221,6 +224,9 @@
 
     },
     "1 photo was not in the backup." : {
+
+    },
+    "1 vet is in it too." : {
 
     },
     "1 year" : {
