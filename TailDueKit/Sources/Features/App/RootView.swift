@@ -41,6 +41,7 @@ public struct RootView: View {
             Tab("Due", systemImage: "checklist", value: AppModel.Place.due) { DueView().toastPlace() }
             Tab("Pets", systemImage: "book.closed", value: AppModel.Place.pets) { PetsView().toastPlace() }
             Tab("Vets", systemImage: "stethoscope", value: AppModel.Place.vets) { VetsView().toastPlace() }
+            Tab("Settings", systemImage: "gearshape", value: AppModel.Place.settings) { SettingsView().toastPlace() }
         }
     }
 }

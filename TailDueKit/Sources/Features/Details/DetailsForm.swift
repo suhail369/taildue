@@ -81,13 +81,13 @@ struct BirthField: View {
     /// Lists, not a wheel. A wheel always shows an answer, also before the owner has given one.
     private var yearAndMonth: some View {
         ChipRows {
-            list("Year", chosen: draft.year.map { Day($0, 1, 1).yearOnly }) {
+            MenuChip("Year", chosen: draft.year.map { Day($0, 1, 1).yearOnly }) {
                 Picker("Year", selection: Binding { draft.year } set: { if let year = $0 { send(.year(year)) } }) {
                     ForEach(BirthDraft.years(today: today), id: \.self) { Text(verbatim: Day($0, 1, 1).yearOnly).tag(Int?.some($0)) }
                 }
             }
             if let year = draft.year {
-                list("Month, if you know it", chosen: draft.month.map { Day(year, $0, 1).wholeMonth }) {
+                MenuChip("Month, if you know it", chosen: draft.month.map { Day(year, $0, 1).wholeMonth }) {
                     Picker("Month", selection: Binding { draft.month } set: { send(.month($0)) }) {
                         Text("Not known").tag(Int?.none)
                         ForEach(draft.months(today: today), id: \.self) { Text(verbatim: Day(year, $0, 1).wholeMonth).tag(Int?.some($0)) }
@@ -95,17 +95,5 @@ struct BirthField: View {
                 }
             }
         }
-    }
-
-    private func list(_ title: LocalizedStringKey, chosen: String?, @ViewBuilder choices: () -> some View) -> some View {
-        Menu(content: choices) {
-            HStack(spacing: Space.s2) {
-                if let chosen { Text(verbatim: chosen) } else { Text(title) }
-                Image(systemName: "chevron.up.chevron.down").imageScale(.small).accessibilityHidden(true)
-            }
-        }
-        .buttonStyle(.chip())
-        .accessibilityLabel(Text(title))
-        .accessibilityValue(Text(verbatim: chosen ?? ""))
     }
 }

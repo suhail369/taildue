@@ -115,21 +115,13 @@ private extension UndatedPhotos {
 }
 
 private struct RemindersOffCard: View {
-    @Environment(AppModel.self) private var app
-    @Environment(\.openURL) private var openURL
-
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s4) {
             VStack(alignment: .leading, spacing: Space.s1) {
                 Label("Reminders are off", systemImage: "bell.slash").font(.rowTitle)
                 Text("This list still works, but the phone will not tell you when something is due.").font(.detail).foregroundStyle(Color.textQuiet)
             }
-            if app.permission == .notAsked {
-                Button("Turn on reminders") { Task { await app.answerOffer(turnOn: true) } }.buttonStyle(.wide(.second))
-            } else {
-                // The phone asks only once. After a no, only its own Settings can change it.
-                Button("Open Settings") { if let url = PhoneSettings.notifications { openURL(url) } }.buttonStyle(.wide(.second))
-            }
+            TurnOnReminders()
         }
         .card()
     }

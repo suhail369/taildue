@@ -559,7 +559,16 @@
     "Ask your vet, then add it here. Until then TailDue cannot remind you." : {
 
     },
+    "Automatic" : {
+
+    },
     "Automatic copies" : {
+
+    },
+    "Automatic follows the phone’s region, which uses kilograms. Weights you added before are shown in the same unit." : {
+
+    },
+    "Automatic follows the phone’s region, which uses pounds. Weights you added before are shown in the same unit." : {
 
     },
     "Back" : {
@@ -793,6 +802,9 @@
     "Colour" : {
 
     },
+    "Contacts" : {
+
+    },
     "Continue" : {
 
     },
@@ -926,6 +938,9 @@
     "Filled in from Contacts. Check it before you save." : {
 
     },
+    "First reminder" : {
+
+    },
     "First you see what is in it. Nothing changes until you agree." : {
 
     },
@@ -963,6 +978,12 @@
 
     },
     "If the app is deleted or the phone is lost, a copy brings your records back." : {
+
+    },
+    "If the phone makes its own backup, for example to iCloud, your records are part of it." : {
+
+    },
+    "If you delete the app" : {
 
     },
     "Is %@ right?" : {
@@ -1014,6 +1035,9 @@
 
     },
     "kg" : {
+
+    },
+    "Kilograms" : {
 
     },
     "Kind of animal" : {
@@ -1170,6 +1194,16 @@
     "Next on %@" : {
 
     },
+    "Next: %@ at %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Next: %1$@ at %2$@"
+          }
+        }
+      }
+    },
     "No allergies recorded" : {
 
     },
@@ -1242,6 +1276,9 @@
     "No, not given" : {
 
     },
+    "None is waiting, because nothing has a next date." : {
+
+    },
     "Not booked any more" : {
 
     },
@@ -1299,6 +1336,9 @@
     "Nothing was changed or deleted. This can happen when the phone has no free space. Free up some space, then try again." : {
 
     },
+    "Off" : {
+
+    },
     "One backup file" : {
 
     },
@@ -1314,19 +1354,25 @@
     "One trip could cover both pets" : {
 
     },
+    "One trip for several pets" : {
+
+    },
     "Only a name or a clinic is needed." : {
 
     },
     "Only what you entered for this visit is deleted. Your records stay as they are." : {
 
     },
+    "Only what you send yourself: a backup, a vaccination card, or a call, message or directions to a vet." : {
+
+    },
     "Open Backup" : {
 
     },
-    "Open Settings" : {
+    "Open TailDue to keep reminders running" : {
 
     },
-    "Open TailDue to keep reminders running" : {
+    "Open the phone’s settings" : {
 
     },
     "Opening the backup" : {
@@ -1399,6 +1445,9 @@
     "Photo of this dose" : {
 
     },
+    "Photos" : {
+
+    },
     "Pick a date" : {
 
     },
@@ -1406,6 +1455,12 @@
 
     },
     "Pink" : {
+
+    },
+    "Pounds" : {
+
+    },
+    "Privacy" : {
 
     },
     "Purple" : {
@@ -1447,6 +1502,9 @@
     "Remind me tomorrow at %@" : {
 
     },
+    "Reminders" : {
+
+    },
     "Reminders are off" : {
 
     },
@@ -1457,6 +1515,9 @@
 
     },
     "Reminders are off. You can turn them on in the due list." : {
+
+    },
+    "Reminders are on" : {
 
     },
     "Reminders are set again." : {
@@ -1540,6 +1601,9 @@
     "Set up backup" : {
 
     },
+    "Settings" : {
+
+    },
     "Sex" : {
 
     },
@@ -1571,6 +1635,9 @@
 
     },
     "Snake" : {
+
+    },
+    "Sound, banners and turning reminders off are in the phone’s own settings, under Notifications." : {
 
     },
     "Start with one pet" : {
@@ -1610,6 +1677,9 @@
     "TailDue gets only the contact you pick, never the whole list." : {
 
     },
+    "TailDue records and reminds. It does not give veterinary advice." : {
+
+    },
     "TailDue reminds you of each next date." : {
 
     },
@@ -1637,6 +1707,12 @@
     "The app could not use that folder. Choose another one." : {
 
     },
+    "The app sees only the one contact you choose for a vet, never the whole address book." : {
+
+    },
+    "The app sees only the photos you choose. It keeps a copy without the place where the photo was taken." : {
+
+    },
     "The backup could not be opened. If it is in iCloud Drive, check your connection, then try again." : {
 
     },
@@ -1644,6 +1720,9 @@
 
     },
     "The copy of %@ cannot be read" : {
+
+    },
+    "The due list says when pets are due this close together. It shows the dates and never suggests moving one." : {
 
     },
     "The file could not be made. Free up some space, then try again." : {
@@ -1676,6 +1755,9 @@
     "The phone holds only so many reminders. Opening the app sets the next ones." : {
 
     },
+    "The phone will not tell you when something is due." : {
+
+    },
     "The photo is missing" : {
 
     },
@@ -1692,7 +1774,16 @@
         }
       }
     },
+    "Then one the day before, one on the day, and one every week until it is recorded." : {
+
+    },
+    "There are no ads, and the app does not count or follow what you do." : {
+
+    },
     "There are no TailDue copies in this folder. Choose the folder that has files such as “2026-12-28 TailDue”." : {
+
+    },
+    "There is no account and no server. Nothing you write down is sent to us." : {
 
     },
     "There is no space left for the copy. Free up some space, then try again." : {
@@ -1758,6 +1849,9 @@
     "This list still works, but the phone will not tell you when something is due." : {
 
     },
+    "This many days before something is due, so there is time to book." : {
+
+    },
     "This number is already saved" : {
 
     },
@@ -1783,6 +1877,9 @@
 
     },
     "Tick only what this is about. The rest stays due." : {
+
+    },
+    "Time of day" : {
 
     },
     "Time shown" : {
@@ -1879,6 +1976,9 @@
     "Vaccine" : {
 
     },
+    "Version %@" : {
+
+    },
     "Vet" : {
 
     },
@@ -1915,6 +2015,9 @@
     "Weight in pounds" : {
 
     },
+    "Weights" : {
+
+    },
     "What did %@ get?" : {
 
     },
@@ -1933,10 +2036,16 @@
     "What is due" : {
 
     },
+    "What leaves the phone" : {
+
+    },
     "What next date did the vet write?" : {
 
     },
     "What next dates did the vet write?" : {
+
+    },
+    "What stays on the phone, and what leaves it" : {
 
     },
     "What was %@’s last vaccine or treatment?" : {
@@ -2020,6 +2129,9 @@
     "Yesterday" : {
 
     },
+    "You can turn them on in the phone’s settings, under Notifications." : {
+
+    },
     "You cannot get it back." : {
 
     },
@@ -2041,10 +2153,16 @@
     "Your records are back" : {
 
     },
+    "Your records are deleted with it. Copies in a backup folder stay there." : {
+
+    },
     "Your records are only on this phone" : {
 
     },
     "Your records are only on this phone. Apart from the phone’s own backup, a copy is the only way to get them back if the app is deleted or the phone is lost." : {
+
+    },
+    "Your records stay on this phone" : {
 
     }
   },
