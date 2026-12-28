@@ -40,6 +40,16 @@ public struct Records: Equatable, Sendable {
         }
     }
 
+    /// What turns these records into `other`. Deleting comes last, so something that moved is never deleted with its old place.
+    public func changes(to other: Records) -> [Change] {
+        other.pets.values.filter { pets[$0.id] != $0 }.map(Change.savePet)
+            + other.items.values.filter { items[$0.id] != $0 }.map(Change.saveItem)
+            + other.doses.values.filter { doses[$0.id] != $0 }.map(Change.saveDose)
+            + doses.keys.filter { other.doses[$0] == nil }.map(Change.deleteDose)
+            + items.keys.filter { other.items[$0] == nil }.map(Change.deleteItem)
+            + pets.keys.filter { other.pets[$0] == nil }.map(Change.deletePet)
+    }
+
     // MARK: Reading
 
     public func items(of pet: UUID) -> [TrackedItem] {

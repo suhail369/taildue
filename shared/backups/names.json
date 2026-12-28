@@ -1,0 +1,9 @@
+[
+  { "why": "the app's own name", "file": "2026-12-28 TailDue.json", "day": "2026-12-28", "number": 1 },
+  { "why": "a second one of that day", "file": "2026-12-28 TailDue (2).json", "day": "2026-12-28", "number": 2 },
+  { "why": "the app never writes (1)", "file": "2026-12-28 TailDue (1).json", "day": null, "number": null },
+  { "why": "not a real day", "file": "2026-02-30 TailDue.json", "day": null, "number": null },
+  { "why": "renamed by the owner, so it is theirs", "file": "2026-12-28 TailDue before the move.json", "day": null, "number": null },
+  { "why": "another app", "file": "2026-12-28 Notes.json", "day": null, "number": null },
+  { "why": "too short to have a day", "file": "a.json", "day": null, "number": null }
+]

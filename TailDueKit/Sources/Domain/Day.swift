@@ -19,11 +19,11 @@ public struct Day: Hashable, Comparable, Sendable {
         self.init(parts.year!, parts.month!, parts.day!)
     }
 
-    /// Reads `2027-12-28`. Returns nil for anything that is not a real day.
+    /// Reads `2027-12-28`. Returns nil for anything that is not a real day with a year of up to four digits.
     public init?(iso text: String) {
         let parts = text.split(separator: "-", omittingEmptySubsequences: false).map { Int($0) }
         guard parts.count == 3, let year = parts[0], let month = parts[1], let day = parts[2],
-              (1...12).contains(month), (1...Day.length(ofMonth: month, year: year)).contains(day) else { return nil }
+              (1...9999).contains(year), (1...12).contains(month), (1...Day.length(ofMonth: month, year: year)).contains(day) else { return nil }
         self.init(year, month, day)
     }
 
