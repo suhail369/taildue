@@ -28,12 +28,9 @@ struct SavedView: View {
                     Button("Turn on reminders") { answer(turnOn: true) }.buttonStyle(.wide()).disabled(isAsking)
                     Button("Not now") { answer(turnOn: false) }.buttonStyle(.wide(.quiet)).disabled(isAsking)
                 } else {
-                    if let next = model.waiting.first {
-                        Button("Next: \(next.item?.title ?? "") for \(next.name)") { model.goOn() }.buttonStyle(.wide())
-                    }
                     if model.state.page != nil { Button("Add another dose from this photo") { model.send(.nextFromSamePage) }.buttonStyle(.wide(.second)).disabled(model.isSaving) }
                     // Closing goes back to where the owner came from, and only sometimes is that the due list.
-                    Button(app.place == .due && model.state.page == nil ? "See the due list" : "Done") { model.close() }.buttonStyle(.wide(model.waiting.isEmpty ? .main : .quiet))
+                    Button(app.place == .due && model.state.page == nil ? "See the due list" : "Done") { model.close() }.buttonStyle(.wide())
                 }
             }
         }
@@ -45,8 +42,8 @@ struct SavedView: View {
         isAsking = true
         Task {
             await app.answerOffer(turnOn: turnOn)
-            // A page often has more stickers, and a reminder can be about more than one dose.
-            if model.state.page == nil && model.waiting.isEmpty { model.close() } else { isAsking = false }
+            // A page often has more stickers.
+            if model.state.page == nil { model.close() } else { isAsking = false }
         }
     }
 
@@ -87,7 +84,7 @@ struct SavedView: View {
                 .foregroundStyle(Color.textQuiet)
             }
             if let pet = model.state.pet {
-                ReminderPreview(line: .init(pet: pet, item: saved.item, due: next, reason: days <= 0 ? .overdue : days > 14 ? .ahead(days: 14) : days > 1 ? .tomorrow : .today))
+                ReminderPreview(line: .first(for: saved.item, of: pet, due: next, today: app.today))
             }
         }
     }

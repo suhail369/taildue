@@ -162,6 +162,9 @@
     "%@. Check it against the booklet." : {
 
     },
+    "%@. Nothing is recorded yet." : {
+
+    },
     "%lld booklet photos" : {
 
     },
@@ -172,6 +175,18 @@
 
     },
     "%lld doses added" : {
+
+    },
+    "%lld doses have no next date. Ask your vet, then add them from the due list." : {
+
+    },
+    "%lld doses recorded" : {
+
+    },
+    "%lld more are due too." : {
+
+    },
+    "%lld next dates have already passed" : {
 
     },
     "%lld of %lld" : {
@@ -211,7 +226,16 @@
     "1 dose added" : {
 
     },
+    "1 dose has no next date. Ask your vet, then add it from the due list." : {
+
+    },
+    "1 dose recorded" : {
+
+    },
     "1 month" : {
+
+    },
+    "1 more is due too." : {
 
     },
     "1 photo could not be added. Try it again." : {
@@ -265,6 +289,9 @@
     "A newer dose is already in the booklet, so the next date stays as it was." : {
 
     },
+    "A visit with %@" : {
+
+    },
     "Add" : {
 
     },
@@ -284,6 +311,9 @@
 
     },
     "Add a photo" : {
+
+    },
+    "Add a photo of the page" : {
 
     },
     "Add a photo of the sticker" : {
@@ -489,6 +519,12 @@
     "Check %@ against the booklet first." : {
 
     },
+    "Check each date against the booklet." : {
+
+    },
+    "Check them against the booklet first." : {
+
+    },
     "Chicken" : {
 
     },
@@ -498,6 +534,9 @@
     "Choose a folder once, and the app saves a copy there whenever something has changed." : {
 
     },
+    "Choose a pet first" : {
+
+    },
     "Choose a photo" : {
 
     },
@@ -505,6 +544,9 @@
 
     },
     "Choose another folder" : {
+
+    },
+    "Choose everything that was given." : {
 
     },
     "Choose from Contacts" : {
@@ -525,6 +567,9 @@
     "Choose the usual vet" : {
 
     },
+    "Choose what %@ got" : {
+
+    },
     "Choose what was given" : {
 
     },
@@ -532,6 +577,9 @@
 
     },
     "Close" : {
+
+    },
+    "Closes the choices" : {
 
     },
     "Colour" : {
@@ -561,6 +609,9 @@
     "Dates with this sign have already passed." : {
 
     },
+    "Delete" : {
+
+    },
     "Delete %@" : {
 
     },
@@ -568,6 +619,9 @@
 
     },
     "Delete photo" : {
+
+    },
+    "Delete the unfinished visit?" : {
 
     },
     "Delete this photo?" : {
@@ -784,15 +838,8 @@
     "Next due" : {
 
     },
-    "Next: %@ for %@" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Next: %1$@ for %2$@"
-          }
-        }
-      }
+    "Next on %@" : {
+
     },
     "No answer" : {
 
@@ -869,6 +916,12 @@
     "Nothing due" : {
 
     },
+    "Nothing due soon" : {
+
+    },
+    "Nothing is recorded yet." : {
+
+    },
     "Nothing was changed or deleted. This can happen when the phone has no free space. Free up some space, then try again." : {
 
     },
@@ -884,6 +937,9 @@
     "Only a name or a clinic is needed." : {
 
     },
+    "Only what you entered for this visit is deleted. Your records stay as they are." : {
+
+    },
     "Open Backup" : {
 
     },
@@ -897,6 +953,9 @@
 
     },
     "Opens a list of animals" : {
+
+    },
+    "Opens the choices for the next date" : {
 
     },
     "Opens the photo" : {
@@ -962,10 +1021,22 @@
     "Rabies" : {
 
     },
+    "Record %lld doses" : {
+
+    },
+    "Record 1 dose" : {
+
+    },
+    "Record a visit" : {
+
+    },
     "Record as given" : {
 
     },
     "Record it, or book another day." : {
+
+    },
+    "Record what was given" : {
 
     },
     "Remind me in a week" : {
@@ -978,6 +1049,9 @@
 
     },
     "Reminders are off, so the phone will not tell you when it is due." : {
+
+    },
+    "Reminders are off, so the phone will not tell you when something is due." : {
 
     },
     "Reminders are off. You can turn them on in the due list." : {
@@ -1090,6 +1164,9 @@
 
     },
     "TailDue gets only the contact you pick, never the whole list." : {
+
+    },
+    "TailDue reminds you of each next date." : {
 
     },
     "Take the paper booklet with you." : {
@@ -1260,6 +1337,9 @@
     "Two reminders for %@: the day before and on the day." : {
 
     },
+    "Type a name" : {
+
+    },
     "Type a name first" : {
 
     },
@@ -1273,6 +1353,9 @@
 
     },
     "Undo the last restore" : {
+
+    },
+    "Unfinished visit" : {
 
     },
     "Use %@" : {
@@ -1314,6 +1397,12 @@
     "We’ll remind you tomorrow at %@" : {
 
     },
+    "What did %@ get?" : {
+
+    },
+    "What did each pet get?" : {
+
+    },
     "What do you want to add for %@?" : {
 
     },
@@ -1324,6 +1413,9 @@
 
     },
     "What next date did the vet write?" : {
+
+    },
+    "What next dates did the vet write?" : {
 
     },
     "What was %@’s last vaccine or treatment?" : {
@@ -1341,6 +1433,12 @@
     "When was it given?" : {
 
     },
+    "When was the visit?" : {
+
+    },
+    "Where a newer dose is in the booklet, the next date stays as it was." : {
+
+    },
     "Where is your backup?" : {
 
     },
@@ -1354,6 +1452,12 @@
 
     },
     "Which pets see this vet?" : {
+
+    },
+    "Which pets were seen?" : {
+
+    },
+    "Which vet did you see?" : {
 
     },
     "Which vet gave it?" : {
@@ -1378,6 +1482,9 @@
 
     },
     "You cannot get it back." : {
+
+    },
+    "You get a reminder for each next date you just added." : {
 
     },
     "You get a reminder on the morning of the visit." : {

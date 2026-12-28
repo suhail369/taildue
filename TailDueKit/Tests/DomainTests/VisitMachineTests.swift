@@ -157,7 +157,7 @@ struct VisitMachineTests {
 
     @Test func aDraftComesBackAsItIsToday() throws {
         var run = VisitRun(records)
-        run.send(.forward, .treatment(dhpp, pet: bruno.id), .forward, .next(.oneYear, id(bruno, dhpp)))
+        run.send(.forward, .treatment(dhpp, pet: bruno.id), .forward, .next(.oneYear, id(bruno, dhpp)), .next(.picked(nil), id(mithu, wormsOfMithu)))
         let draft = try JSONDecoder().decode(VisitMachine.State.self, from: JSONEncoder().encode(#require(run.draft)))
         func resumed(_ change: (inout Records) -> Void = { _ in }) -> VisitMachine.State? {
             var records = records
@@ -165,7 +165,7 @@ struct VisitMachineTests {
             let tomorrow = today.adding(days: 1)
             return VisitMachine.resume(draft, list: DueList(records, today: tomorrow), records: records, today: tomorrow)
         }
-        #expect(resumed()?.when == .picked(today) && resumed()?.given == run.state.given && resumed()?.step == .next)
+        #expect(resumed()?.when == .picked(today) && resumed()?.given.map(\.next) == [nil, nil, .oneYear] && resumed()?.step == .next)
         let recorded = resumed { $0.apply([.saveDose(Dose(id: UUID(), itemID: rabies.id, given: today, nextDue: nil, recorded: .distantPast))]) }
         #expect(recorded?.has(rabies.treatment, bruno.id) == false && recorded?.has(dhpp, bruno.id) == true, "recorded in another way since")
         let bare = resumed { $0.apply([.saveDose(Dose(id: UUID(), itemID: worms.id, given: today, nextDue: nil, recorded: .distantPast))]) }

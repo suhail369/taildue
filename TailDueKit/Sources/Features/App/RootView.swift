@@ -23,6 +23,7 @@ public struct RootView: View {
         .tint(.ink)
         .foregroundStyle(Color.text)
         .cover($app.adding, closed: app.screenClosed) { AddView(model: $0).tint(.ink).foregroundStyle(Color.text) }
+        .cover($app.visit, closed: app.screenClosed) { VisitView(model: $0).tint(.ink).foregroundStyle(Color.text) }
         .cover(Bindable(app.backup).page, closed: app.screenClosed) { BackupPages(page: $0).tint(.ink).foregroundStyle(Color.text) }
         .sheet(item: $app.booking, onDismiss: app.screenClosed) { BookingSheet(model: $0).tint(.ink).foregroundStyle(Color.text) }
         .environment(app)

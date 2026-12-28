@@ -32,7 +32,8 @@ import Observation
                 }
             case .record(let items):
                 // Waits until this sheet has closed.
-                app.record(app.list.entries.filter { items.contains($0.id) })
+                let entries = app.list.entries.filter { items.contains($0.id) }
+                if case .overview = state.step, let entry = entries.first { app.record(entry) } else { app.record(entries) }
                 close()
             case .tell(let news): app.tell(app.words(for: news), undo: undo)
             case .close: close()

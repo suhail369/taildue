@@ -9,12 +9,7 @@ import Observation
     let pages = BookletAdder()
     var isChoosingPhoto = false
 
-    /// What else the owner ticked on the same reminder. Closing leaves it due.
-    private(set) var waiting: [AddMachine.State]
-
-    init(_ start: AddMachine.State, app: AppModel, then waiting: [AddMachine.State] = []) { (state, self.app, self.waiting) = (start, app, waiting) }
-
-    func goOn() { if !waiting.isEmpty { state = waiting.removeFirst() } }
+    init(_ start: AddMachine.State, app: AppModel) { (state, self.app) = (start, app) }
 
     var missing: AddMachine.Missing? {
         let missing = AddMachine.missing(state, today: app.today, records: app.records)

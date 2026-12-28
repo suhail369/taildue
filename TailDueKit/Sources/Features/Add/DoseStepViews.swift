@@ -27,8 +27,8 @@ struct StickerStepView: View {
             if model.state.choice == .typed {
                 LabelledField("Name on the sticker", text: Binding { model.state.itemName } set: { model.send(.itemName($0)) })
             }
-            GivenField(model: model).padding(.top, Space.s2)
-            GiverField(model: model).padding(.top, Space.s2)
+            GivenField(when: model.state.dose.when) { model.send(.when($0)) }.padding(.top, Space.s2)
+            DoseGiver(model: model).padding(.top, Space.s2)
         }
     }
 
@@ -58,9 +58,9 @@ struct NextStepView: View {
         if case .notYet(let due) = model.state.dose.when {
             StepPage(model: model, question: Text("When did the vet say to come?"), action: Text("Save")) {
                 StickerPreview(model: model)
-                NextDayPicker(model: model, day: due) { model.send(.when(.notYet(due: $0))) }
-                if model.isMissed {
-                    PassedNote(model: model)
+                NextDayPicker(dose: model.state.dose, newest: model.newest) { model.send(.when(.notYet(due: $0))) }
+                if model.isMissed, let due {
+                    PassedNote(next: due, pet: model.state.name)
                 } else {
                     (due.map { Text($0.long) } ?? Text("Tap the date the vet gave you.")).font(.detail).foregroundStyle(Color.textQuiet)
                 }
@@ -68,7 +68,7 @@ struct NextStepView: View {
         } else {
             StepPage(model: model, question: Text("What next date did the vet write?"), action: Text("Record as given")) {
                 StickerPreview(model: model)
-                NextField(model: model)
+                NextField(dose: model.state.dose, newest: model.newest, pet: model.state.name) { model.send(.next($0)) }
             }
         }
     }
@@ -84,10 +84,21 @@ struct RecordStepView: View {
         StepPage(model: model, question: Text("New dose for \(model.state.name)"), action: Text("Record as given")) {
             StickerPreview(model: model)
             if model.state.page == nil, !model.pages.state.isAdding { PhotoOffer(title: Text("Add a photo of the sticker"), detail: nil) { model.isChoosingPhoto = true } }
-            GivenField(model: model, allowsNotYet: false)
-            GiverField(model: model).padding(.top, Space.s3)
+            GivenField(when: model.state.dose.when, allowsNotYet: false) { model.send(.when($0)) }
+            DoseGiver(model: model).padding(.top, Space.s3)
             Text("What next date did the vet write?").font(.rowTitle).accessibilityAddTraits(.isHeader).padding(.top, Space.s3).id(Self.nextQuestion)
-            NextField(model: model)
+            NextField(dose: model.state.dose, newest: model.newest, pet: model.state.name) { model.send(.next($0)) }
+        }
+    }
+}
+
+/// Only the vets of this pet, and only for something that was given.
+private struct DoseGiver: View {
+    let model: AddModel
+
+    var body: some View {
+        if model.state.dose.given != nil, let pet = model.app.records.pets[model.state.petID] {
+            GiverField(vets: model.app.records.vetsByName.filter { pet.vets.contains($0.id) }, chosen: AddMachine.vet(model.state, today: model.app.today, records: model.app.records)?.id) { model.send(.giver($0)) }
         }
     }
 }

@@ -100,5 +100,5 @@ struct DueCard: View {
         }
     }
 
-    private func record() { model.map { $0.send(.record(entry.id)) } ?? app.record([entry]) }
+    private func record() { model.map { $0.send(.record(entry.id)) } ?? app.record(entry) }
 }

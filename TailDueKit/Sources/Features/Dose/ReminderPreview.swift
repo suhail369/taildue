@@ -37,3 +37,11 @@ struct ReminderPreview: View {
         .accessibilityElement(children: .combine)
     }
 }
+
+extension PlannedReminder.Line {
+    /// The first reminder that comes for this date.
+    static func first(for item: TrackedItem, of pet: Pet, due: Day, today: Day) -> Self {
+        let days = today.days(until: due)
+        return .init(pet: pet, item: item, due: due, reason: days <= 0 ? .overdue : days > 14 ? .ahead(days: 14) : days > 1 ? .tomorrow : .today)
+    }
+}

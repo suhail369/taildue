@@ -23,6 +23,11 @@ extension Day {
 }
 
 extension TrackedItem {
+    var title: String { treatment.title }
+    var symbol: String { treatment.symbol }
+}
+
+extension Treatment {
     var title: String {
         switch kind {
         case .vaccine: name

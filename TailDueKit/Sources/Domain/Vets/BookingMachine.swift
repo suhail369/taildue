@@ -62,9 +62,10 @@ public enum BookingMachine {
     public static func overview(of items: [UUID]) -> State { State(items: items, step: .overview, start: .overview, chosen: []) }
 
     /// With several things on one reminder nothing is ticked, because the owner may have done only one of them.
-    public static func reply(_ goal: Goal, about items: [UUID]) -> State {
+    /// `ticked` is the one the owner has just tapped, if any.
+    public static func reply(_ goal: Goal, about items: [UUID], ticked: UUID? = nil) -> State {
         let step = items.count == 1 && goal == .book ? Step.day : .choosing(goal)
-        return State(items: items, step: step, start: step, chosen: items.count == 1 ? Set(items) : [])
+        return State(items: items, step: step, start: step, chosen: items.count == 1 ? Set(items) : ticked.map { [$0] } ?? [])
     }
 
     // MARK: Running

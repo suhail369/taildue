@@ -13,10 +13,13 @@ import Observation
     private(set) var today: Day
     private(set) var permission = ReminderPermission.notAsked
     private(set) var drafts: [UUID: AddMachine.State] = [:]
+    private(set) var visits: [VisitMachine.State] = []
     /// The tab in front.
     var place = Place.due
     /// The adding or recording flow that is open, if any.
     var adding: AddModel?
+    /// The visit that is being recorded, if any.
+    var visit: VisitModel?
     /// The sheet about something due, if it is open.
     var booking: BookingModel?
     /// What was just saved or removed, with a way back.
@@ -63,7 +66,7 @@ import Observation
             let store = try self.store ?? openStore()
             self.store = store
             records = try await store.load()
-            drafts = draftStore.load()
+            (drafts, visits) = (draftStore.load(), draftStore.loadVisits())
             // Before the first screen, so a pet never shows its animal for a moment and then its photo.
             await photos.open(records)
             phase = .ready
@@ -117,6 +120,17 @@ import Observation
     func keep(_ draft: AddMachine.State?, for pet: UUID) {
         drafts[pet] = draft
         draftStore.save(drafts)
+    }
+
+    func keep(_ draft: VisitMachine.State) {
+        if let index = visits.firstIndex(where: { $0.id == draft.id }) { visits[index] = draft } else { visits.append(draft) }
+        draftStore.save(visits: visits)
+    }
+
+    func dropVisit(_ id: UUID) {
+        guard visits.contains(where: { $0.id == id }) else { return }
+        visits.removeAll { $0.id == id }
+        draftStore.save(visits: visits)
     }
 
     // MARK: Reminders
@@ -181,16 +195,9 @@ import Observation
         adding = AddModel(AddMachine.record(item, for: pet, today: today), app: self)
     }
 
-    /// One after another. A visit that has passed gives its own day, which the owner still checks.
-    func record(_ entries: [DueEntry]) {
-        let starts = entries.map { AddMachine.record($0.item, for: $0.pet, today: today, given: $0.unanswered) }
-        guard let first = starts.first else { return }
-        openNext { [self] in adding = AddModel(first, app: self, then: Array(starts.dropFirst())) }
-    }
-
     // MARK: One screen at a time
 
-    private var isBusy: Bool { adding != nil || booking != nil || backup.page != nil || !held.isEmpty }
+    private var isBusy: Bool { adding != nil || visit != nil || booking != nil || backup.page != nil || !held.isEmpty }
 
     /// At once, or when the screen that is open now has closed.
     func openNext(_ open: @escaping () -> Void) {

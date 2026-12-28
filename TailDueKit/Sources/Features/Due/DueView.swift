@@ -11,6 +11,7 @@ struct DueView: View {
                 VStack(alignment: .leading, spacing: Space.s3) {
                     BackupTroubleCard()
                     if app.remindersAreMissing { RemindersOffCard() }
+                    ForEach(app.openVisits) { OpenVisitCard(visit: $0) }
                     if app.list.entries.isEmpty && app.list.waiting.isEmpty { NothingDue() }
                     ForEach(app.list.entries) { entry in
                         if entry.id == app.list.entries.first?.id && entry.isUrgent { DueCard(entry: entry) } else { DueRow(entry: entry) }
@@ -35,6 +36,7 @@ struct AddMenu: View {
 
     var body: some View {
         Menu("Add", systemImage: "plus") {
+            Button("Record a visit", systemImage: "stethoscope") { app.startVisit() }
             ForEach(app.records.pets.values.filter { $0.archived == nil }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }) { pet in
                 Button("Sticker for \(pet.label)") { app.addSticker(for: pet) }
             }

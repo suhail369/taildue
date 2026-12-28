@@ -25,6 +25,8 @@ extension VisitMachine {
         state.photos = draft.photos.filter { records.booklet[$0.value] != nil }
         // Yesterday's "Today" still means yesterday.
         if case .today(let day) = state.when, day != today { state.when = .picked(day) }
+        // A calendar that was open without a day chosen says nothing.
+        for index in state.given.indices where state.given[index].next == .picked(nil) { state.given[index].next = nil }
         state.given.removeAll { given in item(given.id, records).map { item in records.doses(of: item.id).contains { $0.given == draft.day } } ?? false }
         if state.start == .record { return doses(of: state, records).isEmpty ? nil : state }
         if state.pets.isEmpty && !draft.pets.isEmpty { return nil }
@@ -68,7 +70,7 @@ extension VisitMachine {
     /// The day of the newest dose already recorded of the same treatment.
     public static func newest(_ id: Given.ID, _ records: Records) -> Day? { item(id, records).flatMap { records.doses(of: $0.id).first?.given } }
 
-    static func item(_ id: Given.ID, _ records: Records) -> TrackedItem? { records.items(of: id.pet).first { $0.treatment.isSame(as: id.treatment) } }
+    public static func item(_ id: Given.ID, _ records: Records) -> TrackedItem? { records.items(of: id.pet).first { $0.treatment.isSame(as: id.treatment) } }
 
     /// The one vet of the visit. The usual vet is filled in only for a visit of today, and only when the pets do not have different ones.
     public static func vet(of state: State, today: Day, records: Records) -> Vet? {
