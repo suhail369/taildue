@@ -65,6 +65,13 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
   - The dark bar with Undo sits above the tab bar for 8 seconds, or 30 with VoiceOver.
   - At the largest text sizes a button beside a name moves below it, so neither is broken up.
   - "Tick each pet" is one list of what is due, a pet's name under each item, because one pet can have two items due.
+- Recording a visit follows the approved drawing, with these differences. The product owner has not reviewed them in the app yet:
+  - The day has "Today" and "Pick a date", as for a single dose. The drawing also had "Yesterday".
+  - One next date is open at a time. Answering it opens the next one. A date that has passed stays open, so its warning is read. The open line names the pet as well, because the pet's own line scrolls away.
+  - "Unfinished visit" is a card on the due list with "Continue" and "Delete".
+  - After several ticks on a reminder, the day, the vet and the next dates are on one page without a progress bar.
+  - With one pet, the first page says "A visit with Bruno" and asks only for the day and the vet.
+  - At the largest text sizes a tick stands at the top of its card, beside the picture. Halfway down a tall card it was out of view.
 - The app goes further than the drawings in five places, asked for by the product owner on 2026-12-28 after trying it. None of them is in the design system yet:
   - A pet's badge shows its photo, or its animal as an emoji, instead of its first letter.
   - An owner can mix a pet colour. It stays the same in light and dark, its text turns black or white, and a button on it takes the text's colour.

@@ -66,7 +66,7 @@ struct VisitPage<Content: View>: View {
                 .disabled(words != nil || model.isSaving)
         }
         .alert(model.passed.count == 1 ? Text("This date has already passed") : Text("\(model.passed.count) next dates have already passed"), isPresented: $isAskingAboutPast, presenting: model.passed) { passed in
-            Button("Change the date", role: .cancel) { model.ask(passed.first?.id) }
+            Button(passed.count == 1 ? "Change the date" : "Change the dates", role: .cancel) { model.ask(passed.first?.id) }
             Button("Save as overdue") { model.send(.recordPassed(passed)) }
         } message: { passed in
             if passed.count == 1, let next = VisitMachine.draft(of: passed[0], in: model.state).nextDue { Text("Check \(next.long) against the booklet first.") } else { Text("Check them against the booklet first.") }
@@ -100,7 +100,7 @@ struct VisitDayAndVet: View {
     let model: VisitModel
 
     var body: some View {
-        GivenField(question: Text("When was the visit?"), when: model.state.when, allowsNotYet: false) { model.send(.when($0)) }
+        GivenField(question: Text("When was the visit?"), hint: Text("Tap the day of the visit."), when: model.state.when, allowsNotYet: false) { model.send(.when($0)) }
         if model.state.day != nil {
             GiverField(question: Text("Which vet did you see?"), vets: model.app.records.vetsByName, chosen: model.vet?.id) { model.send(.giver($0)) }.padding(.top, Space.s2).id(model.app.records.vets.isEmpty ? "" : Self.next)
         }

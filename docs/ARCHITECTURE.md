@@ -3,10 +3,10 @@
 ```
 App            starts the app and connects the real parts
 └ TailDueKit   one local Swift package
-  ├ Features      screens: Add, Due, Pets, Vets, Booking, Booklet, Backup, how a pet looks, plus the shared AppModel
+  ├ Features      screens: Add, Visit, Due, Pets, Vets, Booking, Booklet, Backup, how a pet looks, plus the shared AppModel
   ├ DesignSystem  colours, spacing, buttons, sticker, tags
   ├ Services      SwiftData storage, photo files, backup files, notifications, drafts
-  └ Domain        the rules: dates, due list, reminder plan, adding flow, booklet photos, vets and booking, backup and restore
+  └ Domain        the rules: dates, due list, reminder plan, adding flow, visits, booklet photos, vets and booking, backup and restore
 ```
 
 `Domain` depends on nothing. `Services` depends on `Domain`. `Features` depends on `Domain` and `DesignSystem`, and never on `Services`. Only `App` sees everything. The package manifest enforces this, so a wrong import does not compile.
@@ -33,7 +33,14 @@ A double tap or a late answer changes nothing, because the machine accepts only 
 - `BookletImport` adds chosen photos one after another. One that fails is counted and the others go on.
 - A booklet photo is kept at 2,400 pixels on its longest side, enough to read a batch number, and a pet's photo at 1,000. The place where it was taken is left out. Lists use small ones, and only the photo on the screen is loaded in full.
 - A pet's colour is stored as a name such as `sky`, or as `#1E90FF` when the owner mixed it. The text on a mixed colour turns black or white, whichever is easier to read.
-- A half-finished addition is kept per pet in `drafts.json`.
+- A half-finished addition is kept per pet in `drafts.json`, and a half-finished visit in `visits.json`.
+
+## Visits
+
+- `VisitMachine` leads through one visit, and `VisitModel` carries it out. It turns every answer into an ordinary dose, so a visit itself is never stored and the stored format did not change.
+- All doses of a visit are stored in one change. Undo takes back exactly that change and keeps the answers.
+- A visit that is opened again is checked against the records first, because a pet may have been archived or deleted, or a dose recorded, in the meantime.
+- The questions about the day, the vet and the next date are the same for a visit and for a single dose. They are in `Features/Dose` and take plain values, so neither flow knows the other.
 
 ## Vets and booking
 
@@ -58,7 +65,7 @@ iOS keeps at most 64 waiting notifications per app and drops the rest without sa
 
 ## Tests
 
-- `DomainTests`: examples from `shared/test-cases/`, the adding flow, and 2,000 made-up histories, with booked visits and removed vets, in which reminders and due list must agree. `VetMachineTests` and `BookingMachineTests` cover double taps, late answers and failed saving.
+- `DomainTests`: examples from `shared/test-cases/`, the adding flow, and 2,000 made-up histories, with booked visits and removed vets, in which reminders and due list must agree. `VetMachineTests` and `BookingMachineTests` cover double taps, late answers and failed saving. `VisitMachineTests` adds 600 made-up visits in which storing may fail: no dose may be missing, doubled or half stored, and Undo must bring back the exact records.
 - `BookletTests`: 200 made-up rounds of adding photos in which files and storing fail. No photo may be forgotten.
 - `BackupWorld`: 3,000 made-up phones where files, answers and failures come in any order, the owner deletes copies, and the app is closed halfway. No replaced records may be lost, and the last copy must equal the phone.
 - `ServicesTests`: backups with real files, damaged at every byte, in a full or missing folder, and moved to a new phone. Also random changes on real storage, closed and opened again, must equal what the app holds.

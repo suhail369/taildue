@@ -5,6 +5,7 @@ import SwiftUI
 /// "When was it given?"
 struct GivenField: View {
     var question = Text("When was it given?")
+    var hint = Text("Tap the date on the sticker.")
     let when: DoseDraft.When?
     /// Off when recording a dose, because then it was given.
     var allowsNotYet = true
@@ -29,7 +30,7 @@ struct GivenField: View {
             if let given = dose.given {
                 Text(given.long).font(.detail).foregroundStyle(Color.textQuiet)
             } else if isPicked {
-                Text("Tap the date on the sticker.").font(.detail).foregroundStyle(Color.textQuiet)
+                hint.font(.detail).foregroundStyle(Color.textQuiet)
             }
         }
     }
