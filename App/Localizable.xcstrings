@@ -14,6 +14,9 @@
         }
       }
     },
+    "%@ deleted" : {
+
+    },
     "%@ for %@" : {
       "localizations" : {
         "en" : {
@@ -43,6 +46,12 @@
           }
         }
       }
+    },
+    "%@ kg" : {
+
+    },
+    "%@ lb" : {
+
     },
     "%@ removed" : {
 
@@ -214,6 +223,22 @@
     "%lld vets are in it too." : {
 
     },
+    "%lld weights are deleted too." : {
+
+    },
+    "%lld weights are in it too." : {
+
+    },
+    "%lld weights, from %@ on %@ to %@ on %@. Lowest %@, highest %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld weights, from %2$@ on %3$@ to %4$@ on %5$@. Lowest %6$@, highest %7$@."
+          }
+        }
+      }
+    },
     "1 booklet photo" : {
 
     },
@@ -251,6 +276,12 @@
 
     },
     "1 vet is in it too." : {
+
+    },
+    "1 weight is deleted too." : {
+
+    },
+    "1 weight is in it too." : {
 
     },
     "1 year" : {
@@ -328,6 +359,9 @@
     "Add a vet" : {
 
     },
+    "Add a weight" : {
+
+    },
     "Add another dose from this photo" : {
 
     },
@@ -347,6 +381,9 @@
 
     },
     "Add the next date" : {
+
+    },
+    "Add the weight from the last vet visit, or from your own scales." : {
 
     },
     "Add your vet" : {
@@ -369,6 +406,9 @@
 
     },
     "Adds the next date" : {
+
+    },
+    "All" : {
 
     },
     "All addresses are saved." : {
@@ -430,6 +470,16 @@
     },
     "Before the last restore" : {
 
+    },
+    "Before this: %@ on %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Before this: %1$@ on %2$@"
+          }
+        }
+      }
     },
     "Bird" : {
 
@@ -501,6 +551,9 @@
     "Change" : {
 
     },
+    "Change it" : {
+
+    },
     "Change photo" : {
 
     },
@@ -517,6 +570,9 @@
 
     },
     "Change the visit" : {
+
+    },
+    "Change the weight" : {
 
     },
     "Check %@ against the booklet first." : {
@@ -630,6 +686,9 @@
     "Delete this photo?" : {
 
     },
+    "Delete this weight" : {
+
+    },
     "Details" : {
 
     },
@@ -650,6 +709,16 @@
     },
     "Doses you already recorded keep the name %@." : {
 
+    },
+    "Down %@ since %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Down %1$@ since %2$@"
+          }
+        }
+      }
     },
     "Duck" : {
 
@@ -714,6 +783,9 @@
     "If the app is deleted or the phone is lost, a copy brings your records back." : {
 
     },
+    "Is %@ right?" : {
+
+    },
     "It belongs to a vet you have." : {
 
     },
@@ -750,6 +822,9 @@
     "Keep the paper booklet on your phone. Take photos of the pages with the Camera app, then add them here." : {
 
     },
+    "kg" : {
+
+    },
     "Kind of animal" : {
 
     },
@@ -757,6 +832,9 @@
 
     },
     "Later" : {
+
+    },
+    "lb" : {
 
     },
     "Leave it open if you gave it at home." : {
@@ -814,6 +892,9 @@
     "More" : {
 
     },
+    "More than 6 months without a weight" : {
+
+    },
     "Mouse" : {
 
     },
@@ -847,6 +928,9 @@
     "No answer" : {
 
     },
+    "No change since %@" : {
+
+    },
     "No copy saved yet" : {
 
     },
@@ -868,6 +952,12 @@
     "No next date. Ask your vet" : {
 
     },
+    "No other weight in the last 3 months." : {
+
+    },
+    "No other weight in the last year." : {
+
+    },
     "No pet is linked to this vet." : {
 
     },
@@ -887,6 +977,15 @@
 
     },
     "No vets yet" : {
+
+    },
+    "No weights in the last 3 months." : {
+
+    },
+    "No weights in the last year." : {
+
+    },
+    "No weights yet" : {
 
     },
     "No, not given" : {
@@ -956,6 +1055,9 @@
 
     },
     "Opens a list of animals" : {
+
+    },
+    "Opens it to change or delete it" : {
 
     },
     "Opens the choices for the next date" : {
@@ -1111,6 +1213,9 @@
     "Save vet" : {
 
     },
+    "Save weight" : {
+
+    },
     "Saved" : {
 
     },
@@ -1133,6 +1238,12 @@
 
     },
     "Should TailDue remind you?" : {
+
+    },
+    "Show %lld older" : {
+
+    },
+    "Show 1 older" : {
 
     },
     "Shows what you can do" : {
@@ -1211,6 +1322,9 @@
     "The folder with automatic copies" : {
 
     },
+    "The graph starts with the second weight." : {
+
+    },
     "The last copy was not saved" : {
 
     },
@@ -1228,6 +1342,16 @@
     },
     "The usual vet stays %@" : {
 
+    },
+    "The weight before was %@, on %@." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "The weight before was %1$@, on %2$@."
+          }
+        }
+      }
     },
     "There are no TailDue copies in this folder. Choose the folder that has files such as “2026-12-28 TailDue”." : {
 
@@ -1316,6 +1440,9 @@
     "Tick only what this is about. The rest stays due." : {
 
     },
+    "Time shown" : {
+
+    },
     "Time to book the vet." : {
 
     },
@@ -1352,6 +1479,9 @@
     "Type the name" : {
 
     },
+    "Type the weight first" : {
+
+    },
     "Undo" : {
 
     },
@@ -1360,6 +1490,16 @@
     },
     "Unfinished visit" : {
 
+    },
+    "Up %@ since %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Up %1$@ since %2$@"
+          }
+        }
+      }
     },
     "Use %@" : {
 
@@ -1400,6 +1540,15 @@
     "We’ll remind you tomorrow at %@" : {
 
     },
+    "Weight" : {
+
+    },
+    "Weight in kilograms" : {
+
+    },
+    "Weight in pounds" : {
+
+    },
     "What did %@ get?" : {
 
     },
@@ -1434,6 +1583,9 @@
 
     },
     "When was it given?" : {
+
+    },
+    "When was it weighed?" : {
 
     },
     "When was the visit?" : {
@@ -1482,6 +1634,12 @@
 
     },
     "Yes, record it" : {
+
+    },
+    "Yes, save %@" : {
+
+    },
+    "Yesterday" : {
 
     },
     "You cannot get it back." : {

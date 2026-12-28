@@ -30,6 +30,7 @@ struct PetView: View {
             if let archived = pet.archived {
                 Text("Archived on \(archived.long). No reminders. Everything you recorded is still here.").card()
             }
+            WeightRow(pet: pet)
             // Something never given to an archived pet will not be given any more.
             let items = app.records.items(of: id).filter { pet.archived == nil || !app.records.doses(of: $0.id).isEmpty }
             if items.isEmpty { Text("No vaccine recorded yet").foregroundStyle(Color.textQuiet) }
@@ -69,9 +70,10 @@ struct PetView: View {
             .confirmationDialog("Delete \(pet.name)?", isPresented: $isDeleting, titleVisibility: .visible) {
                 Button("Delete \(pet.name)", role: .destructive) { change([.deletePet(id)], then: { dismiss() }) }
             } message: {
-                let doses = app.records.items(of: id).reduce(0) { $0 + app.records.doses(of: $1.id).count }, photos = app.records.booklet(of: id).count
+                let doses = app.records.items(of: id).reduce(0) { $0 + app.records.doses(of: $1.id).count }, photos = app.records.booklet(of: id).count, weights = app.records.weights(of: id).count
                 Text(verbatim: [doses == 0 ? nil : doses == 1 ? String(localized: "This also deletes 1 dose.") : String(localized: "This also deletes \(doses) doses."),
                                 photos == 0 ? nil : photos == 1 ? String(localized: "1 booklet photo is deleted too.") : String(localized: "\(photos) booklet photos are deleted too."),
+                                weights == 0 ? nil : weights == 1 ? String(localized: "1 weight is deleted too.") : String(localized: "\(weights) weights are deleted too."),
                                 String(localized: "It cannot be undone.")].compactMap(\.self).joined(separator: " "))
             }
     }

@@ -21,10 +21,15 @@ extension AppModel {
 
 extension View {
     /// Above the tab bar, so it covers neither the way back nor another button.
-    func toastPlace() -> some View { modifier(ToastPlace()) }
+    func toastPlace() -> some View { modifier(ToastPlace(isOnPage: false)) }
+
+    /// For a page with a button of its own at the bottom, which the message would cover. Goes before `bottomBar`.
+    func toastAboveBar() -> some View { modifier(ToastPlace(isOnPage: true)) }
 }
 
 private struct ToastPlace: ViewModifier {
+    let isOnPage: Bool
+    @State private var id = UUID()
     @Environment(AppModel.self) private var app
     @Environment(\.accessibilityVoiceOverEnabled) private var isVoiceOverOn
     @State private var undoFailed = false
@@ -32,7 +37,7 @@ private struct ToastPlace: ViewModifier {
     func body(content: Content) -> some View {
         content
             .safeAreaInset(edge: .bottom, spacing: 0) {
-                if let toast = app.toast {
+                if let toast = app.toast, app.toastPage == (isOnPage ? id : nil) {
                     ToastBar(Text(verbatim: toast.text)) { undo(toast) }
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                         .task(id: toast.id) {
@@ -43,6 +48,8 @@ private struct ToastPlace: ViewModifier {
                         }
                 }
             }
+            .onAppear { if isOnPage { app.toastPage = id } }
+            .onDisappear { if app.toastPage == id { app.toastPage = nil } }
             .animation(.easeOut(duration: 0.2), value: app.toast?.id)
             .alert("Could not undo. Try again.", isPresented: $undoFailed) {}
     }

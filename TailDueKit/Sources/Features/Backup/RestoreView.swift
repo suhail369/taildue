@@ -103,7 +103,7 @@ private struct FoundPage: View {
                 // Above the pets, because a long list would hide it.
                 if !app.records.isEmpty { WarningNote(app.records.isReplaced) }
                 PetsInBackup(records: content.backup.records)
-                rest(vets: content.backup.records.vets.count, photos: content.backup.photos.count - content.missingPhotos, missing: content.missingPhotos)
+                rest(vets: content.backup.records.vets.count, weights: content.backup.records.weights.count, photos: content.backup.photos.count - content.missingPhotos, missing: content.missingPhotos)
             }
             VStack(spacing: Space.s2) {
                 if state.copies.count > 1 { otherDays }
@@ -128,9 +128,10 @@ private struct FoundPage: View {
     }
 
     /// Photos come to the phone only with the restore, so until then every pet shows its animal.
-    private func rest(vets: Int, photos: Int, missing: Int) -> some View {
+    private func rest(vets: Int, weights: Int, photos: Int, missing: Int) -> some View {
         VStack(alignment: .leading, spacing: Space.s1) {
             if vets > 0 { vets == 1 ? Text("1 vet is in it too.") : Text("\(vets) vets are in it too.") }
+            if weights > 0 { weights == 1 ? Text("1 weight is in it too.") : Text("\(weights) weights are in it too.") }
             if photos > 0 { photos == 1 ? Text("1 photo is in it too.") : Text("\(photos) photos are in it too.") }
             if missing > 0 { missing == 1 ? Text("1 photo is not in this backup and will be missing.") : Text("\(missing) photos are not in this backup and will be missing.") }
             // One day's file has no photos in it. They are next to it in the folder.

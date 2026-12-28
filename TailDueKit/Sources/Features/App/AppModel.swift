@@ -24,6 +24,8 @@ import Observation
     var booking: BookingModel?
     /// What was just saved or removed, with a way back.
     var toast: Toast?
+    /// The page in front, if it shows the toast itself.
+    var toastPage: UUID?
     /// Opens when what is on the screen now has closed. Two things never open at once.
     @ObservationIgnored private var next: (() -> Void)?
     /// Sheets that a page opens by itself, such as a form.

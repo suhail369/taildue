@@ -10,16 +10,24 @@ extension Day {
 
     /// With the day of the week, as people talk about a visit: "Mon 4 Jan". A visit is never far away, so the year is left out.
     var visit: String {
-        var style = Date.FormatStyle.dateTime.weekday(.abbreviated).day().month(.abbreviated)
-        style.timeZone = .gmt
-        return date(in: .gmt).formatted(style)
+        date(in: .gmt).formatted(Day.gmt(.dateTime.weekday(.abbreviated).day().month(.abbreviated)))
     }
 
-    private static func style(_ length: Date.FormatStyle.DateStyle) -> Date.FormatStyle {
-        var style = Date.FormatStyle(date: length, time: .omitted)
+    /// "4 October" this year, and "4 October 2025" in any other.
+    func long(from today: Day) -> String { year == today.year ? date(in: .gmt).formatted(Day.gmt(.dateTime.day().month(.wide))) : long }
+
+    /// Below a graph.
+    var dayOnly: String { date(in: .gmt).formatted(Day.gmt(.dateTime.day().month(.abbreviated))) }
+    var monthOnly: String { date(in: .gmt).formatted(Day.gmt(.dateTime.month(.abbreviated))) }
+    var yearOnly: String { date(in: .gmt).formatted(Day.gmt(.dateTime.year())) }
+
+    private static func gmt(_ style: Date.FormatStyle) -> Date.FormatStyle {
+        var style = style
         style.timeZone = .gmt
         return style
     }
+
+    private static func style(_ length: Date.FormatStyle.DateStyle) -> Date.FormatStyle { gmt(Date.FormatStyle(date: length, time: .omitted)) }
 }
 
 extension TrackedItem {
