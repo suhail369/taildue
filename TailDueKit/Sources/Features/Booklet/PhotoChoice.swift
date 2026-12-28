@@ -77,7 +77,7 @@ private struct ChoiceSheet: View {
                 .page()
             }
             .background(Color.ground)
-            .navigationTitle("Choose a photo")
+            .pageTitle("Choose a photo")
             .inlineTitle()
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
             .bottomBar {

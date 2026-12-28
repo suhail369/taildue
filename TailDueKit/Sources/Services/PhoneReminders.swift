@@ -50,15 +50,17 @@ public final class PhoneReminders: NSObject, ReminderCenter {
 
     // MARK: Buttons
 
-    @MainActor public func listen(titles: [ReminderReply.Action: String], answer: @escaping @MainActor @Sendable (ReminderReply) async -> Void) {
-        self.answer = answer
+    @MainActor public func name(buttons titles: [ReminderReply.Action: String]) {
         let buttons = [ReminderReply.Action.given, .booked, .inAWeek].compactMap { action in
             // Only "Remind me in a week" needs no screen. The others open the app, because the owner has to check or choose something.
             titles[action].map { UNNotificationAction(identifier: action.rawValue, title: $0, options: action == .inAWeek ? [] : [.foreground]) }
         }
-        let center = UNUserNotificationCenter.current()
-        center.setNotificationCategories([UNNotificationCategory(identifier: PhoneReminders.category, actions: buttons, intentIdentifiers: [])])
-        center.delegate = self
+        UNUserNotificationCenter.current().setNotificationCategories([UNNotificationCategory(identifier: PhoneReminders.category, actions: buttons, intentIdentifiers: [])])
+    }
+
+    @MainActor public func listen(answer: @escaping @MainActor @Sendable (ReminderReply) async -> Void) {
+        self.answer = answer
+        UNUserNotificationCenter.current().delegate = self
     }
 }
 

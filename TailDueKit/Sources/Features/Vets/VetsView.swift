@@ -23,7 +23,7 @@ struct VetsView: View {
                 .page()
             }
             .background(Color.ground)
-            .navigationTitle("Vets")
+            .pageTitle("Vets")
             .navigationDestination(for: OpenVet.self) { VetView(id: $0.id) }
         }
         .vetSheet($form)
@@ -53,7 +53,7 @@ private struct VetRow: View {
         Beside {
             NavigationLink(value: OpenVet(id: vet.id)) {
                 VetLabel(vet: vet) {
-                    (pets.isEmpty ? Text("Not linked to a pet") : Text(verbatim: pets.formatted(.list(type: .and)))).font(.detail).foregroundStyle(Color.textQuiet)
+                    (pets.isEmpty ? Text("Not linked to a pet") : Text(verbatim: pets.spoken)).font(.detail).foregroundStyle(Color.textQuiet)
                 }
                 .contentShape(.rect)
             }

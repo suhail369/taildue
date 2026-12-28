@@ -79,6 +79,7 @@ struct CardPDF {
             .frame(width: Paper.width, alignment: .leading)
             .fixedSize(horizontal: false, vertical: true)
             .environment(\.colorScheme, .light)
+            .environment(\.locale, Speech.now.locale)
             .dynamicTypeSize(.large))
     }
 }

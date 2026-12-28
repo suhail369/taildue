@@ -10,6 +10,7 @@ struct SettingsView: View {
                     ReminderCard()
                     TripLimitCard()
                     WeightUnitCard()
+                    LanguageCard()
                     BackupRow()
                     PrivacyRow()
                     About().padding(.top, Space.s2)
@@ -17,7 +18,7 @@ struct SettingsView: View {
                 .page()
             }
             .background(Color.ground)
-            .navigationTitle("Settings")
+            .pageTitle("Settings")
             .navigationDestination(for: OpenPrivacy.self) { _ in PrivacyView() }
         }
     }
@@ -51,6 +52,25 @@ private struct WeightUnitCard: View {
                 case nil: Text("Automatic")
                 }
             } choose: { unit in app.change { $0.unit = unit } }
+        }
+        .card()
+    }
+}
+
+private struct LanguageCard: View {
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.s4) {
+            CardHead("Language", detail: "Automatic follows the phone. Choosing one here changes only TailDue, not the phone.")
+            Choices([nil] + AppLanguage.allCases, chosen: app.language, narrowest: 98) { language in
+                // Each by its own name, so an owner who cannot read the one in use still finds theirs.
+                switch language {
+                case .english?: Text(verbatim: "English")
+                case .hindi?: Text(verbatim: "हिन्दी")
+                case nil: Text("Automatic")
+                }
+            } choose: { app.speak($0) }
         }
         .card()
     }

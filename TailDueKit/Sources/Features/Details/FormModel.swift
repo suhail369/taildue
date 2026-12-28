@@ -51,15 +51,15 @@ enum PetForm: Identifiable {
     }
 
     static func details(of pet: Pet, app: AppModel) -> PetForm {
-        .details(FormModel(DetailsDraft(pet), isNew: false, app: app) { $0 == .unchanged ? nil : String(localized: "Details saved") })
+        .details(FormModel(DetailsDraft(pet), isNew: false, app: app) { $0 == .unchanged ? nil : String(spoken: "Details saved") })
     }
 
     static func allergy(_ old: Allergy? = nil, of pet: Pet, app: AppModel) -> PetForm {
         .allergy(FormModel(old ?? Allergy(id: app.clock.newID(), petID: pet.id, added: app.clock.now()), isNew: old == nil, app: app) {
             switch $0 {
-            case .added: String(localized: "Allergy added")
-            case .saved: String(localized: "Allergy saved")
-            case .deleted: String(localized: "Allergy deleted")
+            case .added: String(spoken: "Allergy added")
+            case .saved: String(spoken: "Allergy saved")
+            case .deleted: String(spoken: "Allergy deleted")
             case .unchanged: nil
             }
         })
@@ -68,9 +68,9 @@ enum PetForm: Identifiable {
     static func note(_ old: PetNote? = nil, of pet: Pet, app: AppModel) -> PetForm {
         .note(FormModel(old ?? PetNote(id: app.clock.newID(), petID: pet.id, day: app.today, recorded: app.clock.now()), isNew: old == nil, app: app) {
             switch $0 {
-            case .added: String(localized: "Note added")
-            case .saved: String(localized: "Note saved")
-            case .deleted: String(localized: "Note deleted")
+            case .added: String(spoken: "Note added")
+            case .saved: String(spoken: "Note saved")
+            case .deleted: String(spoken: "Note deleted")
             case .unchanged: nil
             }
         })

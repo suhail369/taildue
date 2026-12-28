@@ -1,9 +1,7 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
-    "" : {
-
-    },
+    "" : {},
     "%@ and %lld more" : {
       "localizations" : {
         "en" : {
@@ -11,11 +9,24 @@
             "state" : "new",
             "value" : "%1$@ and %2$lld more"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ और %2$lld और"
+          }
         }
       }
     },
     "%@ deleted" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ मिटाया गया"
+          }
+        }
+      }
     },
     "%@ for %@" : {
       "localizations" : {
@@ -23,6 +34,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@ for %2$@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%2$@ के लिए %1$@"
           }
         }
       }
@@ -34,6 +51,12 @@
             "state" : "new",
             "value" : "%1$@ has already passed. %2$@ will be shown as overdue until a newer dose is recorded."
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ बीत चुकी है। नई डोज़ दर्ज होने तक %2$@ के लिए देरी दिखेगी।"
+          }
         }
       }
     },
@@ -44,23 +67,64 @@
             "state" : "new",
             "value" : "%1$@ is now %2$@’s usual vet"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ अब %2$@ के नियमित डॉक्टर हैं"
+          }
         }
       }
     },
     "%@ kg" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ kg"
+          }
+        }
+      }
     },
     "%@ lb" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ lb"
+          }
+        }
+      }
     },
     "%@ removed" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को हटाया गया"
+          }
+        }
+      }
     },
     "%@ saved" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ सेव हुआ"
+          }
+        }
+      }
     },
     "%@ stays on the list" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ अभी भी सूची में है"
+          }
+        }
+      }
     },
     "%@ vaccination card %@" : {
       "localizations" : {
@@ -69,20 +133,46 @@
             "state" : "new",
             "value" : "%1$@ vaccination card %2$@"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ टीकाकरण कार्ड %2$@"
+          }
         }
       }
     },
     "%@ will all have no usual vet until you choose one." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जब तक आप नहीं चुनते, %@ का कोई नियमित डॉक्टर नहीं रहेगा।"
+          }
+        }
+      }
     },
     "%@ will have no usual vet until you choose one." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जब तक आप नहीं चुनते, %@ का कोई नियमित डॉक्टर नहीं रहेगा।"
+          }
+        }
+      }
     },
     "%@, %@" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
             "value" : "%1$@, %2$@"
           }
         }
@@ -95,14 +185,34 @@
             "state" : "new",
             "value" : "%1$@, due %2$@"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@, तारीख %2$@"
+          }
         }
       }
     },
     "%@, female" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@, मादा"
+          }
+        }
+      }
     },
     "%@, male" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@, नर"
+          }
+        }
+      }
     },
     "%@: %@ due in %lld days" : {
       "localizations" : {
@@ -110,6 +220,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@: %2$@ due in %3$lld days"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: %2$@ की तारीख %3$lld दिन में है"
           }
         }
       }
@@ -121,6 +237,12 @@
             "state" : "new",
             "value" : "%1$@: %2$@ due today"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: %2$@ की तारीख आज है"
+          }
         }
       }
     },
@@ -130,6 +252,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@: %2$@ due tomorrow"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: %2$@ की तारीख कल है"
           }
         }
       }
@@ -141,6 +269,12 @@
             "state" : "new",
             "value" : "%1$@: %2$@ has no next date"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: %2$@ की अगली तारीख नहीं है"
+          }
         }
       }
     },
@@ -150,6 +284,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@: %2$@ is booked for today"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: %2$@ की बुकिंग आज है"
           }
         }
       }
@@ -161,6 +301,12 @@
             "state" : "new",
             "value" : "%1$@: %2$@ is booked for tomorrow"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: %2$@ की बुकिंग कल है"
+          }
         }
       }
     },
@@ -170,6 +316,12 @@
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@: %2$@ is overdue"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: %2$@ में देर हो गई है"
           }
         }
       }
@@ -181,56 +333,174 @@
             "state" : "new",
             "value" : "%1$@: Was %2$@ given on %3$@?"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: क्या %3$@ को %2$@ की डोज़ दी गई?"
+          }
         }
       }
     },
     "%@. Check it against the booklet." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@। इसे पुस्तिका से मिलाकर देखें।"
+          }
+        }
+      }
     },
     "%@. Nothing is recorded yet." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@। अभी कुछ दर्ज नहीं हुआ है।"
+          }
+        }
+      }
     },
     "%lld allergies are deleted too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld एलर्जी भी मिट जाएँगी।"
+          }
+        }
+      }
     },
     "%lld allergies are in it too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसमें %lld एलर्जी भी हैं।"
+          }
+        }
+      }
     },
     "%lld booklet photos" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पुस्तिका की %lld फ़ोटो"
+          }
+        }
+      }
     },
     "%lld booklet photos are deleted too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पुस्तिका की %lld फ़ोटो भी मिट जाएँगी।"
+          }
+        }
+      }
     },
     "%lld days" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld दिन"
+          }
+        }
+      }
     },
     "%lld doses" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld डोज़"
+          }
+        }
+      }
     },
     "%lld doses added" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld डोज़ जोड़ी गईं"
+          }
+        }
+      }
     },
     "%lld doses have no next date. Ask your vet, then add them from the due list." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld डोज़ की अगली तारीख नहीं है। डॉक्टर से पूछें, फिर “बाकी” सूची से जोड़ें।"
+          }
+        }
+      }
     },
     "%lld doses recorded" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld डोज़ दर्ज हुईं"
+          }
+        }
+      }
     },
     "%lld months" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld महीने"
+          }
+        }
+      }
     },
     "%lld more are due too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld और भी बाकी हैं।"
+          }
+        }
+      }
     },
     "%lld next dates have already passed" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld अगली तारीखें बीत चुकी हैं"
+          }
+        }
+      }
     },
     "%lld notes are deleted too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld नोट भी मिट जाएँगे।"
+          }
+        }
+      }
     },
     "%lld notes are in it too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसमें %lld नोट भी हैं।"
+          }
+        }
+      }
     },
     "%lld of %lld" : {
       "localizations" : {
@@ -239,32 +509,94 @@
             "state" : "new",
             "value" : "%1$lld of %2$lld"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%2$lld में से %1$lld"
+          }
         }
       }
     },
     "%lld photos are in it too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसमें %lld फ़ोटो भी हैं।"
+          }
+        }
+      }
     },
     "%lld photos are not in this backup and will be missing." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld फ़ोटो इस बैकअप में नहीं हैं और वापस नहीं आएँगी।"
+          }
+        }
+      }
     },
     "%lld photos could not be added. Try them again." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld फ़ोटो नहीं जुड़ सकीं। उन्हें दोबारा जोड़कर देखें।"
+          }
+        }
+      }
     },
     "%lld photos were not in the backup." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld फ़ोटो बैकअप में नहीं थीं।"
+          }
+        }
+      }
     },
     "%lld vets are in it too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसमें %lld डॉक्टर भी हैं।"
+          }
+        }
+      }
     },
     "%lld weeks" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld हफ़्ते"
+          }
+        }
+      }
     },
     "%lld weights are deleted too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld वज़न भी मिट जाएँगे।"
+          }
+        }
+      }
     },
     "%lld weights are in it too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसमें %lld वज़न भी हैं।"
+          }
+        }
+      }
     },
     "%lld weights, from %@ on %@ to %@ on %@. Lowest %@, highest %@." : {
       "localizations" : {
@@ -273,200 +605,654 @@
             "state" : "new",
             "value" : "%1$lld weights, from %2$@ on %3$@ to %4$@ on %5$@. Lowest %6$@, highest %7$@."
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld वज़न, %3$@ को %2$@ से %5$@ को %4$@ तक। सबसे कम %6$@, सबसे ज़्यादा %7$@।"
+          }
         }
       }
     },
     "%lld years" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld साल"
+          }
+        }
+      }
     },
     "1 allergy is deleted too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 एलर्जी भी मिट जाएगी।"
+          }
+        }
+      }
     },
     "1 allergy is in it too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसमें 1 एलर्जी भी है।"
+          }
+        }
+      }
     },
     "1 booklet photo" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पुस्तिका की 1 फ़ोटो"
+          }
+        }
+      }
     },
     "1 booklet photo is deleted too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पुस्तिका की 1 फ़ोटो भी मिट जाएगी।"
+          }
+        }
+      }
     },
     "1 day" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 दिन"
+          }
+        }
+      }
     },
     "1 dose" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 डोज़"
+          }
+        }
+      }
     },
     "1 dose added" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 डोज़ जोड़ी गई"
+          }
+        }
+      }
     },
     "1 dose has no next date. Ask your vet, then add it from the due list." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 डोज़ की अगली तारीख नहीं है। डॉक्टर से पूछें, फिर “बाकी” सूची से जोड़ें।"
+          }
+        }
+      }
     },
     "1 dose recorded" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 डोज़ दर्ज हुई"
+          }
+        }
+      }
     },
     "1 month" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 महीना"
+          }
+        }
+      }
     },
     "1 more is due too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 और भी बाकी है।"
+          }
+        }
+      }
     },
     "1 note is deleted too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 नोट भी मिट जाएगा।"
+          }
+        }
+      }
     },
     "1 note is in it too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसमें 1 नोट भी है।"
+          }
+        }
+      }
     },
     "1 photo could not be added. Try it again." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 फ़ोटो नहीं जुड़ सकी। उसे दोबारा जोड़कर देखें।"
+          }
+        }
+      }
     },
     "1 photo is in it too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसमें 1 फ़ोटो भी है।"
+          }
+        }
+      }
     },
     "1 photo is not in this backup and will be missing." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 फ़ोटो इस बैकअप में नहीं है और वापस नहीं आएगी।"
+          }
+        }
+      }
     },
     "1 photo was not in the backup." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 फ़ोटो बैकअप में नहीं थी।"
+          }
+        }
+      }
     },
     "1 vet is in it too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसमें 1 डॉक्टर भी हैं।"
+          }
+        }
+      }
     },
     "1 week" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 हफ़्ता"
+          }
+        }
+      }
     },
     "1 weight is deleted too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 वज़न भी मिट जाएगा।"
+          }
+        }
+      }
     },
     "1 weight is in it too." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसमें 1 वज़न भी है।"
+          }
+        }
+      }
     },
     "1 year" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 साल"
+          }
+        }
+      }
     },
     "2 months" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "2 महीने"
+          }
+        }
+      }
     },
     "2 weeks" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "2 हफ़्ते"
+          }
+        }
+      }
     },
     "3 months" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "3 महीने"
+          }
+        }
+      }
     },
     "3 weeks" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "3 हफ़्ते"
+          }
+        }
+      }
     },
     "3 years" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "3 साल"
+          }
+        }
+      }
     },
     "6 months" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "6 महीने"
+          }
+        }
+      }
     },
     "A copy is saved when you open or leave the app and something has changed. If the folder is in iCloud Drive, the phone uploads it by itself. The app cannot see when that is done." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कुछ बदलने पर ऐप खोलते या छोड़ते समय एक कॉपी सेव होती है। अगर फ़ोल्डर iCloud Drive में है, तो फ़ोन उसे खुद अपलोड करता है। यह कब पूरा हुआ, ऐप नहीं देख सकता।"
+          }
+        }
+      }
     },
     "A file in iCloud Drive may have to be downloaded first." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud Drive की फ़ाइल को शायद पहले डाउनलोड करना पड़े।"
+          }
+        }
+      }
     },
     "A file you made yourself. Its name starts with TailDue and ends with zip." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपकी बनाई हुई फ़ाइल। उसका नाम TailDue से शुरू और zip पर ख़त्म होता है।"
+          }
+        }
+      }
     },
     "A folder in iCloud Drive is best, because it is still there if the phone is lost. A folder on this phone only helps if the app is deleted." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "iCloud Drive का फ़ोल्डर सबसे अच्छा है, क्योंकि फ़ोन खोने पर भी वह बचा रहता है। इस फ़ोन का फ़ोल्डर सिर्फ़ ऐप मिट जाने पर काम आता है।"
+          }
+        }
+      }
     },
     "A newer dose is already in the booklet, so the next date stays as it was." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पुस्तिका में इससे नई डोज़ पहले से है, इसलिए अगली तारीख वही रहेगी।"
+          }
+        }
+      }
     },
     "A note" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नोट"
+          }
+        }
+      }
     },
     "A visit with %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ के साथ विज़िट"
+          }
+        }
+      }
     },
     "about %lld months" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लगभग %lld महीने"
+          }
+        }
+      }
     },
     "about %lld years" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लगभग %lld साल"
+          }
+        }
+      }
     },
     "about 1 month" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लगभग 1 महीना"
+          }
+        }
+      }
     },
     "about 1 year" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लगभग 1 साल"
+          }
+        }
+      }
     },
     "Add" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जोड़ें"
+          }
+        }
+      }
     },
     "Add a dose from this photo" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस फ़ोटो से डोज़ जोड़ें"
+          }
+        }
+      }
     },
     "Add a name or a clinic" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नाम या क्लिनिक जोड़ें"
+          }
+        }
+      }
     },
     "Add a note" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नोट जोड़ें"
+          }
+        }
+      }
     },
     "Add a number" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नंबर जोड़ें"
+          }
+        }
+      }
     },
     "Add a number for %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ का नंबर जोड़ें"
+          }
+        }
+      }
     },
     "Add a pet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पालतू जोड़ें"
+          }
+        }
+      }
     },
     "Add a photo" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोटो जोड़ें"
+          }
+        }
+      }
     },
     "Add a photo of the page" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पन्ने की फ़ोटो जोड़ें"
+          }
+        }
+      }
     },
     "Add a photo of the sticker" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्टिकर की फ़ोटो जोड़ें"
+          }
+        }
+      }
     },
     "Add a photo to the dose of %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ की डोज़ में फ़ोटो जोड़ें"
+          }
+        }
+      }
     },
     "Add a sticker" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्टिकर जोड़ें"
+          }
+        }
+      }
     },
     "Add a vet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डॉक्टर जोड़ें"
+          }
+        }
+      }
     },
     "Add a weight" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वज़न जोड़ें"
+          }
+        }
+      }
     },
     "Add another dose from this photo" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसी फ़ोटो से एक और डोज़ जोड़ें"
+          }
+        }
+      }
     },
     "Add another number" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एक और नंबर जोड़ें"
+          }
+        }
+      }
     },
     "Add as a new vet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नए डॉक्टर के रूप में जोड़ें"
+          }
+        }
+      }
     },
     "Add photos" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोटो जोड़ें"
+          }
+        }
+      }
     },
     "Add photos of the booklet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पुस्तिका की फ़ोटो जोड़ें"
+          }
+        }
+      }
     },
     "Add the newest sticker" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सबसे नया स्टिकर जोड़ें"
+          }
+        }
+      }
     },
     "Add the next date" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अगली तारीख जोड़ें"
+          }
+        }
+      }
     },
     "Add the weight from the last vet visit, or from your own scales." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डॉक्टर के पास पिछली बार लिया वज़न जोड़ें, या अपनी मशीन से लिया हुआ।"
+          }
+        }
+      }
     },
     "Add to %@’s page" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ के पेज पर जोड़ें"
+          }
+        }
+      }
     },
     "Add your vet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अपने डॉक्टर को जोड़ें"
+          }
+        }
+      }
     },
     "Adding photo %lld of %lld" : {
       "localizations" : {
@@ -475,116 +1261,384 @@
             "state" : "new",
             "value" : "Adding photo %1$lld of %2$lld"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%2$lld में से फ़ोटो %1$lld जुड़ रही है"
+          }
         }
       }
     },
     "Adding the photo" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोटो जुड़ रही है"
+          }
+        }
+      }
     },
     "Address" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पता"
+          }
+        }
+      }
     },
     "Adds the next date" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अगली तारीख जोड़ता है"
+          }
+        }
+      }
     },
     "Age: %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "उम्र: %@"
+          }
+        }
+      }
     },
     "All" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सभी"
+          }
+        }
+      }
     },
     "All addresses are saved." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सभी पते सेव होंगे।"
+          }
+        }
+      }
     },
     "All numbers are saved." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सभी नंबर सेव होंगे।"
+          }
+        }
+      }
     },
     "All records and photos, for example to move to a new phone." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सभी रिकॉर्ड और फ़ोटो, जैसे नए फ़ोन पर ले जाने के लिए।"
+          }
+        }
+      }
     },
     "Allergic to" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "किससे एलर्जी है"
+          }
+        }
+      }
     },
     "Allergic to %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ से एलर्जी"
+          }
+        }
+      }
     },
     "Allergy" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एलर्जी"
+          }
+        }
+      }
     },
     "Allergy added" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एलर्जी जोड़ी गई"
+          }
+        }
+      }
     },
     "Allergy deleted" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एलर्जी मिटाई गई"
+          }
+        }
+      }
     },
     "Allergy saved" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एलर्जी सेव हुई"
+          }
+        }
+      }
     },
     "Already passed" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बीत चुकी है"
+          }
+        }
+      }
     },
     "An allergy" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एलर्जी"
+          }
+        }
+      }
     },
     "Another allergy" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एक और एलर्जी"
+          }
+        }
+      }
     },
     "Another animal" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दूसरा जानवर"
+          }
+        }
+      }
     },
     "Another vet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कोई और डॉक्टर"
+          }
+        }
+      }
     },
     "Archive %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को आर्काइव करें"
+          }
+        }
+      }
     },
     "Archive %@?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को आर्काइव करें?"
+          }
+        }
+      }
     },
     "Archived %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को आर्काइव किया"
+          }
+        }
+      }
     },
     "Archived on %@. No reminders. Everything you recorded is still here." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को आर्काइव किया गया। रिमाइंडर नहीं आएँगे। आपका दर्ज किया सब कुछ यहीं है।"
+          }
+        }
+      }
     },
     "Archived pets" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आर्काइव किए पालतू"
+          }
+        }
+      }
     },
     "Archived pets have no reminders. Add a pet to start a new booklet." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आर्काइव किए पालतू के लिए रिमाइंडर नहीं आते। नई पुस्तिका शुरू करने के लिए पालतू जोड़ें।"
+          }
+        }
+      }
     },
     "Ask your vet when the next one is due." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डॉक्टर से पूछें कि अगली तारीख कब है।"
+          }
+        }
+      }
     },
     "Ask your vet, then add it here. Until then TailDue cannot remind you." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डॉक्टर से पूछें, फिर यहाँ जोड़ें। तब तक TailDue याद नहीं दिला सकता।"
+          }
+        }
+      }
     },
     "Automatic" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अपने-आप"
+          }
+        }
+      }
     },
     "Automatic copies" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अपने-आप बनने वाली कॉपी"
+          }
+        }
+      }
+    },
+    "Automatic follows the phone. Choosing one here changes only TailDue, not the phone." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“अपने-आप” फ़ोन की भाषा के हिसाब से चलता है। यहाँ चुनने से सिर्फ़ TailDue की भाषा बदलती है, फ़ोन की नहीं।"
+          }
+        }
+      }
     },
     "Automatic follows the phone’s region, which uses kilograms. Weights you added before are shown in the same unit." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“अपने-आप” फ़ोन के क्षेत्र के हिसाब से चलता है, जहाँ किलोग्राम चलता है। पहले जोड़े गए वज़न भी इसी इकाई में दिखेंगे।"
+          }
+        }
+      }
     },
     "Automatic follows the phone’s region, which uses pounds. Weights you added before are shown in the same unit." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“अपने-आप” फ़ोन के क्षेत्र के हिसाब से चलता है, जहाँ पाउंड चलता है। पहले जोड़े गए वज़न भी इसी इकाई में दिखेंगे।"
+          }
+        }
+      }
     },
     "Back" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वापस"
+          }
+        }
+      }
     },
     "Backup" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैकअप"
+          }
+        }
+      }
     },
     "Backup files are not locked. Anyone who has one can read it, so keep them somewhere private." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैकअप फ़ाइलों पर ताला नहीं होता। जिसके पास फ़ाइल हो, वह उसे पढ़ सकता है, इसलिए उन्हें निजी जगह पर रखें।"
+          }
+        }
+      }
     },
     "Becomes the usual vet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नियमित डॉक्टर बनेंगे"
+          }
+        }
+      }
     },
     "Before the last restore" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पिछली बार वापस लाने से पहले"
+          }
+        }
+      }
     },
     "Before this: %@ on %@" : {
       "localizations" : {
@@ -593,32 +1647,94 @@
             "state" : "new",
             "value" : "Before this: %1$@ on %2$@"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इससे पहले: %2$@ को %1$@"
+          }
         }
       }
     },
     "Bird" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पक्षी"
+          }
+        }
+      }
     },
     "Birthday" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जन्मदिन"
+          }
+        }
+      }
     },
     "Blue" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नीला"
+          }
+        }
+      }
     },
     "Booked for %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बुकिंग: %@"
+          }
+        }
+      }
     },
     "Booked for another day…" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "किसी और दिन की बुकिंग…"
+          }
+        }
+      }
     },
     "Booked for today" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बुकिंग आज है"
+          }
+        }
+      }
     },
     "Booked for…" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बुकिंग हो गई…"
+          }
+        }
+      }
     },
     "Booklet photo" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पुस्तिका की फ़ोटो"
+          }
+        }
+      }
     },
     "Booklet photo %lld of %lld" : {
       "localizations" : {
@@ -627,47 +1743,144 @@
             "state" : "new",
             "value" : "Booklet photo %1$lld of %2$lld"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पुस्तिका की फ़ोटो, %2$lld में से %1$lld"
+          }
         }
       }
     },
     "Booklet photos" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पुस्तिका की फ़ोटो"
+          }
+        }
+      }
     },
     "Born" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जन्म"
+          }
+        }
+      }
     },
     "Born %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जन्म: %@"
+          }
+        }
+      }
     },
     "born today" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आज जन्म हुआ"
+          }
+        }
+      }
     },
     "Both addresses are saved." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दोनों पते सेव होंगे।"
+          }
+        }
+      }
     },
     "Both numbers are saved." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दोनों नंबर सेव होंगे।"
+          }
+        }
+      }
     },
     "Breed" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नस्ल"
+          }
+        }
+      }
     },
     "Breed, birthday and more" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नस्ल, जन्मदिन और दूसरी जानकारी"
+          }
+        }
+      }
     },
     "Bring %@ back" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को वापस लाएँ"
+          }
+        }
+      }
     },
     "Bring records back" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रिकॉर्ड वापस लाएँ"
+          }
+        }
+      }
     },
     "Call" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कॉल"
+          }
+        }
+      }
     },
     "Call %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को कॉल करें"
+          }
+        }
+      }
     },
     "Call %@ to book" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "समय लेने के लिए %@ को कॉल करें"
+          }
+        }
+      }
     },
     "Call %@ to book all %lld pets" : {
       "localizations" : {
@@ -676,209 +1889,684 @@
             "state" : "new",
             "value" : "Call %1$@ to book all %2$lld pets"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सभी %2$lld पालतू के लिए %1$@ को कॉल करें"
+          }
         }
       }
     },
     "Call %@ to book both" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दोनों के लिए %@ को कॉल करें"
+          }
+        }
+      }
     },
     "Call again" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फिर से कॉल करें"
+          }
+        }
+      }
     },
     "Call to book" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "समय लेने के लिए कॉल करें"
+          }
+        }
+      }
     },
     "Call to book all %lld pets" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सभी %lld पालतू के लिए कॉल करें"
+          }
+        }
+      }
     },
     "Call to book both" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दोनों के लिए कॉल करें"
+          }
+        }
+      }
     },
     "Cancel" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रद्द करें"
+          }
+        }
+      }
     },
     "Card" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कार्ड"
+          }
+        }
+      }
     },
     "Cat" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बिल्ली"
+          }
+        }
+      }
     },
     "Change" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बदलें"
+          }
+        }
+      }
     },
     "Change it" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बदलें"
+          }
+        }
+      }
     },
     "Change photo" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोटो बदलें"
+          }
+        }
+      }
     },
     "Change the date" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "तारीख बदलें"
+          }
+        }
+      }
     },
     "Change the dates" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "तारीखें बदलें"
+          }
+        }
+      }
     },
     "Change the day" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दिन बदलें"
+          }
+        }
+      }
     },
     "Change the usual vet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नियमित डॉक्टर बदलें"
+          }
+        }
+      }
     },
     "Change the visit" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "विज़िट बदलें"
+          }
+        }
+      }
     },
     "Change the weight" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वज़न बदलें"
+          }
+        }
+      }
     },
     "Check %@ against the booklet first." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पहले %@ को पुस्तिका से मिलाकर देखें।"
+          }
+        }
+      }
     },
     "Check each date against the booklet." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हर तारीख को पुस्तिका से मिलाकर देखें।"
+          }
+        }
+      }
     },
     "Check them against the booklet first." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पहले उन्हें पुस्तिका से मिलाकर देखें।"
+          }
+        }
+      }
     },
     "Chicken" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मुर्गी"
+          }
+        }
+      }
     },
     "Choose a folder" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोल्डर चुनें"
+          }
+        }
+      }
     },
     "Choose a folder once, and the app saves a copy there whenever something has changed." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एक बार फ़ोल्डर चुनें। फिर कुछ भी बदलने पर ऐप वहाँ एक कॉपी सेव करेगा।"
+          }
+        }
+      }
     },
     "Choose a pet first" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पहले पालतू चुनें"
+          }
+        }
+      }
     },
     "Choose a photo" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोटो चुनें"
+          }
+        }
+      }
     },
     "Choose another day" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दूसरा दिन चुनें"
+          }
+        }
+      }
     },
     "Choose another folder" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दूसरा फ़ोल्डर चुनें"
+          }
+        }
+      }
     },
     "Choose everything that was given." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जो-जो दिया गया, सब चुनें।"
+          }
+        }
+      }
     },
     "Choose from Contacts" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "संपर्क से चुनें"
+          }
+        }
+      }
     },
     "Choose from the photo library" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोटो लाइब्रेरी से चुनें"
+          }
+        }
+      }
     },
     "Choose pets" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पालतू चुनें"
+          }
+        }
+      }
     },
     "Choose the animal" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जानवर चुनें"
+          }
+        }
+      }
     },
     "Choose the birthday first" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पहले जन्मदिन चुनें"
+          }
+        }
+      }
     },
     "Choose the date" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "तारीख चुनें"
+          }
+        }
+      }
     },
     "Choose the usual vet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नियमित डॉक्टर चुनें"
+          }
+        }
+      }
     },
     "Choose what %@ got" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "चुनें कि %@ को क्या दिया गया"
+          }
+        }
+      }
     },
     "Choose what was given" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "चुनें कि क्या दिया गया"
+          }
+        }
+      }
     },
     "Clinic" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्लिनिक"
+          }
+        }
+      }
     },
     "Close" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बंद करें"
+          }
+        }
+      }
     },
     "Closes the choices" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "विकल्प बंद करता है"
+          }
+        }
+      }
     },
     "Colour" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रंग"
+          }
+        }
+      }
     },
     "Contacts" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "संपर्क"
+          }
+        }
+      }
     },
     "Continue" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जारी रखें"
+          }
+        }
+      }
     },
     "Copied from Contacts on %@. Changes you make there do not reach TailDue." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को संपर्क से कॉपी किया गया। वहाँ किए बदलाव TailDue तक नहीं आते।"
+          }
+        }
+      }
     },
     "Could not restore. Nothing was changed. Free up some space, then try again." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वापस नहीं लाया जा सका। कुछ नहीं बदला। थोड़ी जगह खाली करें, फिर दोबारा कोशिश करें।"
+          }
+        }
+      }
     },
     "Could not save. Nothing was changed." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सेव नहीं हो सका। कुछ नहीं बदला।"
+          }
+        }
+      }
     },
     "Could not save. Nothing was recorded. Try again." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सेव नहीं हो सका। कुछ दर्ज नहीं हुआ। दोबारा कोशिश करें।"
+          }
+        }
+      }
     },
     "Could not undo. Try again." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वापस नहीं लिया जा सका। दोबारा कोशिश करें।"
+          }
+        }
+      }
     },
     "Cow" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "गाय"
+          }
+        }
+      }
     },
     "Dates with this sign have already passed." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस निशान वाली तारीखें बीत चुकी हैं।"
+          }
+        }
+      }
     },
     "Delete" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मिटाएँ"
+          }
+        }
+      }
     },
     "Delete %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को मिटाएँ"
+          }
+        }
+      }
     },
     "Delete %@?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को मिटाएँ?"
+          }
+        }
+      }
     },
     "Delete photo" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोटो मिटाएँ"
+          }
+        }
+      }
     },
     "Delete the unfinished visit?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अधूरी विज़िट मिटाएँ?"
+          }
+        }
+      }
     },
     "Delete this allergy" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह एलर्जी मिटाएँ"
+          }
+        }
+      }
     },
     "Delete this note" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह नोट मिटाएँ"
+          }
+        }
+      }
     },
     "Delete this photo?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह फ़ोटो मिटाएँ?"
+          }
+        }
+      }
     },
     "Delete this weight" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह वज़न मिटाएँ"
+          }
+        }
+      }
     },
     "Details" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जानकारी"
+          }
+        }
+      }
     },
     "Details saved" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जानकारी सेव हुई"
+          }
+        }
+      }
     },
     "Deworming" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कीड़ों की दवा"
+          }
+        }
+      }
     },
     "Did you book it?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्या बुकिंग हो गई?"
+          }
+        }
+      }
     },
     "Directions" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रास्ता देखें"
+          }
+        }
+      }
     },
     "Dog" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कुत्ता"
+          }
+        }
+      }
     },
     "Done" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हो गया"
+          }
+        }
+      }
     },
     "Doses you already recorded keep the name %@." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पहले दर्ज की गई डोज़ में %@ का नाम बना रहेगा।"
+          }
+        }
+      }
     },
     "Down %@ since %@" : {
       "localizations" : {
@@ -887,209 +2575,694 @@
             "state" : "new",
             "value" : "Down %1$@ since %2$@"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%2$@ से %1$@ कम"
+          }
         }
       }
     },
     "Duck" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बत्तख"
+          }
+        }
+      }
     },
     "Due" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बाकी"
+          }
+        }
+      }
     },
     "Due %lld days apart" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "तारीखों में %lld दिन का फ़र्क"
+          }
+        }
+      }
     },
     "Due 1 day apart" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "तारीखों में 1 दिन का फ़र्क"
+          }
+        }
+      }
     },
     "Due in %lld days" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld दिन बाकी"
+          }
+        }
+      }
     },
     "Due in 1 day" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 दिन बाकी"
+          }
+        }
+      }
     },
     "Due on %@." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "तारीख %@ है।"
+          }
+        }
+      }
     },
     "Due on the same day" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एक ही दिन की तारीख"
+          }
+        }
+      }
     },
     "Due today" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "तारीख आज है"
+          }
+        }
+      }
     },
     "Due within %lld days of each other" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सभी तारीखें %lld दिन के अंदर"
+          }
+        }
+      }
     },
     "Edit" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बदलें"
+          }
+        }
+      }
     },
     "Email" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ईमेल"
+          }
+        }
+      }
     },
     "Enter details" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जानकारी भरें"
+          }
+        }
+      }
     },
     "Exact date" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सही तारीख"
+          }
+        }
+      }
     },
     "Female" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मादा"
+          }
+        }
+      }
     },
     "Filled in from Contacts. Check it before you save." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "संपर्क से भरा गया है। सेव करने से पहले देख लें।"
+          }
+        }
+      }
     },
     "First reminder" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पहला रिमाइंडर"
+          }
+        }
+      }
     },
     "First you see what is in it. Nothing changes until you agree." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पहले आप देखेंगे कि इसमें क्या है। आपकी हाँ के बिना कुछ नहीं बदलेगा।"
+          }
+        }
+      }
     },
     "First you see what is in the backup. Nothing changes until you agree." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पहले आप देखेंगे कि बैकअप में क्या है। आपकी हाँ के बिना कुछ नहीं बदलेगा।"
+          }
+        }
+      }
     },
     "Fish" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मछली"
+          }
+        }
+      }
     },
     "For a pet that has died or lives somewhere else now. Reminders stop at once. The records stay, and you can bring %@ back." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "उस पालतू के लिए जो अब नहीं रहा या कहीं और रहता है। रिमाइंडर तुरंत बंद हो जाएँगे। रिकॉर्ड बने रहेंगे, और आप %@ को वापस ला सकते हैं।"
+          }
+        }
+      }
     },
     "Given" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दिया गया"
+          }
+        }
+      }
     },
     "Given %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दिया गया: %@"
+          }
+        }
+      }
     },
     "Given by %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ने दिया"
+          }
+        }
+      }
     },
     "Goat" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बकरी"
+          }
+        }
+      }
     },
     "Grey" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्लेटी"
+          }
+        }
+      }
     },
     "Hamster" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हैम्स्टर"
+          }
+        }
+      }
     },
     "Horse" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "घोड़ा"
+          }
+        }
+      }
     },
     "How serious was it?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह कितनी गंभीर थी?"
+          }
+        }
+      }
     },
     "If the app is deleted or the phone is lost, a copy brings your records back." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐप मिट जाए या फ़ोन खो जाए, तो कॉपी से आपके रिकॉर्ड वापस आ जाते हैं।"
+          }
+        }
+      }
     },
     "If the phone makes its own backup, for example to iCloud, your records are part of it." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अगर फ़ोन अपना बैकअप बनाता है, जैसे iCloud पर, तो आपके रिकॉर्ड भी उसमें होते हैं।"
+          }
+        }
+      }
     },
     "If you delete the app" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अगर आप ऐप मिटाते हैं"
+          }
+        }
+      }
     },
     "Is %@ right?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्या %@ सही है?"
+          }
+        }
+      }
     },
     "It belongs to a vet you have." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह आपके जोड़े हुए डॉक्टर का नंबर है।"
+          }
+        }
+      }
     },
     "It cannot be undone." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसे वापस नहीं लिया जा सकता।"
+          }
+        }
+      }
     },
     "It is due today. You get a reminder every week until the next dose is recorded." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "तारीख आज है। अगली डोज़ दर्ज होने तक हर हफ़्ते रिमाइंडर आएगा।"
+          }
+        }
+      }
     },
     "It is overdue. You get a reminder every week until the next dose is recorded." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "तारीख निकल चुकी है। अगली डोज़ दर्ज होने तक हर हफ़्ते रिमाइंडर आएगा।"
+          }
+        }
+      }
     },
     "It is shown as overdue. Reminders are off, so the phone will not remind you." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सूची में इसकी देरी दिखेगी। रिमाइंडर बंद हैं, इसलिए फ़ोन याद नहीं दिलाएगा।"
+          }
+        }
+      }
     },
     "It may be a personal mobile, so this is off again next time." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह निजी मोबाइल नंबर हो सकता है, इसलिए अगली बार यह फिर बंद रहेगा।"
+          }
+        }
+      }
     },
     "It stays in view while you type." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "टाइप करते समय यह सामने रहेगी।"
+          }
+        }
+      }
     },
     "It stays on the list. Reminders are off." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह सूची में बना रहेगा। रिमाइंडर बंद हैं।"
+          }
+        }
+      }
     },
     "It was due on %@." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "तारीख %@ थी।"
+          }
+        }
+      }
     },
     "Item" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "टीका या दवा"
+          }
+        }
+      }
     },
     "Its doses stay in the booklet. You cannot get the photo back." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसकी डोज़ पुस्तिका में रहेंगी। फ़ोटो वापस नहीं मिल सकती।"
+          }
+        }
+      }
     },
     "Keep %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को रखें"
+          }
+        }
+      }
     },
     "Keep a copy of your records" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अपने रिकॉर्ड की एक कॉपी रखें"
+          }
+        }
+      }
     },
     "Keep editing" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बदलाव जारी रखें"
+          }
+        }
+      }
     },
     "Keep the paper booklet on your phone. Take photos of the pages with the Camera app, then add them here." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कागज़ की पुस्तिका अपने फ़ोन में रखें। कैमरा ऐप से पन्नों की फ़ोटो लें, फिर यहाँ जोड़ें।"
+          }
+        }
+      }
     },
     "kg" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "kg"
+          }
+        }
+      }
     },
     "Kilograms" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "किलोग्राम"
+          }
+        }
+      }
     },
     "Kind of animal" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कौन सा जानवर"
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "भाषा"
+          }
+        }
+      }
     },
     "Last copy: %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पिछली कॉपी: %@"
+          }
+        }
+      }
     },
     "Later" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बाद में"
+          }
+        }
+      }
     },
     "lb" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "lb"
+          }
+        }
+      }
     },
     "Leave it open if you gave it at home." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "घर पर खुद दिया हो, तो इसे खाली छोड़ दें।"
+          }
+        }
+      }
     },
     "Leave without saving" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सेव किए बिना छोड़ें"
+          }
+        }
+      }
     },
     "Leave without saving?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सेव किए बिना छोड़ें?"
+          }
+        }
+      }
     },
     "less than 1 month" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 महीने से कम"
+          }
+        }
+      }
     },
     "less than 1 year" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 साल से कम"
+          }
+        }
+      }
     },
     "Lizard" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "छिपकली"
+          }
+        }
+      }
     },
     "Look for the newest sticker or date in the paper booklet." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कागज़ की पुस्तिका में सबसे नया स्टिकर या तारीख देखें।"
+          }
+        }
+      }
     },
     "Look somewhere else" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कहीं और देखें"
+          }
+        }
+      }
     },
     "Made on %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को बना"
+          }
+        }
+      }
     },
     "Made with TailDue on %@. It does not update after that day." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TailDue से %@ को बनाया गया। इसके बाद इसमें कुछ नहीं बदलता।"
+          }
+        }
+      }
     },
     "Main address" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मुख्य पता"
+          }
+        }
+      }
     },
     "Main number" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मुख्य नंबर"
+          }
+        }
+      }
     },
     "Main number, %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मुख्य नंबर, %@"
+          }
+        }
+      }
     },
     "Make %@ the usual vet of %@" : {
       "localizations" : {
@@ -1098,101 +3271,324 @@
             "state" : "new",
             "value" : "Make %1$@ the usual vet of %2$@"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ को %2$@ का नियमित डॉक्टर बनाएँ"
+          }
         }
       }
     },
     "Make a backup file" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैकअप फ़ाइल बनाएँ"
+          }
+        }
+      }
     },
     "Make usual" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नियमित बनाएँ"
+          }
+        }
+      }
     },
     "Making the file" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ाइल बन रही है"
+          }
+        }
+      }
     },
     "Making the PDF" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF बन रहा है"
+          }
+        }
+      }
     },
     "Male" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नर"
+          }
+        }
+      }
     },
     "Mark as done" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पूरा हुआ मानें"
+          }
+        }
+      }
     },
     "Mark as not done" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अधूरा मानें"
+          }
+        }
+      }
     },
     "Message" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मैसेज"
+          }
+        }
+      }
     },
     "Microchip" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "माइक्रोचिप"
+          }
+        }
+      }
     },
     "Microchip %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "माइक्रोचिप %@"
+          }
+        }
+      }
     },
     "Microchip number" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "माइक्रोचिप नंबर"
+          }
+        }
+      }
     },
     "Mild" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हल्की"
+          }
+        }
+      }
     },
     "Month" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "महीना"
+          }
+        }
+      }
     },
     "Month and year" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "महीना और साल"
+          }
+        }
+      }
     },
     "Month, if you know it" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "महीना, अगर पता हो"
+          }
+        }
+      }
     },
     "More" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "और"
+          }
+        }
+      }
     },
     "More than 6 months without a weight" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "6 महीने से ज़्यादा समय तक कोई वज़न नहीं"
+          }
+        }
+      }
     },
     "Most chip numbers have only digits. Check it, or save it as it is." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ज़्यादातर चिप नंबरों में सिर्फ़ अंक होते हैं। इसे जाँच लें, या ऐसे ही सेव करें।"
+          }
+        }
+      }
     },
     "Mouse" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "चूहा"
+          }
+        }
+      }
     },
     "Name" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नाम"
+          }
+        }
+      }
     },
     "Name on the sticker" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्टिकर पर लिखा नाम"
+          }
+        }
+      }
     },
     "New allergy" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नई एलर्जी"
+          }
+        }
+      }
     },
     "New copies are saved in the folder “%@”." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नई कॉपी “%@” फ़ोल्डर में सेव होती हैं।"
+          }
+        }
+      }
     },
     "New dose for %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ के लिए नई डोज़"
+          }
+        }
+      }
     },
     "New note" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नया नोट"
+          }
+        }
+      }
     },
     "New pet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नया पालतू"
+          }
+        }
+      }
     },
     "New vet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नए डॉक्टर"
+          }
+        }
+      }
     },
     "Next" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आगे"
+          }
+        }
+      }
     },
     "Next due" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अगली तारीख"
+          }
+        }
+      }
     },
     "Next due %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अगली तारीख: %@"
+          }
+        }
+      }
     },
     "Next on %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अगली तारीख: %@"
+          }
+        }
+      }
     },
     "Next: %@ at %@" : {
       "localizations" : {
@@ -1201,221 +3597,724 @@
             "state" : "new",
             "value" : "Next: %1$@ at %2$@"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अगला: %1$@, %2$@"
+          }
         }
       }
     },
     "No allergies recorded" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कोई एलर्जी दर्ज नहीं है"
+          }
+        }
+      }
     },
     "No answer" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जवाब नहीं मिला"
+          }
+        }
+      }
     },
     "No change since %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ से कोई बदलाव नहीं"
+          }
+        }
+      }
     },
     "No copy saved yet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी कोई कॉपी सेव नहीं हुई"
+          }
+        }
+      }
     },
     "No date in the booklet? Record it and add the date later." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पुस्तिका में तारीख नहीं है? अभी दर्ज करें, तारीख बाद में जोड़ें।"
+          }
+        }
+      }
     },
     "No dates added yet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी कोई तारीख नहीं जोड़ी गई"
+          }
+        }
+      }
     },
     "No dose recorded yet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी कोई डोज़ दर्ज नहीं है"
+          }
+        }
+      }
     },
     "No folder is chosen for new copies. You can choose one in Backup." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नई कॉपी के लिए कोई फ़ोल्डर नहीं चुना गया है। आप बैकअप में जाकर चुन सकते हैं।"
+          }
+        }
+      }
     },
     "No next date entered" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अगली तारीख नहीं भरी गई"
+          }
+        }
+      }
     },
     "No next date yet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी अगली तारीख नहीं है"
+          }
+        }
+      }
     },
     "No next date. Ask your vet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अगली तारीख नहीं है। डॉक्टर से पूछें"
+          }
+        }
+      }
     },
     "No other weight in the last 3 months." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पिछले 3 महीनों में कोई और वज़न नहीं।"
+          }
+        }
+      }
     },
     "No other weight in the last year." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पिछले एक साल में कोई और वज़न नहीं।"
+          }
+        }
+      }
     },
     "No pet is linked to this vet." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इन डॉक्टर से कोई पालतू नहीं जुड़ा है।"
+          }
+        }
+      }
     },
     "No phone number yet, so reminders cannot offer a call." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी फ़ोन नंबर नहीं है, इसलिए रिमाइंडर से कॉल नहीं हो सकती।"
+          }
+        }
+      }
     },
     "No photo" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोटो नहीं है"
+          }
+        }
+      }
     },
     "No reminders for these pets. Their records stay here." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इन पालतू के लिए रिमाइंडर नहीं आते। इनके रिकॉर्ड यहीं रहते हैं।"
+          }
+        }
+      }
     },
     "No usual vet yet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी कोई नियमित डॉक्टर नहीं"
+          }
+        }
+      }
     },
     "No vaccine recorded yet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी कोई टीका दर्ज नहीं है"
+          }
+        }
+      }
     },
     "No vets yet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी कोई डॉक्टर नहीं"
+          }
+        }
+      }
     },
     "No weights in the last 3 months." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पिछले 3 महीनों में कोई वज़न नहीं।"
+          }
+        }
+      }
     },
     "No weights in the last year." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पिछले एक साल में कोई वज़न नहीं।"
+          }
+        }
+      }
     },
     "No weights yet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी कोई वज़न नहीं"
+          }
+        }
+      }
     },
     "No, not given" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नहीं, नहीं दिया गया"
+          }
+        }
+      }
     },
     "None is waiting, because nothing has a next date." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी कोई रिमाइंडर तय नहीं है, क्योंकि किसी की अगली तारीख नहीं है।"
+          }
+        }
+      }
     },
     "Not booked any more" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अब बुकिंग नहीं है"
+          }
+        }
+      }
     },
     "Not entered" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नहीं भरी गई"
+          }
+        }
+      }
     },
     "Not given yet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी तक नहीं दिया गया"
+          }
+        }
+      }
     },
     "Not known" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पता नहीं"
+          }
+        }
+      }
     },
     "Not linked to a pet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "किसी पालतू से नहीं जुड़े"
+          }
+        }
+      }
     },
     "Not now" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी नहीं"
+          }
+        }
+      }
     },
     "Not sure" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पक्का नहीं"
+          }
+        }
+      }
     },
     "Not yet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी नहीं"
+          }
+        }
+      }
     },
     "Note" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नोट"
+          }
+        }
+      }
     },
     "Note added" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नोट जोड़ा गया"
+          }
+        }
+      }
     },
     "Note deleted" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नोट मिटाया गया"
+          }
+        }
+      }
     },
     "Note from %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ का नोट"
+          }
+        }
+      }
     },
     "Note saved" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नोट सेव हुआ"
+          }
+        }
+      }
     },
     "Notes" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नोट"
+          }
+        }
+      }
     },
     "Nothing changes" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कुछ नहीं बदलेगा"
+          }
+        }
+      }
     },
     "Nothing due" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कुछ बाकी नहीं"
+          }
+        }
+      }
     },
     "Nothing due soon" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जल्द कुछ बाकी नहीं"
+          }
+        }
+      }
     },
     "Nothing is recorded yet." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी कुछ दर्ज नहीं हुआ है।"
+          }
+        }
+      }
     },
     "Nothing was changed or deleted. This can happen when the phone has no free space. Free up some space, then try again." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कुछ भी बदला या मिटा नहीं है। फ़ोन में जगह न होने पर ऐसा हो सकता है। थोड़ी जगह खाली करें, फिर दोबारा कोशिश करें।"
+          }
+        }
+      }
     },
     "Off" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बंद"
+          }
+        }
+      }
     },
     "One backup file" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एक बैकअप फ़ाइल"
+          }
+        }
+      }
     },
     "One file with everything" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सब कुछ एक फ़ाइल में"
+          }
+        }
+      }
     },
     "One reminder tomorrow, on the day." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एक रिमाइंडर कल आएगा, उसी दिन।"
+          }
+        }
+      }
     },
     "One trip could cover all %lld pets" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एक ही चक्कर में सभी %lld पालतू का काम हो सकता है"
+          }
+        }
+      }
     },
     "One trip could cover both pets" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एक ही चक्कर में दोनों का काम हो सकता है"
+          }
+        }
+      }
     },
     "One trip for several pets" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कई पालतू, एक ही चक्कर"
+          }
+        }
+      }
     },
     "Only a name or a clinic is needed." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सिर्फ़ नाम या क्लिनिक काफ़ी है।"
+          }
+        }
+      }
     },
     "Only what you entered for this visit is deleted. Your records stay as they are." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सिर्फ़ इस विज़िट के लिए भरी जानकारी मिटेगी। आपके रिकॉर्ड वैसे ही रहेंगे।"
+          }
+        }
+      }
     },
     "Only what you send yourself: a backup, a vaccination card, or a call, message or directions to a vet." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सिर्फ़ वही जो आप खुद भेजते हैं: बैकअप, टीकाकरण कार्ड, या डॉक्टर को कॉल, मैसेज और उनका रास्ता।"
+          }
+        }
+      }
     },
     "Open Backup" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैकअप खोलें"
+          }
+        }
+      }
     },
     "Open TailDue to keep reminders running" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रिमाइंडर चालू रखने के लिए TailDue खोलें"
+          }
+        }
+      }
     },
     "Open the phone’s settings" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोन की सेटिंग खोलें"
+          }
+        }
+      }
     },
     "Opening the backup" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैकअप खुल रहा है"
+          }
+        }
+      }
     },
     "Opens a list of animals" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जानवरों की सूची खोलता है"
+          }
+        }
+      }
     },
     "Opens it to change or delete it" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बदलने या मिटाने के लिए खोलता है"
+          }
+        }
+      }
     },
     "Opens the choices for the next date" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अगली तारीख के विकल्प खोलता है"
+          }
+        }
+      }
     },
     "Opens the photo" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोटो खोलता है"
+          }
+        }
+      }
     },
     "Other" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दूसरा"
+          }
+        }
+      }
     },
     "Other address" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दूसरा पता"
+          }
+        }
+      }
     },
     "Other number" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दूसरा नंबर"
+          }
+        }
+      }
     },
     "Other number, %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दूसरा नंबर, %@"
+          }
+        }
+      }
     },
     "Other vet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दूसरे डॉक्टर"
+          }
+        }
+      }
     },
     "Other vets" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दूसरे डॉक्टर"
+          }
+        }
+      }
     },
     "Overdue by %lld days" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld दिन की देरी"
+          }
+        }
+      }
     },
     "Overdue by 1 day" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 दिन की देरी"
+          }
+        }
+      }
     },
     "Own colour" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अपना रंग"
+          }
+        }
+      }
     },
     "Page %lld of %lld" : {
       "localizations" : {
@@ -1424,227 +4323,744 @@
             "state" : "new",
             "value" : "Page %1$lld of %2$lld"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पेज %1$lld, कुल %2$lld"
+          }
         }
       }
     },
     "Pets" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पालतू"
+          }
+        }
+      }
     },
     "Phone" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोन"
+          }
+        }
+      }
     },
     "Phone, %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोन, %@"
+          }
+        }
+      }
     },
     "Photo of the dose of %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ की डोज़ की फ़ोटो"
+          }
+        }
+      }
     },
     "Photo of the sticker for %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ के स्टिकर की फ़ोटो"
+          }
+        }
+      }
     },
     "Photo of this dose" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस डोज़ की फ़ोटो"
+          }
+        }
+      }
     },
     "Photos" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोटो"
+          }
+        }
+      }
     },
     "Pick a date" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "तारीख चुनें"
+          }
+        }
+      }
     },
     "Pig" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सूअर"
+          }
+        }
+      }
     },
     "Pink" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "गुलाबी"
+          }
+        }
+      }
     },
     "Pounds" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पाउंड"
+          }
+        }
+      }
     },
     "Privacy" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "गोपनीयता"
+          }
+        }
+      }
     },
     "Purple" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैंगनी"
+          }
+        }
+      }
     },
     "Rabbit" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "खरगोश"
+          }
+        }
+      }
     },
     "Rabies" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rabies"
+          }
+        }
+      }
     },
     "Record %lld doses" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld डोज़ दर्ज करें"
+          }
+        }
+      }
     },
     "Record 1 dose" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 डोज़ दर्ज करें"
+          }
+        }
+      }
     },
     "Record a visit" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "विज़िट दर्ज करें"
+          }
+        }
+      }
     },
     "Record as given" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डोज़ दर्ज करें"
+          }
+        }
+      }
     },
     "Record it, or book another day." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसे दर्ज करें, या किसी और दिन की बुकिंग करें।"
+          }
+        }
+      }
     },
     "Record what was given" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जो दिया गया, वह दर्ज करें"
+          }
+        }
+      }
     },
     "Recorded by the owner" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मालिक ने खुद दर्ज किया"
+          }
+        }
+      }
     },
     "Recorded by the owner. This card supports the paper booklet and is not an official certificate." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "मालिक ने खुद दर्ज किया। यह कार्ड कागज़ की पुस्तिका के साथ काम आता है और सरकारी प्रमाणपत्र नहीं है।"
+          }
+        }
+      }
     },
     "Remind me in a week" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एक हफ़्ते बाद याद दिलाएँ"
+          }
+        }
+      }
     },
     "Remind me tomorrow at %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कल %@ बजे याद दिलाएँ"
+          }
+        }
+      }
     },
     "Reminders" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रिमाइंडर"
+          }
+        }
+      }
     },
     "Reminders are off" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रिमाइंडर बंद हैं"
+          }
+        }
+      }
     },
     "Reminders are off, so the phone will not tell you when it is due." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रिमाइंडर बंद हैं, इसलिए तारीख आने पर फ़ोन नहीं बताएगा।"
+          }
+        }
+      }
     },
     "Reminders are off, so the phone will not tell you when something is due." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रिमाइंडर बंद हैं, इसलिए तारीख आने पर फ़ोन नहीं बताएगा।"
+          }
+        }
+      }
     },
     "Reminders are off. You can turn them on in the due list." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रिमाइंडर बंद हैं। आप उन्हें “बाकी” सूची में चालू कर सकते हैं।"
+          }
+        }
+      }
     },
     "Reminders are on" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रिमाइंडर चालू हैं"
+          }
+        }
+      }
     },
     "Reminders are set again." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रिमाइंडर फिर से सेट हो गए हैं।"
+          }
+        }
+      }
     },
     "Remove %@?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को हटाएँ?"
+          }
+        }
+      }
     },
     "Remove from the dose of %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ की डोज़ से हटाएँ"
+          }
+        }
+      }
     },
     "Remove photo" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोटो हटाएँ"
+          }
+        }
+      }
     },
     "Remove vet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डॉक्टर हटाएँ"
+          }
+        }
+      }
     },
     "Replace from Contacts" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "संपर्क से बदलें"
+          }
+        }
+      }
     },
     "Replace with this backup" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस बैकअप से बदलें"
+          }
+        }
+      }
     },
     "Restore a backup" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैकअप से वापस लाएँ"
+          }
+        }
+      }
     },
     "Restore this backup" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह बैकअप वापस लाएँ"
+          }
+        }
+      }
     },
     "Restoring" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वापस लाया जा रहा है"
+          }
+        }
+      }
     },
     "Sand" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रेतीला"
+          }
+        }
+      }
     },
     "Save" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सेव करें"
+          }
+        }
+      }
     },
     "Save a vet once and link every pet. A reminder can then call them in one tap." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डॉक्टर को एक बार सेव करें और सभी पालतू जोड़ दें। फिर रिमाइंडर से एक टैप में कॉल हो सकती है।"
+          }
+        }
+      }
     },
     "Save allergy" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एलर्जी सेव करें"
+          }
+        }
+      }
     },
     "Save as overdue" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "देरी के साथ सेव करें"
+          }
+        }
+      }
     },
     "Save details" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जानकारी सेव करें"
+          }
+        }
+      }
     },
     "Save note" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नोट सेव करें"
+          }
+        }
+      }
     },
     "Save the visit" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "विज़िट सेव करें"
+          }
+        }
+      }
     },
     "Save vet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डॉक्टर सेव करें"
+          }
+        }
+      }
     },
     "Save weight" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वज़न सेव करें"
+          }
+        }
+      }
     },
     "Saved" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सेव हो गया"
+          }
+        }
+      }
     },
     "Saved in the booklet. You can add the dates now or later." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पुस्तिका में सेव हो गई। तारीखें अभी या बाद में जोड़ सकते हैं।"
+          }
+        }
+      }
     },
     "Saving a copy" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कॉपी सेव हो रही है"
+          }
+        }
+      }
     },
     "See the due list" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“बाकी” सूची देखें"
+          }
+        }
+      }
     },
     "Serious" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "गंभीर"
+          }
+        }
+      }
     },
     "Set the date first" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पहले तारीख चुनें"
+          }
+        }
+      }
     },
     "Set up backup" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैकअप सेट करें"
+          }
+        }
+      }
     },
     "Settings" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सेटिंग"
+          }
+        }
+      }
     },
     "Sex" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लिंग"
+          }
+        }
+      }
     },
     "Share as PDF" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF शेयर करें"
+          }
+        }
+      }
     },
     "Share PDF" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF शेयर करें"
+          }
+        }
+      }
     },
     "Sheep" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "भेड़"
+          }
+        }
+      }
     },
     "Should TailDue remind you?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्या TailDue याद दिलाए?"
+          }
+        }
+      }
     },
     "Show %lld older" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld पुराने दिखाएँ"
+          }
+        }
+      }
     },
     "Show 1 older" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 पुराना दिखाएँ"
+          }
+        }
+      }
     },
     "Shown at the top of %@’s page and on the vaccination card." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह %@ के पेज पर सबसे ऊपर और टीकाकरण कार्ड पर दिखती है।"
+          }
+        }
+      }
     },
     "Shows it large" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बड़ा करके दिखाता है"
+          }
+        }
+      }
     },
     "Shows what you can do" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दिखाता है कि आप क्या कर सकते हैं"
+          }
+        }
+      }
     },
     "Snake" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "साँप"
+          }
+        }
+      }
     },
     "Sound, banners and turning reminders off are in the phone’s own settings, under Notifications." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आवाज़, बैनर और रिमाइंडर बंद करने का विकल्प फ़ोन की सेटिंग में “सूचना” के अंदर है।"
+          }
+        }
+      }
     },
     "Start with one pet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एक पालतू से शुरू करें"
+          }
+        }
+      }
     },
     "Start with one pet and its newest vaccine. No account, and your records stay on your phone." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "एक पालतू और उसके सबसे नए टीके से शुरू करें। कोई अकाउंट नहीं चाहिए, और आपके रिकॉर्ड आपके फ़ोन में ही रहते हैं।"
+          }
+        }
+      }
     },
     "Step %lld of %lld" : {
       "localizations" : {
@@ -1653,116 +5069,374 @@
             "state" : "new",
             "value" : "Step %1$lld of %2$lld"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%2$lld में से चरण %1$lld"
+          }
         }
       }
     },
     "Sticker for %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ का स्टिकर"
+          }
+        }
+      }
     },
     "Sticker photos" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्टिकर की फ़ोटो"
+          }
+        }
+      }
     },
     "Sticker photos are on page %lld." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्टिकर की फ़ोटो पेज %lld पर हैं।"
+          }
+        }
+      }
     },
     "Stop saving copies" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कॉपी सेव करना बंद करें"
+          }
+        }
+      }
     },
     "Supports the paper booklet. Not an official certificate." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कागज़ की पुस्तिका के साथ काम आता है। सरकारी प्रमाणपत्र नहीं है।"
+          }
+        }
+      }
     },
     "TailDue could not open your records" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TailDue आपके रिकॉर्ड नहीं खोल सका"
+          }
+        }
+      }
     },
     "TailDue gets only the contact you pick, never the whole list." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TailDue को सिर्फ़ आपका चुना हुआ संपर्क मिलता है, पूरी सूची कभी नहीं।"
+          }
+        }
+      }
     },
     "TailDue records and reminds. It does not give veterinary advice." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TailDue रिकॉर्ड रखता है और याद दिलाता है। यह इलाज की सलाह नहीं देता।"
+          }
+        }
+      }
     },
     "TailDue reminds you of each next date." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TailDue हर अगली तारीख याद दिलाएगा।"
+          }
+        }
+      }
     },
     "Take the paper booklet with you." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कागज़ की पुस्तिका साथ ले जाएँ।"
+          }
+        }
+      }
     },
     "Tap the date on the sticker." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्टिकर पर लिखी तारीख पर टैप करें।"
+          }
+        }
+      }
     },
     "Tap the date the vet gave you." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डॉक्टर की बताई तारीख पर टैप करें।"
+          }
+        }
+      }
     },
     "Tap the day of the visit." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "विज़िट के दिन पर टैप करें।"
+          }
+        }
+      }
     },
     "Tap the day. To get to another year, tap the name of the month." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दिन पर टैप करें। दूसरे साल पर जाने के लिए महीने के नाम पर टैप करें।"
+          }
+        }
+      }
     },
     "Tap the next date in the booklet." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पुस्तिका में लिखी अगली तारीख पर टैप करें।"
+          }
+        }
+      }
     },
     "Tap to read it" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पढ़ने के लिए टैप करें"
+          }
+        }
+      }
     },
     "The app could not use that folder. Choose another one." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐप उस फ़ोल्डर का इस्तेमाल नहीं कर सका। दूसरा फ़ोल्डर चुनें।"
+          }
+        }
+      }
     },
     "The app sees only the one contact you choose for a vet, never the whole address book." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डॉक्टर के लिए आप जो एक संपर्क चुनते हैं, ऐप सिर्फ़ उसे देखता है, पूरी संपर्क सूची कभी नहीं।"
+          }
+        }
+      }
     },
     "The app sees only the photos you choose. It keeps a copy without the place where the photo was taken." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐप सिर्फ़ आपकी चुनी हुई फ़ोटो देखता है। वह उसकी कॉपी रखता है, जिसमें फ़ोटो लेने की जगह नहीं होती।"
+          }
+        }
+      }
     },
     "The backup could not be opened. If it is in iCloud Drive, check your connection, then try again." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैकअप नहीं खुल सका। अगर वह iCloud Drive में है, तो इंटरनेट कनेक्शन देखें, फिर दोबारा कोशिश करें।"
+          }
+        }
+      }
     },
     "The copy did not reach the folder. Try again, or choose another folder." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कॉपी फ़ोल्डर तक नहीं पहुँची। दोबारा कोशिश करें, या दूसरा फ़ोल्डर चुनें।"
+          }
+        }
+      }
     },
     "The copy of %@ cannot be read" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ की कॉपी पढ़ी नहीं जा सकती"
+          }
+        }
+      }
     },
     "The due list says when pets are due this close together. It shows the dates and never suggests moving one." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जब पालतू जानवरों की तारीखें इतनी पास हों, तो “बाकी” सूची बताती है। यह सिर्फ़ तारीखें दिखाती है, उन्हें बदलने की सलाह कभी नहीं देती।"
+          }
+        }
+      }
     },
     "The file could not be made. Free up some space, then try again." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ाइल नहीं बन सकी। थोड़ी जगह खाली करें, फिर दोबारा कोशिश करें।"
+          }
+        }
+      }
     },
     "The folder is no longer there, or the app may not use it any more. Choose a folder again." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोल्डर अब वहाँ नहीं है, या ऐप को उसकी अनुमति नहीं रही। फ़ोल्डर फिर से चुनें।"
+          }
+        }
+      }
     },
     "The folder with automatic copies" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अपने-आप बनी कॉपी वाला फ़ोल्डर"
+          }
+        }
+      }
     },
     "The graph starts with the second weight." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ग्राफ़ दूसरे वज़न से शुरू होता है।"
+          }
+        }
+      }
     },
     "The last copy was not saved" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पिछली कॉपी सेव नहीं हुई"
+          }
+        }
+      }
     },
     "The next date is too early" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अगली तारीख बहुत पहले की है"
+          }
+        }
+      }
     },
     "The one you call to book a visit." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जिन्हें आप समय लेने के लिए कॉल करते हैं।"
+          }
+        }
+      }
     },
     "The one you chose for TailDue, for example in iCloud Drive." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जो आपने TailDue के लिए चुना था, जैसे iCloud Drive में।"
+          }
+        }
+      }
     },
     "The PDF could not be made. Free up some space, then try again." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "PDF नहीं बन सका। थोड़ी जगह खाली करें, फिर दोबारा कोशिश करें।"
+          }
+        }
+      }
     },
     "The phone holds only so many reminders. Opening the app sets the next ones." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोन में सीमित रिमाइंडर ही रह सकते हैं। ऐप खोलने पर अगले सेट हो जाते हैं।"
+          }
+        }
+      }
     },
     "The phone will not tell you when something is due." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "तारीख आने पर फ़ोन नहीं बताएगा।"
+          }
+        }
+      }
     },
     "The photo is missing" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोटो नहीं मिली"
+          }
+        }
+      }
     },
     "The usual vet stays %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नियमित डॉक्टर %@ ही रहेंगे"
+          }
+        }
+      }
     },
     "The weight before was %@, on %@." : {
       "localizations" : {
@@ -1771,170 +5445,560 @@
             "state" : "new",
             "value" : "The weight before was %1$@, on %2$@."
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पिछला वज़न %1$@ था, %2$@ को।"
+          }
         }
       }
     },
     "Then one the day before, one on the day, and one every week until it is recorded." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फिर एक रिमाइंडर एक दिन पहले, एक उसी दिन, और दर्ज होने तक हर हफ़्ते एक।"
+          }
+        }
+      }
     },
     "There are no ads, and the app does not count or follow what you do." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऐप में विज्ञापन नहीं हैं, और आप क्या करते हैं, इसका कोई हिसाब नहीं रखा जाता।"
+          }
+        }
+      }
     },
     "There are no TailDue copies in this folder. Choose the folder that has files such as “2026-12-28 TailDue”." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस फ़ोल्डर में TailDue की कोई कॉपी नहीं है। वह फ़ोल्डर चुनें जिसमें “2026-12-28 TailDue” जैसी फ़ाइलें हों।"
+          }
+        }
+      }
     },
     "There is no account and no server. Nothing you write down is sent to us." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कोई अकाउंट नहीं है और कोई सर्वर नहीं है। आपका लिखा कुछ भी हमें नहीं भेजा जाता।"
+          }
+        }
+      }
     },
     "There is no space left for the copy. Free up some space, then try again." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कॉपी के लिए जगह नहीं बची है। थोड़ी जगह खाली करें, फिर दोबारा कोशिश करें।"
+          }
+        }
+      }
     },
     "They are only on this phone. If the app is deleted or the phone is lost, you can lose them all." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वे सिर्फ़ इस फ़ोन में हैं। ऐप मिट जाए या फ़ोन खो जाए, तो आप सब कुछ खो सकते हैं।"
+          }
+        }
+      }
     },
     "This address did not open in Maps" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह पता नक़्शे में नहीं खुला"
+          }
+        }
+      }
     },
     "This also deletes %lld doses." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इससे %lld डोज़ भी मिट जाएँगी।"
+          }
+        }
+      }
     },
     "This also deletes 1 dose." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इससे 1 डोज़ भी मिट जाएगी।"
+          }
+        }
+      }
     },
     "This backup is damaged. Nothing was changed. Try an older one." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह बैकअप ख़राब है। कुछ नहीं बदला। कोई पुराना बैकअप आज़माएँ।"
+          }
+        }
+      }
     },
     "This backup was made by a newer version of TailDue. Update the app, then try again. Nothing was changed." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह बैकअप TailDue के नए वर्ज़न से बना है। ऐप अपडेट करें, फिर दोबारा कोशिश करें। कुछ नहीं बदला।"
+          }
+        }
+      }
     },
     "This contact has no number. Add one now or later." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस संपर्क में नंबर नहीं है। अभी या बाद में जोड़ें।"
+          }
+        }
+      }
     },
     "This copy cannot be read" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह कॉपी पढ़ी नहीं जा सकती"
+          }
+        }
+      }
     },
     "This date has already passed" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह तारीख बीत चुकी है"
+          }
+        }
+      }
     },
     "This date is in the future" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह तारीख अभी आई नहीं है"
+          }
+        }
+      }
     },
     "This device cannot send a message" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस डिवाइस से मैसेज नहीं भेजा जा सकता"
+          }
+        }
+      }
     },
     "This device cannot start a call" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस डिवाइस से कॉल नहीं हो सकती"
+          }
+        }
+      }
     },
     "This device cannot start a call. You can call from another phone." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस डिवाइस से कॉल नहीं हो सकती। आप दूसरे फ़ोन से कॉल कर सकते हैं।"
+          }
+        }
+      }
     },
     "This did not open on your phone" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह आपके फ़ोन में नहीं खुला"
+          }
+        }
+      }
     },
     "This file is not a TailDue backup. Nothing was changed." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह फ़ाइल TailDue का बैकअप नहीं है। कुछ नहीं बदला।"
+          }
+        }
+      }
     },
     "This has %lld digits. Most chips have 15. Check it, or save it as it is." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसमें %lld अंक हैं। ज़्यादातर चिप में 15 होते हैं। इसे जाँच लें, या ऐसे ही सेव करें।"
+          }
+        }
+      }
     },
     "This has 1 digit. Most chips have 15. Check it, or save it as it is." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इसमें 1 अंक है। ज़्यादातर चिप में 15 होते हैं। इसे जाँच लें, या ऐसे ही सेव करें।"
+          }
+        }
+      }
     },
     "This is how it will look" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह ऐसा दिखेगा"
+          }
+        }
+      }
     },
     "This is in the backup" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैकअप में यह है"
+          }
+        }
+      }
     },
     "This list still works, but the phone will not tell you when something is due." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह सूची काम करती रहेगी, पर तारीख आने पर फ़ोन नहीं बताएगा।"
+          }
+        }
+      }
     },
     "This many days before something is due, so there is time to book." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "तारीख से इतने दिन पहले, ताकि समय लेने का मौका मिले।"
+          }
+        }
+      }
     },
     "This number is already saved" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह नंबर पहले से सेव है"
+          }
+        }
+      }
     },
     "This photo could not be added. Try another one." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह फ़ोटो नहीं जुड़ सकी। दूसरी फ़ोटो आज़माएँ।"
+          }
+        }
+      }
     },
     "This photo is missing. It was not in the backup." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह फ़ोटो नहीं मिली। यह बैकअप में नहीं थी।"
+          }
+        }
+      }
     },
     "This replaces everything on this phone, including %@. What is here now is kept, and you can bring it back in Backup." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह इस फ़ोन का सब कुछ बदल देगा, %@ का रिकॉर्ड भी। अभी जो यहाँ है, वह रखा जाएगा, और आप उसे बैकअप में जाकर वापस ला सकते हैं।"
+          }
+        }
+      }
     },
     "This replaces everything on this phone, including your %lld pets. What is here now is kept, and you can bring it back in Backup." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह इस फ़ोन का सब कुछ बदल देगा, आपके %lld पालतू का रिकॉर्ड भी। अभी जो यहाँ है, वह रखा जाएगा, और आप उसे बैकअप में जाकर वापस ला सकते हैं।"
+          }
+        }
+      }
     },
-    "Three reminders for %@: 14 days before, the day before and on the day." : {
-
+    "Three reminders for %@: %lld days before, the day before and on the day." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Three reminders for %1$@: %2$lld days before, the day before and on the day."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ के लिए तीन रिमाइंडर: %2$lld दिन पहले, एक दिन पहले और उसी दिन।"
+          }
+        }
+      }
     },
     "Tick and flea" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "किलनी और पिस्सू"
+          }
+        }
+      }
     },
     "Tick at least one" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कम से कम एक चुनें"
+          }
+        }
+      }
     },
     "Tick only what this is about. The rest stays due." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "सिर्फ़ वही चुनें जिसकी बात है। दूसरे सूची में बने रहेंगे।"
+          }
+        }
+      }
     },
     "Time of day" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दिन का समय"
+          }
+        }
+      }
     },
     "Time shown" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दिखाया गया समय"
+          }
+        }
+      }
     },
     "Time to book the vet." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डॉक्टर से समय लेने का वक़्त है।"
+          }
+        }
+      }
     },
     "To get the photos too, choose the folder instead of the file." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोटो भी चाहिए, तो फ़ाइल की जगह फ़ोल्डर चुनें।"
+          }
+        }
+      }
     },
     "Today" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आज"
+          }
+        }
+      }
     },
     "Treatment" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दवा"
+          }
+        }
+      }
     },
     "Try again" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दोबारा कोशिश करें"
+          }
+        }
+      }
     },
     "Turn on reminders" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रिमाइंडर चालू करें"
+          }
+        }
+      }
     },
     "Turtle" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कछुआ"
+          }
+        }
+      }
     },
     "Two reminders for %@: the day before and on the day." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ के लिए दो रिमाइंडर: एक दिन पहले और उसी दिन।"
+          }
+        }
+      }
     },
     "Type a name" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नाम टाइप करें"
+          }
+        }
+      }
     },
     "Type a name first" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पहले नाम टाइप करें"
+          }
+        }
+      }
     },
     "Type from the photo now, or add the dates later." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी फ़ोटो देखकर टाइप करें, या तारीखें बाद में जोड़ें।"
+          }
+        }
+      }
     },
     "Type the name" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नाम टाइप करें"
+          }
+        }
+      }
     },
     "Type the weight first" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पहले वज़न टाइप करें"
+          }
+        }
+      }
     },
     "Type what it is first" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पहले टाइप करें कि किससे"
+          }
+        }
+      }
     },
     "Undo" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वापस लें"
+          }
+        }
+      }
     },
     "Undo the last restore" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वापस लाने से पहले जैसा करें"
+          }
+        }
+      }
     },
     "Unfinished visit" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अधूरी विज़िट"
+          }
+        }
+      }
     },
     "Up %@ since %@" : {
       "localizations" : {
@@ -1943,227 +6007,744 @@
             "state" : "new",
             "value" : "Up %1$@ since %2$@"
           }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%2$@ से %1$@ ज़्यादा"
+          }
         }
       }
     },
     "Use %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को चुनें"
+          }
+        }
+      }
     },
     "Use a booklet photo" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पुस्तिका की फ़ोटो इस्तेमाल करें"
+          }
+        }
+      }
     },
     "Use this address for Directions" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रास्ते के लिए यही पता रखें"
+          }
+        }
+      }
     },
     "Use this number for Call" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कॉल के लिए यही नंबर रखें"
+          }
+        }
+      }
     },
     "Usual vet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नियमित डॉक्टर"
+          }
+        }
+      }
     },
     "Usual vet: %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नियमित डॉक्टर: %@"
+          }
+        }
+      }
     },
     "Vaccination card" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "टीकाकरण कार्ड"
+          }
+        }
+      }
     },
     "Vaccination card for %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ का टीकाकरण कार्ड"
+          }
+        }
+      }
     },
     "Vaccination card, page %lld" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "टीकाकरण कार्ड, पेज %lld"
+          }
+        }
+      }
     },
     "Vaccine" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "टीका"
+          }
+        }
+      }
     },
     "Version %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वर्ज़न %@"
+          }
+        }
+      }
     },
     "Vet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डॉक्टर"
+          }
+        }
+      }
     },
     "Vet details" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डॉक्टर की जानकारी"
+          }
+        }
+      }
     },
     "Vet’s name" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डॉक्टर का नाम"
+          }
+        }
+      }
     },
     "Vet’s phone number" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डॉक्टर का फ़ोन नंबर"
+          }
+        }
+      }
     },
     "Vets" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डॉक्टर"
+          }
+        }
+      }
     },
     "Was due %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "तारीख थी: %@"
+          }
+        }
+      }
     },
     "Was it given on %@?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्या यह %@ को दिया गया?"
+          }
+        }
+      }
     },
     "Was it given?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्या यह दिया गया?"
+          }
+        }
+      }
     },
     "We’ll remind you tomorrow at %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हम कल %@ बजे याद दिलाएँगे"
+          }
+        }
+      }
     },
     "Weight" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वज़न"
+          }
+        }
+      }
     },
     "Weight in kilograms" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वज़न किलोग्राम में"
+          }
+        }
+      }
     },
     "Weight in pounds" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वज़न पाउंड में"
+          }
+        }
+      }
     },
     "Weights" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वज़न"
+          }
+        }
+      }
     },
     "What did %@ get?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को क्या दिया गया?"
+          }
+        }
+      }
     },
     "What did each pet get?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हर पालतू को क्या दिया गया?"
+          }
+        }
+      }
     },
     "What do you want to add for %@?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ के लिए क्या जोड़ना है?"
+          }
+        }
+      }
     },
     "What happened?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्या हुआ था?"
+          }
+        }
+      }
     },
     "What is booked?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "किसकी बुकिंग हुई है?"
+          }
+        }
+      }
     },
     "What is due" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्या बाकी है"
+          }
+        }
+      }
     },
     "What leaves the phone" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोन से बाहर क्या जाता है"
+          }
+        }
+      }
     },
     "What next date did the vet write?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डॉक्टर ने अगली तारीख क्या लिखी है?"
+          }
+        }
+      }
     },
     "What next dates did the vet write?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डॉक्टर ने अगली तारीखें क्या लिखी हैं?"
+          }
+        }
+      }
     },
     "What stays on the phone, and what leaves it" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोन में क्या रहता है और बाहर क्या जाता है"
+          }
+        }
+      }
     },
     "What was %@’s last vaccine or treatment?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ को पिछली बार कौन सा टीका या दवा दी गई?"
+          }
+        }
+      }
     },
     "What was given?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "क्या दिया गया?"
+          }
+        }
+      }
     },
     "What you changed is not saved yet." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके बदलाव अभी सेव नहीं हुए हैं।"
+          }
+        }
+      }
     },
     "When did the vet say to come?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डॉक्टर ने कब आने को कहा है?"
+          }
+        }
+      }
     },
     "When is the visit?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "विज़िट कब है?"
+          }
+        }
+      }
     },
     "When was it given?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह कब दिया गया?"
+          }
+        }
+      }
     },
     "When was it weighed?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वज़न कब लिया गया?"
+          }
+        }
+      }
     },
     "When was the visit?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "विज़िट कब थी?"
+          }
+        }
+      }
     },
     "Where a newer dose is in the booklet, the next date stays as it was." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जहाँ पुस्तिका में इससे नई डोज़ है, वहाँ अगली तारीख वही रहेगी।"
+          }
+        }
+      }
     },
     "Where is your backup?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपका बैकअप कहाँ है?"
+          }
+        }
+      }
     },
     "Which address should Directions use?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रास्ता किस पते का दिखे?"
+          }
+        }
+      }
     },
     "Which animal?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कौन सा जानवर?"
+          }
+        }
+      }
     },
     "Which number should Call use?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कॉल किस नंबर पर हो?"
+          }
+        }
+      }
     },
     "Which pets see this vet?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कौन से पालतू इन डॉक्टर के पास जाते हैं?"
+          }
+        }
+      }
     },
     "Which pets were seen?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डॉक्टर ने किन पालतू को देखा?"
+          }
+        }
+      }
     },
     "Which vet did you see?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आप किन डॉक्टर के पास गए?"
+          }
+        }
+      }
     },
     "Which vet gave it?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "किस डॉक्टर ने दिया?"
+          }
+        }
+      }
     },
     "Who is %@’s usual vet?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ के नियमित डॉक्टर कौन हैं?"
+          }
+        }
+      }
     },
     "Who is the booklet for?" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह पुस्तिका किसके लिए है?"
+          }
+        }
+      }
     },
     "Will have no usual vet" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कोई नियमित डॉक्टर नहीं रहेगा"
+          }
+        }
+      }
     },
     "With a usual vet, a reminder can call them in one tap." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नियमित डॉक्टर चुनने पर रिमाइंडर से एक टैप में कॉल हो सकती है।"
+          }
+        }
+      }
     },
     "Write something first" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पहले कुछ लिखें"
+          }
+        }
+      }
     },
     "Year" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "साल"
+          }
+        }
+      }
     },
     "Yes, pick the date" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हाँ, तारीख चुनें"
+          }
+        }
+      }
     },
     "Yes, record it" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हाँ, दर्ज करें"
+          }
+        }
+      }
     },
     "Yes, save %@" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हाँ, %@ सेव करें"
+          }
+        }
+      }
     },
     "Yesterday" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बीता कल"
+          }
+        }
+      }
     },
     "You can turn them on in the phone’s settings, under Notifications." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आप उन्हें फ़ोन की सेटिंग में “सूचना” के अंदर चालू कर सकते हैं।"
+          }
+        }
+      }
     },
     "You cannot get it back." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह वापस नहीं मिल सकती।"
+          }
+        }
+      }
     },
     "You get a reminder for each next date you just added." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी जोड़ी हर अगली तारीख के लिए रिमाइंडर आएगा।"
+          }
+        }
+      }
     },
     "You get a reminder on the morning of the visit." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "विज़िट की सुबह रिमाइंडर आएगा।"
+          }
+        }
+      }
     },
     "You get a reminder the day before and on the morning of the visit." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "विज़िट से एक दिन पहले और उसी सुबह रिमाइंडर आएगा।"
+          }
+        }
+      }
     },
     "You get reminders for %@." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ के लिए रिमाइंडर आएँगे।"
+          }
+        }
+      }
     },
     "Your pet’s booklet, on your phone" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके पालतू की पुस्तिका, आपके फ़ोन में"
+          }
+        }
+      }
     },
     "Your records are back" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके रिकॉर्ड वापस आ गए"
+          }
+        }
+      }
     },
     "Your records are deleted with it. Copies in a backup folder stay there." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "उसके साथ आपके रिकॉर्ड भी मिट जाते हैं। बैकअप फ़ोल्डर की कॉपी वहीं रहती हैं।"
+          }
+        }
+      }
     },
     "Your records are only on this phone" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके रिकॉर्ड सिर्फ़ इस फ़ोन में हैं"
+          }
+        }
+      }
     },
     "Your records are only on this phone. Apart from the phone’s own backup, a copy is the only way to get them back if the app is deleted or the phone is lost." : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके रिकॉर्ड सिर्फ़ इस फ़ोन में हैं। ऐप मिट जाए या फ़ोन खो जाए, तो फ़ोन के अपने बैकअप के अलावा सिर्फ़ कॉपी से ही वे वापस आ सकते हैं।"
+          }
+        }
+      }
     },
     "Your records stay on this phone" : {
-
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके रिकॉर्ड इसी फ़ोन में रहते हैं"
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

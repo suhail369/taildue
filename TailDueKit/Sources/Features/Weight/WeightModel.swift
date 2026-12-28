@@ -10,7 +10,7 @@ import Observation
     @ObservationIgnored private let done: (WeightMachine.Outcome) -> Void
     @ObservationIgnored private var undo: [Records.Change] = []
 
-    private static var separator: String { Locale.autoupdatingCurrent.decimalSeparator ?? "." }
+    private static var separator: String { Speech.now.locale.decimalSeparator ?? "." }
 
     init(for pet: Pet, app: AppModel, done: @escaping (WeightMachine.Outcome) -> Void) {
         state = WeightMachine.new(id: app.clock.newID(), for: pet.id, today: app.today, unit: app.unit, separator: WeightModel.separator)
@@ -41,8 +41,8 @@ import Observation
                 }
             case .finish(let outcome):
                 switch outcome {
-                case .saved(let weight): app.tell(String(localized: "\(state.unit.text(weight.grams)) saved"), undo: undo)
-                case .deleted(let weight): app.tell(String(localized: "\(state.unit.text(weight.grams)) deleted"), undo: undo)
+                case .saved(let weight): app.tell(String(spoken: "\(state.unit.text(weight.grams)) saved"), undo: undo)
+                case .deleted(let weight): app.tell(String(spoken: "\(state.unit.text(weight.grams)) deleted"), undo: undo)
                 case .unchanged: break
                 }
                 isDone = true

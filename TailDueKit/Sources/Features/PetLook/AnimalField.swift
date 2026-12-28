@@ -66,7 +66,7 @@ private struct AnimalSheet: View {
                 .page()
             }
             .background(Color.ground)
-            .navigationTitle("Which animal?")
+            .pageTitle("Which animal?")
             .inlineTitle()
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
         }

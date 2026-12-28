@@ -79,7 +79,7 @@ struct VetView: View {
                         if pet.usualVet == id { StatusTag(Text("Usual vet"), icon: "checkmark", tone: .plain) }
                     }
                     if pet.usualVet != id {
-                        Button("Make usual") { save(app.records.linking(id, to: Set(pets.map(\.id)), usualFor: pet.id), telling: String(localized: "\(vet.title) is now \(pet.name)’s usual vet")) }
+                        Button("Make usual") { save(app.records.linking(id, to: Set(pets.map(\.id)), usualFor: pet.id), telling: String(spoken: "\(vet.title) is now \(pet.name)’s usual vet")) }
                             .buttonStyle(.chip())
                             .fixedSize()
                             .accessibilityLabel(Text("Make \(vet.title) the usual vet of \(pet.name)"))
@@ -95,12 +95,12 @@ struct VetView: View {
     private func removeButton(_ vet: Vet) -> some View {
         Button("Remove vet") { isRemoving = true }.buttonStyle(.wide(.quiet))
             .alert("Remove \(vet.title)?", isPresented: $isRemoving) {
-                Button("Remove vet", role: .destructive) { save([.deleteVet(id)], telling: String(localized: "\(vet.title) removed")) }
+                Button("Remove vet", role: .destructive) { save([.deleteVet(id)], telling: String(spoken: "\(vet.title) removed")) }
                 Button("Keep \(vet.title)", role: .cancel) {}
             } message: {
-                let losing = app.records.pets(of: id).filter { $0.usualVet == id }.map(\.name), keeps = String(localized: "Doses you already recorded keep the name \(vet.title).")
-                let names = losing.formatted(.list(type: .and))
-                Text(verbatim: losing.isEmpty ? keeps : (losing.count == 1 ? String(localized: "\(names) will have no usual vet until you choose one.") : String(localized: "\(names) will all have no usual vet until you choose one.")) + " " + keeps)
+                let losing = app.records.pets(of: id).filter { $0.usualVet == id }.map(\.name), keeps = String(spoken: "Doses you already recorded keep the name \(vet.title).")
+                let names = losing.spoken
+                Text(verbatim: losing.isEmpty ? keeps : (losing.count == 1 ? String(spoken: "\(names) will have no usual vet until you choose one.") : String(spoken: "\(names) will all have no usual vet until you choose one.")) + " " + keeps)
             }
     }
 

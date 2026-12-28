@@ -4,7 +4,7 @@ import SwiftUI
 
 extension Date {
     /// Such as "28 December 2026 at 09:41".
-    var dayAndTime: String { formatted(date: .long, time: .shortened) }
+    var dayAndTime: String { spoken(.init(date: .long, time: .shortened)) }
 }
 
 extension BackupMachine.Trouble {

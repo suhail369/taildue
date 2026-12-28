@@ -18,7 +18,7 @@ public struct MonthCalendar: UIViewRepresentable {
     public func makeUIView(context: Context) -> UICalendarView {
         let view = UICalendarView()
         view.calendar = calendar
-        view.locale = .autoupdatingCurrent
+        view.locale = calendar.locale ?? .autoupdatingCurrent
         view.fontDesign = .rounded
         view.tintColor = UIColor(Color.ink)
         view.availableDateRange = DateInterval(start: range.lowerBound, end: range.upperBound)

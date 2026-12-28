@@ -27,8 +27,10 @@ public struct FileDraftStore: DraftStore {
 public struct PhonePreferences: Preferences {
     /// Apple documents it as safe to use from anywhere, but has not marked it so for Swift.
     nonisolated(unsafe) let defaults: UserDefaults
+    /// The name under which the phone keeps what belongs to this app alone.
+    let own: String
 
-    public init(_ defaults: UserDefaults = .standard) { self.defaults = defaults }
+    public init(_ defaults: UserDefaults = .standard, own: String = Bundle.main.bundleIdentifier ?? "") { (self.defaults, self.own) = (defaults, own) }
 
     public var reminderOfferAnswered: Bool {
         get { defaults.bool(forKey: "reminderOfferAnswered") }
@@ -50,6 +52,23 @@ public struct PhonePreferences: Preferences {
         get { read("settings") ?? .init() }
         nonmutating set { write(newValue, "settings") }
     }
+
+    /// Where the phone's own settings keep the language of an app, so the two never disagree and the next start is in this language too.
+    private static let languages = "AppleLanguages"
+
+    public var language: AppLanguage? {
+        get { (defaults.persistentDomain(forName: own)?[PhonePreferences.languages] as? [String]).map(AppLanguage.init(for:)) }
+        nonmutating set {
+            defaults.removeObject(forKey: PhonePreferences.languages)
+            guard let newValue else { return }
+            // The phone's languages stay behind it, for screens of Apple that do not speak this one.
+            let phone = defaults.stringArray(forKey: PhonePreferences.languages) ?? []
+            let first = phone.first { AppLanguage(for: [$0]) == newValue && $0.hasPrefix(newValue.rawValue) } ?? newValue.rawValue
+            defaults.set([first] + phone.filter { $0 != first }, forKey: PhonePreferences.languages)
+        }
+    }
+
+    public var spoken: AppLanguage { AppLanguage(for: defaults.stringArray(forKey: PhonePreferences.languages) ?? []) }
 
     private func read<Value: Decodable>(_ key: String) -> Value? { defaults.data(forKey: key).flatMap { try? JSONDecoder().decode(Value.self, from: $0) } }
     private func write(_ value: some Encodable, _ key: String) { defaults.set(try? JSONEncoder().encode(value), forKey: key) }

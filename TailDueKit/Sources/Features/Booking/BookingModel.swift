@@ -17,7 +17,7 @@ import SwiftUI
     /// Who is called about it. One call can be about several pets, of which some have no usual vet.
     var vet: Vet? { chosen.lazy.compactMap { [app] in app.records.usualVet(of: $0.pet) }.first }
     /// Such as "Rabies for Bruno and Deworming for Mithu".
-    var about: Text { Text(verbatim: chosen.map { String(localized: "\($0.item.title) for \($0.pet.name)") }.formatted(.list(type: .and))) }
+    var about: Text { Text(verbatim: chosen.map { String(spoken: "\($0.item.title) for \($0.pet.name)") }.spoken) }
 
     func send(_ event: BookingMachine.Event) {
         let (next, effects) = BookingMachine.handle(event, in: state, context: .init(clock: app.clock, records: app.records))
@@ -53,8 +53,8 @@ private extension AppModel {
     /// Promises a reminder only when the phone will really give one.
     func words(for news: BookingMachine.News) -> String {
         switch news {
-        case .booked(let day): String(localized: "Booked for \(day.visit)")
-        case .tomorrow: permission == .on ? String(localized: "We’ll remind you tomorrow at \(usualHour)") : String(localized: "It stays on the list. Reminders are off.")
+        case .booked(let day): String(spoken: "Booked for \(day.visit)")
+        case .tomorrow: permission == .on ? String(spoken: "We’ll remind you tomorrow at \(usualHour)") : String(spoken: "It stays on the list. Reminders are off.")
         }
     }
 }
@@ -84,6 +84,6 @@ extension AppModel {
 extension AppModel {
     /// Answered on the due list itself, without opening the sheet. If it cannot be stored, the question stays.
     func notGiven(_ entry: DueEntry) {
-        Task { try? await save([records.booking(entry.id, on: nil)], telling: String(localized: "\(entry.item.title) stays on the list")) }
+        Task { try? await save([records.booking(entry.id, on: nil)], telling: String(spoken: "\(entry.item.title) stays on the list")) }
     }
 }

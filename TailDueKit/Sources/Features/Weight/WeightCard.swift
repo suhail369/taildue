@@ -76,7 +76,7 @@ struct WeightCard: View {
 
     private var inWords: String {
         let grams = shown.map(\.grams), first = shown[0], last = shown[shown.count - 1]
-        return String(localized: "\(shown.count) weights, from \(unit.text(first.grams)) on \(first.day.long) to \(unit.text(last.grams)) on \(last.day.long). Lowest \(unit.text(grams.min()!)), highest \(unit.text(grams.max()!)).")
+        return String(spoken: "\(shown.count) weights, from \(unit.text(first.grams)) on \(first.day.long) to \(unit.text(last.grams)) on \(last.day.long). Lowest \(unit.text(grams.min()!)), highest \(unit.text(grams.max()!)).")
     }
 }
 

@@ -27,5 +27,5 @@ struct OpenVisitCard: View {
         } message: { Text("Only what you entered for this visit is deleted. Your records stay as they are.") }
     }
 
-    private var names: String { visit.order.filter(visit.pets.contains).compactMap { app.records.pets[$0]?.name }.formatted(.list(type: .and)) }
+    private var names: String { visit.order.filter(visit.pets.contains).compactMap { app.records.pets[$0]?.name }.spoken }
 }

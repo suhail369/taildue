@@ -13,7 +13,7 @@ struct DetailsCard: View {
                 Text("Details").font(.cardTitle).accessibilityAddTraits(.isHeader)
                 VStack(alignment: .leading, spacing: Space.s3) {
                     if !pet.breed.isEmpty { row("Breed", pet.breed) }
-                    if let sex = pet.sex { row("Sex", sex == .female ? String(localized: "Female") : String(localized: "Male")) }
+                    if let sex = pet.sex { row("Sex", sex == .female ? String(spoken: "Female") : String(spoken: "Male")) }
                     if let birth = pet.birth { row("Born", birth.words) }
                     // A vet or a shelter asks for this number, so it can be copied.
                     if !pet.chip.isEmpty { row("Microchip", pet.chip).textSelection(.enabled) }

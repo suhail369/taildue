@@ -90,12 +90,12 @@ struct PetView: View {
             } message: {
                 let doses = app.records.items(of: id).reduce(0) { $0 + app.records.doses(of: $1.id).count }, photos = app.records.booklet(of: id).count, weights = app.records.weights(of: id).count
                 let allergies = app.records.allergies(of: id).count, notes = app.records.notes(of: id).count
-                Text(verbatim: [doses == 0 ? nil : doses == 1 ? String(localized: "This also deletes 1 dose.") : String(localized: "This also deletes \(doses) doses."),
-                                photos == 0 ? nil : photos == 1 ? String(localized: "1 booklet photo is deleted too.") : String(localized: "\(photos) booklet photos are deleted too."),
-                                weights == 0 ? nil : weights == 1 ? String(localized: "1 weight is deleted too.") : String(localized: "\(weights) weights are deleted too."),
-                                allergies == 0 ? nil : allergies == 1 ? String(localized: "1 allergy is deleted too.") : String(localized: "\(allergies) allergies are deleted too."),
-                                notes == 0 ? nil : notes == 1 ? String(localized: "1 note is deleted too.") : String(localized: "\(notes) notes are deleted too."),
-                                String(localized: "It cannot be undone.")].compactMap(\.self).joined(separator: " "))
+                Text(verbatim: [doses == 0 ? nil : doses == 1 ? String(spoken: "This also deletes 1 dose.") : String(spoken: "This also deletes \(doses) doses."),
+                                photos == 0 ? nil : photos == 1 ? String(spoken: "1 booklet photo is deleted too.") : String(spoken: "\(photos) booklet photos are deleted too."),
+                                weights == 0 ? nil : weights == 1 ? String(spoken: "1 weight is deleted too.") : String(spoken: "\(weights) weights are deleted too."),
+                                allergies == 0 ? nil : allergies == 1 ? String(spoken: "1 allergy is deleted too.") : String(spoken: "\(allergies) allergies are deleted too."),
+                                notes == 0 ? nil : notes == 1 ? String(spoken: "1 note is deleted too.") : String(spoken: "\(notes) notes are deleted too."),
+                                String(spoken: "It cannot be undone.")].compactMap(\.self).joined(separator: " "))
             }
     }
 

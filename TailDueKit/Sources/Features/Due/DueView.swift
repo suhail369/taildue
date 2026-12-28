@@ -27,7 +27,7 @@ struct DueView: View {
                 .page()
             }
             .background(Color.ground)
-            .navigationTitle("Due")
+            .pageTitle("Due")
             .navigationDestination(for: OpenPhoto.self) { PhotoView(start: $0) }
             .toolbar { ToolbarItem(placement: .primaryAction) { AddMenu() } }
         }

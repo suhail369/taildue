@@ -14,18 +14,18 @@ extension WeightUnit {
 
     private func text(_ amount: Decimal) -> String {
         let number = WeightUnit.number(amount)
-        return self == .kg ? String(localized: "\(number)\u{00a0}kg") : String(localized: "\(number)\u{00a0}lb")
+        return self == .kg ? String(spoken: "\(number)\u{00a0}kg") : String(spoken: "\(number)\u{00a0}lb")
     }
 
-    static func number(_ amount: Decimal) -> String { amount.formatted(.number.precision(.fractionLength(0...3))) }
+    static func number(_ amount: Decimal) -> String { amount.formatted(.number.precision(.fractionLength(0...3)).locale(Speech.now.locale)) }
 
     /// Only what changed, never whether that is good.
     func change(from first: Weight, to last: Weight, today: Day) -> String {
         // Weighed twice on one day: there is nothing to say "since" about.
         if first.day == last.day { return last.day.long }
         let change = amount(last.grams) - amount(first.grams), day = first.day.long(from: today)
-        return change == 0 ? String(localized: "No change since \(day)")
-            : change < 0 ? String(localized: "Down \(text(-change)) since \(day)") : String(localized: "Up \(text(change)) since \(day)")
+        return change == 0 ? String(spoken: "No change since \(day)")
+            : change < 0 ? String(spoken: "Down \(text(-change)) since \(day)") : String(spoken: "Up \(text(change)) since \(day)")
     }
 }
 

@@ -17,12 +17,12 @@ extension Age {
     /// Stands after "Dog, " and after "Age: ".
     var words: String {
         switch unit {
-        case .day: count == 0 ? String(localized: "born today") : count == 1 ? String(localized: "1 day") : String(localized: "\(count) days")
-        case .week: count == 1 ? String(localized: "1 week") : String(localized: "\(count) weeks")
-        case .month where isAbout: count == 0 ? String(localized: "less than 1 month") : count == 1 ? String(localized: "about 1 month") : String(localized: "about \(count) months")
-        case .month: count == 1 ? String(localized: "1 month") : String(localized: "\(count) months")
-        case .year where isAbout: count == 0 ? String(localized: "less than 1 year") : count == 1 ? String(localized: "about 1 year") : String(localized: "about \(count) years")
-        case .year: count == 1 ? String(localized: "1 year") : String(localized: "\(count) years")
+        case .day: count == 0 ? String(spoken: "born today") : count == 1 ? String(spoken: "1 day") : String(spoken: "\(count) days")
+        case .week: count == 1 ? String(spoken: "1 week") : String(spoken: "\(count) weeks")
+        case .month where isAbout: count == 0 ? String(spoken: "less than 1 month") : count == 1 ? String(spoken: "about 1 month") : String(spoken: "about \(count) months")
+        case .month: count == 1 ? String(spoken: "1 month") : String(spoken: "\(count) months")
+        case .year where isAbout: count == 0 ? String(spoken: "less than 1 year") : count == 1 ? String(spoken: "about 1 year") : String(spoken: "about \(count) years")
+        case .year: count == 1 ? String(spoken: "1 year") : String(spoken: "\(count) years")
         }
     }
 }

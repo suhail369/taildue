@@ -27,6 +27,7 @@ public struct RootView: View {
         .cover(Bindable(app.backup).page, closed: app.screenClosed) { BackupPages(page: $0).tint(.ink).foregroundStyle(Color.text) }
         .sheet(item: $app.booking, onDismiss: app.screenClosed) { BookingSheet(model: $0).tint(.ink).foregroundStyle(Color.text) }
         .environment(app)
+        .environment(\.locale, Speech.now.locale)
         .task { await app.open() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await app.refresh() } }

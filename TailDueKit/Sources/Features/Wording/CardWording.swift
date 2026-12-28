@@ -6,7 +6,7 @@ extension VaccineCard {
     var color: PetColor { pet.archived == nil ? pet.tint.color : .ready(.petSlate) }
 
     /// Such as "Bruno vaccination card 2026-12-28".
-    var fileName: String { String(localized: "\(FileName.part(pet.name)) vaccination card \(made.iso)") }
+    var fileName: String { String(spoken: "\(FileName.part(pet.name)) vaccination card \(made.iso)") }
 }
 
 extension VaccineCard.Line {

@@ -5,23 +5,23 @@ import SwiftUI
 /// Turns rules into words. Text is looked up in the app's String Catalog.
 extension Day {
     /// Such as "28 December 2027", in the order the owner's phone uses.
-    var long: String { date(in: .gmt).formatted(Day.style(.long)) }
-    var short: String { date(in: .gmt).formatted(Day.style(.abbreviated)) }
+    var long: String { date(in: .gmt).spoken(Day.style(.long)) }
+    var short: String { date(in: .gmt).spoken(Day.style(.abbreviated)) }
 
     /// With the day of the week, as people talk about a visit: "Mon 4 Jan". A visit is never far away, so the year is left out.
     var visit: String {
-        date(in: .gmt).formatted(Day.gmt(.dateTime.weekday(.abbreviated).day().month(.abbreviated)))
+        date(in: .gmt).spoken(Day.gmt(.dateTime.weekday(.abbreviated).day().month(.abbreviated)))
     }
 
     /// "4 October" this year, and "4 October 2025" in any other.
-    func long(from today: Day) -> String { year == today.year ? date(in: .gmt).formatted(Day.gmt(.dateTime.day().month(.wide))) : long }
+    func long(from today: Day) -> String { year == today.year ? date(in: .gmt).spoken(Day.gmt(.dateTime.day().month(.wide))) : long }
 
     /// Below a graph.
-    var dayOnly: String { date(in: .gmt).formatted(Day.gmt(.dateTime.day().month(.abbreviated))) }
-    var monthOnly: String { date(in: .gmt).formatted(Day.gmt(.dateTime.month(.abbreviated))) }
-    var wholeMonth: String { date(in: .gmt).formatted(Day.gmt(.dateTime.month(.wide))) }
-    var monthAndYear: String { date(in: .gmt).formatted(Day.gmt(.dateTime.month(.wide).year())) }
-    var yearOnly: String { date(in: .gmt).formatted(Day.gmt(.dateTime.year())) }
+    var dayOnly: String { date(in: .gmt).spoken(Day.gmt(.dateTime.day().month(.abbreviated))) }
+    var monthOnly: String { date(in: .gmt).spoken(Day.gmt(.dateTime.month(.abbreviated))) }
+    var wholeMonth: String { date(in: .gmt).spoken(Day.gmt(.dateTime.month(.wide))) }
+    var monthAndYear: String { date(in: .gmt).spoken(Day.gmt(.dateTime.month(.wide).year())) }
+    var yearOnly: String { date(in: .gmt).spoken(Day.gmt(.dateTime.year())) }
 
     private static func gmt(_ style: Date.FormatStyle) -> Date.FormatStyle {
         var style = style
@@ -41,8 +41,8 @@ extension Treatment {
     var title: String {
         switch kind {
         case .vaccine: name
-        case .deworming: String(localized: "Deworming")
-        case .tickAndFlea: String(localized: "Tick and flea")
+        case .deworming: String(spoken: "Deworming")
+        case .tickAndFlea: String(spoken: "Tick and flea")
         }
     }
 

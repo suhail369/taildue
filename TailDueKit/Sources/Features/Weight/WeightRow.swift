@@ -32,7 +32,7 @@ struct WeightRow: View {
     }
 
     private func words(_ all: [Weight]) -> (title: String, detail: String) {
-        guard let last = all.last else { return (String(localized: "Weight"), String(localized: "No weights yet")) }
+        guard let last = all.last else { return (String(spoken: "Weight"), String(spoken: "No weights yet")) }
         let unit = app.unit, shown = WeightSpan.shortest(for: all, today: app.today).weights(in: all, today: app.today)
         // The same change as the graph opens with.
         let detail = if shown.count > 1 { unit.change(from: shown[0], to: last, today: app.today) } else { last.day.long }

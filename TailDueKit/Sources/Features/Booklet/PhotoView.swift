@@ -31,7 +31,7 @@ struct PhotoView: View {
                 }
                 .swipedPages()
                 .safeAreaInset(edge: .bottom, spacing: 0) { bar(photo, pet) }
-                .navigationTitle(Text("\((all.firstIndex(of: photo) ?? 0) + 1) of \(all.count)"))
+                .pageTitle("\((all.firstIndex(of: photo) ?? 0) + 1) of \(all.count)")
                 .toolbar { if pet.archived == nil { ToolbarItem(placement: .primaryAction) { menu(photo, all) } } }
             }
         }

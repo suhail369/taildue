@@ -32,7 +32,7 @@ import SwiftUI
                     } catch { send(.notStored(request)) }
                 }
             case .finish(let vet, let isChanged):
-                if isChanged, let vet = app.records.vets[vet] { app.tell(String(localized: "\(vet.title) saved"), undo: undo) }
+                if isChanged, let vet = app.records.vets[vet] { app.tell(String(spoken: "\(vet.title) saved"), undo: undo) }
                 isDone = true
                 done(vet)
             }

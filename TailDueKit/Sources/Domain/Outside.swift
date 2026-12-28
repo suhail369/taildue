@@ -73,8 +73,10 @@ public protocol ReminderCenter: Sendable {
     func permission() async -> ReminderPermission
     func ask() async -> ReminderPermission
     func replaceAll(with notices: [Notice]) async
-    /// `titles` are the words on the buttons. Called once at launch, because a tap on a reminder can start the app.
-    @MainActor func listen(titles: [ReminderReply.Action: String], answer: @escaping @MainActor @Sendable (ReminderReply) async -> Void)
+    /// The words on the buttons, at launch and when the language changes.
+    @MainActor func name(buttons titles: [ReminderReply.Action: String])
+    /// Called once at launch, because a tap on a reminder can start the app.
+    @MainActor func listen(answer: @escaping @MainActor @Sendable (ReminderReply) async -> Void)
 }
 
 public protocol Preferences: Sendable {
@@ -84,6 +86,10 @@ public protocol Preferences: Sendable {
     var backupOfferAnswered: Bool { get nonmutating set }
     var backup: BackupMachine.State { get nonmutating set }
     var settings: AppSettings { get nonmutating set }
+    /// The language the owner chose for this app alone. Nil follows the phone.
+    var language: AppLanguage? { get nonmutating set }
+    /// The one the app speaks, chosen or not.
+    var spoken: AppLanguage { get }
 }
 
 public struct AppClock: Sendable {

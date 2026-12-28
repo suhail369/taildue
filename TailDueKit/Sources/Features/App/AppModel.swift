@@ -15,6 +15,8 @@ import Observation
     private(set) var today: Day
     private(set) var permission = ReminderPermission.notAsked
     private(set) var settings: AppSettings
+    /// Nil follows the phone.
+    private(set) var language: AppLanguage?
     /// The next one the phone will show. Nil while reminders are off, and when nothing has a date.
     private(set) var nextReminder: PlannedReminder?
     private(set) var drafts: [UUID: AddMachine.State] = [:]
@@ -52,10 +54,12 @@ import Observation
     public init(openStore: @escaping () async throws -> any RecordStore, drafts: any DraftStore, photos: any PhotoStore, files: any SharedFiles, backups: any BackupPlace, reminders: any ReminderCenter, preferences: any Preferences, clock: AppClock) {
         (self.openStore, draftStore, self.files, backupPlace, self.reminders, self.preferences, self.clock) = (openStore, drafts, files, backups, reminders, preferences, clock)
         self.photos = PhotoAlbum(store: photos)
-        settings = preferences.settings
+        (settings, language) = (preferences.settings, preferences.language)
+        Speech.now.use(preferences.spoken)
         today = clock.today
         list = DueList(Records(), today: clock.today)
-        reminders.listen(titles: ReminderReply.titles) { [weak self] in await self?.answer($0) }
+        reminders.name(buttons: ReminderReply.titles)
+        reminders.listen { [weak self] in await self?.answer($0) }
     }
 
     // MARK: Opening
@@ -135,6 +139,16 @@ import Observation
         change(&settings)
         guard settings != old else { return }
         preferences.settings = settings
+        if phase == .ready { update() }
+    }
+
+    /// Counts at once, also for the words of every reminder that is still to come.
+    func speak(_ language: AppLanguage?) {
+        guard language != self.language else { return }
+        preferences.language = language
+        self.language = language
+        Speech.now.use(preferences.spoken)
+        reminders.name(buttons: ReminderReply.titles)
         if phase == .ready { update() }
     }
 

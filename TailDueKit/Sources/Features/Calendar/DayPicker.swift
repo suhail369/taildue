@@ -26,7 +26,7 @@ struct DayPicker: View {
     private var calendar: Calendar {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = zone
-        calendar.locale = .autoupdatingCurrent
+        calendar.locale = Speech.now.locale
         calendar.firstWeekday = Calendar.autoupdatingCurrent.firstWeekday
         return calendar
     }

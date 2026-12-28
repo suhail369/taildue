@@ -22,7 +22,7 @@ struct PetsView: View {
                 .page()
             }
             .background(Color.ground)
-            .navigationTitle("Pets")
+            .pageTitle("Pets")
             .navigationDestination(for: UUID.self) { PetView(id: $0) }
             .navigationDestination(for: OpenPhoto.self) { PhotoView(start: $0) }
             .navigationDestination(for: OpenWeights.self) { WeightView(id: $0.pet) }
