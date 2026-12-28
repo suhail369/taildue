@@ -79,7 +79,14 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
   - A next date that has passed has a quiet tile with an exclamation mark. Choosing it shows a red note, and saving asks a question with "Save as overdue" and "Change the date".
   - The offer of reminders shows a reminder on the pet's colour, with the same words and picture as the real one.
 - Two pet colours next to each other may look alike to a colour-blind owner. The name is always beside the badge for that reason.
-- The PDF has not been printed or opened on another phone. Stage 2 checks that, and that its text can be read aloud.
+- The PDF has not been printed, opened on another phone or read aloud yet.
+- The vaccination card follows the approved drawings, with these differences. The product owner has not reviewed them in the app yet:
+  - The table has no "Batch" column, because the app does not store batch numbers.
+  - The switch for the city licence is missing, because licences do not exist yet. A switch is only there when it changes something, so a pet without photos has none for photos.
+  - How serious an allergy is has its own line on the screen, so it is not lost in a long sentence.
+  - Every page after the first begins with the pet's name and "Vaccination card, page 2", because printed pages get separated.
+  - A tap on a page shows it large, to read it before it is sent.
+  - Photos are shown whole in the PDF, with a quiet edge, because a batch number can stand at the side of a sticker.
 - Not drawn yet: Settings, one item's history, and the Pets list with one, ten or archived pets. Editing a vet uses the "New vet" form, filled in. They follow with each feature.
 - Weight follows the approved drawings, with these differences. The product owner has not reviewed them in the app yet:
   - Changing a weight was not drawn. It is the "Add a weight" sheet, filled in, titled "Change the weight", with "Delete this weight".
@@ -93,7 +100,6 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
   - "Month and year" asks for the year first, and the month can stay "Not known". The drawing needed both.
   - Sex can also be "Not known". The drawing had only "Female" and "Male", which could not be taken back.
   - "Not known" for sex and birthday, and "Not sure" for an allergy, are ticked at first. In the drawing nothing was ticked.
-  - "Shown at the top of Bruno's page." The drawing also named the vaccination card, which does not exist yet.
   - "Add a sticker" stays a wide button at the end of the page. The list below it offers only what the pet does not have, and another allergy.
   - "What happened?" starts with one line and grows, because the question below it was hidden by the keyboard.
   - The page shows three notes and then "Show 3 older".
