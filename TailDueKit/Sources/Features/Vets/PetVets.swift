@@ -10,7 +10,8 @@ struct PetVets: View {
 
     var body: some View {
         let usual = app.records.usualVet(of: pet), others = app.records.vetsByName.filter { pet.vets.contains($0.id) && $0.id != pet.usualVet }
-        VStack(alignment: .leading, spacing: Space.s3) {
+        // An archived pet that never had a vet shows nothing, and an empty list would still take up room.
+        if pet.archived == nil || usual != nil || !others.isEmpty { VStack(alignment: .leading, spacing: Space.s3) {
             if usual != nil || pet.archived == nil {
                 Beside {
                     Text("Usual vet").font(.cardTitle).accessibilityAddTraits(.isHeader).frame(maxWidth: .infinity, alignment: .leading)
@@ -26,7 +27,7 @@ struct PetVets: View {
                 ForEach(others) { row($0) }
             }
         }
-        .vetSheet($form)
+        .vetSheet($form) }
     }
 
     private func choose() { form = VetModel(VetMachine.new(id: app.clock.newID(), for: pet), app: app) }

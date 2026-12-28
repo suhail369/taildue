@@ -8,7 +8,6 @@ struct OpenWeights: Hashable { let pet: UUID }
 struct WeightRow: View {
     let pet: Pet
     @Environment(AppModel.self) private var app
-    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         let weights = app.records.weights(of: pet.id)
@@ -16,12 +15,11 @@ struct WeightRow: View {
         if pet.archived == nil || !weights.isEmpty {
             let words = words(weights)
             NavigationLink(value: OpenWeights(pet: pet.id)) {
-                HStack(spacing: Space.s2) {
+                Opening {
                     Labelled(badge: SymbolBadge("scalemass.fill", color: .ink, fill: .inkSoft)) {
                         Text(verbatim: words.title).font(.rowTitle)
                         Text(verbatim: words.detail).font(.detail).foregroundStyle(Color.textQuiet)
                     }
-                    if !textSize.isAccessibilitySize { Image(systemName: "chevron.forward").font(.detail.weight(.semibold)).foregroundStyle(Color.textQuiet) }
                 }
                 .card()
             }

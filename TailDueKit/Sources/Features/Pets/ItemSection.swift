@@ -30,7 +30,8 @@ struct ItemSection: View {
             if let entry, entry.state != .later || entry.unanswered != nil { DueTags(entry: entry) }
             if let newest = doses.first, let photo = newest.photo { photoRow(photo, of: newest) }
             AdderNote(state: adder.state)
-            older(Array(doses.dropFirst()))
+            // An empty list would still take up room.
+            if doses.count > 1 { older(Array(doses.dropFirst())) }
             if isHere {
                 ChipRows {
                     Button("Record as given") { app.record(item, for: pet) }

@@ -57,6 +57,14 @@ extension View {
             .overlay { if fill == .surface { RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(Color.line) } }
     }
 
+    /// Around rows with a line between them.
+    public func rowsCard() -> some View {
+        padding(.horizontal, Space.s4)
+            .padding(.vertical, Space.s1)
+            .overlay { RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(Color.line) }
+            .background(Color.surface, in: .rect(cornerRadius: Radius.lg))
+    }
+
     /// The scrolling part of a screen, on the app's background and no wider than is easy to read.
     public func page() -> some View {
         frame(maxWidth: 600, alignment: .leading)

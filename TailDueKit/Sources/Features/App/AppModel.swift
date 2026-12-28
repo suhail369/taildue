@@ -88,12 +88,13 @@ import Observation
 
     // MARK: Changing
 
-    func save(_ changes: [Records.Change]) async throws {
+    /// A photo that nothing uses any more is deleted at once, or when the app opens again if Undo may still need it.
+    func save(_ changes: [Records.Change], keepingPhotos: Bool = false) async throws {
         guard let store else { throw CancellationError() }
         try await store.save(changes)
         let old = records.photos
         records.apply(changes)
-        for photo in old.subtracting(records.photos) { await photos.remove(photo) }
+        if !keepingPhotos { for photo in old.subtracting(records.photos) { await photos.remove(photo) } }
         for case .deletePet(let id) in changes { keep(nil, for: id) }
         // Undo would take back something that this may have changed again.
         toast = nil

@@ -7,7 +7,7 @@ struct PetView: View {
     let id: UUID
     @Environment(AppModel.self) private var app
     @Environment(\.dismiss) private var dismiss
-    @State private var isEditing = false
+    @State private var form: PetForm?
     @State private var isArchiving = false
     @State private var isDeleting = false
     @State private var saveFailed = false
@@ -22,31 +22,46 @@ struct PetView: View {
     }
 
     private func page(_ pet: Pet) -> some View {
-        VStack(alignment: .leading, spacing: Space.s4) {
+        // An archived pet's page can be read, not changed.
+        let isHere = pet.archived == nil
+        return VStack(alignment: .leading, spacing: Space.s4) {
             Labelled(badge: PetFace(pet, size: .large)) {
                 Text(verbatim: pet.name).font(.screenTitle).accessibilityAddTraits(.isHeader)
-                Text(pet.kind.name).font(.detail).foregroundStyle(Color.textQuiet)
+                // An archived pet does not keep getting older.
+                if isHere, let age = pet.birth?.age(on: app.today) { Text("\(Text(pet.kind.name)), \(age.words)").font(.detail).foregroundStyle(Color.textQuiet) }
+                else { Text(pet.kind.name).font(.detail).foregroundStyle(Color.textQuiet) }
             }
             if let archived = pet.archived {
                 Text("Archived on \(archived.long). No reminders. Everything you recorded is still here.").card()
             }
+            AllergyCards(pet: pet, edit: isHere ? { form = .allergy($0, of: pet, app: app) } : nil)
             WeightRow(pet: pet)
             // Something never given to an archived pet will not be given any more.
-            let items = app.records.items(of: id).filter { pet.archived == nil || !app.records.doses(of: $0.id).isEmpty }
+            let items = app.records.items(of: id).filter { isHere || !app.records.doses(of: $0.id).isEmpty }
             if items.isEmpty { Text("No vaccine recorded yet").foregroundStyle(Color.textQuiet) }
             ForEach(items) { ItemSection(item: $0, pet: pet) }
             BookletSection(pet: pet).padding(.top, Space.s4)
             PetVets(pet: pet).padding(.top, Space.s4)
-            actions(pet).padding(.top, Space.s4)
+            NotesSection(pet: pet, add: { form = .note(of: pet, app: app) }, edit: isHere ? { form = .note($0, of: pet, app: app) } : nil).padding(.top, Space.s4)
+            DetailsCard(pet: pet).padding(.top, Space.s4)
+            if isHere { additions(pet).padding(.top, Space.s4) }
+            actions(pet).padding(.top, isHere ? 0 : Space.s4)
         }
-        .toolbar { if pet.archived == nil { ToolbarItem(placement: .primaryAction) { Button("Edit") { isEditing = true } } } }
-        .sheet(isPresented: $isEditing) { EditPetView(pet: pet).holdsTheScreen().environment(app).tint(.ink) }
+        .toolbar { if isHere { ToolbarItem(placement: .primaryAction) { Button("Edit") { form = .details(of: pet, app: app) } } } }
+        .sheet(item: $form) { PetFormSheet(form: $0).holdsTheScreen().environment(app).tint(.ink).foregroundStyle(Color.text) }
+    }
+
+    private func additions(_ pet: Pet) -> some View {
+        VStack(alignment: .leading, spacing: Space.s3) {
+            Text("Add to \(pet.name)’s page").font(.cardTitle).accessibilityAddTraits(.isHeader)
+            Button("Add a sticker", systemImage: "plus") { app.addSticker(for: pet) }.buttonStyle(.wide(.second))
+            AddToPage(pet: pet) { form = $0 }
+        }
     }
 
     @ViewBuilder private func actions(_ pet: Pet) -> some View {
         VStack(spacing: Space.s2) {
             if pet.archived == nil {
-                Button("Add a sticker", systemImage: "plus") { app.addSticker(for: pet) }.buttonStyle(.wide(.second))
                 archiveButton(pet)
             } else {
                 Button("Bring \(pet.name) back") { save(pet, archived: nil) }.buttonStyle(.wide(.second))
@@ -71,9 +86,12 @@ struct PetView: View {
                 Button("Delete \(pet.name)", role: .destructive) { change([.deletePet(id)], then: { dismiss() }) }
             } message: {
                 let doses = app.records.items(of: id).reduce(0) { $0 + app.records.doses(of: $1.id).count }, photos = app.records.booklet(of: id).count, weights = app.records.weights(of: id).count
+                let allergies = app.records.allergies(of: id).count, notes = app.records.notes(of: id).count
                 Text(verbatim: [doses == 0 ? nil : doses == 1 ? String(localized: "This also deletes 1 dose.") : String(localized: "This also deletes \(doses) doses."),
                                 photos == 0 ? nil : photos == 1 ? String(localized: "1 booklet photo is deleted too.") : String(localized: "\(photos) booklet photos are deleted too."),
                                 weights == 0 ? nil : weights == 1 ? String(localized: "1 weight is deleted too.") : String(localized: "\(weights) weights are deleted too."),
+                                allergies == 0 ? nil : allergies == 1 ? String(localized: "1 allergy is deleted too.") : String(localized: "\(allergies) allergies are deleted too."),
+                                notes == 0 ? nil : notes == 1 ? String(localized: "1 note is deleted too.") : String(localized: "\(notes) notes are deleted too."),
                                 String(localized: "It cannot be undone.")].compactMap(\.self).joined(separator: " "))
             }
     }

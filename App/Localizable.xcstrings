@@ -174,10 +174,19 @@
     "%@. Nothing is recorded yet." : {
 
     },
+    "%lld allergies are deleted too." : {
+
+    },
+    "%lld allergies are in it too." : {
+
+    },
     "%lld booklet photos" : {
 
     },
     "%lld booklet photos are deleted too." : {
+
+    },
+    "%lld days" : {
 
     },
     "%lld doses" : {
@@ -192,10 +201,19 @@
     "%lld doses recorded" : {
 
     },
+    "%lld months" : {
+
+    },
     "%lld more are due too." : {
 
     },
     "%lld next dates have already passed" : {
+
+    },
+    "%lld notes are deleted too." : {
+
+    },
+    "%lld notes are in it too." : {
 
     },
     "%lld of %lld" : {
@@ -223,6 +241,9 @@
     "%lld vets are in it too." : {
 
     },
+    "%lld weeks" : {
+
+    },
     "%lld weights are deleted too." : {
 
     },
@@ -239,10 +260,22 @@
         }
       }
     },
+    "%lld years" : {
+
+    },
+    "1 allergy is deleted too." : {
+
+    },
+    "1 allergy is in it too." : {
+
+    },
     "1 booklet photo" : {
 
     },
     "1 booklet photo is deleted too." : {
+
+    },
+    "1 day" : {
 
     },
     "1 dose" : {
@@ -263,6 +296,12 @@
     "1 more is due too." : {
 
     },
+    "1 note is deleted too." : {
+
+    },
+    "1 note is in it too." : {
+
+    },
     "1 photo could not be added. Try it again." : {
 
     },
@@ -276,6 +315,9 @@
 
     },
     "1 vet is in it too." : {
+
+    },
+    "1 week" : {
 
     },
     "1 weight is deleted too." : {
@@ -320,7 +362,22 @@
     "A newer dose is already in the booklet, so the next date stays as it was." : {
 
     },
+    "A note" : {
+
+    },
     "A visit with %@" : {
+
+    },
+    "about %lld months" : {
+
+    },
+    "about %lld years" : {
+
+    },
+    "about 1 month" : {
+
+    },
+    "about 1 year" : {
 
     },
     "Add" : {
@@ -330,6 +387,9 @@
 
     },
     "Add a name or a clinic" : {
+
+    },
+    "Add a note" : {
 
     },
     "Add a number" : {
@@ -386,6 +446,9 @@
     "Add the weight from the last vet visit, or from your own scales." : {
 
     },
+    "Add to %@’s page" : {
+
+    },
     "Add your vet" : {
 
     },
@@ -408,6 +471,9 @@
     "Adds the next date" : {
 
     },
+    "Age: %@" : {
+
+    },
     "All" : {
 
     },
@@ -420,7 +486,31 @@
     "All records and photos, for example to move to a new phone." : {
 
     },
+    "Allergic to" : {
+
+    },
+    "Allergic to %@" : {
+
+    },
+    "Allergy" : {
+
+    },
+    "Allergy added" : {
+
+    },
+    "Allergy deleted" : {
+
+    },
+    "Allergy saved" : {
+
+    },
     "Already passed" : {
+
+    },
+    "An allergy" : {
+
+    },
+    "Another allergy" : {
 
     },
     "Another animal" : {
@@ -484,6 +574,9 @@
     "Bird" : {
 
     },
+    "Birthday" : {
+
+    },
     "Blue" : {
 
     },
@@ -515,10 +608,22 @@
     "Booklet photos" : {
 
     },
+    "Born" : {
+
+    },
+    "born today" : {
+
+    },
     "Both addresses are saved." : {
 
     },
     "Both numbers are saved." : {
+
+    },
+    "Breed" : {
+
+    },
+    "Breed, birthday and more" : {
 
     },
     "Bring %@ back" : {
@@ -620,6 +725,9 @@
     "Choose the animal" : {
 
     },
+    "Choose the birthday first" : {
+
+    },
     "Choose the date" : {
 
     },
@@ -683,6 +791,12 @@
     "Delete the unfinished visit?" : {
 
     },
+    "Delete this allergy" : {
+
+    },
+    "Delete this note" : {
+
+    },
     "Delete this photo?" : {
 
     },
@@ -690,6 +804,9 @@
 
     },
     "Details" : {
+
+    },
+    "Details saved" : {
 
     },
     "Deworming" : {
@@ -747,6 +864,12 @@
     "Enter details" : {
 
     },
+    "Exact date" : {
+
+    },
+    "Female" : {
+
+    },
     "Filled in from Contacts. Check it before you save." : {
 
     },
@@ -778,6 +901,9 @@
 
     },
     "Horse" : {
+
+    },
+    "How serious was it?" : {
 
     },
     "If the app is deleted or the phone is lost, a copy brings your records back." : {
@@ -819,6 +945,9 @@
     "Keep a copy of your records" : {
 
     },
+    "Keep editing" : {
+
+    },
     "Keep the paper booklet on your phone. Take photos of the pages with the Camera app, then add them here." : {
 
     },
@@ -838,6 +967,18 @@
 
     },
     "Leave it open if you gave it at home." : {
+
+    },
+    "Leave without saving" : {
+
+    },
+    "Leave without saving?" : {
+
+    },
+    "less than 1 month" : {
+
+    },
+    "less than 1 year" : {
 
     },
     "Lizard" : {
@@ -880,6 +1021,9 @@
     "Making the file" : {
 
     },
+    "Male" : {
+
+    },
     "Mark as done" : {
 
     },
@@ -889,10 +1033,31 @@
     "Message" : {
 
     },
+    "Microchip" : {
+
+    },
+    "Microchip number" : {
+
+    },
+    "Mild" : {
+
+    },
+    "Month" : {
+
+    },
+    "Month and year" : {
+
+    },
+    "Month, if you know it" : {
+
+    },
     "More" : {
 
     },
     "More than 6 months without a weight" : {
+
+    },
+    "Most chip numbers have only digits. Check it, or save it as it is." : {
 
     },
     "Mouse" : {
@@ -904,10 +1069,16 @@
     "Name on the sticker" : {
 
     },
+    "New allergy" : {
+
+    },
     "New copies are saved in the folder “%@”." : {
 
     },
     "New dose for %@" : {
+
+    },
+    "New note" : {
 
     },
     "New pet" : {
@@ -1000,16 +1171,37 @@
     "Not given yet" : {
 
     },
+    "Not known" : {
+
+    },
     "Not linked to a pet" : {
 
     },
     "Not now" : {
 
     },
+    "Not sure" : {
+
+    },
     "Not yet" : {
 
     },
     "Note" : {
+
+    },
+    "Note added" : {
+
+    },
+    "Note deleted" : {
+
+    },
+    "Note from %@" : {
+
+    },
+    "Note saved" : {
+
+    },
+    "Notes" : {
 
     },
     "Nothing changes" : {
@@ -1201,10 +1393,16 @@
     "Save a vet once and link every pet. A reminder can then call them in one tap." : {
 
     },
+    "Save allergy" : {
+
+    },
     "Save as overdue" : {
 
     },
     "Save details" : {
+
+    },
+    "Save note" : {
 
     },
     "Save the visit" : {
@@ -1228,10 +1426,16 @@
     "See the due list" : {
 
     },
+    "Serious" : {
+
+    },
     "Set the date first" : {
 
     },
     "Set up backup" : {
+
+    },
+    "Sex" : {
 
     },
     "Sheep" : {
@@ -1244,6 +1448,9 @@
 
     },
     "Show 1 older" : {
+
+    },
+    "Shown at the top of %@’s page." : {
 
     },
     "Shows what you can do" : {
@@ -1293,6 +1500,9 @@
 
     },
     "Tap the day of the visit." : {
+
+    },
+    "Tap the day. To get to another year, tap the name of the month." : {
 
     },
     "Tap the next date in the booklet." : {
@@ -1404,6 +1614,12 @@
     "This file is not a TailDue backup. Nothing was changed." : {
 
     },
+    "This has %lld digits. Most chips have 15. Check it, or save it as it is." : {
+
+    },
+    "This has 1 digit. Most chips have 15. Check it, or save it as it is." : {
+
+    },
     "This is how it will look" : {
 
     },
@@ -1482,6 +1698,9 @@
     "Type the weight first" : {
 
     },
+    "Type what it is first" : {
+
+    },
     "Undo" : {
 
     },
@@ -1558,6 +1777,9 @@
     "What do you want to add for %@?" : {
 
     },
+    "What happened?" : {
+
+    },
     "What is booked?" : {
 
     },
@@ -1574,6 +1796,9 @@
 
     },
     "What was given?" : {
+
+    },
+    "What you changed is not saved yet." : {
 
     },
     "When did the vet say to come?" : {
@@ -1628,6 +1853,12 @@
 
     },
     "With a usual vet, a reminder can call them in one tap." : {
+
+    },
+    "Write something first" : {
+
+    },
+    "Year" : {
 
     },
     "Yes, pick the date" : {

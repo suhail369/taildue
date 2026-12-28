@@ -96,10 +96,7 @@ private struct WeightList: View {
                 }
             }
         }
-        .padding(.horizontal, Space.s4)
-        .padding(.vertical, Space.s1)
-        .overlay { RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(Color.line) }
-        .background(Color.surface, in: .rect(cornerRadius: Radius.lg))
+        .rowsCard()
     }
 
     private func row(_ weight: Weight, isButton: Bool) -> some View {

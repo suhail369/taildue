@@ -19,6 +19,8 @@ extension Day {
     /// Below a graph.
     var dayOnly: String { date(in: .gmt).formatted(Day.gmt(.dateTime.day().month(.abbreviated))) }
     var monthOnly: String { date(in: .gmt).formatted(Day.gmt(.dateTime.month(.abbreviated))) }
+    var wholeMonth: String { date(in: .gmt).formatted(Day.gmt(.dateTime.month(.wide))) }
+    var monthAndYear: String { date(in: .gmt).formatted(Day.gmt(.dateTime.month(.wide).year())) }
     var yearOnly: String { date(in: .gmt).formatted(Day.gmt(.dateTime.year())) }
 
     private static func gmt(_ style: Date.FormatStyle) -> Date.FormatStyle {

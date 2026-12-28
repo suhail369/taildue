@@ -13,6 +13,22 @@ public struct Beside<Content: View>: View {
     }
 }
 
+/// Something that opens when it is tapped, with an arrow that says so. With very large text the arrow would only take room.
+public struct Opening<Content: View>: View {
+    let isOn: Bool
+    let content: Content
+    @Environment(\.dynamicTypeSize) private var textSize
+
+    public init(isOn: Bool = true, @ViewBuilder content: () -> Content) { (self.isOn, self.content) = (isOn, content()) }
+
+    public var body: some View {
+        HStack(spacing: Space.s2) {
+            content
+            if isOn, !textSize.isAccessibilitySize { Image(systemName: "chevron.forward").font(.detail.weight(.semibold)).foregroundStyle(Color.textQuiet).accessibilityHidden(true) }
+        }
+    }
+}
+
 /// A badge beside its text, or above it when the text is very large.
 public struct Labelled<Badge: View, Content: View>: View {
     let badge: Badge
