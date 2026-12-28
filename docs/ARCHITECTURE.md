@@ -99,11 +99,21 @@ iOS keeps at most 64 waiting notifications per app and drops the rest without sa
 - `leadSince` is the day after the first reminder was last changed. When the new first day has already passed for an item, its reminder comes on that day instead, once. Without it, asking for more notice would silently drop the reminder.
 - The hour is a whole hour of the phone's own clock, so it stays the same after travelling.
 
+## Languages
+
+- All text is in `App/Localizable.xcstrings`, with the English sentence as its key. Hindi stands there as `needs_review` until the fluent reader has approved a line, then as `translated`. `scripts/hindi_review.py` makes the sheet for the reader and takes it back.
+- `AppLanguage` in `Domain` lists the languages. The choice is kept in `AppleLanguages` in the app's own preferences, because that is where iOS keeps the language that is chosen for an app in the phone's settings. So there is one choice, not two, and Apple's own words follow at the next start. No choice means the phone decides.
+- iOS picks a language only when an app starts. `Speech` is what makes a change count at once: it holds the present language, and every view that reads it draws itself again. A `Text` follows by itself. A text that is made outside a `Text` uses `String(spoken:)`, a date `spoken(_:)`, and a page's title `pageTitle(_:)`. `SpeechTests` fails when a file goes around it.
+- Only the words change. The region stays, and with it the first day of the week, 12 or 24 hours, kilograms or pounds.
+- iOS holds the finished text of planned reminders and their buttons. `AppModel.speak` therefore writes them again after a change.
+
 ## Tests
 
 - `DomainTests`: examples from `shared/test-cases/`, the adding flow, and 2,000 made-up histories, with booked visits and removed vets, in which reminders and due list must agree. `VetMachineTests` and `BookingMachineTests` cover double taps, late answers and failed saving. `VisitMachineTests` adds 600 made-up visits in which storing may fail: no dose may be missing, doubled or half stored, and Undo must bring back the exact records.
 - `SharedTripTests`: the examples in `shared/test-cases/shared-trips.json`, and 2,000 made-up homes in which no trip may break a rule and no pair of pets that is close enough may be missed.
 - `SettingsTests`: a first reminder that was moved, and stored choices that are damaged or from another version. The made-up histories in `ReminderTests` also use every first reminder. Examples are in `shared/test-cases/reminder-days.json`.
+- `TranslationTests`: every text has Hindi, fills in the same values as the English, ends like it, and has no English word left in it that is not a name.
+- `LanguageTests` and `SpeechTests`: which language a phone gets, and that dates and lists follow a change while the region stays.
 - `WeightTests`: the examples in `shared/test-cases/` for typing, questions and graphs, and made-up histories in which every point must lie inside the graph.
 - `DetailsTests`: the examples in `shared/test-cases/` for ages and microchip numbers, and the form with double taps, late answers, failed saving and Undo.
 - `CardTests`: the examples in `shared/test-cases/vaccination-cards.json`, made-up cards in which nothing may be lost, doubled or below the end of a page, and sharing with late answers and failures.

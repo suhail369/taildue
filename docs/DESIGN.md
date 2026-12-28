@@ -53,7 +53,7 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
 - The pet page in the app leaves out what the drawing said twice: the item's name above its sticker, and the next date below it. An archived pet shows no next date at all.
 - First launch with a real person and a stopwatch. The brief asks for a dose recorded in under 30 seconds.
 - VoiceOver wording is written down but not tested.
-- The Hindi in the previews is a draft and needs a fluent speaker.
+- The Hindi in the previews and in the app is a draft and needs a fluent reader.
 - The photo screens were built without drawings and have not been reviewed by the product owner. None of them is in the design system yet:
   - A pet's page has a row of booklet photos, each with "No dates added yet", the number of doses added, or "Done". "Done" and doses have a tick, so they do not rely on colour.
   - One photo fills a deep violet screen. The doses that came from it stand below it, so an owner sees which stickers of a full page are left.
@@ -94,9 +94,10 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
   - A tap on a line opens the sheet for that pet. What is on the card is not listed again below it.
   - It shows three faces at most. All names are in the lines.
 - Settings was never drawn, except for its place as the fourth tab. The product owner has not reviewed it yet:
-  - Four cards: reminders, one trip, weights, and then Backup and Privacy as rows. The choices are the same tiles as the quick choices for a next date, and count at once.
+  - Five cards: reminders, one trip, weights and language, and then Backup and Privacy as rows. The choices are the same tiles as the quick choices for a next date, and count at once.
   - The hour is a list of 24 whole hours, in the same chip as the month of a birthday.
   - The button to iOS says "Open the phone’s settings", also on the due list, because the app now has Settings of its own.
+- Hindi changes no drawing, but its lines are often longer and its letters taller. A headline may take a second line, and the picture on the first screen gives way for it.
 - Not drawn yet: one item's history, and the Pets list with one, ten or archived pets. Editing a vet uses the "New vet" form, filled in. They follow with each feature.
 - Weight follows the approved drawings, with these differences. The product owner has not reviewed them in the app yet:
   - Changing a weight was not drawn. It is the "Add a weight" sheet, filled in, titled "Change the weight", with "Delete this weight".

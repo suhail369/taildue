@@ -11,6 +11,7 @@ Read `docs/PROGRESS.md` first. The product and engineering briefs are in `docs/B
 cd TailDueKit && swift test        # all rules and storage tests, no simulator needed
 ./scripts/update-text.sh           # after adding or changing visible text
 python3 design-system/make_swift_tokens.py   # after changing tokens.json
+python3 scripts/hindi_review.py export       # the sheet for the fluent Hindi reader; import <file> takes it back
 xcodebuild build -project TailDue.xcodeproj -scheme TailDue -destination 'platform=iOS Simulator,name=iPhone 17'
 ```
 
@@ -25,6 +26,7 @@ xcodebuild build -project TailDue.xcodeproj -scheme TailDue -destination 'platfo
 - Rules that Android will need too get their examples in `shared/test-cases/`.
 - Never edit `SchemaV1`. Once the app is on anybody's phone, add a new version with a migration.
 - All visible text goes through the String Catalog. Write whole sentences, with separate texts for 1 and for many. Never build a sentence from pieces.
+- The language can change while the app is open. Outside a `Text`, use `String(spoken:)`, `spoken(_:)` for dates and `pageTitle` for titles. A new text gets its Hindi in the same step, as `needs_review`.
 - An item without a next date is never shown as up to date. An archived pet has no reminders and shows nothing coming up.
 - Ask for a permission only at the moment it is used, after explaining why.
 - No dead buttons and no unfinished screens. Leave a button out until it works.

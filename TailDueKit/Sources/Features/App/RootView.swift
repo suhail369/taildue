@@ -88,6 +88,8 @@ struct WelcomeView: View {
             Text("Your pet’s booklet, on your phone").font(.screenTitle)
             Text("Start with one pet and its newest vaccine. No account, and your records stay on your phone.")
         }
+        // The picture above gives way. Without this the headline is cut off instead, where it needs a second line.
+        .fixedSize(horizontal: false, vertical: true)
         .frame(maxWidth: 600, alignment: .leading)
         .padding(.horizontal, Space.s5)
         .padding(.top, Space.s6)
