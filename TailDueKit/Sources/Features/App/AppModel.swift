@@ -33,7 +33,7 @@ import Observation
     let photos: PhotoAlbum
     @ObservationIgnored private(set) lazy var backup = BackupModel(app: self, place: backupPlace, preferences: preferences)
     @ObservationIgnored private let backupPlace: any BackupPlace
-    @ObservationIgnored private let openStore: () throws -> any RecordStore
+    @ObservationIgnored private let openStore: () async throws -> any RecordStore
     @ObservationIgnored private var store: (any RecordStore)?
     @ObservationIgnored private let draftStore: any DraftStore
     @ObservationIgnored private let reminders: any ReminderCenter
@@ -41,7 +41,7 @@ import Observation
     @ObservationIgnored private var scheduling: Task<Void, Never>?
     @ObservationIgnored private var opening: Task<Void, Never>?
 
-    public init(openStore: @escaping () throws -> any RecordStore, drafts: any DraftStore, photos: any PhotoStore, backups: any BackupPlace, reminders: any ReminderCenter, preferences: any Preferences, clock: AppClock) {
+    public init(openStore: @escaping () async throws -> any RecordStore, drafts: any DraftStore, photos: any PhotoStore, backups: any BackupPlace, reminders: any ReminderCenter, preferences: any Preferences, clock: AppClock) {
         (self.openStore, draftStore, backupPlace, self.reminders, self.preferences, self.clock) = (openStore, drafts, backups, reminders, preferences, clock)
         self.photos = PhotoAlbum(store: photos)
         today = clock.today
@@ -63,7 +63,7 @@ import Observation
     private func load() async {
         phase = .loading
         do {
-            let store = try self.store ?? openStore()
+            let store = if let store { store } else { try await openStore() }
             self.store = store
             records = try await store.load()
             (drafts, visits) = (draftStore.load(), draftStore.loadVisits())

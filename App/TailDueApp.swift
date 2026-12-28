@@ -9,7 +9,7 @@ import SwiftUI
     private let app = AppModel(
         openStore: {
             try FileManager.default.createDirectory(at: .applicationSupportDirectory, withIntermediateDirectories: true)
-            return try SwiftDataStore.open(at: .applicationSupportDirectory.appending(path: "TailDue.store"))
+            return try await SwiftDataStore.open(at: .applicationSupportDirectory.appending(path: "TailDue.store"))
         },
         drafts: FileDraftStore(folder: .applicationSupportDirectory),
         photos: TailDueApp.photos,

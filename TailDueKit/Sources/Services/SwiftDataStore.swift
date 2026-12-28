@@ -3,13 +3,20 @@ import Foundation
 import SwiftData
 
 /// Keeps the records on this phone.
-@ModelActor public actor SwiftDataStore: RecordStore {
+///
+/// Not a `@ModelActor`. On iOS 27 its work runs on the thread that asks for it, which here is the main one, so a slow save held up the screen.
+public actor SwiftDataStore: RecordStore {
     enum Problem: Error { case unreadable(String) }
 
-    public static func open(at url: URL? = nil, inMemory: Bool = false) throws -> SwiftDataStore {
+    let modelContext: ModelContext
+
+    private init(_ container: ModelContainer) { modelContext = ModelContext(container) }
+
+    /// Not on the main thread either, because opening can mean moving every record to a newer version.
+    @concurrent public static func open(at url: URL? = nil, inMemory: Bool = false) async throws -> SwiftDataStore {
         let schema = Schema(versionedSchema: CurrentSchema.self)
         let place = if let url { ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none) } else { ModelConfiguration(schema: schema, isStoredInMemoryOnly: inMemory, cloudKitDatabase: .none) }
-        return SwiftDataStore(modelContainer: try ModelContainer(for: schema, migrationPlan: Migrations.self, configurations: place))
+        return SwiftDataStore(try ModelContainer(for: schema, migrationPlan: Migrations.self, configurations: place))
     }
 
     public func load() throws -> Records {

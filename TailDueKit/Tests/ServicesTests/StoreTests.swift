@@ -17,13 +17,13 @@ struct StoreTests {
     @Test(arguments: 0..<24) func storageMatchesTheApp(seed: Int) async throws {
         let folder = try newFolder(), file = folder.appending(path: "records.store")
         defer { try? FileManager.default.removeItem(at: folder) }
-        var store = try SwiftDataStore.open(at: file), records = Records()
+        var store = try await SwiftDataStore.open(at: file), records = Records()
         var random = Seeded(seed)
         for step in 0..<40 {
             let changes = changes(to: records, step: step, using: &random)
             records.apply(changes)
             try await store.save(changes)
-            if step % 13 == 0 { store = try SwiftDataStore.open(at: file) }
+            if step % 13 == 0 { store = try await SwiftDataStore.open(at: file) }
         }
         #expect(try await store.load() == records, "seed \(seed)")
         #expect(try await SwiftDataStore.open(at: file).load() == records, "seed \(seed)")
@@ -31,7 +31,7 @@ struct StoreTests {
 
     /// A restore puts other records in place of all that is there, also when some of them are the same.
     @Test(arguments: 0..<24) func storageTakesOverOtherRecords(seed: Int) async throws {
-        let store = try SwiftDataStore.open(inMemory: true)
+        let store = try await SwiftDataStore.open(inMemory: true)
         var random = Seeded(seed), records = Records(), earlier = Records()
         for step in 0..<40 {
             let changes = changes(to: records, step: step, using: &random)
@@ -117,7 +117,7 @@ struct StoreTests {
             given.item = deworming
             try context.save()
         }
-        let store = try SwiftDataStore.open(at: file)
+        let store = try await SwiftDataStore.open(at: file)
         var records = try await store.load()
         #expect(records.pets[pet]?.photo == face && records.doses[dose]?.nextDue == Day(2027, 1, 9) && records.booklet.isEmpty)
 
@@ -146,7 +146,7 @@ struct StoreTests {
             (deworming.pet, given.item, photo.pet) = (loki, deworming, loki)
             try context.save()
         }
-        let store = try SwiftDataStore.open(at: file)
+        let store = try await SwiftDataStore.open(at: file)
         var records = try await store.load()
         #expect(records.doses[dose] == Dose(id: dose, itemID: item, given: Day(2026, 12, 9), nextDue: Day(2027, 1, 9), recorded: .distantPast, photo: page))
         #expect(records.pets[pet]?.vets == [] && records.vets.isEmpty && records.plans.isEmpty)
@@ -177,7 +177,7 @@ struct StoreTests {
             (deworming.pet, given.item, plan.item, loki.vets) = (loki, deworming, deworming, [mehta])
             try context.save()
         }
-        let store = try SwiftDataStore.open(at: file)
+        let store = try await SwiftDataStore.open(at: file)
         var records = try await store.load()
         #expect(records.doses[dose] == Dose(id: dose, itemID: item, given: Day(2026, 12, 9), nextDue: Day(2027, 1, 9), recorded: .distantPast, vet: "Dr Mehta"))
         #expect(records.pets[pet]?.usualVet == vet && records.plan(of: item)?.booked == Day(2027, 1, 4) && records.weights.isEmpty)
@@ -190,7 +190,7 @@ struct StoreTests {
     }
 
     @Test func aDateThatCannotBeReadIsNeverSilentlyDropped() async throws {
-        let store = try SwiftDataStore.open(inMemory: true)
+        let store = try await SwiftDataStore.open(inMemory: true)
         let pet = Pet(id: UUID(), name: "Bruno", kind: .dog, tint: .sky, added: .distantPast)
         try await store.save([.savePet(pet)])
         try await store.damageArchivedDate()
@@ -211,6 +211,12 @@ struct StoreTests {
         try Data("oops".utf8).write(to: folder.appending(path: "drafts.json"))
         #expect(drafts.load().isEmpty)
     }
+
+    /// On the main thread every save would hold up the screen.
+    @Test @MainActor func aStoreOpenedFromTheScreenWorksElsewhere() async throws {
+        let store = try await SwiftDataStore.open(inMemory: true)
+        #expect(await !store.isOnMainThread)
+    }
 }
 
 extension SwiftDataStore {
@@ -218,4 +224,6 @@ extension SwiftDataStore {
         for pet in try modelContext.fetch(FetchDescriptor<PetRecord>()) { pet.archived = "2027-02-31" }
         try modelContext.save()
     }
+
+    var isOnMainThread: Bool { Thread.isMainThread }
 }
