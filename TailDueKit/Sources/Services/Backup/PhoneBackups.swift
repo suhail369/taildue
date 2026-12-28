@@ -14,6 +14,8 @@ public struct PhoneBackups: BackupPlace {
     public init(photos: FilePhotoStore, home: URL, temporary: URL) { (self.photos, self.home, self.temporary) = (photos, home, temporary) }
 
     private var beforeRestore: URL { home.appending(path: "Before restore.zip") }
+    /// What an earlier restore kept, for as long as the newer one can still fail.
+    private var keptEarlier: URL { home.appending(path: "Before restore, earlier.zip") }
 
     // MARK: The owner's folder
 
@@ -24,7 +26,11 @@ public struct PhoneBackups: BackupPlace {
     public func save(_ backup: Backup, for job: BackupMachine.Job) async throws(BackupMachine.Trouble) -> (file: String, folder: BackupMachine.Folder) {
         let time = await ExtraTime()
         let result = Result { try saveNow(backup, for: job) }
-        await time.end()
+        // What changed meanwhile is saved right after this, and the phone must not stop the app between the two.
+        Task {
+            try? await Task.sleep(for: .seconds(1))
+            await time.end()
+        }
         do { return try result.get() } catch { throw .init(error) }
     }
 
@@ -115,9 +121,19 @@ public struct PhoneBackups: BackupPlace {
         // A new phone has nothing to keep.
         if !current.records.isEmpty {
             try FileManager.default.createDirectory(at: home, withIntermediateDirectories: true)
+            try? FileManager.default.removeItem(at: keptEarlier)
+            if FileManager.default.fileExists(atPath: beforeRestore.path) { try FileManager.default.copyItem(at: beforeRestore, to: keptEarlier) }
             try BackupBundle.write(current, photos: photos, to: beforeRestore)
         }
         return missing
+    }
+
+    public func finishRestore(worked: Bool, keeping current: Backup) async {
+        guard !current.records.isEmpty else { return }
+        if worked { try? FileManager.default.removeItem(at: keptEarlier) }
+        // The phone still has what was kept just now, but nothing else has what was kept before that.
+        else if FileManager.default.fileExists(atPath: keptEarlier.path) { _ = try? FileManager.default.replaceItemAt(beforeRestore, withItemAt: keptEarlier) }
+        else { try? FileManager.default.removeItem(at: beforeRestore) }
     }
 
     private func bringPhotos(of backup: Backup, from source: RestoreMachine.Source) throws -> Int {
@@ -168,6 +184,7 @@ extension BackupMachine.Trouble {
     init() { id = UIApplication.shared.beginBackgroundTask { [weak self] in self?.end() } }
 
     func end() {
+        guard id != .invalid else { return }
         UIApplication.shared.endBackgroundTask(id)
         id = .invalid
     }

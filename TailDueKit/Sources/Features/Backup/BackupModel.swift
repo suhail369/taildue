@@ -104,9 +104,14 @@ import Observation
 
     private func replace(with new: Backup, from source: RestoreMachine.Source, request: UUID) async {
         send(BackupMachine.Event.restoring)
+        let current = backup
         do {
-            let missingPhotos = try await place.prepareRestore(of: new, from: source, keeping: backup)
-            try await app.replaceAll(with: new.records)
+            let missingPhotos = try await place.prepareRestore(of: new, from: source, keeping: current)
+            do { try await app.replaceAll(with: new.records) } catch {
+                await place.finishRestore(worked: false, keeping: current)
+                throw error
+            }
+            await place.finishRestore(worked: true, keeping: current)
             send(.replaced(request, missingPhotos: missingPhotos))
             // On a new phone, copies go on in the folder they came from.
             if case .folder(let folder) = source, copies.folder == nil { choose(folder) }

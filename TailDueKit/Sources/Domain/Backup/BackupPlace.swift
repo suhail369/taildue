@@ -14,6 +14,8 @@ public protocol BackupPlace: Sendable {
     /// Brings the photos of `backup` to the phone, then keeps what is about to be replaced. Returns how many photos are missing.
     /// Until this has worked, the records must not change.
     func prepareRestore(of backup: Backup, from source: RestoreMachine.Source, keeping current: Backup) async throws -> Int
+    /// Comes after `prepareRestore` worked, with the same `current`. If the records were not replaced after all, what an earlier restore kept is still the one to keep.
+    func finishRestore(worked: Bool, keeping current: Backup) async
     /// When the kept one was made, if there is one.
     func madeBeforeRestore() async -> Date?
 }

@@ -48,8 +48,9 @@ final class TestPhone {
     /// Opens a backup and puts it in place of what is here. Returns how many photos are missing.
     @discardableResult func restore(_ source: RestoreMachine.Source, _ copy: BackupName? = nil) async throws -> Int {
         let content = try await backups.open(source, copy).content.get()
-        let missing = try await backups.prepareRestore(of: content.backup, from: source, keeping: backup)
+        let current = backup, missing = try await backups.prepareRestore(of: content.backup, from: source, keeping: current)
         #expect(missing == content.missingPhotos)
+        await backups.finishRestore(worked: true, keeping: current)
         records.apply(records.changes(to: content.backup.records))
         return missing
     }

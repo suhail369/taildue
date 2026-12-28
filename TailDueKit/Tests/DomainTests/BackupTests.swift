@@ -30,6 +30,35 @@ struct BackupTests {
     }
 
     /// A field added to the app but forgotten in the file would be lost by every restore. When this fails, add it to `BackupLayout` and to the samples.
+    /// A late Undo can bring back a dose whose pet is gone by then. It must never come back alone, or no backup made after that could be restored.
+    @Test func aLateUndoLeavesNothingThatCannotBeRestored() throws {
+        let kaju = Pet(id: UUID(), name: "Kaju", kind: .cat, tint: .rose, added: .distantPast), rabies = TrackedItem(id: UUID(), petID: kaju.id, kind: .vaccine, name: "Rabies")
+        let bruno = Pet(id: UUID(), name: "Bruno", kind: .dog, tint: .sky, added: .distantPast), dose = Dose(id: UUID(), itemID: rabies.id, given: Day(2026, 12, 1), nextDue: nil, recorded: .distantPast)
+        var records = Records(pets: [kaju, bruno], items: [rabies], doses: [dose])
+        let undo = records.undo(of: [.deleteDose(dose.id)])
+        records.apply([.deleteDose(dose.id)])
+        records.apply([.deletePet(kaju.id)])
+        records.apply(undo)
+        #expect(records == Records(pets: [bruno], items: [], doses: []))
+        #expect(try Backup(file: Backup(of: records, made: .distantPast).file()).records == records)
+    }
+
+    /// The same for everything an owner can do, with every Undo as late as it likes.
+    @Test func everythingTheOwnerDoesCanBeRestored() throws {
+        for seed in 0..<400 {
+            var random = Seeded(seed), records = Records(), undos: [[Records.Change]] = []
+            for _ in 0..<40 {
+                if Int.random(in: 0..<4, using: &random) == 0, let undo = undos.randomElement(using: &random) { records.apply(undo) } else {
+                    let change = ReminderTests.change(to: records, today: Day(2026, 12, 28), using: &random)
+                    undos.append(records.undo(of: [change]))
+                    records.apply([change])
+                }
+            }
+            guard !records.isEmpty else { continue }
+            #expect(try Backup(file: Backup(of: records, made: .distantPast).file()).records.fingerprint == records.fingerprint, "seed \(seed)")
+        }
+    }
+
     @Test func nothingTheAppStoresIsForgotten() throws {
         let item = try #require(records.items.values.first), dose = try #require(records.doses.values.first), page = try #require(records.booklet.values.first)
         let vet = try #require(records.vets.values.first), plan = try #require(records.plans.values.first), weight = try #require(records.weights.values.first)

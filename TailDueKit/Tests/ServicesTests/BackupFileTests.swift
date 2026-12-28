@@ -171,6 +171,27 @@ struct BackupFileTests {
         #expect(phone.records == other.records, "and back again")
     }
 
+    /// The owner restored a wrong backup, and then a second restore fails on a full phone. What the first one replaced is still the only copy of it.
+    @Test func aRestoreThatFailsKeepsWhatAnEarlierOneKept() async throws {
+        let phone = try TestPhone(), other = try TestPhone()
+        _ = try await phone.addPet("Bruno", photo: 0.8)
+        _ = try await other.addPet("Loki")
+        let bruno = phone.records, loki = RestoreMachine.Source.file(try await other.backups.makeFile(of: other.backup))
+
+        // The very first one fails. There is nothing to bring back, because nothing was replaced.
+        _ = try await phone.backups.prepareRestore(of: other.backup, from: loki, keeping: phone.backup)
+        await phone.backups.finishRestore(worked: false, keeping: phone.backup)
+        #expect(await phone.backups.madeBeforeRestore() == nil)
+
+        try await phone.restore(loki)
+        phone.today = phone.today.adding(days: 1)
+        _ = try await phone.backups.prepareRestore(of: other.backup, from: loki, keeping: phone.backup)
+        await phone.backups.finishRestore(worked: false, keeping: phone.backup)
+        #expect(try await phone.backups.open(.beforeRestore, nil).content.get().backup.records == bruno)
+        try await phone.restore(.beforeRestore)
+        #expect(phone.records == bruno)
+    }
+
     @Test func theSampleOfVersion2StillOpens() async throws {
         let shared = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../../shared/backups")
         let phone = try TestPhone()
