@@ -48,7 +48,7 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
 
 ## Not checked yet
 
-- Nothing has run on a real iPhone. The stamp's timing and the haptics need one. The first screens run in the simulator, checked in light, dark and the largest text size.
+- The app opens on a real iPhone, but no screen has been looked at there yet. The stamp's timing and the haptics need one. The first screens run in the simulator, checked in light, dark and the largest text size.
 - The app icon, a stamped sticker, is provisional. `design-system/make_app_icon.swift` draws it.
 - The pet page in the app leaves out what the drawing said twice: the item's name above its sticker, and the next date below it. An archived pet shows no next date at all.
 - First launch with a real person and a stopwatch. The brief asks for a dose recorded in under 30 seconds.

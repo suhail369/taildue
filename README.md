@@ -2,7 +2,7 @@
 
 An iPhone app that keeps a pet's vaccination booklet: what is due and when, what was given before, and the photo that proves it. It records and reminds. It never gives veterinary advice. Android follows after iPhone.
 
-**Status:** in development. The features planned for version 1 work in the simulator. A real iPhone is next.
+**Status:** in development. The features planned for version 1 work in the simulator. It is installed on a first real iPhone, and being tried there is next.
 
 ## Run it
 
