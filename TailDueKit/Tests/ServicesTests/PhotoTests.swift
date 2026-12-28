@@ -1,4 +1,5 @@
 import CoreGraphics
+import Domain
 import Foundation
 import ImageIO
 @testable import Services
@@ -28,16 +29,59 @@ struct PhotoTests {
         defer { try? FileManager.default.removeItem(at: folder) }
         let original = try phonePhoto(), loki = UUID(), old = UUID()
         #expect(try details(of: original)[kCGImagePropertyGPSDictionary] != nil)
-        try await photos.keep(original, as: loki, for: .pet)
+        try await photos.keep(original, as: loki, for: .pet(PhotoCrop(width: 3000, height: 2000)))
         try await photos.keep(original, as: old, for: .booklet)
         let kept = try details(of: #require(await photos.picture(loki)))
         #expect(kept[kCGImagePropertyGPSDictionary] == nil)
-        #expect(kept[kCGImagePropertyPixelWidth] as? Int == 800 && kept[kCGImagePropertyPixelHeight] as? Int == 533)
+        #expect(kept[kCGImagePropertyPixelWidth] as? Int == 600 && kept[kCGImagePropertyPixelHeight] as? Int == 600)
         let page = try details(of: #require(await photos.picture(old)))
         #expect(page[kCGImagePropertyPixelWidth] as? Int == 1600 && page[kCGImagePropertyGPSDictionary] == nil, "a batch number has to stay readable")
         await photos.removeAll(except: [loki])
         #expect(await photos.picture(loki) != nil)
         #expect(await photos.picture(old) == nil)
+    }
+
+    /// Four colours in the corners, also as a phone stores it when held upright: on its side, with a note which way is up.
+    @Test(arguments: [1, 3, 6, 8]) func theChosenPartIsKept(orientation: Int) async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "taildue-\(UUID())"), photos = FilePhotoStore(folder: folder)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        // As it is seen: red and green above, blue and white below.
+        let seen: [(right: Double, down: Double, colour: [Int])] = [(-9, -9, [1, 0, 0]), (9, -9, [0, 1, 0]), (-9, 9, [0, 0, 1]), (9, 9, [1, 1, 1])]
+        let isTurned = orientation > 4, picture = try corners(orientation: orientation)
+        for corner in seen {
+            var crop = PhotoCrop(width: isTurned ? 2000 : 3000, height: isTurned ? 3000 : 2000)
+            crop.zoom(to: 4)
+            crop.move(right: corner.right, down: corner.down)
+            let id = UUID()
+            try await photos.keep(picture, as: id, for: .pet(crop))
+            let kept = try #require(await photos.picture(id)), source = try #require(CGImageSourceCreateWithData(kept as CFData, nil)), image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
+            #expect(image.width == image.height && image.width == 500, "never larger than what the photo has")
+            let dot = try #require(CGContext(data: nil, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+            dot.draw(image, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+            let bytes = try #require(dot.data).assumingMemoryBound(to: UInt8.self)
+            #expect((0..<3).map { bytes[$0] > 127 ? 1 : 0 } == corner.colour, "turned \(orientation), corner \(corner.right), \(corner.down)")
+        }
+    }
+
+    private func corners(orientation: Int) throws -> Data {
+        // Where each colour has to stand in the file, so that it is seen in the right corner after turning. From the bottom left.
+        let red = [1, 0, 0], green = [0, 1, 0], blue = [0, 0, 1], white = [1, 1, 1]
+        let stored: [[Int]] = switch orientation {
+        case 3: [green, red, white, blue]
+        // 6: the first row is the right side, the first column the top. 8: the first row is the left side, the first column the bottom.
+        case 6: [red, blue, green, white]
+        case 8: [white, green, blue, red]
+        default: [blue, white, red, green]
+        }
+        let context = try #require(CGContext(data: nil, width: 3000, height: 2000, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+        for (place, colour) in stored.enumerated() {
+            context.setFillColor(red: Double(colour[0]), green: Double(colour[1]), blue: Double(colour[2]), alpha: 1)
+            context.fill(CGRect(x: place % 2 * 1500, y: place / 2 * 1000, width: 1500, height: 1000))
+        }
+        let data = NSMutableData(), file = try #require(CGImageDestinationCreateWithData(data, UTType.jpeg.identifier as CFString, 1, nil))
+        CGImageDestinationAddImage(file, try #require(context.makeImage()), [kCGImagePropertyOrientation: orientation] as CFDictionary)
+        try #require(CGImageDestinationFinalize(file))
+        return data as Data
     }
 
     @Test func aFileThatIsNoPictureIsRefused() async {

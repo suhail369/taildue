@@ -59,7 +59,7 @@ final class TestPhone {
 
     func addPet(_ name: String, photo shade: Double? = nil, page: Double? = nil) async throws -> Pet {
         let id = UUID()
-        if let shade { try await photos.keep(picture(shade), as: id, for: .pet) }
+        if let shade { try await photos.keep(picture(shade), as: id, for: .pet(PhotoCrop(width: 60, height: 40))) }
         let pet = Pet(id: UUID(), name: name, kind: .dog, tint: .sky, photo: shade == nil ? nil : id, added: Date(timeIntervalSince1970: 1_798_450_860.123))
         let item = TrackedItem(id: UUID(), petID: pet.id, kind: .vaccine, name: "Rabies")
         let photo = BookletPhoto(id: UUID(), petID: pet.id, added: pet.added)

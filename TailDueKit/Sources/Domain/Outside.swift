@@ -16,8 +16,8 @@ public protocol DraftStore: Sendable {
     func save(visits: [VisitMachine.State])
 }
 
-/// A page keeps more detail, because its batch numbers have to stay readable.
-public enum PhotoUse: Sendable { case pet, booklet }
+/// Of a pet, only the part the owner chose is kept. A page is kept whole and with more detail, because its batch numbers have to stay readable.
+public enum PhotoUse: Sendable { case pet(PhotoCrop), booklet }
 
 /// Photos are files beside the records, which hold only their names.
 public protocol PhotoStore: Sendable {

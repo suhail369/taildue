@@ -1,0 +1,13 @@
+[
+  { "why": "a wide phone photo starts in the middle, with its whole height", "width": 4032, "height": 3024, "steps": [], "x": 504, "y": 0, "side": 3024, "closest": 6 },
+  { "why": "a tall one starts with its whole width", "width": 3024, "height": 4032, "steps": [], "x": 0, "y": 504, "side": 3024, "closest": 6 },
+  { "why": "zooming in keeps the middle", "width": 4032, "height": 3024, "steps": [{ "zoom": 2 }], "x": 1260, "y": 756, "side": 1512, "closest": 6 },
+  { "why": "never closer than the limit", "width": 4032, "height": 3024, "steps": [{ "zoom": 50 }], "x": 1764, "y": 1260, "side": 504, "closest": 6 },
+  { "why": "never further out than the photo", "width": 4032, "height": 3024, "steps": [{ "zoom": 0.2 }], "x": 504, "y": 0, "side": 3024, "closest": 6 },
+  { "why": "dragged past the left edge", "width": 4032, "height": 3024, "steps": [{ "right": -3 }], "x": 0, "y": 0, "side": 3024, "closest": 6 },
+  { "why": "dragged past the bottom right corner", "width": 4032, "height": 3024, "steps": [{ "zoom": 3 }, { "right": 9, "down": 9 }], "x": 3024, "y": 2016, "side": 1008, "closest": 6 },
+  { "why": "zooming out in a corner stays inside the photo", "width": 4032, "height": 3024, "steps": [{ "zoom": 3 }, { "right": 9, "down": 9 }, { "zoom": 1.5 }], "x": 2016, "y": 1008, "side": 2016, "closest": 6 },
+  { "why": "a photo from a chat can be zoomed less", "width": 1600, "height": 1200, "steps": [{ "zoom": 6 }], "x": 600, "y": 400, "side": 400, "closest": 3 },
+  { "why": "a very small photo cannot be zoomed at all", "width": 320, "height": 240, "steps": [{ "zoom": 2 }], "x": 40, "y": 0, "side": 240, "closest": 1 },
+  { "why": "a square photo leaves nothing to move until it is zoomed", "width": 600, "height": 600, "steps": [{ "right": 0.5 }, { "zoom": 1.5 }, { "right": 0.5 }], "x": 200, "y": 100, "side": 400, "closest": 1.5 }
+]

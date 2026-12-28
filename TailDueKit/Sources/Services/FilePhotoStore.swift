@@ -13,13 +13,17 @@ public struct FilePhotoStore: PhotoStore {
 
     /// As small as a photo can be and still do its work. Measured on 2026-12-28 with made-up booklets that Apple's text reader had to read:
     /// one step smaller, or one step more compressed, and print of 5 points gets lost in a blurred, dark photo. Batch numbers are about that small.
-    /// The app shows a pet at 540 pixels at most. The rest is for a larger picture later, because the original is not kept.
-    static func longestSide(for use: PhotoUse) -> Int { use == .pet ? 800 : 1600 }
+    static let pageSide = 1600
+    /// The app shows a pet at 360 pixels at most. The rest is for a larger picture later, because the original is not kept.
+    static let petSide = 600
     private static let quality = 0.5
 
     /// Drawing the picture again leaves out everything that is not the picture, such as the place it was taken.
     public func keep(_ picture: Data, as id: UUID, for use: PhotoUse) async throws {
-        let small = try FilePhotoStore.smaller(picture, longestSide: FilePhotoStore.longestSide(for: use))
+        let small = switch use {
+        case .pet(let crop): try FilePhotoStore.packed(FilePhotoStore.cut(picture, crop))
+        case .booklet: try FilePhotoStore.packed(FilePhotoStore.upright(picture, longestSide: FilePhotoStore.pageSide))
+        }
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         try small.write(to: file(id), options: .atomic)
     }
@@ -55,12 +59,28 @@ public struct FilePhotoStore: PhotoStore {
         try photo.write(to: file(id), options: .atomic)
     }
 
-    static func smaller(_ picture: Data, longestSide: Int) throws -> Data {
+    // MARK: Making it small
+
+    /// A phone often stores a photo lying on its side, with a note which way is up.
+    private static func upright(_ picture: Data, longestSide: Int) throws -> CGImage {
         let options = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceThumbnailMaxPixelSize: longestSide] as CFDictionary
+        guard let source = CGImageSourceCreateWithData(picture as CFData, nil), let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options) else { throw Problem.notAPicture }
+        return image
+    }
+
+    /// The whole photo is first made just so small that the chosen square comes out at the right size. That needs the least memory.
+    private static func cut(_ picture: Data, _ crop: PhotoCrop) throws -> CGImage {
+        let longest = max(crop.width, crop.height)
+        let whole = try upright(picture, longestSide: Int(min(longest, longest * Double(petSide) / crop.side).rounded(.up)))
+        let scale = Double(whole.width) / crop.width, side = min((crop.side * scale).rounded(.down), Double(min(whole.width, whole.height)))
+        let place = CGRect(x: min((crop.x * scale).rounded(.down), Double(whole.width) - side), y: min((crop.y * scale).rounded(.down), Double(whole.height) - side), width: side, height: side)
+        guard let part = whole.cropping(to: place) else { throw Problem.notAPicture }
+        return part
+    }
+
+    private static func packed(_ image: CGImage) throws -> Data {
         let result = NSMutableData()
-        guard let source = CGImageSourceCreateWithData(picture as CFData, nil),
-              let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options),
-              let file = CGImageDestinationCreateWithData(result, UTType.jpeg.identifier as CFString, 1, nil) else { throw Problem.notAPicture }
+        guard let file = CGImageDestinationCreateWithData(result, UTType.jpeg.identifier as CFString, 1, nil) else { throw Problem.notAPicture }
         CGImageDestinationAddImage(file, image, [kCGImageDestinationLossyCompressionQuality: quality] as CFDictionary)
         guard CGImageDestinationFinalize(file) else { throw Problem.notAPicture }
         return result as Data

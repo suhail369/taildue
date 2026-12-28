@@ -30,5 +30,6 @@ These could not be checked in the simulator. The first four matter most.
 | 9 | **Photos.** Pick an old photo that is only in iCloud. | It loads after a moment. Nothing hangs. |
 | 10 | **Hindi.** Choose हिन्दी in Settings and type a pet's name on a Hindi keyboard. | The name looks right everywhere, also on the PDF. |
 | 11 | **First minute.** Give the phone to somebody who has not seen the app. | They have a pet and its next date in without help. Note where they stop. |
+| 12 | **Crop.** Choose a photo of a pet. Zoom with two fingers, move it with one, then tap "Use this photo". | The photo follows the fingers without delay. Exactly what was in the circle is the pet's picture. |
 
 Write down what happened, with a screenshot when something looks wrong.

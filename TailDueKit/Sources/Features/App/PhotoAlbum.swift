@@ -6,6 +6,14 @@ import Observation
 import SwiftUI
 import UniformTypeIdentifiers
 
+/// A photo that was chosen for a pet and not cut yet.
+struct OpenPicture: Identifiable {
+    let id: UUID
+    let file: Data
+    let image: CGImage
+    let crop: PhotoCrop
+}
+
 /// The pets' pictures, ready to draw. They stay in memory, so no screen ever waits for a file.
 /// Booklet photos are larger and there are more of them, so only small ones stay, and only once they were seen.
 @Observable final class PhotoAlbum {
@@ -28,9 +36,21 @@ import UniformTypeIdentifiers
         for id in records.pets.values.compactMap(\.photo) where photos[id] == nil { await load(id) }
     }
 
-    /// False when the file was not a picture or the phone is full.
-    func keep(_ picture: Data, as id: UUID) async -> Bool {
-        guard (try? await store.keep(picture, as: id, for: .pet)) != nil else { return false }
+    /// To be moved and zoomed. Nil when the file is not a picture. The request is the choice it belongs to.
+    func open(_ picture: Data, for request: UUID) async -> OpenPicture? {
+        guard let size = PhotoAlbum.size(of: picture), let image = await PhotoAlbum.decode(picture, longestSide: 3000) else { return nil }
+        return OpenPicture(id: request, file: picture, image: image, crop: PhotoCrop(width: size.width, height: size.height))
+    }
+
+    /// The photo a pet has already. What was cut off before is gone, so it can only be zoomed in further.
+    func open(_ photo: UUID, for request: UUID) async -> OpenPicture? {
+        guard let picture = await store.picture(photo) else { return nil }
+        return await open(picture, for: request)
+    }
+
+    /// False when the phone is full.
+    func keep(_ picture: OpenPicture, _ crop: PhotoCrop, as id: UUID) async -> Bool {
+        guard (try? await store.keep(picture.file, as: id, for: .pet(crop))) != nil else { return false }
         await load(id)
         return photos[id] != nil
     }
@@ -101,8 +121,15 @@ import UniformTypeIdentifiers
         photos[id] = Image(decorative: image, scale: 1)
     }
 
+    /// As it is seen, not as it is stored: a phone often stores a photo lying on its side.
+    private nonisolated static func size(of picture: Data) -> (width: Int, height: Int)? {
+        guard let source = CGImageSourceCreateWithData(picture as CFData, nil), let facts = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any],
+              let width = facts[kCGImagePropertyPixelWidth] as? Int, let height = facts[kCGImagePropertyPixelHeight] as? Int else { return nil }
+        return (facts[kCGImagePropertyOrientation] as? Int ?? 1) > 4 ? (height, width) : (width, height)
+    }
+
     @concurrent private nonisolated static func decode(_ data: Data, longestSide: Int) async -> CGImage? {
-        let options = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: longestSide, kCGImageSourceShouldCacheImmediately: true] as CFDictionary
+        let options = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: true, kCGImageSourceThumbnailMaxPixelSize: longestSide, kCGImageSourceShouldCacheImmediately: true] as CFDictionary
         return CGImageSourceCreateWithData(data as CFData, nil).flatMap { CGImageSourceCreateThumbnailAtIndex($0, 0, options) }
     }
 }

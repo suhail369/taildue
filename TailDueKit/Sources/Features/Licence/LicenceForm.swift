@@ -70,7 +70,7 @@ struct LicenceForm: View {
                     .accessibilityElement()
                     .accessibilityLabel(Text("Photo of the licence"))
             } else if draft.photo.isAdding { ProgressView() }
-            PhotoButtons(draft: draft.photo, use: .booklet) { model.draft.photo.handle($0) }
+            PhotoButtons(draft: draft.photo) { model.draft.photo.handle($0) }
             quiet(Text("It may show your address, so it stays off the vaccination card unless you switch it on."))
         }
     }
