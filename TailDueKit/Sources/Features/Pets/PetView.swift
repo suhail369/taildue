@@ -38,29 +38,38 @@ struct PetView: View {
         }
         .toolbar { if pet.archived == nil { ToolbarItem(placement: .primaryAction) { Button("Edit") { isEditing = true } } } }
         .sheet(isPresented: $isEditing) { EditPetView(pet: pet).environment(app).tint(.ink) }
-        .confirmationDialog("Archive \(pet.name)?", isPresented: $isArchiving, titleVisibility: .visible) {
-            Button("Archive \(pet.name)") { save(pet, archived: app.today) }
-        } message: {
-            Text("For a pet that has died or lives somewhere else now. Reminders stop at once. The records stay, and you can bring \(pet.name) back.")
-        }
-        .confirmationDialog("Delete \(pet.name)?", isPresented: $isDeleting, titleVisibility: .visible) {
-            Button("Delete \(pet.name)", role: .destructive) { change([.deletePet(id)], then: { dismiss() }) }
-        } message: {
-            let count = app.records.items(of: id).reduce(0) { $0 + app.records.doses(of: $1.id).count }
-            count == 1 ? Text("This also deletes 1 dose. It cannot be undone.") : Text("This also deletes \(count) doses. It cannot be undone.")
-        }
     }
 
     @ViewBuilder private func actions(_ pet: Pet) -> some View {
         VStack(spacing: Space.s2) {
             if pet.archived == nil {
                 Button("Add a sticker", systemImage: "plus") { app.addSticker(for: pet) }.buttonStyle(.wide(.second))
-                Button("Archive \(pet.name)") { isArchiving = true }.buttonStyle(.wide(.quiet))
+                archiveButton(pet)
             } else {
                 Button("Bring \(pet.name) back") { save(pet, archived: nil) }.buttonStyle(.wide(.second))
             }
-            Button("Delete \(pet.name)") { isDeleting = true }.buttonStyle(.wide(.quiet))
+            deleteButton(pet)
         }
+    }
+
+    // Each question belongs to its own button, because iOS shows it next to the view that asks it.
+    private func archiveButton(_ pet: Pet) -> some View {
+        Button("Archive \(pet.name)") { isArchiving = true }.buttonStyle(.wide(.quiet))
+            .confirmationDialog("Archive \(pet.name)?", isPresented: $isArchiving, titleVisibility: .visible) {
+                Button("Archive \(pet.name)") { save(pet, archived: app.today) }
+            } message: {
+                Text("For a pet that has died or lives somewhere else now. Reminders stop at once. The records stay, and you can bring \(pet.name) back.")
+            }
+    }
+
+    private func deleteButton(_ pet: Pet) -> some View {
+        Button("Delete \(pet.name)") { isDeleting = true }.buttonStyle(.wide(.quiet))
+            .confirmationDialog("Delete \(pet.name)?", isPresented: $isDeleting, titleVisibility: .visible) {
+                Button("Delete \(pet.name)", role: .destructive) { change([.deletePet(id)], then: { dismiss() }) }
+            } message: {
+                let count = app.records.items(of: id).reduce(0) { $0 + app.records.doses(of: $1.id).count }
+                count == 1 ? Text("This also deletes 1 dose. It cannot be undone.") : Text("This also deletes \(count) doses. It cannot be undone.")
+            }
     }
 
     private func save(_ pet: Pet, archived: Day?) {
