@@ -1,0 +1,69 @@
+[
+  {
+    "why": "vaccines come first, by name, then deworming, then tick and flea",
+    "today": "2026-12-28",
+    "items": [
+      { "kind": "tickAndFlea", "firstDue": "2027-01-12" },
+      { "kind": "deworming", "doses": [{ "given": "2026-10-09", "next": "2027-01-09" }] },
+      { "kind": "vaccine", "name": "rabies", "doses": [{ "given": "2026-12-28", "next": "2027-12-28", "photo": "a" }] },
+      { "kind": "vaccine", "name": "DHPPi and Lepto", "doses": [{ "given": "2026-03-14", "next": "2027-03-14", "photo": "b" }] }
+    ],
+    "lines": [
+      { "item": "DHPPi and Lepto", "given": "2026-03-14", "due": "2027-03-14" },
+      { "item": "rabies", "given": "2026-12-28", "due": "2027-12-28" },
+      { "item": "deworming", "given": "2026-10-09", "due": "2027-01-09" },
+      { "item": "tickAndFlea", "due": "2027-01-12" }
+    ],
+    "photos": [["DHPPi and Lepto"], ["rabies"]]
+  },
+  {
+    "why": "a date that has passed is said as it is, and one that is missing too",
+    "today": "2026-12-28",
+    "items": [
+      { "kind": "vaccine", "name": "Rabies", "doses": [{ "given": "2025-12-23", "next": "2026-12-23" }] },
+      { "kind": "vaccine", "name": "Kennel cough", "doses": [{ "given": "2026-02-02" }] },
+      { "kind": "vaccine", "name": "DHPPi", "firstDue": "2026-12-27" },
+      { "kind": "deworming", "doses": [{ "given": "2026-09-28", "next": "2026-12-28" }] }
+    ],
+    "lines": [
+      { "item": "DHPPi", "wasDue": "2026-12-27" },
+      { "item": "Kennel cough", "given": "2026-02-02" },
+      { "item": "Rabies", "given": "2025-12-23", "wasDue": "2026-12-23" },
+      { "item": "deworming", "given": "2026-09-28", "due": "2026-12-28" }
+    ],
+    "photos": []
+  },
+  {
+    "why": "only the newest dose counts, also when an older page is typed in afterwards",
+    "today": "2026-12-28",
+    "items": [
+      { "kind": "vaccine", "name": "Rabies", "doses": [{ "given": "2026-06-01", "next": "2027-06-01", "photo": "a" }, { "given": "2025-06-01", "next": "2026-06-01", "photo": "b" }] }
+    ],
+    "lines": [{ "item": "Rabies", "given": "2026-06-01", "due": "2027-06-01" }],
+    "photos": [["Rabies"]]
+  },
+  {
+    "why": "one page with two stickers is one photo",
+    "today": "2026-12-28",
+    "items": [
+      { "kind": "vaccine", "name": "Rabies", "doses": [{ "given": "2026-06-01", "photo": "a" }] },
+      { "kind": "vaccine", "name": "DHPPi", "doses": [{ "given": "2026-06-01", "photo": "a" }] },
+      { "kind": "deworming", "doses": [{ "given": "2026-06-01", "photo": "b" }] }
+    ],
+    "lines": [{ "item": "DHPPi", "given": "2026-06-01" }, { "item": "Rabies", "given": "2026-06-01" }, { "item": "deworming", "given": "2026-06-01" }],
+    "photos": [["DHPPi", "Rabies"], ["deworming"]]
+  },
+  {
+    "why": "an archived pet has nothing coming up, and nothing that was never given",
+    "today": "2026-12-28",
+    "archived": "2026-12-20",
+    "items": [
+      { "kind": "vaccine", "name": "Rabies", "doses": [{ "given": "2025-11-01", "next": "2026-11-01" }] },
+      { "kind": "deworming", "firstDue": "2027-01-12" }
+    ],
+    "lines": [{ "item": "Rabies", "given": "2025-11-01", "nothingComing": true }],
+    "photos": []
+  },
+  { "why": "there is no card while nothing is recorded", "today": "2026-12-28", "items": [], "photos": [] },
+  { "why": "nor for an archived pet that never got anything", "today": "2026-12-28", "archived": "2026-12-20", "items": [{ "kind": "vaccine", "name": "Rabies", "firstDue": "2027-01-12" }], "photos": [] }
+]
