@@ -27,28 +27,6 @@ public struct StatusTag: View {
     private var fill: Color { switch tone { case .overdue: .overdueSoft; case .soon: .soonSoft; case .plain: .panel } }
 }
 
-/// The pet's first letter on its colour. The name is always written next to it.
-public struct PetBadge: View {
-    let letter: String
-    let color: Color
-    let isLarge: Bool
-    @ScaledMetric(relativeTo: .title2) private var small = 48.0
-    @ScaledMetric(relativeTo: .largeTitle) private var large = 88.0
-
-    public init(name: String, color: Color, isLarge: Bool = false) {
-        (letter, self.color, self.isLarge) = (String(name.prefix(1)).uppercased(), color, isLarge)
-    }
-
-    public var body: some View {
-        Text(verbatim: letter.isEmpty ? "?" : letter)
-            .font(isLarge ? .screenTitle : .cardTitle)
-            .foregroundStyle(Color.text)
-            .frame(width: min(isLarge ? large : small, 110), height: min(isLarge ? large : small, 110))
-            .background(color, in: .circle)
-            .accessibilityHidden(true)
-    }
-}
-
 extension View {
     /// The most urgent item gets the pet's colour. Every other card is quiet.
     public func card(_ fill: Color = .surface) -> some View {

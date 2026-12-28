@@ -2,7 +2,11 @@ import SwiftUI
 
 /// A full-width button. One `main` per screen.
 public struct WideButtonStyle: ButtonStyle {
-    public enum Kind { case main, second, quiet, danger, onDeep, quietOnDeep }
+    public enum Kind {
+        case main, second, quiet, danger, onDeep, quietOnDeep
+        /// On a colour the owner mixed, where our own button colour might disappear.
+        case on(fill: Color, text: Color)
+    }
     let kind: Kind
 
     public func makeBody(configuration: Configuration) -> some View { Face(kind: kind, configuration: configuration) }
@@ -31,6 +35,7 @@ public struct WideButtonStyle: ButtonStyle {
             case .danger: .overdue
             case .onDeep: .inkDeep
             case .quietOnDeep: .onDeep
+            case .on(_, let text): text
             }
         }
 
@@ -41,6 +46,7 @@ public struct WideButtonStyle: ButtonStyle {
             case .danger: .overdueSoft
             case .onDeep: .onDeep
             case .quiet, .quietOnDeep: .clear
+            case .on(let fill, _): fill
             }
         }
     }
@@ -77,7 +83,9 @@ extension ButtonStyle where Self == ChipStyle {
 
 /// Puts chips next to each other and starts a new line when they no longer fit.
 public struct ChipRows: Layout {
-    public init() {}
+    let isCentred: Bool
+
+    public init(isCentred: Bool = false) { self.isCentred = isCentred }
 
     public func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
         let spots = spots(for: subviews, width: proposal.width ?? .infinity)
@@ -91,15 +99,24 @@ public struct ChipRows: Layout {
     }
 
     private func spots(for subviews: Subviews, width: CGFloat) -> [CGRect] {
-        var spots: [CGRect] = [], x: CGFloat = 0, y: CGFloat = 0, lineHeight: CGFloat = 0
+        var spots: [CGRect] = [], x: CGFloat = 0, y: CGFloat = 0, lineHeight: CGFloat = 0, lineStart = 0
+        func endLine() {
+            let free = width - (spots.last?.maxX ?? 0)
+            if isCentred, free > 0, free.isFinite { for index in lineStart..<spots.count { spots[index].origin.x += free / 2 } }
+            lineStart = spots.count
+        }
         for view in subviews {
             let ideal = view.sizeThatFits(.unspecified)
             let size = ideal.width > width ? view.sizeThatFits(ProposedViewSize(width: width, height: nil)) : ideal
-            if x > 0, x + size.width > width { (x, y, lineHeight) = (0, y + lineHeight + Space.s2, 0) }
+            if x > 0, x + size.width > width {
+                endLine()
+                (x, y, lineHeight) = (0, y + lineHeight + Space.s2, 0)
+            }
             spots.append(CGRect(origin: CGPoint(x: x, y: y), size: size))
             x += size.width + Space.s2
             lineHeight = max(lineHeight, size.height)
         }
+        endLine()
         return spots
     }
 }

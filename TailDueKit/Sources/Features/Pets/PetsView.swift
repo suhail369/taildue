@@ -35,7 +35,7 @@ private struct PetRow: View {
 
     var body: some View {
         NavigationLink(value: pet.id) {
-            Labelled(badge: PetBadge(name: pet.name, color: pet.archived == nil ? pet.tint.color : .panel)) {
+            Labelled(badge: PetFace(pet)) {
                 Text(verbatim: pet.name).font(.rowTitle)
                 if let archived = pet.archived {
                     Text("Archived \(archived.short)").font(.detail).foregroundStyle(Color.textQuiet)

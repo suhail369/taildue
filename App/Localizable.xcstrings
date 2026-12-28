@@ -21,16 +21,6 @@
         }
       }
     },
-    "%@ for %@, not given yet" : {
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ for %2$@, not given yet"
-          }
-        }
-      }
-    },
     "%@, %@" : {
       "localizations" : {
         "en" : {
@@ -100,13 +90,31 @@
     "1 year" : {
 
     },
+    "2 months" : {
+
+    },
+    "2 weeks" : {
+
+    },
+    "3 months" : {
+
+    },
     "3 weeks" : {
+
+    },
+    "3 years" : {
+
+    },
+    "6 months" : {
 
     },
     "Add" : {
 
     },
     "Add a pet" : {
+
+    },
+    "Add a photo" : {
 
     },
     "Add a sticker" : {
@@ -118,7 +126,13 @@
     "Add the next date" : {
 
     },
+    "Adding the photo" : {
+
+    },
     "Adds the next date" : {
+
+    },
+    "Another animal" : {
 
     },
     "Archive %@" : {
@@ -145,6 +159,9 @@
     "Back" : {
 
     },
+    "Bird" : {
+
+    },
     "Blue" : {
 
     },
@@ -157,10 +174,16 @@
     "Cat" : {
 
     },
+    "Change photo" : {
+
+    },
     "Change the date" : {
 
     },
-    "Choose dog, cat or other" : {
+    "Chicken" : {
+
+    },
+    "Choose the animal" : {
 
     },
     "Choose the date" : {
@@ -187,7 +210,10 @@
     "Could not undo. Try again." : {
 
     },
-    "Date" : {
+    "Cow" : {
+
+    },
+    "Dates that have already passed cannot be chosen. If the next dose was missed, ask your vet for a new date." : {
 
     },
     "Delete %@" : {
@@ -203,6 +229,9 @@
 
     },
     "Dog" : {
+
+    },
+    "Duck" : {
 
     },
     "Due" : {
@@ -223,16 +252,28 @@
     "Edit" : {
 
     },
+    "Fish" : {
+
+    },
     "For a pet that has died or lives somewhere else now. Reminders stop at once. The records stay, and you can bring %@ back." : {
 
     },
     "Given" : {
 
     },
+    "Goat" : {
+
+    },
     "Grey" : {
 
     },
-    "It is due today." : {
+    "Hamster" : {
+
+    },
+    "Horse" : {
+
+    },
+    "It is due today. You get a reminder every week until the next dose is recorded." : {
 
     },
     "It was due on %@." : {
@@ -244,10 +285,22 @@
     "Later" : {
 
     },
+    "Lizard" : {
+
+    },
+    "Look for the newest sticker or date in the paper booklet." : {
+
+    },
+    "Mouse" : {
+
+    },
     "Name" : {
 
     },
     "Name on the sticker" : {
+
+    },
+    "New dose for %@" : {
 
     },
     "New pet" : {
@@ -257,9 +310,6 @@
 
     },
     "Next due" : {
-
-    },
-    "Next: %@" : {
 
     },
     "No date in the booklet? Record it and add the date later." : {
@@ -292,19 +342,16 @@
     "Nothing was changed or deleted. This can happen when the phone has no free space. Free up some space, then try again." : {
 
     },
-    "One 14 days before, one the day before and one on the day." : {
-
-    },
-    "One on the day." : {
-
-    },
-    "One the day before and one on the day." : {
+    "One reminder tomorrow, on the day." : {
 
     },
     "Open Settings" : {
 
     },
     "Open TailDue to keep reminders running" : {
+
+    },
+    "Opens a list of animals" : {
 
     },
     "Other" : {
@@ -316,16 +363,25 @@
     "Overdue by 1 day" : {
 
     },
+    "Own colour" : {
+
+    },
     "Pets" : {
 
     },
     "Pick a date" : {
 
     },
+    "Pig" : {
+
+    },
     "Pink" : {
 
     },
     "Purple" : {
+
+    },
+    "Rabbit" : {
 
     },
     "Rabies" : {
@@ -340,7 +396,10 @@
     "Reminders are off" : {
 
     },
-    "Reminders are off." : {
+    "Reminders are off, so the phone will not tell you when it is due." : {
+
+    },
+    "Remove photo" : {
 
     },
     "Sand" : {
@@ -352,10 +411,22 @@
     "Save details" : {
 
     },
+    "Saved" : {
+
+    },
     "See the due list" : {
 
     },
     "Set the date first" : {
+
+    },
+    "Sheep" : {
+
+    },
+    "Should TailDue remind you?" : {
+
+    },
+    "Snake" : {
 
     },
     "Start with one pet" : {
@@ -380,6 +451,18 @@
     "TailDue could not open your records" : {
 
     },
+    "Tap the date on the sticker." : {
+
+    },
+    "Tap the date the vet gave you." : {
+
+    },
+    "Tap the next date in the booklet." : {
+
+    },
+    "The next date has already passed" : {
+
+    },
     "The next date is too early" : {
 
     },
@@ -395,10 +478,16 @@
     "This date is in the future" : {
 
     },
-    "This is not after the date given, %@." : {
+    "This is how it will look" : {
 
     },
     "This list still works, but the phone will not tell you when something is due." : {
+
+    },
+    "This photo could not be added. Try another one." : {
+
+    },
+    "Three reminders for %@: 14 days before, the day before and on the day." : {
 
     },
     "Tick and flea" : {
@@ -419,13 +508,10 @@
     "Turn on reminders" : {
 
     },
-    "Turn the wheel to the date in the booklet." : {
+    "Turtle" : {
 
     },
-    "Turn the wheel to the date on the sticker." : {
-
-    },
-    "Turn the wheel to the date the vet gave you." : {
+    "Two reminders for %@: the day before and on the day." : {
 
     },
     "Type a name first" : {
@@ -440,22 +526,13 @@
     "Vaccine" : {
 
     },
-    "Want a reminder before %@?" : {
-
-    },
-    "Want a reminder every week until it is given?" : {
-
-    },
-    "Want a reminder every week until the next dose?" : {
-
-    },
-    "What is the newest sticker in %@’s booklet?" : {
-
-    },
-    "What is the next sticker in %@’s booklet?" : {
+    "What do you want to add for %@?" : {
 
     },
     "What next date did the vet write?" : {
+
+    },
+    "What was %@’s last vaccine or treatment?" : {
 
     },
     "When did the vet say to come?" : {
@@ -464,7 +541,13 @@
     "When was it given?" : {
 
     },
+    "Which animal?" : {
+
+    },
     "Who is the booklet for?" : {
+
+    },
+    "You get reminders for %@." : {
 
     },
     "Your pet’s booklet, on your phone" : {

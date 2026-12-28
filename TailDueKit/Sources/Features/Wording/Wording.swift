@@ -23,6 +23,14 @@ extension TrackedItem {
         case .tickAndFlea: String(localized: "Tick and flea")
         }
     }
+
+    var symbol: String {
+        switch kind {
+        case .vaccine: "syringe.fill"
+        case .deworming: "pills.fill"
+        case .tickAndFlea: "ladybug.fill"
+        }
+    }
 }
 
 extension DueState {
@@ -39,54 +47,27 @@ extension DueState {
     }
 }
 
-extension Pet.Tint {
-    var color: Color {
-        switch self {
-        case .sky: .petSky
-        case .lilac: .petLilac
-        case .rose: .petRose
-        case .sand: .petSand
-        case .slate: .petSlate
-        }
-    }
-
-    var name: Text {
-        switch self {
-        case .sky: Text("Blue")
-        case .lilac: Text("Purple")
-        case .rose: Text("Pink")
-        case .sand: Text("Sand")
-        case .slate: Text("Grey")
-        }
-    }
-}
-
-extension Pet.Kind {
-    var name: LocalizedStringKey {
-        switch self {
-        case .dog: "Dog"
-        case .cat: "Cat"
-        case .other: "Other"
-        }
-    }
-}
-
 extension PlannedReminder {
-    func notice(hour: Int) -> Notice {
+    /// The pet's picture stands beside a reminder about one pet. With several pets there is one picture too few, so each name gets its animal.
+    func notice(hour: Int, picture: (Pet) -> Data?) -> Notice {
         if isLast {
             return Notice(day: day, hour: hour, title: String(localized: "Open TailDue to keep reminders running"), body: String(localized: "The phone holds only so many reminders. Opening the app sets the next ones."))
         }
+        let pets = lines.map(\.pet).reduce(into: [Pet]()) { if !$0.contains($1) { $0.append($1) } }
         if lines.count == 1 {
-            return Notice(day: day, hour: hour, title: lines[0].text, body: lines[0].advice)
+            return Notice(day: day, hour: hour, title: lines[0].text(for: pets[0].name), body: lines[0].advice, picture: picture(pets[0]))
         }
-        let pets = lines.map(\.pet).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }
-        let title = pets.count > 3 ? String(localized: "\(pets.prefix(3).joined(separator: ", ")) and \(pets.count - 3) more") : pets.formatted(.list(type: .and))
-        return Notice(day: day, hour: hour, title: title, body: lines.map(\.text).joined(separator: "\n"))
+        if pets.count == 1 {
+            return Notice(day: day, hour: hour, title: pets[0].name, body: lines.map { $0.text(for: pets[0].name) }.joined(separator: "\n"), picture: picture(pets[0]))
+        }
+        let names = pets.map(\.label)
+        let title = names.count > 3 ? String(localized: "\(names.prefix(3).joined(separator: ", ")) and \(names.count - 3) more") : names.formatted(.list(type: .and))
+        return Notice(day: day, hour: hour, title: title, body: lines.map { $0.text(for: $0.pet.label) }.joined(separator: "\n"))
     }
 }
 
 extension PlannedReminder.Line {
-    var text: String {
+    func text(for pet: String) -> String {
         switch reason {
         case .ahead(let days): String(localized: "\(pet): \(item.title) due in \(days) days")
         case .tomorrow: String(localized: "\(pet): \(item.title) due tomorrow")

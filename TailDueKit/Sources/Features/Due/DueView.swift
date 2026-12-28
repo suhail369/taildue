@@ -32,7 +32,7 @@ struct AddMenu: View {
     var body: some View {
         Menu("Add", systemImage: "plus") {
             ForEach(app.records.pets.values.filter { $0.archived == nil }.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }) { pet in
-                Button("Sticker for \(pet.name)", systemImage: "book.closed") { app.addSticker(for: pet) }
+                Button("Sticker for \(pet.label)") { app.addSticker(for: pet) }
             }
             Button("New pet", systemImage: "pawprint") { app.addPet() }
         }
@@ -46,13 +46,13 @@ private struct FirstDueCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s4) {
-            Labelled(badge: PetBadge(name: entry.pet.name, color: .surface)) {
+            Labelled(badge: PetFace(kind: entry.pet.kind, photo: entry.pet.photo, color: .ready(.surface))) {
                 Text(verbatim: entry.item.title).font(.cardTitle)
                 if let next = entry.next { Text("\(entry.pet.name), due \(next.long)").font(.detail) }
                 entry.state.tag
             }
             .accessibilityElement(children: .combine)
-            Button("Record as given") { app.record(entry.item, for: entry.pet) }.buttonStyle(.wide())
+            Button("Record as given") { app.record(entry.item, for: entry.pet) }.buttonStyle(.wide(entry.pet.tint.color.button))
         }
         .card(entry.pet.tint.color)
     }
@@ -64,7 +64,7 @@ private struct DueRow: View {
 
     var body: some View {
         Button { entry.state == .noDate ? app.setDate(of: entry.item, for: entry.pet) : app.record(entry.item, for: entry.pet) } label: {
-            Labelled(badge: PetBadge(name: entry.pet.name, color: entry.pet.tint.color)) {
+            Labelled(badge: PetFace(entry.pet)) {
                 Text(verbatim: entry.item.title).font(.rowTitle)
                 Text(verbatim: entry.pet.name).font(.detail).foregroundStyle(Color.textQuiet)
                 if entry.state == .later, let next = entry.next { StatusTag(Text(next.long), icon: "calendar", tone: .plain) } else { entry.state.tag }
@@ -77,8 +77,8 @@ private struct DueRow: View {
 }
 
 /// A badge beside its text, or above it when the text is very large.
-struct Labelled<Content: View>: View {
-    let badge: PetBadge
+struct Labelled<Badge: View, Content: View>: View {
+    let badge: Badge
     @ViewBuilder let content: Content
     @Environment(\.dynamicTypeSize) private var textSize
 
@@ -98,7 +98,7 @@ private struct WaitingCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s4) {
-            Labelled(badge: PetBadge(name: pet.name, color: pet.tint.color)) {
+            Labelled(badge: PetFace(pet)) {
                 Text(verbatim: pet.name).font(.rowTitle)
                 Text("No vaccine recorded yet").font(.detail).foregroundStyle(Color.textQuiet)
             }

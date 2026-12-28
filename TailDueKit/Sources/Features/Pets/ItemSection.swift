@@ -9,18 +9,17 @@ struct ItemSection: View {
     @Environment(AppModel.self) private var app
 
     private var isHere: Bool { pet.archived == nil }
+    private var color: PetColor { isHere ? pet.tint.color : .ready(.petSlate) }
 
     var body: some View {
         let doses = app.records.doses(of: item.id), next = app.records.nextDue(of: item)
         VStack(alignment: .leading, spacing: Space.s3) {
-            if let newest = doses.first {
-                DoseSticker(title: Text(verbatim: item.title), corner: item.kind == .vaccine ? Text("Vaccine") : Text("Treatment"), color: isHere ? pet.tint.color : .petSlate,
-                            nextDue: isHere ? next.map { Text($0.short) } ?? Text("Not entered") : nil, stamp: Text(newest.given.short))
-                    .accessibilityAddTraits(.isHeader)
-            } else {
-                Text(verbatim: item.title).font(.cardTitle).accessibilityAddTraits(.isHeader)
-                if let next { DoseStep(.next, title: Text(next.long), detail: Text("Not given yet")) }
+            // The pet is already at the top of the page, so its place on the sticker shows what the item is.
+            DoseSticker(title: .filled(Text(verbatim: item.title)), detail: item.kind == .vaccine ? Text("Vaccine") : Text("Treatment"), color: color,
+                        nextDue: isHere ? .filled(next.map { Text($0.short) } ?? Text("Not entered")) : .none, mark: doses.first.map { .given(Text($0.given.short)) } ?? .notYet) {
+                SymbolBadge(item.symbol, color: .ink, fill: .surface)
             }
+            .accessibilityAddTraits(.isHeader)
             if let state = app.list.entries.first(where: { $0.item.id == item.id })?.state, state != .later { state.tag }
             older(Array(doses.dropFirst()))
             if isHere {
@@ -36,7 +35,7 @@ struct ItemSection: View {
 
     private func older(_ doses: [Dose]) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            ForEach(doses) { DoseStep(.given, title: Text($0.given.long), detail: Text("Given"), continues: $0.id != doses.last?.id) }
+            ForEach(doses) { DoseStep(title: Text($0.given.long), detail: Text("Given"), continues: $0.id != doses.last?.id) }
         }
     }
 }

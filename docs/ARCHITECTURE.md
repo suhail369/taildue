@@ -3,9 +3,9 @@
 ```
 App            starts the app and connects the real parts
 └ TailDueKit   one local Swift package
-  ├ Features      screens: Add, Due, Pets, plus the shared AppModel
+  ├ Features      screens: Add, Due, Pets, how a pet looks, plus the shared AppModel
   ├ DesignSystem  colours, spacing, buttons, sticker, tags
-  ├ Services      SwiftData storage, notifications, drafts
+  ├ Services      SwiftData storage, photo files, notifications, drafts
   └ Domain        the rules: dates, due list, reminder plan, adding flow
 ```
 
@@ -27,6 +27,9 @@ A double tap or a late answer changes nothing, because the machine accepts only 
 - An item's next date is the one on its newest dose. If it has no dose, it is the first date the vet gave.
 - A due date is a day without a time zone. Travelling does not move it, and reminders ring at 9:00 wherever the owner is.
 - SwiftData is only a storage format. A date that cannot be read stops loading with a message, because a silently missing due date would look like "nothing due".
+- The stored format has versions. `SchemaV2` added the pet's photo. A new version is always added beside the old one with a migration, and a test opens records of the first version.
+- A pet's photo is a JPEG file in `Photos`, and the pet holds only its name. The file is written before the pet is saved. Photos that no pet uses are cleared when the app opens, after the records were read successfully.
+- A pet's colour is stored as a name such as `sky`, or as `#1E90FF` when the owner mixed it. The text on a mixed colour turns black or white, whichever is easier to read.
 - A half-finished addition is kept per pet in `drafts.json`.
 
 ## Reminders

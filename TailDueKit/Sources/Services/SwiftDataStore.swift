@@ -7,7 +7,7 @@ import SwiftData
     enum Problem: Error { case unreadable(String) }
 
     public static func open(at url: URL? = nil, inMemory: Bool = false) throws -> SwiftDataStore {
-        let schema = Schema(versionedSchema: SchemaV1.self)
+        let schema = Schema(versionedSchema: CurrentSchema.self)
         let place = if let url { ModelConfiguration(schema: schema, url: url, cloudKitDatabase: .none) } else { ModelConfiguration(schema: schema, isStoredInMemoryOnly: inMemory, cloudKitDatabase: .none) }
         return SwiftDataStore(modelContainer: try ModelContainer(for: schema, migrationPlan: Migrations.self, configurations: place))
     }
@@ -72,11 +72,11 @@ private func day(_ text: String?) throws -> Day? {
 
 extension PetRecord {
     func take(_ pet: Pet) {
-        (id, name, kind, tint, archived, added) = (pet.id, pet.name, pet.kind.rawValue, pet.tint.rawValue, pet.archived?.iso, pet.added)
+        (id, name, kind, tint, photo, archived, added) = (pet.id, pet.name, pet.kind.rawValue, pet.tint.text, pet.photo, pet.archived?.iso, pet.added)
     }
 
     func value() throws -> Pet {
-        Pet(id: id, name: name, kind: Pet.Kind(rawValue: kind) ?? .other, tint: Pet.Tint(rawValue: tint) ?? .slate, archived: try day(archived), added: added)
+        Pet(id: id, name: name, kind: Pet.Kind(rawValue: kind) ?? .other, tint: PetTint(text: tint) ?? .slate, photo: photo, archived: try day(archived), added: added)
     }
 }
 

@@ -11,6 +11,7 @@ import SwiftUI
             return try SwiftDataStore.open(at: .applicationSupportDirectory.appending(path: "TailDue.store"))
         },
         drafts: FileDraftStore(folder: .applicationSupportDirectory),
+        photos: FilePhotoStore(folder: .applicationSupportDirectory),
         reminders: PhoneReminders(),
         preferences: PhonePreferences(),
         clock: AppClock(now: { Date() }, timeZone: { .autoupdatingCurrent }, newID: { UUID() })

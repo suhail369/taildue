@@ -11,7 +11,7 @@ public enum AddMachine {
     public enum Step: String, Codable, Sendable { case pet, sticker, next, record, saved }
     public enum ItemChoice: String, CaseIterable, Codable, Sendable { case rabies, deworming, tickAndFlea, typed }
     public enum Work: Equatable, Sendable { case idle, saving(UUID, then: Step), failed }
-    public enum Missing: Equatable, Sendable { case name, kind, item, itemName, dose(DoseDraft.Missing) }
+    public enum Missing: Equatable, Sendable { case name, kind, photo, item, itemName, dose(DoseDraft.Missing) }
 
     public struct Saved: Equatable, Sendable {
         public let item: TrackedItem
@@ -25,11 +25,12 @@ public enum AddMachine {
     public struct State: Equatable, Codable, Sendable {
         public internal(set) var step: Step
         let start: Step
-        let petID: UUID
+        public let petID: UUID
         public internal(set) var pet: Pet?
         public internal(set) var name = ""
         public internal(set) var kind: Pet.Kind?
-        public internal(set) var tint: Pet.Tint
+        public internal(set) var tint: PetTint
+        public internal(set) var photo = PhotoDraft()
         /// Known from the start when recording a dose of something already tracked.
         public internal(set) var item: TrackedItem?
         public internal(set) var choice: ItemChoice?
@@ -67,7 +68,7 @@ public enum AddMachine {
     }
 
     public enum Event: Equatable, Sendable {
-        case name(String), kind(Pet.Kind), tint(Pet.Tint)
+        case name(String), kind(Pet.Kind), tint(PetTint), photo(PhotoDraft.Event)
         case choose(ItemChoice), itemName(String)
         case when(DoseDraft.When), next(DoseDraft.Next?)
         case forward, back, undo
@@ -83,25 +84,25 @@ public enum AddMachine {
 
     // MARK: Starting
 
-    public static func newPet(id: UUID, tint: Pet.Tint) -> State { State(step: .pet, start: .pet, petID: id, tint: tint) }
+    public static func newPet(id: UUID, tint: PetTint) -> State { State(step: .pet, start: .pet, petID: id, tint: tint) }
 
     public static func newSticker(for pet: Pet) -> State {
-        State(step: .sticker, start: .sticker, petID: pet.id, pet: pet, name: pet.name, kind: pet.kind, tint: pet.tint)
+        State(step: .sticker, start: .sticker, petID: pet.id, pet: pet, name: pet.name, kind: pet.kind, tint: pet.tint, photo: PhotoDraft(pet.photo))
     }
 
     public static func record(_ item: TrackedItem, for pet: Pet, today: Day) -> State {
-        State(step: .record, start: .record, petID: pet.id, pet: pet, name: pet.name, kind: pet.kind, tint: pet.tint, item: item, dose: DoseDraft(when: .today(today)))
+        State(step: .record, start: .record, petID: pet.id, pet: pet, name: pet.name, kind: pet.kind, tint: pet.tint, photo: PhotoDraft(pet.photo), item: item, dose: DoseDraft(when: .today(today)))
     }
 
     /// Only the date changes: the vet gave it later, or moved it.
     public static func nextDate(of item: TrackedItem, for pet: Pet) -> State {
-        State(step: .next, start: .next, petID: pet.id, pet: pet, name: pet.name, kind: pet.kind, tint: pet.tint, item: item, dose: DoseDraft(when: .notYet(due: nil)))
+        State(step: .next, start: .next, petID: pet.id, pet: pet, name: pet.name, kind: pet.kind, tint: pet.tint, photo: PhotoDraft(pet.photo), item: item, dose: DoseDraft(when: .notYet(due: nil)))
     }
 
     /// A draft from yesterday that said "Today" still means yesterday.
     public static func resume(_ draft: State, pet: Pet, today: Day) -> State {
         var state = draft
-        (state.pet, state.name, state.kind, state.tint) = (pet, pet.name, pet.kind, pet.tint)
+        (state.pet, state.name, state.kind, state.tint, state.photo) = (pet, pet.name, pet.kind, pet.tint, PhotoDraft(pet.photo))
         if case .today(let day) = state.dose.when, day != today { state.dose.when = .picked(day) }
         return state
     }
@@ -111,12 +112,12 @@ public enum AddMachine {
     public static func missing(_ state: State, today: Day) -> Missing? {
         func dose(_ missing: DoseDraft.Missing?) -> Missing? { missing.map(Missing.dose) }
         switch state.step {
-        case .pet: return state.name.trimmed.isEmpty ? .name : state.kind == nil ? .kind : nil
+        case .pet: return state.name.trimmed.isEmpty ? .name : state.kind == nil ? .kind : state.photo.isAdding ? .photo : nil
         case .sticker:
             guard let choice = state.choice else { return .item }
             return choice == .typed && state.itemName.trimmed.isEmpty ? .itemName : dose(state.dose.missingWhen(today: today))
-        case .next: return dose(state.dose.missingNext())
-        case .record: return dose(state.dose.missingWhen(today: today) ?? state.dose.missingNext())
+        case .next: return dose(state.dose.missingNext(today: today))
+        case .record: return dose(state.dose.missingWhen(today: today) ?? state.dose.missingNext(today: today))
         case .saved: return nil
         }
     }
@@ -144,6 +145,7 @@ public enum AddMachine {
         case .name(let name): state.name = name
         case .kind(let kind): state.kind = kind
         case .tint(let tint): state.tint = tint
+        case .photo(let event): state.photo.handle(event)
         case .choose(let choice): state.choice = choice
         case .itemName(let name): state.itemName = name
         case .when(let when):
@@ -178,7 +180,7 @@ public enum AddMachine {
         let request = context.newID()
         switch old.step {
         case .pet:
-            let pet = Pet(id: old.petID, name: old.name.trimmed, kind: old.kind ?? .other, tint: old.tint, added: old.pet?.added ?? context.now)
+            let pet = Pet(id: old.petID, name: old.name.trimmed, kind: old.kind ?? .other, tint: old.tint, photo: old.photo.photo, added: old.pet?.added ?? context.now)
             state.pet = pet
             state.work = .saving(request, then: .sticker)
             return (state, [.store([.savePet(pet)], request: request)])

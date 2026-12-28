@@ -14,6 +14,16 @@ public protocol DraftStore: Sendable {
     func save(_ drafts: [UUID: AddMachine.State])
 }
 
+/// Photos are files beside the records, which hold only their names.
+public protocol PhotoStore: Sendable {
+    /// Keeps a smaller copy without hidden details, such as the place where the picture was taken.
+    func keep(_ picture: Data, as id: UUID) async throws
+    func picture(_ id: UUID) async -> Data?
+    func remove(_ id: UUID) async
+    /// Clears out photos that were chosen but never saved with a pet.
+    func removeAll(except used: Set<UUID>) async
+}
+
 public enum ReminderPermission: Equatable, Sendable { case notAsked, on, off }
 
 public struct Notice: Equatable, Sendable {
@@ -21,12 +31,15 @@ public struct Notice: Equatable, Sendable {
     public let hour: Int
     public let title: String
     public let body: String
+    /// The pet, as an image file. Only when the reminder is about one pet.
+    public let picture: Data?
 
-    public init(day: Day, hour: Int, title: String, body: String) {
+    public init(day: Day, hour: Int, title: String, body: String, picture: Data? = nil) {
         self.day = day
         self.hour = hour
         self.title = title
         self.body = body
+        self.picture = picture
     }
 }
 

@@ -8,7 +8,7 @@ struct DateRuleTests {
 
     @Test func shortcutsOnlyDoArithmetic() throws {
         for step in try SharedCases.read("day-steps", as: Step.self) {
-            let next: DoseDraft.Next = step.step == "threeWeeks" ? .threeWeeks : step.step == "oneMonth" ? .oneMonth : .oneYear
+            let next = try #require(DoseDraft.Next.quick.first { "\($0)" == step.step })
             #expect(DoseDraft(when: .picked(step.from), next: next).nextDue == step.to, "\(step.from.iso) \(step.step)")
         }
     }
@@ -44,15 +44,16 @@ struct DateRuleTests {
         #expect(Day(due.date(hour: 9, in: us), in: us) == due)
     }
 
-    @Test func untouchedDateWheelIsNotAnAnswer() {
+    @Test func aCalendarWithoutAChosenDayIsNotAnAnswer() {
         let today = Day(2026, 12, 28)
         #expect(DoseDraft().missingWhen(today: today) == .when)
         #expect(DoseDraft(when: .picked(nil)).missingWhen(today: today) == .date)
         #expect(DoseDraft(when: .picked(today.adding(days: 1))).missingWhen(today: today) == .dateInFuture)
-        #expect(DoseDraft(when: .today(today), next: .picked(nil)).missingNext() == .nextDate)
-        #expect(DoseDraft(when: .today(today), next: .picked(today)).missingNext() == .nextTooEarly)
-        #expect(DoseDraft(when: .today(today)).missingNext() == nil, "the next date may be left out")
-        #expect(DoseDraft(when: .notYet(due: nil)).missingNext() == .nextDate)
-        #expect(DoseDraft(when: .notYet(due: today.adding(days: -9))).missingNext() == nil, "a first date may already be missed")
+        #expect(DoseDraft(when: .today(today), next: .picked(nil)).missingNext(today: today) == .nextDate)
+        #expect(DoseDraft(when: .today(today), next: .picked(today)).missingNext(today: today) == .nextTooEarly)
+        #expect(DoseDraft(when: .today(today)).missingNext(today: today) == nil, "the next date may be left out")
+        #expect(DoseDraft(when: .notYet(due: nil)).missingNext(today: today) == .nextDate)
+        #expect(DoseDraft(when: .notYet(due: today.adding(days: -1))).missingNext(today: today) == .nextInPast)
+        #expect(DoseDraft(when: .notYet(due: today)).missingNext(today: today) == nil)
     }
 }

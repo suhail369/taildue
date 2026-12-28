@@ -2,14 +2,6 @@ import SwiftUI
 
 /// The few things only iOS has. The package also builds on a Mac, so its tests can run without a simulator.
 extension View {
-    @ViewBuilder public func wheel() -> some View {
-        #if os(iOS)
-        datePickerStyle(.wheel).labelsHidden().frame(maxWidth: .infinity)
-        #else
-        self
-        #endif
-    }
-
     @ViewBuilder public func cover<Item: Identifiable, Content: View>(_ item: Binding<Item?>, @ViewBuilder content: @escaping (Item) -> Content) -> some View {
         #if os(iOS)
         fullScreenCover(item: item, content: content)

@@ -38,19 +38,29 @@ struct AddView: View {
 struct StepPage<Content: View>: View {
     let model: AddModel
     let question: Text
+    var help: Text?
     let action: Text
     @ViewBuilder let content: Content
 
     var body: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: Space.s4) {
-                if let progress = model.state.progress { StepBar(step: progress.step, of: progress.of) }
-                question.font(.question).accessibilityAddTraits(.isHeader)
-                content
+        ScrollViewReader { page in
+            ScrollView {
+                VStack(alignment: .leading, spacing: Space.s4) {
+                    if let progress = model.state.progress { StepBar(step: progress.step, of: progress.of) }
+                    VStack(alignment: .leading, spacing: Space.s1) {
+                        question.font(.question).accessibilityAddTraits(.isHeader)
+                        help?.foregroundStyle(Color.textQuiet)
+                    }
+                    content
+                }
+                .page()
             }
-            .page()
+            .scrollDismissesKeyboard(.interactively)
+            // The calendar opens below the choices, often out of view.
+            .onChange(of: model.state.dose.openCalendar) { _, place in
+                if let place { withAnimation { page.scrollTo(place, anchor: .bottom) } }
+            }
         }
-        .scrollDismissesKeyboard(.interactively)
         .bottomBar {
             if model.state.work == .failed {
                 Text("Could not save. Nothing was recorded. Try again.").font(.detail).foregroundStyle(Color.overdue)
@@ -62,16 +72,26 @@ struct StepPage<Content: View>: View {
     }
 }
 
+private extension DoseDraft {
+    var openCalendar: DayPicker.Place? {
+        if case .picked = next { return .next }
+        if case .picked = when { return .given }
+        return nil
+    }
+}
+
 extension AddMachine.Missing {
     var text: Text {
         switch self {
         case .name, .itemName: Text("Type a name first")
-        case .kind: Text("Choose dog, cat or other")
+        case .kind: Text("Choose the animal")
+        case .photo: Text("Adding the photo")
         case .item: Text("Choose what was given")
         case .dose(.when): Text("Choose the date")
         case .dose(.date), .dose(.nextDate): Text("Set the date first")
         case .dose(.dateInFuture): Text("This date is in the future")
         case .dose(.nextTooEarly): Text("The next date is too early")
+        case .dose(.nextInPast): Text("The next date has already passed")
         }
     }
 }

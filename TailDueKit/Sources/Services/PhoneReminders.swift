@@ -30,9 +30,17 @@ public struct PhoneReminders: ReminderCenter {
             content.title = notice.title
             content.body = notice.body
             content.sound = .default
+            if let picture = notice.picture, let attachment = attachment(picture) { content.attachments = [attachment] }
             // No time zone, so it is 9:00 wherever the owner is. The calendar is named, because a phone can be set to another one.
             let time = DateComponents(calendar: Calendar(identifier: .gregorian), year: notice.day.year, month: notice.day.month, day: notice.day.day, hour: notice.hour)
             try? await center.add(UNNotificationRequest(identifier: notice.day.iso, content: content, trigger: UNCalendarNotificationTrigger(dateMatching: time, repeats: false)))
         }
+    }
+
+    /// iOS moves the file away, so every reminder needs its own.
+    private func attachment(_ picture: Data) -> UNNotificationAttachment? {
+        let file = FileManager.default.temporaryDirectory.appending(path: UUID().uuidString + ".png")
+        guard (try? picture.write(to: file)) != nil else { return nil }
+        return try? UNNotificationAttachment(identifier: "", url: file)
     }
 }

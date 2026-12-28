@@ -35,7 +35,7 @@ struct StoreTests {
         case 0, 1, 2:
             if let item { return [.saveDose(Dose(id: random.id(), itemID: item.id, given: today.adding(days: -step), nextDue: step.isMultiple(of: 3) ? nil : today, recorded: Date(timeIntervalSince1970: Double(step))))] }
         case 3, 4: if let pet { return [.saveItem(TrackedItem(id: random.id(), petID: pet.id, kind: .vaccine, name: "Rabies \(step)", firstDue: today))] }
-        case 5: if var pet { pet.name = "छोटू \(step)"; pet.archived = today; return [.savePet(pet)] }
+        case 5: if var pet { pet.name = "छोटू \(step)"; pet.archived = today; pet.photo = random.id(); pet.tint = .own(OwnColor(red: 30, green: 144, blue: UInt8(step))); return [.savePet(pet)] }
         case 6: if let dose { return [.deleteDose(dose.id)] }
         case 7: if let item, step.isMultiple(of: 2) { return [.deleteItem(item.id)] }
         default: if let pet, step.isMultiple(of: 5) { return [.deletePet(pet.id)] }
@@ -46,6 +46,30 @@ struct StoreTests {
     /// A dictionary has no fixed order, and the same seed must do the same thing twice.
     func pick<Value>(_ all: [UUID: Value], using random: inout Seeded) -> Value? {
         all.sorted { $0.key.uuidString < $1.key.uuidString }.randomElement(using: &random)?.value
+    }
+
+    /// An owner who updates the app keeps everything the first version stored.
+    @Test func recordsOfTheFirstVersionSurviveTheUpdate() async throws {
+        let folder = try newFolder(), file = folder.appending(path: "records.store")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let pet = UUID(), item = UUID(), dose = UUID()
+        do {
+            let schema = Schema(versionedSchema: SchemaV1.self)
+            let context = ModelContext(try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema, url: file, cloudKitDatabase: .none)))
+            let loki = SchemaV1.PetRecord(), deworming = SchemaV1.ItemRecord(), given = SchemaV1.DoseRecord()
+            (loki.id, loki.name, loki.kind, loki.tint) = (pet, "Loki", "cat", "sand")
+            (deworming.id, deworming.kind) = (item, "deworming")
+            (given.id, given.given, given.nextDue) = (dose, "2026-12-09", "2027-01-09")
+            context.insert(loki)
+            context.insert(deworming)
+            context.insert(given)
+            deworming.pet = loki
+            given.item = deworming
+            try context.save()
+        }
+        let records = try await SwiftDataStore.open(at: file).load()
+        #expect(records.pets[pet] == Pet(id: pet, name: "Loki", kind: .cat, tint: .sand, added: .distantPast))
+        #expect(records.items[item]?.petID == pet && records.doses[dose]?.nextDue == Day(2027, 1, 9))
     }
 
     @Test func aDateThatCannotBeReadIsNeverSilentlyDropped() async throws {

@@ -16,6 +16,7 @@ import Observation
     var adding: AddModel?
 
     let clock: AppClock
+    let photos: PhotoAlbum
     @ObservationIgnored private let openStore: () throws -> any RecordStore
     @ObservationIgnored private var store: (any RecordStore)?
     @ObservationIgnored private let draftStore: any DraftStore
@@ -23,8 +24,9 @@ import Observation
     @ObservationIgnored private let preferences: any Preferences
     @ObservationIgnored private var scheduling: Task<Void, Never>?
 
-    public init(openStore: @escaping () throws -> any RecordStore, drafts: any DraftStore, reminders: any ReminderCenter, preferences: any Preferences, clock: AppClock) {
+    public init(openStore: @escaping () throws -> any RecordStore, drafts: any DraftStore, photos: any PhotoStore, reminders: any ReminderCenter, preferences: any Preferences, clock: AppClock) {
         (self.openStore, draftStore, self.reminders, self.preferences, self.clock) = (openStore, drafts, reminders, preferences, clock)
+        self.photos = PhotoAlbum(store: photos)
         today = clock.today
         list = DueList(Records(), today: clock.today)
     }
@@ -38,6 +40,8 @@ import Observation
             self.store = store
             records = try await store.load()
             drafts = draftStore.load()
+            // Before the first screen, so a pet never shows its animal for a moment and then its photo.
+            await photos.open(Set(records.pets.values.compactMap(\.photo)))
             phase = .ready
             await refresh()
         } catch {
@@ -57,7 +61,9 @@ import Observation
     func save(_ changes: [Records.Change]) async throws {
         guard let store else { throw CancellationError() }
         try await store.save(changes)
+        let old = records.pets
         records.apply(changes)
+        for (id, pet) in old { if let photo = pet.photo, records.pets[id]?.photo != photo { await photos.remove(photo) } }
         for case .deletePet(let id) in changes { keep(nil, for: id) }
         update()
     }
@@ -92,7 +98,7 @@ import Observation
         let settings = ReminderSettings()
         let hourHasPassed = clock.now() >= today.date(hour: settings.hour, in: clock.timeZone())
         let plan = ReminderPlan(list, earliest: hourHasPassed ? today.adding(days: 1) : today, settings: settings, limit: reminders.limit)
-        let notices = plan.reminders.map { $0.notice(hour: plan.hour) }
+        let notices = plan.reminders.map { $0.notice(hour: plan.hour, picture: photos.file) }
         // One after another, so an older plan can never overwrite a newer one.
         scheduling = Task { [scheduling, reminders] in
             await scheduling?.value
@@ -104,7 +110,7 @@ import Observation
 
     func addPet() {
         let used = Set(records.pets.values.filter { $0.archived == nil }.map(\.tint))
-        let tint = Pet.Tint.allCases.first { !used.contains($0) } ?? Pet.Tint.allCases[records.pets.count % Pet.Tint.allCases.count]
+        let tint = PetTint.ready.first { !used.contains($0) } ?? PetTint.ready[records.pets.count % PetTint.ready.count]
         adding = AddModel(AddMachine.newPet(id: clock.newID(), tint: tint), app: self)
     }
 

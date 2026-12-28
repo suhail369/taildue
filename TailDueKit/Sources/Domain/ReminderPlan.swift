@@ -10,12 +10,12 @@ public struct ReminderSettings: Equatable, Codable, Sendable {
 public struct PlannedReminder: Equatable, Sendable {
     public enum Reason: Equatable, Sendable { case ahead(days: Int), tomorrow, today, overdue }
     public struct Line: Equatable, Sendable {
-        public let pet: String
+        public let pet: Pet
         public let item: TrackedItem
         public let due: Day
         public let reason: Reason
 
-        public init(pet: String, item: TrackedItem, due: Day, reason: Reason) {
+        public init(pet: Pet, item: TrackedItem, due: Day, reason: Reason) {
             (self.pet, self.item, self.due, self.reason) = (pet, item, due, reason)
         }
     }
@@ -38,7 +38,7 @@ public struct ReminderPlan: Equatable, Sendable {
         for entry in list.entries {
             guard let due = entry.next else { continue }
             for (day, reason) in ReminderPlan.days(due: due, earliest: earliest, lead: settings.leadDays) {
-                lines[day, default: []].append(.init(pet: entry.pet.name, item: entry.item, due: due, reason: reason))
+                lines[day, default: []].append(.init(pet: entry.pet, item: entry.item, due: due, reason: reason))
             }
         }
         // One notification a day, however many pets it covers.

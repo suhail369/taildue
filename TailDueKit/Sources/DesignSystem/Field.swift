@@ -13,7 +13,7 @@ public struct LabelledField: View {
     public var body: some View {
         VStack(alignment: .leading, spacing: Space.s2) {
             Text(label).font(.rowTitle).foregroundStyle(Color.text).accessibilityHidden(true)
-            TextField(label, text: $text, prompt: Text(verbatim: ""), axis: .vertical)
+            TextField(label, text: $text, prompt: Text(verbatim: ""))
                 .font(.body)
                 .padding(Space.s4)
                 .background(Color.panel, in: .rect(cornerRadius: Radius.md))
@@ -21,16 +21,6 @@ public struct LabelledField: View {
                 .accessibilityLabel(Text(label))
                 .autocorrectionDisabled()
                 .submitLabel(.done)
-                // Names are one line. Return finishes typing instead of starting a second line.
-                .onChange(of: text) { _, new in if new.contains("\n") { text = new.replacing("\n", with: ""); Keyboard.hide() } }
         }
-    }
-}
-
-public enum Keyboard {
-    public static func hide() {
-        #if canImport(UIKit)
-        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-        #endif
     }
 }

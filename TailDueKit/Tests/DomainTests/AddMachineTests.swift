@@ -106,7 +106,7 @@ struct AddMachineTests {
     @Test func sameNameContinuesTheSameItem() throws {
         var run = AddRun()
         run.addBruno()
-        run.send(.choose(.rabies), .when(.picked(Day(2025, 12, 20))), .forward, .next(.oneYear), .forward)
+        run.send(.choose(.rabies), .when(.picked(Day(2026, 1, 20))), .forward, .next(.oneYear), .forward)
         let pet = try #require(run.records.pets.values.first)
         run.state = AddMachine.newSticker(for: pet)
         #expect(run.state.progress?.step == 1 && run.state.progress?.of == 2 && !run.state.canGoBack)
@@ -120,8 +120,10 @@ struct AddMachineTests {
         run.send(.choose(.rabies), .when(.notYet(due: nil)), .forward)
         #expect(run.missing == .dose(.nextDate))
         run.send(.when(.notYet(due: today.adding(days: -3))), .forward)
+        #expect(run.missing == .dose(.nextInPast) && run.records.items.isEmpty, "a next date is never in the past")
+        run.send(.when(.notYet(due: today.adding(days: 3))), .forward)
         #expect(run.state.saved?.given == nil)
-        #expect(DueList(run.records, today: today).entries.map(\.state) == [.overdue(days: 3)])
+        #expect(DueList(run.records, today: today).entries.map(\.state) == [.soon(days: 3)])
 
         // Later the vet gives a new date for something that already has doses.
         let pet = try #require(run.records.pets.values.first), item = try #require(run.records.items.values.first)
@@ -157,7 +159,7 @@ struct AddMachineTests {
     @Test func recordAsGivenReplacesTheOldReminders() throws {
         var run = AddRun()
         run.addBruno()
-        run.send(.choose(.rabies), .when(.picked(Day(2025, 12, 23))), .forward, .next(.oneYear), .forward)
+        run.send(.choose(.rabies), .when(.picked(Day(2025, 12, 31))), .forward, .next(.oneYear), .forward)
         let pet = try #require(run.records.pets.values.first), item = try #require(run.records.items.values.first)
         run.state = AddMachine.record(item, for: pet, today: today)
         #expect(run.missing == nil)
@@ -166,6 +168,28 @@ struct AddMachineTests {
         #expect(plan.reminders.first?.day == Day(2027, 12, 14))
         run.send(.back)
         #expect(run.isClosed)
+    }
+
+    @Test func aStepThatHasAlreadyPassedIsNotRecorded() {
+        var run = AddRun()
+        run.addBruno()
+        run.send(.choose(.deworming), .when(.picked(today.adding(months: -4))), .forward, .next(.threeMonths), .forward)
+        #expect(run.missing == .dose(.nextInPast) && run.records.doses.isEmpty)
+        run.send(.next(.sixMonths), .forward)
+        #expect(run.state.saved?.next == Day(2027, 2, 28))
+    }
+
+    @Test func aSlowPhotoNeverReplacesANewerOne() {
+        var run = AddRun()
+        let first = UUID(), second = UUID(), cat = UUID(), dog = UUID()
+        run.send(.name("Loki"), .kind(.cat), .photo(.chosen(request: first)), .photo(.chosen(request: second)), .forward)
+        #expect(run.missing == .photo && run.records.pets.isEmpty, "the pet waits for its photo")
+        run.send(.photo(.kept(photo: cat, request: second)), .photo(.kept(photo: dog, request: first)), .forward)
+        #expect(run.records.pets.values.map(\.photo) == [cat])
+        run.send(.back, .photo(.chosen(request: first)), .photo(.notKept(request: first)))
+        #expect(run.state.photo.work == .failed && run.state.photo.photo == cat, "a failed choice keeps the old photo")
+        run.send(.photo(.removed), .forward)
+        #expect(run.records.pets.values.map(\.photo) == [nil])
     }
 
     @Test func goingBack() {

@@ -54,6 +54,11 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
 - First launch with a real person and a stopwatch. The brief asks for a dose recorded in under 30 seconds.
 - VoiceOver wording is written down but not tested.
 - The Hindi in the previews is a draft and needs a fluent speaker.
+- The app goes further than the drawings in four places, asked for by the product owner on 2026-12-28 after trying it. None of them is in the design system yet:
+  - A pet's badge shows its photo, or its animal as an emoji, instead of its first letter.
+  - An owner can mix a pet colour. It stays the same in light and dark, its text turns black or white, and a button on it takes the text's colour.
+  - The sticker has a coloured strip with the pet, a tear line with a notch at each end, and paper below. It is shown empty on the first question and fills in with every answer, until it is stamped.
+  - The offer of reminders shows a reminder on the pet's colour, with the same words and picture as the real one.
 - Two pet colours next to each other may look alike to a colour-blind owner. The name is always beside the badge for that reason.
 - The PDF has not been printed or opened on another phone. Stage 2 checks that, and that its text can be read aloud.
 - Not drawn yet: Settings, the form for a pet's other details (photo, breed, birthday, allergies), one item's history, and the Pets list with one, ten or archived pets. The pet page still needs its usual vet and notes. Editing a vet uses the "New vet" form, filled in. They follow with each feature.

@@ -23,7 +23,7 @@ struct PetView: View {
 
     private func page(_ pet: Pet) -> some View {
         VStack(alignment: .leading, spacing: Space.s4) {
-            Labelled(badge: PetBadge(name: pet.name, color: pet.archived == nil ? pet.tint.color : .panel, isLarge: true)) {
+            Labelled(badge: PetFace(pet, size: .large)) {
                 Text(verbatim: pet.name).font(.screenTitle).accessibilityAddTraits(.isHeader)
                 Text(pet.kind.name).font(.detail).foregroundStyle(Color.textQuiet)
             }
