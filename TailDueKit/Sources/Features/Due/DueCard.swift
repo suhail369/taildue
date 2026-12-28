@@ -80,7 +80,7 @@ struct DueCard: View {
 
     @ViewBuilder private var booking: some View {
         if let vet, vet.call != nil {
-            Button("Call to book", systemImage: "phone.fill") { model.map { $0.send(.call(entry.id)) } ?? app.callToBook(entry) }
+            Button("Call to book", systemImage: "phone.fill") { model.map { $0.send(.call([entry.id])) } ?? app.callToBook(entry) }
                 .buttonStyle(.wide(main))
                 .accessibilityLabel(Text("Call \(vet.title) to book"))
         } else if let vet {

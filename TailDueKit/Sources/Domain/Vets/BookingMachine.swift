@@ -3,6 +3,7 @@ import Foundation
 /// From something due to a booked visit, and afterwards to "Was it given?".
 ///
 ///     overview ──▶ asking ──▶ day ──▶ closed     ("Call to book", then "Did you book it?")
+///     overview ──▶ asking ──▶ choosing ──▶ day   (the same, after one call about several pets)
 ///     choosing ──▶ day ──▶ closed                ("Booked for…" on a reminder about several things)
 ///     choosing ──▶ closed, recording             ("Record as given" on such a reminder)
 ///
@@ -19,18 +20,27 @@ public enum BookingMachine {
         /// What this is about, in the order of the due list.
         public let items: [UUID]
         public internal(set) var step: Step
-        let start: Step
+        /// The steps before this one, which Back returns to one at a time.
+        var path: [Step] = []
         /// What the next answer is for.
         public internal(set) var chosen: Set<UUID>
         public internal(set) var day: Day?
         public internal(set) var call = Call.none
         public internal(set) var work = Work.idle
 
-        public var canGoBack: Bool { step != start }
+        init(items: [UUID], step: Step, chosen: Set<UUID>) { (self.items, self.step, self.chosen) = (items, step, chosen) }
+
+        public var canGoBack: Bool { !path.isEmpty }
+
+        mutating func go(to next: Step) {
+            guard next != step else { return }
+            path.append(step)
+            step = next
+        }
     }
 
     public enum Event: Equatable, Sendable {
-        case call(UUID), callAnswered(UUID, isPossible: Bool)
+        case call([UUID]), callAnswered(UUID, isPossible: Bool)
         /// The answers to "Did you book it?".
         case booked, noAnswer, notYet
         /// The visit was booked in another way, or the day changes.
@@ -45,7 +55,7 @@ public enum BookingMachine {
     }
 
     public enum Effect: Equatable, Sendable {
-        case dial(item: UUID, request: UUID)
+        case dial([UUID], request: UUID)
         case store([Records.Change], request: UUID)
         case record([UUID])
         case tell(News)
@@ -59,14 +69,17 @@ public enum BookingMachine {
 
     // MARK: Starting
 
-    public static func overview(of items: [UUID]) -> State { State(items: items, step: .overview, start: .overview, chosen: []) }
+    public static func overview(of items: [UUID]) -> State { State(items: items, step: .overview, chosen: []) }
 
     /// With several things on one reminder nothing is ticked, because the owner may have done only one of them.
     /// `ticked` is the one the owner has just tapped, if any.
     public static func reply(_ goal: Goal, about items: [UUID], ticked: UUID? = nil) -> State {
         let step = items.count == 1 && goal == .book ? Step.day : .choosing(goal)
-        return State(items: items, step: step, start: step, chosen: items.count == 1 ? Set(items) : ticked.map { [$0] } ?? [])
+        return State(items: items, step: step, chosen: items.count == 1 ? Set(items) : ticked.map { [$0] } ?? [])
     }
+
+    /// The owner tapped "Booked for…" on a card that names all of these, so they start ticked.
+    public static func trip(_ items: [UUID]) -> State { State(items: items, step: .choosing(.book), chosen: Set(items)) }
 
     // MARK: Running
 
@@ -87,27 +100,31 @@ public enum BookingMachine {
         state.work = .idle
         switch event {
         case .stored, .notStored: return (old, [])
-        case .call(let item):
+        case .call(let items):
             let request = context.newID()
-            (state.step, state.chosen, state.call) = (.asking, [item], .asked(request))
-            return (state, [.dial(item: item, request: request)])
+            state.go(to: .asking)
+            (state.chosen, state.call) = (Set(items), .asked(request))
+            return (state, [.dial(items, request: request)])
         case .callAnswered(let request, let isPossible):
             guard old.call == .asked(request) else { return (old, []) }
             state.call = isPossible ? .started : .notPossible
         case .booked:
             guard old.step == .asking else { return (old, []) }
-            state.step = .day
+            // The vet may have had time for only one of them.
+            state.go(to: old.chosen.count > 1 ? .choosing(.book) : .day)
         case .noAnswer:
             guard old.step == .asking else { return (old, []) }
             let tomorrow = context.today.adding(days: 1)
             return store(old.items.filter(old.chosen.contains).map { context.records.reminding($0, on: tomorrow) }, .tomorrow, state, context)
         case .notYet: return (old, [.close])
-        case .pickDay(let item): (state.step, state.chosen, state.day) = (.day, [item], context.records.plan(of: item)?.booked.flatMap { $0 < context.today ? nil : $0 })
+        case .pickDay(let item):
+            state.go(to: .day)
+            (state.chosen, state.day) = ([item], context.records.plan(of: item)?.booked.flatMap { $0 < context.today ? nil : $0 })
         case .tick(let item): state.chosen.formSymmetricDifference([item])
         case .go:
             guard case .choosing(let goal) = old.step, !old.chosen.isEmpty else { return (old, []) }
             if goal == .record { return (old, [.record(old.items.filter(old.chosen.contains))]) }
-            state.step = .day
+            state.go(to: .day)
         case .day(let day): state.day = day
         case .save:
             guard old.step == .day, let day = old.day, day >= context.today else { return (old, []) }
@@ -115,8 +132,11 @@ public enum BookingMachine {
         case .notBooked(let item): return store([context.records.booking(item, on: nil)], nil, state, context)
         case .record(let item): return (old, [.record([item])])
         case .back:
-            guard old.canGoBack else { return (old, [.close]) }
-            (state.step, state.day, state.call) = (old.start, nil, .none)
+            guard let before = state.path.popLast() else { return (old, [.close]) }
+            // "Did you book it?" asks about the same things again, also when some were unticked after it.
+            if case .choosing = old.step { state.chosen = Set(old.items) }
+            (state.step, state.day) = (before, nil)
+            if before == .overview { state.call = .none }
         }
         return (state, [])
     }

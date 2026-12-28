@@ -2,6 +2,7 @@ import DesignSystem
 import Domain
 import Foundation
 import Observation
+import SwiftUI
 
 /// Carries out what `BookingMachine` decides.
 @Observable public final class BookingModel: Identifiable {
@@ -13,14 +14,18 @@ import Observation
 
     var entries: [DueEntry] { app.list.entries.filter { state.items.contains($0.id) } }
     var chosen: [DueEntry] { entries.filter { state.chosen.contains($0.id) } }
+    /// Who is called about it. One call can be about several pets, of which some have no usual vet.
+    var vet: Vet? { chosen.lazy.compactMap { [app] in app.records.usualVet(of: $0.pet) }.first }
+    /// Such as "Rabies for Bruno and Deworming for Mithu".
+    var about: Text { Text(verbatim: chosen.map { String(localized: "\($0.item.title) for \($0.pet.name)") }.formatted(.list(type: .and))) }
 
     func send(_ event: BookingMachine.Event) {
         let (next, effects) = BookingMachine.handle(event, in: state, context: .init(clock: app.clock, records: app.records))
         state = next
         for effect in effects {
             switch effect {
-            case .dial(let item, let request):
-                let number = app.list.entries.first { $0.id == item }.flatMap { app.records.usualVet(of: $0.pet)?.call?.dial }
+            case .dial(_, let request):
+                let number = vet?.call?.dial
                 Task { send(.callAnswered(request, isPossible: number == nil ? false : await PhoneApps.call(number!))) }
             case .store(let changes, let request):
                 undo = app.records.undo(of: changes)
@@ -63,8 +68,17 @@ extension AppModel {
     func callToBook(_ entry: DueEntry) {
         let model = BookingModel(BookingMachine.overview(of: [entry.id]), app: self)
         booking = model
-        model.send(.call(entry.id))
+        model.send(.call([entry.id]))
     }
+
+    /// One call about everything on the card.
+    func callToBook(_ trip: SharedTrip) {
+        let items = trip.entries.map(\.id), model = BookingModel(BookingMachine.overview(of: items), app: self)
+        booking = model
+        model.send(.call(items))
+    }
+
+    func pickVisitDay(for trip: SharedTrip) { booking = BookingModel(BookingMachine.trip(trip.entries.map(\.id)), app: self) }
 }
 
 extension AppModel {

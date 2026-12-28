@@ -660,10 +660,29 @@
     "Call %@ to book" : {
 
     },
+    "Call %@ to book all %lld pets" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Call %1$@ to book all %2$lld pets"
+          }
+        }
+      }
+    },
+    "Call %@ to book both" : {
+
+    },
     "Call again" : {
 
     },
     "Call to book" : {
+
+    },
+    "Call to book all %lld pets" : {
+
+    },
+    "Call to book both" : {
 
     },
     "Cancel" : {
@@ -865,6 +884,12 @@
     "Due" : {
 
     },
+    "Due %lld days apart" : {
+
+    },
+    "Due 1 day apart" : {
+
+    },
     "Due in %lld days" : {
 
     },
@@ -874,7 +899,13 @@
     "Due on %@." : {
 
     },
+    "Due on the same day" : {
+
+    },
     "Due today" : {
+
+    },
+    "Due within %lld days of each other" : {
 
     },
     "Edit" : {
@@ -1275,6 +1306,12 @@
 
     },
     "One reminder tomorrow, on the day." : {
+
+    },
+    "One trip could cover all %lld pets" : {
+
+    },
+    "One trip could cover both pets" : {
 
     },
     "Only a name or a clinic is needed." : {

@@ -36,8 +36,8 @@ struct BookingMachineTests {
     @Test func fromCallToBooked() {
         var records = records
         let visit = Day(2027, 1, 4)
-        let (asking, first) = run(BookingMachine.overview(of: [rabies.id]), &records, .call(rabies.id))
-        guard case .dial(rabies.id, let request)? = first.first else { Issue.record("no call"); return }
+        let (asking, first) = run(BookingMachine.overview(of: [rabies.id]), &records, .call([rabies.id]))
+        guard case .dial([rabies.id], let request)? = first.first else { Issue.record("no call"); return }
         #expect(asking.step == .asking && records == self.records)
         let (_, effects) = run(asking, &records, .callAnswered(request, isPossible: true), .booked, .day(visit), .save)
         #expect(effects == [.tell(.booked(visit)), .close])
@@ -47,7 +47,7 @@ struct BookingMachineTests {
 
     @Test func aCallThatDidNotWorkIsNeverABooking() {
         var records = records
-        let asking = run(BookingMachine.overview(of: [rabies.id]), &records, .call(rabies.id)).state
+        let asking = run(BookingMachine.overview(of: [rabies.id]), &records, .call([rabies.id])).state
         guard case .asked(let request) = asking.call else { Issue.record("no request"); return }
         #expect(run(asking, &records, .callAnswered(UUID(), isPossible: false)).state.call == asking.call, "the answer to an older call")
         #expect(run(asking, &records, .callAnswered(request, isPossible: false)).state.call == .notPossible)
@@ -57,7 +57,7 @@ struct BookingMachineTests {
 
     @Test func noAnswerAsksAgainTomorrow() {
         var records = records
-        let (_, effects) = run(BookingMachine.overview(of: [rabies.id]), &records, .call(rabies.id), .noAnswer)
+        let (_, effects) = run(BookingMachine.overview(of: [rabies.id]), &records, .call([rabies.id]), .noAnswer)
         #expect(effects.suffix(2) == [.tell(.tomorrow), .close])
         #expect(entry(rabies, records).state == .overdue(days: 5), "it stays due")
         #expect(entry(rabies, records).plan?.again == Day(2026, 12, 29))
@@ -77,6 +77,37 @@ struct BookingMachineTests {
         #expect(run(list, &records, .tick(worms.id), .tick(rabies.id), .go).effects == [.record([rabies.id, worms.id])], "in the order of the list")
         _ = run(BookingMachine.reply(.book, about: [rabies.id, worms.id]), &records, .tick(worms.id), .go, .day(today), .save)
         #expect(entry(worms, records).state == .booked(today, inDays: 0) && entry(rabies, records).plan == nil)
+    }
+
+    @Test func oneCallCanBookSeveral() {
+        let visit = Day(2027, 1, 4), both = [rabies.id, worms.id]
+        var records = records
+        let asked = run(BookingMachine.overview(of: both), &records, .call(both), .booked).state
+        #expect(asked.step == .choosing(.book) && asked.chosen == Set(both), "the vet may have had time for only one")
+        #expect(run(asked, &records, .go, .day(visit), .save).effects == [.tell(.booked(visit)), .close])
+        #expect(entry(rabies, records).plan?.booked == visit && entry(worms, records).plan?.booked == visit)
+        records = self.records
+        _ = run(asked, &records, .tick(worms.id), .go, .day(visit), .save)
+        #expect(entry(rabies, records).plan?.booked == visit && entry(worms, records).plan == nil)
+        records = self.records
+        _ = run(BookingMachine.overview(of: both), &records, .call(both), .noAnswer)
+        #expect(entry(rabies, records).plan?.again == Day(2026, 12, 29) && entry(worms, records).plan?.again == Day(2026, 12, 29))
+        records = self.records
+        _ = run(BookingMachine.trip(both), &records, .go, .day(visit), .save)
+        #expect(entry(worms, records).plan?.booked == visit)
+    }
+
+    @Test func backGoesOneStep() {
+        var records = records
+        let both = [rabies.id, worms.id]
+        let day = run(BookingMachine.overview(of: both), &records, .call(both), .call(both), .booked, .tick(worms.id), .go, .day(today)).state
+        let ticks = run(day, &records, .back).state, question = run(ticks, &records, .back).state, start = run(question, &records, .back).state
+        #expect(ticks.step == .choosing(.book) && ticks.chosen == [rabies.id] && ticks.day == nil, "the ticks are as they were left")
+        #expect(question.step == .asking && question.chosen == Set(both) && question.call != .none)
+        #expect(start.step == .overview && start.call == .none && !start.canGoBack, "calling again is not another step")
+        #expect(run(BookingMachine.overview(of: both), &records, .pickDay(worms.id), .back).state.step == .overview)
+        #expect(run(BookingMachine.trip(both), &records, .back).effects == [.close])
+        #expect(records == self.records)
     }
 
     @Test func aPassedVisitIsAskedAbout() {

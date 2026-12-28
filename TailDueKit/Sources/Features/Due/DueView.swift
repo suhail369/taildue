@@ -14,7 +14,11 @@ struct DueView: View {
                     ForEach(app.openVisits) { OpenVisitCard(visit: $0) }
                     if app.list.entries.isEmpty && app.list.waiting.isEmpty { NothingDue() }
                     ForEach(app.list.entries) { entry in
-                        if entry.id == app.list.entries.first?.id && entry.isUrgent { DueCard(entry: entry) } else { DueRow(entry: entry) }
+                        let isFirst = entry.id == app.list.entries.first?.id
+                        if isFirst && entry.isUrgent { DueCard(entry: entry) }
+                        // What is on the card of the trip is not listed a second time.
+                        else if isFirst || app.trip?.entries.contains(entry) != true { DueRow(entry: entry) }
+                        if isFirst, let trip = app.trip { TripCard(trip: trip) }
                     }
                     ForEach(app.list.waiting) { WaitingCard(pet: $0) }
                     ForEach(app.list.undated.filter { !app.list.waiting.contains($0.pet) }) { UndatedRow(undated: $0) }

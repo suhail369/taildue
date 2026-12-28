@@ -77,16 +77,15 @@ private struct DidYouBookIt: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
-        let entry = model.chosen.first, vet = entry.flatMap { app.records.usualVet(of: $0.pet) }
-        BookingPage(model: model, title: Text("Did you book it?"), help: entry.map { Text("\($0.item.title) for \($0.pet.name)") }) {
-            if let vet, let phone = vet.call {
+        BookingPage(model: model, title: Text("Did you book it?"), help: model.about) {
+            if let vet = model.vet, let phone = vet.call {
                 VStack(alignment: .leading, spacing: Space.s2) {
                     if model.state.call == .notPossible { Text("This device cannot start a call. You can call from another phone.").font(.detail) }
                     Labelled(badge: VetMark()) {
                         Text(verbatim: vet.title).font(.rowTitle)
                         Text(verbatim: phone.number).font(.detail).foregroundStyle(Color.textQuiet).textSelection(.enabled)
                     }
-                    if model.state.call != .notPossible, let entry { Button("Call again", systemImage: "phone.fill") { model.send(.call(entry.id)) }.buttonStyle(.chip()) }
+                    if model.state.call != .notPossible { Button("Call again", systemImage: "phone.fill") { model.send(.call(model.chosen.map(\.id))) }.buttonStyle(.chip()) }
                 }
                 .card()
             }
@@ -138,7 +137,7 @@ private struct VisitDay: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
-        BookingPage(model: model, title: Text("When is the visit?"), help: about) {
+        BookingPage(model: model, title: Text("When is the visit?"), help: model.about) {
             DayPicker(day: model.state.day, start: app.today, range: app.today...app.today.adding(months: 24), zone: app.clock.timeZone()) { model.send(.day($0)) }
             (model.state.day.map { Text($0.long) } ?? Text("Tap the day of the visit.")).font(.detail).foregroundStyle(Color.textQuiet)
             if app.permission == .on { reminders?.font(.detail).foregroundStyle(Color.textQuiet) }
@@ -155,6 +154,4 @@ private struct VisitDay: View {
         default: Text("You get a reminder the day before and on the morning of the visit.")
         }
     }
-
-    private var about: Text { Text(verbatim: model.chosen.map { String(localized: "\($0.item.title) for \($0.pet.name)") }.formatted(.list(type: .and))) }
 }

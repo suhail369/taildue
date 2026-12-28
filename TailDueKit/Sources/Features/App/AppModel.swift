@@ -10,6 +10,8 @@ import Observation
     private(set) var phase = Phase.loading
     private(set) var records = Records()
     private(set) var list: DueList
+    /// Pets that one visit could cover, said on the due list.
+    private(set) var trip: SharedTrip?
     private(set) var today: Day
     private(set) var permission = ReminderPermission.notAsked
     private(set) var drafts: [UUID: AddMachine.State] = [:]
@@ -119,6 +121,7 @@ import Observation
     private func update() {
         today = clock.today
         list = DueList(records, today: today)
+        trip = list.sharedTrip(records, today: today, within: SharedTrip.usualLimit)
         schedule()
     }
 
