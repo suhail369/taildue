@@ -28,11 +28,13 @@ struct PhotoTests {
         defer { try? FileManager.default.removeItem(at: folder) }
         let original = try phonePhoto(), loki = UUID(), old = UUID()
         #expect(try details(of: original)[kCGImagePropertyGPSDictionary] != nil)
-        try await photos.keep(original, as: loki)
-        try await photos.keep(original, as: old)
+        try await photos.keep(original, as: loki, for: .pet)
+        try await photos.keep(original, as: old, for: .booklet)
         let kept = try details(of: #require(await photos.picture(loki)))
         #expect(kept[kCGImagePropertyGPSDictionary] == nil)
         #expect(kept[kCGImagePropertyPixelWidth] as? Int == 1000 && kept[kCGImagePropertyPixelHeight] as? Int == 667)
+        let page = try details(of: #require(await photos.picture(old)))
+        #expect(page[kCGImagePropertyPixelWidth] as? Int == 2400 && page[kCGImagePropertyGPSDictionary] == nil, "a batch number has to stay readable")
         await photos.removeAll(except: [loki])
         #expect(await photos.picture(loki) != nil)
         #expect(await photos.picture(old) == nil)
@@ -40,6 +42,6 @@ struct PhotoTests {
 
     @Test func aFileThatIsNoPictureIsRefused() async {
         let photos = FilePhotoStore(folder: FileManager.default.temporaryDirectory.appending(path: "taildue-\(UUID())"))
-        await #expect(throws: FilePhotoStore.Problem.self) { try await photos.keep(Data("hello".utf8), as: UUID()) }
+        await #expect(throws: FilePhotoStore.Problem.self) { try await photos.keep(Data("hello".utf8), as: UUID(), for: .booklet) }
     }
 }

@@ -15,7 +15,8 @@ public struct Backup: Equatable, Sendable {
 extension Records {
     public var isEmpty: Bool { pets.isEmpty }
 
-    public var photos: Set<UUID> { Set(pets.values.compactMap(\.photo)) }
+    /// Every photo file that is in use: of the pets and of their booklets.
+    public var photos: Set<UUID> { Set(pets.values.compactMap(\.photo)).union(booklet.keys) }
 
     /// Changes whenever anything in the records does. It is worked out from the records themselves, so it cannot miss a change the way a counter can.
     public var fingerprint: String {

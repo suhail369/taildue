@@ -54,6 +54,11 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
 - First launch with a real person and a stopwatch. The brief asks for a dose recorded in under 30 seconds.
 - VoiceOver wording is written down but not tested.
 - The Hindi in the previews is a draft and needs a fluent speaker.
+- The photo screens were built without drawings and have not been reviewed by the product owner. None of them is in the design system yet:
+  - A pet's page has a row of booklet photos, each with "No dates added yet", the number of doses added, or "Done". "Done" and doses have a tick, so they do not rely on colour.
+  - One photo fills a deep violet screen. The doses that came from it stand below it, so an owner sees which stickers of a full page are left.
+  - While a dose is added, its photo stays above the questions and keeps its zoom. It then takes the place of the empty sticker. At the largest text sizes it scrolls with the question.
+  - Below the photo, text grows less than elsewhere, because it would otherwise push the photo off the screen.
 - The app goes further than the drawings in five places, asked for by the product owner on 2026-12-28 after trying it. None of them is in the design system yet:
   - A pet's badge shows its photo, or its animal as an emoji, instead of its first letter.
   - An owner can mix a pet colour. It stays the same in light and dark, its text turns black or white, and a button on it takes the text's colour.

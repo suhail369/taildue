@@ -16,12 +16,14 @@ struct DueView: View {
                         if entry.id == app.list.entries.first?.id && entry.state.isUrgent { FirstDueCard(entry: entry) } else { DueRow(entry: entry) }
                     }
                     ForEach(app.list.waiting) { WaitingCard(pet: $0) }
+                    ForEach(app.list.undated.filter { !app.list.waiting.contains($0.pet) }) { UndatedRow(undated: $0) }
                     if app.backup.shouldOffer { BackupOfferCard() }
                 }
                 .page()
             }
             .background(Color.ground)
             .navigationTitle("Due")
+            .navigationDestination(for: OpenPhoto.self) { PhotoView(start: $0) }
             .toolbar { ToolbarItem(placement: .primaryAction) { AddMenu() } }
         }
     }
@@ -102,12 +104,39 @@ private struct WaitingCard: View {
         VStack(alignment: .leading, spacing: Space.s4) {
             Labelled(badge: PetFace(pet)) {
                 Text(verbatim: pet.name).font(.rowTitle)
-                Text("No vaccine recorded yet").font(.detail).foregroundStyle(Color.textQuiet)
+                if let undated = app.list.undated.first(where: { $0.id == pet.id }) {
+                    undated.count.font(.detail).foregroundStyle(Color.textQuiet)
+                    Text("No dates added yet").font(.detail).foregroundStyle(Color.textQuiet)
+                } else {
+                    Text("No vaccine recorded yet").font(.detail).foregroundStyle(Color.textQuiet)
+                }
             }
             Button(app.drafts[pet.id] == nil ? "Add the newest sticker" : "Continue") { app.addSticker(for: pet) }.buttonStyle(.wide())
         }
         .card()
     }
+}
+
+/// What only stands on a photo gets no reminder, and the owner should not think that it does.
+private struct UndatedRow: View {
+    let undated: UndatedPhotos
+
+    var body: some View {
+        NavigationLink(value: OpenPhoto(photo: undated.photos[0].id)) {
+            Labelled(badge: PetFace(undated.pet)) {
+                undated.count.font(.rowTitle)
+                Text(verbatim: undated.pet.name).font(.detail).foregroundStyle(Color.textQuiet)
+                StatusTag(Text("No dates added yet"), icon: "photo", tone: .plain)
+            }
+            .card()
+        }
+        .buttonStyle(.plain)
+        .accessibilityHint(Text("Opens the photo"))
+    }
+}
+
+private extension UndatedPhotos {
+    var count: Text { photos.count == 1 ? Text("1 booklet photo") : Text("\(photos.count) booklet photos") }
 }
 
 private struct RemindersOffCard: View {

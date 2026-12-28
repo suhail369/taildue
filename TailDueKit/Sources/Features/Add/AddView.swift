@@ -4,10 +4,14 @@ import SwiftUI
 
 struct AddView: View {
     let model: AddModel
+    @Environment(\.dynamicTypeSize) private var textSize
+    /// The height without the keyboard. The photo gives way to it, so the text field stays in view on a small phone too.
+    @State private var room: CGFloat = 0
 
     var body: some View {
         NavigationStack {
-            Group {
+            // Not a Group: that would give every step a photo of its own.
+            ZStack {
                 switch model.state.step {
                 case .pet: PetStepView(model: model)
                 case .sticker: StickerStepView(model: model)
@@ -16,6 +20,14 @@ struct AddView: View {
                 case .saved: SavedView(model: model)
                 }
             }
+            // Outside the steps, so it stays zoomed in on the same sticker from one question to the next.
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if let page = model.state.page, model.state.step != .saved, !textSize.isAccessibilitySize {
+                    PagePanel(id: page, height: min(210, max(100, room - 200))).background(Color.ground, ignoresSafeAreaEdges: .top)
+                }
+            }
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { room = $0 }
+            .photoChoice(isOpen: Bindable(model).isChoosingPhoto, for: model.state.petID, current: model.state.page, limit: model.state.step == .sticker ? PhotoChoice.most : 1, adder: model.pages) { model.send(.page($0)) }
             .background(Color.ground)
             .inlineTitle()
             .toolbar { if model.state.step != .saved { buttons } }
@@ -27,6 +39,10 @@ struct AddView: View {
             ToolbarItem(placement: .cancellationAction) {
                 Button("Back", systemImage: "chevron.backward") { model.send(.back) }
             }
+        }
+        if model.state.page != nil, model.state.step != .saved {
+            // Up here it covers nothing the owner wants to read.
+            ToolbarItem(placement: .principal) { Button("Change photo") { model.isChoosingPhoto = true }.buttonStyle(.chip()) }
         }
         ToolbarItem(placement: .primaryAction) {
             Button("Close", systemImage: "xmark") { model.close() }
@@ -42,6 +58,7 @@ struct StepPage<Content: View>: View {
     let action: Text
     @ViewBuilder let content: Content
     @State private var isAskingAboutPast = false
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         ScrollViewReader { page in
@@ -52,6 +69,8 @@ struct StepPage<Content: View>: View {
                         question.font(.question).accessibilityAddTraits(.isHeader)
                         help?.foregroundStyle(Color.textQuiet)
                     }
+                    if let page = model.state.page, textSize.isAccessibilitySize { PagePanel(id: page, height: 210).clipShape(.rect(cornerRadius: Radius.md)) }
+                    AdderNote(state: model.pages.state)
                     content
                 }
                 .page()

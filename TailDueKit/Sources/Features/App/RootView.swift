@@ -35,9 +35,9 @@ public struct RootView: View {
     }
 
     private var tabs: some View {
-        TabView {
-            Tab("Due", systemImage: "checklist") { DueView() }
-            Tab("Pets", systemImage: "book.closed") { PetsView() }
+        TabView(selection: Bindable(app).place) {
+            Tab("Due", systemImage: "checklist", value: AppModel.Place.due) { DueView() }
+            Tab("Pets", systemImage: "book.closed", value: AppModel.Place.pets) { PetsView() }
         }
     }
 }

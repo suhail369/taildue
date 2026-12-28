@@ -1,8 +1,7 @@
 import Foundation
 import SwiftData
 
-/// Adds the pet's photo. A later version is added beside this one, never edited in place, so an owner's records
-/// survive every update. Every value has a default and nothing is unique, which keeps syncing possible later.
+/// Adds the pet's photo. Never edit it: phones that still have it must be able to move on to the next one.
 enum SchemaV2: VersionedSchema {
     static let versionIdentifier = Schema.Version(2, 0, 0)
     static var models: [any PersistentModel.Type] { [PetRecord.self, ItemRecord.self, DoseRecord.self] }

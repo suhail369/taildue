@@ -74,7 +74,7 @@ struct AddMachineTests {
         run.send(.choose(.deworming), .when(.today(today)))
         let pet = try #require(run.records.pets.values.first)
         let stored = try JSONDecoder().decode(AddMachine.State.self, from: JSONEncoder().encode(run.drafts[pet.id]))
-        let tomorrow = AddMachine.resume(stored, pet: pet, today: today.adding(days: 1))
+        let tomorrow = AddMachine.resume(stored, pet: pet, today: today.adding(days: 1), records: run.records)
         #expect(tomorrow.choice == .deworming)
         #expect(tomorrow.dose.when == .picked(today), "yesterday's Today is still yesterday")
     }

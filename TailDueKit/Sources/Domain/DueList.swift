@@ -39,6 +39,8 @@ public struct DueList: Equatable, Sendable {
     public let entries: [DueEntry]
     /// Pets with nothing recorded yet.
     public let waiting: [Pet]
+    /// Photos that nobody typed anything in from. They belong here, because what is on them gets no reminder.
+    public let undated: [UndatedPhotos]
 
     public init(_ records: Records, today: Day) {
         let here = records.pets.values.filter { $0.archived == nil }
@@ -48,7 +50,9 @@ public struct DueList: Equatable, Sendable {
                 return DueEntry(pet: pet, item: item, next: next, state: DueState(next: next, today: today))
             }
         }.sorted { DueList.order($0) < DueList.order($1) }
-        waiting = here.filter { records.items(of: $0.id).isEmpty }.sorted { ($0.added, $0.id.uuidString) < ($1.added, $1.id.uuidString) }
+        let inOrder = here.sorted { ($0.added, $0.id.uuidString) < ($1.added, $1.id.uuidString) }
+        waiting = inOrder.filter { records.items(of: $0.id).isEmpty }
+        undated = inOrder.map { pet in UndatedPhotos(pet: pet, photos: records.booklet(of: pet.id).filter { records.note(on: $0) == .noDates }) }.filter { !$0.photos.isEmpty }
     }
 
     private static func order(_ entry: DueEntry) -> (Int, Day, String, String) {

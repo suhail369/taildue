@@ -6,10 +6,12 @@ import Observation
 import SwiftUI
 
 /// The pets' pictures, ready to draw. They stay in memory, so no screen ever waits for a file.
+/// Booklet photos are larger and there are more of them, so only small ones stay, and only once they were seen.
 @Observable final class PhotoAlbum {
     private struct Look: Hashable { let kind: Pet.Kind, tint: PetTint, photo: UUID? }
 
     private var photos: [UUID: Image] = [:]
+    private var pages: [UUID: Image] = [:]
     @ObservationIgnored private var files: [Look: Data] = [:]
     @ObservationIgnored private let store: any PhotoStore
 
@@ -20,22 +22,42 @@ import SwiftUI
         photo.flatMap { photos[$0] }.map(PetPicture.photo) ?? (kind ?? .other).picture
     }
 
-    func open(_ used: Set<UUID>) async {
-        await store.removeAll(except: used)
-        for id in used where photos[id] == nil { await load(id) }
+    func open(_ records: Records) async {
+        await store.removeAll(except: records.photos)
+        for id in records.pets.values.compactMap(\.photo) where photos[id] == nil { await load(id) }
     }
 
     /// False when the file was not a picture or the phone is full.
     func keep(_ picture: Data, as id: UUID) async -> Bool {
-        guard (try? await store.keep(picture, as: id)) != nil else { return false }
+        guard (try? await store.keep(picture, as: id, for: .pet)) != nil else { return false }
         await load(id)
         return photos[id] != nil
     }
 
     func remove(_ id: UUID) async {
-        photos[id] = nil
+        (photos[id], pages[id]) = (nil, nil)
         await store.remove(id)
     }
+
+    // MARK: Booklet
+
+    func keepPage(_ picture: Data, as id: UUID) async -> Bool { (try? await store.keep(picture, as: id, for: .booklet)) != nil }
+
+    /// A small one for lists. Empty until `loadSmallPage` is done, or when the file is missing.
+    func smallPage(_ id: UUID) -> Image? { pages[id] }
+
+    func loadSmallPage(_ id: UUID) async {
+        guard pages[id] == nil, let data = await store.picture(id), let image = await PhotoAlbum.decode(data, longestSide: 600) else { return }
+        pages[id] = Image(decorative: image, scale: 1)
+    }
+
+    /// Large enough to read a batch number. It takes a lot of memory, so the screen that shows it lets go of it afterwards.
+    func page(_ id: UUID) async -> CGImage? {
+        guard let data = await store.picture(id) else { return nil }
+        return await PhotoAlbum.decode(data, longestSide: 2400)
+    }
+
+    // MARK: Reminders
 
     /// For the reminder. Drawn once for each look, because one pet can have dozens of reminders.
     func file(for pet: Pet) -> Data? {
@@ -47,14 +69,14 @@ import SwiftUI
         return file
     }
 
+    /// 540 is enough for the biggest badge on the sharpest screen.
     private func load(_ id: UUID) async {
-        guard let data = await store.picture(id), let image = await PhotoAlbum.decode(data) else { return }
+        guard let data = await store.picture(id), let image = await PhotoAlbum.decode(data, longestSide: 540) else { return }
         photos[id] = Image(decorative: image, scale: 1)
     }
 
-    /// Large enough for the biggest badge on the sharpest screen.
-    @concurrent private nonisolated static func decode(_ data: Data) async -> CGImage? {
-        let options = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: 540, kCGImageSourceShouldCacheImmediately: true] as CFDictionary
+    @concurrent private nonisolated static func decode(_ data: Data, longestSide: Int) async -> CGImage? {
+        let options = [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailMaxPixelSize: longestSide, kCGImageSourceShouldCacheImmediately: true] as CFDictionary
         return CGImageSourceCreateWithData(data as CFData, nil).flatMap { CGImageSourceCreateThumbnailAtIndex($0, 0, options) }
     }
 }

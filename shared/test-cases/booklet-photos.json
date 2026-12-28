@@ -1,0 +1,8 @@
+[
+  { "why": "nothing typed in yet", "doses": 0, "done": false, "note": "noDates", "onDueList": true },
+  { "why": "one dose came from it", "doses": 1, "done": false, "note": "doses", "onDueList": false },
+  { "why": "one page often has several stickers", "doses": 6, "done": false, "note": "doses", "onDueList": false },
+  { "why": "a cover, or dates that were typed in before", "doses": 0, "done": true, "note": "done", "onDueList": false },
+  { "why": "the owner has everything", "doses": 3, "done": true, "note": "done", "onDueList": false },
+  { "why": "an archived pet has nothing coming up", "doses": 0, "done": false, "archived": true, "note": "noDates", "onDueList": false }
+]

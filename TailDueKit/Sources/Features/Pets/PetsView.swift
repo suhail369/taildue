@@ -25,6 +25,7 @@ struct PetsView: View {
             .background(Color.ground)
             .navigationTitle("Pets")
             .navigationDestination(for: UUID.self) { PetView(id: $0) }
+            .navigationDestination(for: OpenPhoto.self) { PhotoView(start: $0) }
         }
     }
 }

@@ -9,7 +9,8 @@ struct BackupTests {
 
     var records: Records {
         let rabies = TrackedItem(id: UUID(), petID: bruno.id, kind: .vaccine, name: "Rabies", firstDue: Day(2027, 2, 28))
-        return Records(pets: [bruno], items: [rabies], doses: [Dose(id: UUID(), itemID: rabies.id, given: Day(2026, 12, 28), nextDue: Day(2027, 12, 28), recorded: Date(timeIntervalSince1970: 1_798_450_860.123))])
+        let page = BookletPhoto(id: UUID(), petID: bruno.id, added: Date(timeIntervalSince1970: 2.5), isDone: true)
+        return Records(pets: [bruno], items: [rabies], doses: [Dose(id: UUID(), itemID: rabies.id, given: Day(2026, 12, 28), nextDue: Day(2027, 12, 28), recorded: Date(timeIntervalSince1970: 1_798_450_860.123), photo: page.id)], booklet: [page])
     }
 
     func sample(_ name: String) throws -> Data {
@@ -23,9 +24,9 @@ struct BackupTests {
 
     /// A field added to the app but forgotten in the file would be lost by every restore. When this fails, add it to `BackupLayout` and to the samples.
     @Test func nothingTheAppStoresIsForgotten() throws {
-        let item = try #require(records.items.values.first), dose = try #require(records.doses.values.first)
-        #expect([Mirror(reflecting: bruno), Mirror(reflecting: item), Mirror(reflecting: dose)].map(\.children.count) == [7, 5, 5])
-        #expect(Mirror(reflecting: records).children.count == 3)
+        let item = try #require(records.items.values.first), dose = try #require(records.doses.values.first), page = try #require(records.booklet.values.first)
+        #expect([Mirror(reflecting: bruno), Mirror(reflecting: item), Mirror(reflecting: dose), Mirror(reflecting: page)].map(\.children.count) == [7, 5, 6, 4])
+        #expect(Mirror(reflecting: records).children.count == 4)
     }
 
     @Test func theSampleOfVersion1IsReadAndWrittenAsBefore() throws {
@@ -35,6 +36,17 @@ struct BackupTests {
         #expect(bruno.tint.text == "#1E90FF" && bruno.photo != nil && chhotu.archived == Day(2026, 11, 2) && chhotu.kind == .cat)
         #expect(DueList(records, today: Day(2026, 12, 28)).entries.map(\.next) == [Day(2027, 2, 28), Day(2027, 12, 28)])
         #expect(String(decoding: try backup.file(), as: UTF8.self) + "\n" == String(decoding: file, as: UTF8.self))
+    }
+
+    @Test func theSampleOfVersion2IsReadAndWrittenAsBefore() throws {
+        let file = try sample("version-2.json"), backup = try Backup(file: file), records = backup.records
+        let loki = try #require(records.pets.values.first), pages = records.booklet(of: loki.id)
+        #expect(pages.map { records.note(on: $0) } == [.doses(2), .noDates, .done] && backup.photos.count == 4)
+        #expect(String(decoding: try backup.file(), as: UTF8.self) + "\n" == String(decoding: file, as: UTF8.self))
+
+        let text = String(decoding: file, as: UTF8.self), wrong = text.replacingOccurrences(of: "\"photo\" : \"00000000-0000-4000-8000-00000000F011\"", with: "\"photo\" : \"00000000-0000-4000-8000-00000000F099\"")
+        #expect(wrong != text)
+        #expect(throws: Backup.Problem.damaged, "a dose points at a photo that is not there") { try Backup(file: Data(wrong.utf8)) }
     }
 
     @Test func aFileThatIsNotRightSaysWhatIsWrong() throws {
@@ -57,11 +69,14 @@ struct BackupTests {
     @Test func fingerprintFollowsTheRecords() {
         var changed = records
         let before = changed.fingerprint
-        #expect(Records(pets: Array(changed.pets.values), items: Array(changed.items.values), doses: Array(changed.doses.values)).fingerprint == before)
+        #expect(Records(pets: Array(changed.pets.values), items: Array(changed.items.values), doses: Array(changed.doses.values), booklet: Array(changed.booklet.values)).fingerprint == before)
         var pet = bruno
         pet.photo = UUID()
         changed.apply([.savePet(pet)])
         #expect(changed.fingerprint != before)
+        let after = changed.fingerprint
+        changed.apply(changed.booklet.keys.map(Records.Change.deletePhoto))
+        #expect(changed.fingerprint != after)
     }
 
     // MARK: Names

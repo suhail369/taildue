@@ -6,10 +6,17 @@ import Observation
 @Observable public final class AddModel: Identifiable {
     private(set) var state: AddMachine.State
     let app: AppModel
+    let pages = BookletAdder()
+    var isChoosingPhoto = false
 
     init(_ start: AddMachine.State, app: AppModel) { (state, self.app) = (start, app) }
 
-    var missing: AddMachine.Missing? { AddMachine.missing(state, today: app.today, records: app.records) }
+    var missing: AddMachine.Missing? {
+        let missing = AddMachine.missing(state, today: app.today, records: app.records)
+        // Saving before the photo is there would leave the dose without it.
+        let waits = pages.state.isAdding && (state.step == .next || state.step == .record)
+        return waits && (missing == nil || missing == .dose(.nextInPast)) ? .photo : missing
+    }
     /// The next date has passed and nothing else is wrong. The owner has to say that this is right.
     var isMissed: Bool { missing == .dose(.nextInPast) }
     /// The last dose already recorded of the same item.

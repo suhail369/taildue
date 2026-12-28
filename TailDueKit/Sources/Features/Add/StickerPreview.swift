@@ -3,13 +3,14 @@ import Domain
 import SwiftUI
 
 /// The sticker as it will be in the booklet. It fills in while the owner answers, so it is always clear what is being recorded, and for whom.
+/// A photo of the real one takes its place.
 struct StickerPreview: View {
     let model: AddModel
     @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         let state = model.state
-        if !textSize.isAccessibilitySize {
+        if !textSize.isAccessibilitySize, state.page == nil {
             DoseSticker(title: item.map { .filled($0.title) } ?? .blank, detail: Text(verbatim: state.name), symbol: item?.symbol, color: state.tint.color,
                         nextDue: next.map { .filled(Text($0.short)) } ?? .blank, mark: state.dose.isNotYet ? .notYet : .toStamp(state.dose.given.map { Text($0.short) })) {
                 PetFace(kind: state.kind, photo: state.photo.photo, color: .ready(.surface))
@@ -19,7 +20,7 @@ struct StickerPreview: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(item.map { Text("\($0.title) for \(Text(verbatim: state.name))") } ?? Text(verbatim: state.name))
         } else if let item {
-            // With very large text the sticker would fill the screen, so only its words are left.
+            // With very large text or a photo above it the sticker would fill the screen, so only its words are left.
             Text("\(item.title) for \(Text(verbatim: state.name))").font(.rowTitle)
         }
     }

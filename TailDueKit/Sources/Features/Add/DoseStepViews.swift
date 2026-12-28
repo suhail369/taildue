@@ -7,8 +7,9 @@ struct StickerStepView: View {
     @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
-        StepPage(model: model, question: question, help: isFirst ? Text("Look for the newest sticker or date in the paper booklet.") : nil, action: Text("Next")) {
-            if !textSize.isAccessibilitySize { StickerPreview(model: model) }
+        StepPage(model: model, question: question, help: help, action: Text("Next")) {
+            if model.state.page == nil, !model.pages.state.isAdding { offer }
+            if !textSize.isAccessibilitySize, model.state.page == nil { StickerPreview(model: model) }
             TileGrid(narrowest: 150) {
                 ForEach(AddMachine.ItemChoice.allCases, id: \.self) { choice in
                     let isOn = model.state.choice == choice
@@ -28,6 +29,17 @@ struct StickerStepView: View {
             }
             GivenField(model: model).padding(.top, Space.s2)
         }
+    }
+
+    private var help: Text? {
+        if !model.pages.state.added.isEmpty { return Text("Saved in the booklet. You can add the dates now or later.") }
+        return isFirst ? Text("Look for the newest sticker or date in the paper booklet.") : nil
+    }
+
+    private var offer: some View {
+        let isEmpty = model.app.records.booklet(of: model.state.petID).isEmpty
+        return PhotoOffer(title: isEmpty ? Text("Add photos of the booklet") : Text("Use a booklet photo"),
+                          detail: isEmpty ? Text("Type from the photo now, or add the dates later.") : Text("It stays in view while you type.")) { model.isChoosingPhoto = true }
     }
 
     /// The newest sticker is enough to start. After that the owner may add anything, also an older one.
@@ -70,6 +82,7 @@ struct RecordStepView: View {
     var body: some View {
         StepPage(model: model, question: Text("New dose for \(model.state.name)"), action: Text("Record as given")) {
             StickerPreview(model: model)
+            if model.state.page == nil, !model.pages.state.isAdding { PhotoOffer(title: Text("Add a photo of the sticker"), detail: nil) { model.isChoosingPhoto = true } }
             GivenField(model: model, allowsNotYet: false)
             Text("What next date did the vet write?").font(.rowTitle).accessibilityAddTraits(.isHeader).padding(.top, Space.s3).id(Self.nextQuestion)
             NextField(model: model)

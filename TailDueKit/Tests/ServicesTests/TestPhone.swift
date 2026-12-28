@@ -56,12 +56,17 @@ final class TestPhone {
 
     // MARK: Things to record
 
-    func addPet(_ name: String, photo shade: Double? = nil) async throws -> Pet {
+    func addPet(_ name: String, photo shade: Double? = nil, page: Double? = nil) async throws -> Pet {
         let id = UUID()
-        if let shade { try await photos.keep(picture(shade), as: id) }
+        if let shade { try await photos.keep(picture(shade), as: id, for: .pet) }
         let pet = Pet(id: UUID(), name: name, kind: .dog, tint: .sky, photo: shade == nil ? nil : id, added: Date(timeIntervalSince1970: 1_798_450_860.123))
         let item = TrackedItem(id: UUID(), petID: pet.id, kind: .vaccine, name: "Rabies")
-        records.apply([.savePet(pet), .saveItem(item), .saveDose(Dose(id: UUID(), itemID: item.id, given: today, nextDue: today.adding(months: 12), recorded: pet.added))])
+        let photo = BookletPhoto(id: UUID(), petID: pet.id, added: pet.added)
+        if let page {
+            try await photos.keep(picture(page), as: photo.id, for: .booklet)
+            records.apply([.savePet(pet), .savePhoto(photo)])
+        }
+        records.apply([.savePet(pet), .saveItem(item), .saveDose(Dose(id: UUID(), itemID: item.id, given: today, nextDue: today.adding(months: 12), recorded: pet.added, photo: page == nil ? nil : photo.id))])
         return pet
     }
 

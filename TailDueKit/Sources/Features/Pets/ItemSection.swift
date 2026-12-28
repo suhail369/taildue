@@ -7,6 +7,11 @@ struct ItemSection: View {
     let item: TrackedItem
     let pet: Pet
     @Environment(AppModel.self) private var app
+    @State private var adder = BookletAdder()
+    /// The dose that gets a photo.
+    @State private var dose: Dose?
+    @State private var isChoosing = false
+    @State private var saveFailed = false
 
     private var isHere: Bool { pet.archived == nil }
     private var color: PetColor { isHere ? pet.tint.color : .ready(.petSlate) }
@@ -21,21 +26,59 @@ struct ItemSection: View {
             }
             .accessibilityAddTraits(.isHeader)
             if let state = app.list.entries.first(where: { $0.item.id == item.id })?.state, state != .later { state.tag }
+            if let newest = doses.first, let photo = newest.photo { photoRow(photo, of: newest) }
+            AdderNote(state: adder.state)
             older(Array(doses.dropFirst()))
             if isHere {
                 ChipRows {
                     Button("Record as given") { app.record(item, for: pet) }
                     Button(next == nil ? "Add the next date" : "Change the date") { app.setDate(of: item, for: pet) }
+                    if let newest = doses.first, newest.photo == nil { Button("Add a photo", systemImage: "photo.badge.plus") { choose(for: newest) } }
                 }
                 .buttonStyle(.chip())
             }
         }
         .padding(.top, Space.s4)
+        .photoChoice(isOpen: $isChoosing, for: pet.id, current: nil, adder: adder) { if let photo = $0 { link(photo) } }
+        .alert("Could not save. Nothing was changed.", isPresented: $saveFailed) {}
     }
 
     private func older(_ doses: [Dose]) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            ForEach(doses) { DoseStep(title: Text($0.given.long), detail: Text("Given"), continues: $0.id != doses.last?.id) }
+            ForEach(doses) { dose in
+                DoseStep(title: Text(dose.given.long), detail: Text("Given"), continues: dose.id != doses.last?.id) {
+                    if let photo = dose.photo {
+                        NavigationLink(value: OpenPhoto(photo: photo, dose: dose.id)) { SmallPage(id: photo).frame(width: 44, height: 44) }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(Text("Photo of the dose of \(dose.given.long)"))
+                    } else if isHere {
+                        Button { choose(for: dose) } label: { Image(systemName: "photo.badge.plus").foregroundStyle(Color.ink).dynamicTypeSize(...DynamicTypeSize.accessibility1).frame(width: 44, height: 44).contentShape(.rect) }
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(Text("Add a photo to the dose of \(dose.given.long)"))
+                    }
+                }
+            }
         }
+    }
+
+    // MARK: Photos
+
+    private func photoRow(_ photo: UUID, of dose: Dose) -> some View {
+        NavigationLink(value: OpenPhoto(photo: photo, dose: dose.id)) {
+            Labelled(badge: SmallPage(id: photo).frame(width: 64, height: 64)) {
+                Text("Photo of this dose").font(.rowTitle)
+                Text("Tap to read it").font(.detail).foregroundStyle(Color.textQuiet)
+            }
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func choose(for dose: Dose) { (self.dose, isChoosing) = (dose, true) }
+
+    private func link(_ photo: UUID) {
+        // Looked up again, because it may have changed while the photo was being added.
+        guard var dose = dose.flatMap({ app.records.doses[$0.id] }) else { return }
+        dose.photo = photo
+        Task { do { try await app.save([.saveDose(dose)]) } catch { saveFailed = true } }
     }
 }

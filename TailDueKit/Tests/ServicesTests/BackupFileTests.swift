@@ -7,7 +7,7 @@ struct BackupFileTests {
     /// Moving to a new phone: the same records, the same photos and the same reminders.
     @Test(arguments: [true, false]) func aNewPhoneGetsEverythingBack(fromFolder: Bool) async throws {
         let old = try TestPhone()
-        let bruno = try await old.addPet("Bruno", photo: 0.8), chhotu = try await old.addPet("छोटू", photo: 0.2)
+        let bruno = try await old.addPet("Bruno", photo: 0.8), chhotu = try await old.addPet("छोटू", photo: 0.2, page: 0.5)
         _ = try await old.addPet("Loki")
         try await old.pickFolder()
         #expect(old.state.trouble == nil && old.state.last?.file == "2026-12-28 TailDue.json" && old.state.folder?.name == "TailDue")
@@ -16,7 +16,8 @@ struct BackupFileTests {
         let new = try TestPhone()
         #expect(try await new.restore(source) == 0)
         #expect(new.records == old.records)
-        for photo in [bruno.photo!, chhotu.photo!] { #expect(new.photos.data(photo) == old.photos.data(photo)) }
+        #expect(new.records.photos.count == 3 && new.records.photos.isSuperset(of: [bruno.photo!, chhotu.photo!]))
+        for photo in new.records.photos { #expect(new.photos.data(photo) == old.photos.data(photo)) }
         func reminders(_ phone: TestPhone) -> [PlannedReminder] {
             ReminderPlan(DueList(phone.records, today: phone.today), earliest: phone.today, settings: ReminderSettings(), limit: 64).reminders
         }
@@ -168,6 +169,14 @@ struct BackupFileTests {
         #expect(phone.records == before && phone.photos.data(bruno.photo!) == picture)
         try await phone.restore(.beforeRestore)
         #expect(phone.records == other.records, "and back again")
+    }
+
+    @Test func theSampleOfVersion2StillOpens() async throws {
+        let shared = URL(filePath: #filePath).deletingLastPathComponent().appending(path: "../../../shared/backups")
+        let phone = try TestPhone()
+        #expect(try await phone.restore(.file(shared.appending(path: "version-2.zip"))) == 0)
+        #expect(try phone.records == Backup(file: Data(contentsOf: shared.appending(path: "version-2.json"))).records)
+        #expect(phone.records.photos.count == 4 && phone.records.photos.allSatisfy(phone.photos.has))
     }
 
     @Test func theSampleOfVersion1StillOpens() async throws {

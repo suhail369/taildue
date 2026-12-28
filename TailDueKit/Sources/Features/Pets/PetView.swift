@@ -34,6 +34,7 @@ struct PetView: View {
             let items = app.records.items(of: id).filter { pet.archived == nil || !app.records.doses(of: $0.id).isEmpty }
             if items.isEmpty { Text("No vaccine recorded yet").foregroundStyle(Color.textQuiet) }
             ForEach(items) { ItemSection(item: $0, pet: pet) }
+            BookletSection(pet: pet).padding(.top, Space.s4)
             actions(pet).padding(.top, Space.s4)
         }
         .toolbar { if pet.archived == nil { ToolbarItem(placement: .primaryAction) { Button("Edit") { isEditing = true } } } }
@@ -67,8 +68,10 @@ struct PetView: View {
             .confirmationDialog("Delete \(pet.name)?", isPresented: $isDeleting, titleVisibility: .visible) {
                 Button("Delete \(pet.name)", role: .destructive) { change([.deletePet(id)], then: { dismiss() }) }
             } message: {
-                let count = app.records.items(of: id).reduce(0) { $0 + app.records.doses(of: $1.id).count }
-                count == 1 ? Text("This also deletes 1 dose. It cannot be undone.") : Text("This also deletes \(count) doses. It cannot be undone.")
+                let doses = app.records.items(of: id).reduce(0) { $0 + app.records.doses(of: $1.id).count }, photos = app.records.booklet(of: id).count
+                Text(verbatim: [doses == 0 ? nil : doses == 1 ? String(localized: "This also deletes 1 dose.") : String(localized: "This also deletes \(doses) doses."),
+                                photos == 0 ? nil : photos == 1 ? String(localized: "1 booklet photo is deleted too.") : String(localized: "\(photos) booklet photos are deleted too."),
+                                String(localized: "It cannot be undone.")].compactMap(\.self).joined(separator: " "))
             }
     }
 

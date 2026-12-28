@@ -46,14 +46,17 @@ struct StoreTests {
     }
 
     func changes(to records: Records, step: Int, using random: inout Seeded) -> [Records.Change] {
-        let pet = pick(records.pets, using: &random), item = pick(records.items, using: &random), dose = pick(records.doses, using: &random)
-        switch Int.random(in: 0..<9, using: &random) {
+        let pet = pick(records.pets, using: &random), item = pick(records.items, using: &random), dose = pick(records.doses, using: &random), photo = pick(records.booklet, using: &random)
+        switch Int.random(in: 0..<13, using: &random) {
         case 0, 1, 2:
-            if let item { return [.saveDose(Dose(id: random.id(), itemID: item.id, given: today.adding(days: -step), nextDue: step.isMultiple(of: 3) ? nil : today, recorded: Date(timeIntervalSince1970: Double(step))))] }
+            if let item { return [.saveDose(Dose(id: random.id(), itemID: item.id, given: today.adding(days: -step), nextDue: step.isMultiple(of: 3) ? nil : today, recorded: Date(timeIntervalSince1970: Double(step)), photo: photo?.id))] }
         case 3, 4: if let pet { return [.saveItem(TrackedItem(id: random.id(), petID: pet.id, kind: .vaccine, name: "Rabies \(step)", firstDue: today))] }
         case 5: if var pet { pet.name = "छोटू \(step)"; pet.archived = today; pet.photo = random.id(); pet.tint = .own(OwnColor(red: 30, green: 144, blue: UInt8(step))); return [.savePet(pet)] }
         case 6: if let dose { return [.deleteDose(dose.id)] }
         case 7: if let item, step.isMultiple(of: 2) { return [.deleteItem(item.id)] }
+        case 8, 9: if let pet { return [.savePhoto(BookletPhoto(id: random.id(), petID: pet.id, added: Date(timeIntervalSince1970: Double(step))))] }
+        case 10: if var photo { photo.isDone.toggle(); return [.savePhoto(photo)] }
+        case 11: if let photo { return [.deletePhoto(photo.id)] }
         default: if let pet, step.isMultiple(of: 5) { return [.deletePet(pet.id)] }
         }
         return [.savePet(Pet(id: random.id(), name: "Pet \(step)", kind: .cat, tint: .sand, added: Date(timeIntervalSince1970: Double(step))))]
@@ -86,6 +89,37 @@ struct StoreTests {
         let records = try await SwiftDataStore.open(at: file).load()
         #expect(records.pets[pet] == Pet(id: pet, name: "Loki", kind: .cat, tint: .sand, added: .distantPast))
         #expect(records.items[item]?.petID == pet && records.doses[dose]?.nextDue == Day(2027, 1, 9))
+    }
+
+    @Test func recordsOfTheSecondVersionSurviveTheUpdate() async throws {
+        let folder = try newFolder(), file = folder.appending(path: "records.store")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let pet = UUID(), face = UUID(), item = UUID(), dose = UUID(), page = UUID()
+        do {
+            let schema = Schema(versionedSchema: SchemaV2.self)
+            let context = ModelContext(try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema, url: file, cloudKitDatabase: .none)))
+            let loki = SchemaV2.PetRecord(), deworming = SchemaV2.ItemRecord(), given = SchemaV2.DoseRecord()
+            (loki.id, loki.name, loki.kind, loki.tint, loki.photo) = (pet, "Loki", "cat", "#1E90FF", face)
+            (deworming.id, deworming.kind) = (item, "deworming")
+            (given.id, given.given, given.nextDue) = (dose, "2026-12-09", "2027-01-09")
+            context.insert(loki)
+            context.insert(deworming)
+            context.insert(given)
+            deworming.pet = loki
+            given.item = deworming
+            try context.save()
+        }
+        let store = try SwiftDataStore.open(at: file)
+        var records = try await store.load()
+        #expect(records.pets[pet]?.photo == face && records.doses[dose]?.nextDue == Day(2027, 1, 9) && records.booklet.isEmpty)
+
+        // What is new works on the old records.
+        var changed = try #require(records.doses[dose])
+        changed.photo = page
+        let changes = [Records.Change.savePhoto(BookletPhoto(id: page, petID: pet, added: .distantPast)), .saveDose(changed)]
+        records.apply(changes)
+        try await store.save(changes)
+        #expect(try await SwiftDataStore.open(at: file).load() == records && records.doses[dose]?.photo == page)
     }
 
     @Test func aDateThatCannotBeReadIsNeverSilentlyDropped() async throws {

@@ -94,28 +94,62 @@
     "%@. Check it against the booklet." : {
 
     },
+    "%lld booklet photos" : {
+
+    },
+    "%lld booklet photos are deleted too." : {
+
+    },
     "%lld doses" : {
 
+    },
+    "%lld doses added" : {
+
+    },
+    "%lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld"
+          }
+        }
+      }
     },
     "%lld photos are in it too." : {
 
     },
-    "%lld photos are not in this backup. Those pets will show their animal instead." : {
+    "%lld photos are not in this backup and will be missing." : {
+
+    },
+    "%lld photos could not be added. Try them again." : {
 
     },
     "%lld photos were not in the backup." : {
 
     },
+    "1 booklet photo" : {
+
+    },
+    "1 booklet photo is deleted too." : {
+
+    },
     "1 dose" : {
+
+    },
+    "1 dose added" : {
 
     },
     "1 month" : {
 
     },
+    "1 photo could not be added. Try it again." : {
+
+    },
     "1 photo is in it too." : {
 
     },
-    "1 photo is not in this backup. That pet will show its animal instead." : {
+    "1 photo is not in this backup and will be missing." : {
 
     },
     "1 photo was not in the backup." : {
@@ -160,13 +194,31 @@
     "Add" : {
 
     },
+    "Add a dose from this photo" : {
+
+    },
     "Add a pet" : {
 
     },
     "Add a photo" : {
 
     },
+    "Add a photo of the sticker" : {
+
+    },
+    "Add a photo to the dose of %@" : {
+
+    },
     "Add a sticker" : {
+
+    },
+    "Add another dose from this photo" : {
+
+    },
+    "Add photos" : {
+
+    },
+    "Add photos of the booklet" : {
 
     },
     "Add the newest sticker" : {
@@ -174,6 +226,16 @@
     },
     "Add the next date" : {
 
+    },
+    "Adding photo %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Adding photo %1$lld of %2$lld"
+          }
+        }
+      }
     },
     "Adding the photo" : {
 
@@ -232,6 +294,22 @@
     "Blue" : {
 
     },
+    "Booklet photo" : {
+
+    },
+    "Booklet photo %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Booklet photo %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "Booklet photos" : {
+
+    },
     "Bring %@ back" : {
 
     },
@@ -262,10 +340,16 @@
     "Choose a folder once, and the app saves a copy there whenever something has changed." : {
 
     },
+    "Choose a photo" : {
+
+    },
     "Choose another day" : {
 
     },
     "Choose another folder" : {
+
+    },
+    "Choose from the photo library" : {
 
     },
     "Choose the animal" : {
@@ -308,6 +392,12 @@
 
     },
     "Delete %@?" : {
+
+    },
+    "Delete photo" : {
+
+    },
+    "Delete this photo?" : {
 
     },
     "Details" : {
@@ -373,6 +463,9 @@
     "If the app is deleted or the phone is lost, a copy brings your records back." : {
 
     },
+    "It cannot be undone." : {
+
+    },
     "It is due today. You get a reminder every week until the next dose is recorded." : {
 
     },
@@ -382,10 +475,19 @@
     "It is shown as overdue. Reminders are off, so the phone will not remind you." : {
 
     },
+    "It stays in view while you type." : {
+
+    },
     "It was due on %@." : {
 
     },
+    "Its doses stay in the booklet. You cannot get the photo back." : {
+
+    },
     "Keep a copy of your records" : {
+
+    },
+    "Keep the paper booklet on your phone. Take photos of the pages with the Camera app, then add them here." : {
 
     },
     "Kind of animal" : {
@@ -413,6 +515,15 @@
 
     },
     "Making the file" : {
+
+    },
+    "Mark as done" : {
+
+    },
+    "Mark as not done" : {
+
+    },
+    "More" : {
 
     },
     "Mouse" : {
@@ -445,6 +556,9 @@
     "No date in the booklet? Record it and add the date later." : {
 
     },
+    "No dates added yet" : {
+
+    },
     "No dose recorded yet" : {
 
     },
@@ -455,6 +569,9 @@
 
     },
     "No next date. Ask your vet" : {
+
+    },
+    "No photo" : {
 
     },
     "No reminders for these pets. Their records stay here." : {
@@ -502,6 +619,9 @@
     "Opens a list of animals" : {
 
     },
+    "Opens the photo" : {
+
+    },
     "Other" : {
 
     },
@@ -515,6 +635,12 @@
 
     },
     "Pets" : {
+
+    },
+    "Photo of the dose of %@" : {
+
+    },
+    "Photo of this dose" : {
 
     },
     "Pick a date" : {
@@ -553,6 +679,9 @@
     "Reminders are set again." : {
 
     },
+    "Remove from the dose of %@" : {
+
+    },
     "Remove photo" : {
 
     },
@@ -581,6 +710,9 @@
 
     },
     "Saved" : {
+
+    },
+    "Saved in the booklet. You can add the dates now or later." : {
 
     },
     "Saving a copy" : {
@@ -638,6 +770,9 @@
     "Tap the next date in the booklet." : {
 
     },
+    "Tap to read it" : {
+
+    },
     "The app could not use that folder. Choose another one." : {
 
     },
@@ -680,10 +815,10 @@
     "They are only on this phone. If the app is deleted or the phone is lost, you can lose them all." : {
 
     },
-    "This also deletes %lld doses. It cannot be undone." : {
+    "This also deletes %lld doses." : {
 
     },
-    "This also deletes 1 dose. It cannot be undone." : {
+    "This also deletes 1 dose." : {
 
     },
     "This backup is damaged. Nothing was changed. Try an older one." : {
@@ -714,6 +849,9 @@
 
     },
     "This photo could not be added. Try another one." : {
+
+    },
+    "This photo is missing. It was not in the backup." : {
 
     },
     "This replaces everything on this phone, including %@. What is here now is kept, and you can bring it back in Backup." : {
@@ -755,6 +893,9 @@
     "Type a name first" : {
 
     },
+    "Type from the photo now, or add the dates later." : {
+
+    },
     "Type the name" : {
 
     },
@@ -762,6 +903,9 @@
 
     },
     "Undo the last restore" : {
+
+    },
+    "Use a booklet photo" : {
 
     },
     "Vaccine" : {
@@ -789,6 +933,9 @@
 
     },
     "Who is the booklet for?" : {
+
+    },
+    "You cannot get it back." : {
 
     },
     "You get reminders for %@." : {

@@ -131,7 +131,7 @@ private struct FoundPage: View {
     private func photos(there: Int, missing: Int) -> some View {
         VStack(alignment: .leading, spacing: Space.s1) {
             if there > 0 { there == 1 ? Text("1 photo is in it too.") : Text("\(there) photos are in it too.") }
-            if missing > 0 { missing == 1 ? Text("1 photo is not in this backup. That pet will show its animal instead.") : Text("\(missing) photos are not in this backup. Those pets will show their animal instead.") }
+            if missing > 0 { missing == 1 ? Text("1 photo is not in this backup and will be missing.") : Text("\(missing) photos are not in this backup and will be missing.") }
             // One day's file has no photos in it. They are next to it in the folder.
             if missing > 0, case .file(let file) = state.source, file.pathExtension == "json" { Text("To get the photos too, choose the folder instead of the file.") }
         }

@@ -5,6 +5,7 @@ import Observation
 /// What every screen shares: the records, today, and whether reminders are on.
 @Observable public final class AppModel {
     enum Phase: Equatable { case loading, ready, failed }
+    enum Place { case due, pets }
 
     private(set) var phase = Phase.loading
     private(set) var records = Records()
@@ -12,6 +13,8 @@ import Observation
     private(set) var today: Day
     private(set) var permission = ReminderPermission.notAsked
     private(set) var drafts: [UUID: AddMachine.State] = [:]
+    /// The tab in front.
+    var place = Place.due
     /// The adding or recording flow that is open, if any.
     var adding: AddModel?
 
@@ -43,7 +46,7 @@ import Observation
             records = try await store.load()
             drafts = draftStore.load()
             // Before the first screen, so a pet never shows its animal for a moment and then its photo.
-            await photos.open(records.photos)
+            await photos.open(records)
             phase = .ready
             await refresh()
             backup.copyIfNeeded()
@@ -64,9 +67,9 @@ import Observation
     func save(_ changes: [Records.Change]) async throws {
         guard let store else { throw CancellationError() }
         try await store.save(changes)
-        let old = records.pets
+        let old = records.photos
         records.apply(changes)
-        for (id, pet) in old { if let photo = pet.photo, records.pets[id]?.photo != photo { await photos.remove(photo) } }
+        for photo in old.subtracting(records.photos) { await photos.remove(photo) }
         for case .deletePet(let id) in changes { keep(nil, for: id) }
         update()
     }
@@ -80,7 +83,7 @@ import Observation
         // Something half added goes on if its pet is still there.
         drafts = drafts.filter { records.pets[$0.key]?.archived == nil && records.pets[$0.key] != nil }
         draftStore.save(drafts)
-        await photos.open(records.photos)
+        await photos.open(records)
         update()
     }
 
@@ -131,8 +134,14 @@ import Observation
     }
 
     func addSticker(for pet: Pet) {
-        let start = drafts[pet.id].map { AddMachine.resume($0, pet: pet, today: today) } ?? AddMachine.newSticker(for: pet)
+        let start = drafts[pet.id].map { AddMachine.resume($0, pet: pet, today: today, records: records) } ?? AddMachine.newSticker(for: pet)
         adding = AddModel(start, app: self)
+    }
+
+    /// Goes on with something half added only if it came from the same photo.
+    func addDose(from photo: BookletPhoto) {
+        guard let pet = records.pets[photo.petID] else { return }
+        if drafts[pet.id]?.page == photo.id { addSticker(for: pet) } else { adding = AddModel(AddMachine.newSticker(for: pet, page: photo.id), app: self) }
     }
 
     func setDate(of item: TrackedItem, for pet: Pet) {

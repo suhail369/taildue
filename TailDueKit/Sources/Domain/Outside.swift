@@ -14,13 +14,16 @@ public protocol DraftStore: Sendable {
     func save(_ drafts: [UUID: AddMachine.State])
 }
 
+/// A page keeps more detail, because its batch numbers have to stay readable.
+public enum PhotoUse: Sendable { case pet, booklet }
+
 /// Photos are files beside the records, which hold only their names.
 public protocol PhotoStore: Sendable {
     /// Keeps a smaller copy without hidden details, such as the place where the picture was taken.
-    func keep(_ picture: Data, as id: UUID) async throws
+    func keep(_ picture: Data, as id: UUID, for use: PhotoUse) async throws
     func picture(_ id: UUID) async -> Data?
     func remove(_ id: UUID) async
-    /// Clears out photos that were chosen but never saved with a pet.
+    /// Clears out photos that were chosen but never saved.
     func removeAll(except used: Set<UUID>) async
 }
 

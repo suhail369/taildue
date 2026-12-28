@@ -38,6 +38,8 @@ public enum AddMachine {
         public internal(set) var choice: ItemChoice?
         public internal(set) var itemName = ""
         public internal(set) var dose = DoseDraft()
+        /// The booklet photo the owner reads the dates from. It is in the booklet already, so it outlives this dose.
+        public internal(set) var page: UUID?
         public internal(set) var work = Work.idle
         public internal(set) var saved: Saved?
 
@@ -52,7 +54,7 @@ public enum AddMachine {
         /// Screens that open already filled in have nothing worth keeping, and must not touch the pet's draft.
         var hasDraft: Bool { pet != nil && (start == .pet || start == .sticker) }
 
-        private enum CodingKeys: CodingKey { case step, start, petID, pet, name, kind, tint, item, choice, itemName, dose }
+        private enum CodingKeys: CodingKey { case step, start, petID, pet, name, kind, tint, item, choice, itemName, dose, page }
     }
 
     public struct Context: Sendable {
@@ -73,7 +75,10 @@ public enum AddMachine {
         case name(String), kind(Pet.Kind), tint(PetTint), photo(PhotoDraft.Event)
         case choose(ItemChoice), itemName(String)
         case when(DoseDraft.When), next(DoseDraft.Next?)
+        case page(UUID?)
         case forward, back, undo
+        /// One page often has several stickers.
+        case nextFromSamePage
         /// Goes on although the next date has passed. Names the date, so the owner agrees to the one on screen and no other.
         case recordMissed(Day)
         case stored(UUID), notStored(UUID)
@@ -90,8 +95,8 @@ public enum AddMachine {
 
     public static func newPet(id: UUID, tint: PetTint) -> State { State(step: .pet, start: .pet, petID: id, tint: tint) }
 
-    public static func newSticker(for pet: Pet) -> State {
-        State(step: .sticker, start: .sticker, petID: pet.id, pet: pet, name: pet.name, kind: pet.kind, tint: pet.tint, photo: PhotoDraft(pet.photo))
+    public static func newSticker(for pet: Pet, page: UUID? = nil) -> State {
+        State(step: .sticker, start: .sticker, petID: pet.id, pet: pet, name: pet.name, kind: pet.kind, tint: pet.tint, photo: PhotoDraft(pet.photo), page: page)
     }
 
     public static func record(_ item: TrackedItem, for pet: Pet, today: Day) -> State {
@@ -103,9 +108,10 @@ public enum AddMachine {
         State(step: .next, start: .next, petID: pet.id, pet: pet, name: pet.name, kind: pet.kind, tint: pet.tint, photo: PhotoDraft(pet.photo), item: item, dose: DoseDraft(when: .notYet(due: nil)))
     }
 
-    /// A draft from yesterday that said "Today" still means yesterday.
-    public static func resume(_ draft: State, pet: Pet, today: Day) -> State {
+    /// A draft from yesterday that said "Today" still means yesterday, and its photo may have been deleted since.
+    public static func resume(_ draft: State, pet: Pet, today: Day, records: Records) -> State {
         var state = draft
+        if let page = state.page, records.booklet[page] == nil { state.page = nil }
         (state.pet, state.name, state.kind, state.tint, state.photo) = (pet, pet.name, pet.kind, pet.tint, PhotoDraft(pet.photo))
         if case .today(let day) = state.dose.when, day != today { state.dose.when = .picked(day) }
         return state
@@ -162,6 +168,10 @@ public enum AddMachine {
             if case .notYet = when, !state.dose.isNotYet { state.dose.next = nil }
             state.dose.when = when
         case .next(let next): state.dose.next = next
+        case .page(let page): state.page = page
+        case .nextFromSamePage:
+            guard old.step == .saved, let pet = old.pet else { return (old, []) }
+            return (newSticker(for: pet, page: old.page), [])
         case .back:
             switch state.step {
             case .next: state.step = .sticker
@@ -234,7 +244,7 @@ public enum AddMachine {
         func saved(undo: [Records.Change]) -> Saved { Saved(item: item, given: state.dose.given, next: next, isOlder: isOlder, undo: undo, cameFrom: state.step) }
 
         if let given = state.dose.given {
-            let dose = Dose(id: context.newID(), itemID: item.id, given: given, nextDue: next, recorded: context.now)
+            let dose = Dose(id: context.newID(), itemID: item.id, given: given, nextDue: next, recorded: context.now, photo: state.page)
             return known == nil ? (saved(undo: [.deleteItem(item.id)]), [.saveItem(item), .saveDose(dose)]) : (saved(undo: [.deleteDose(dose.id)]), [.saveDose(dose)])
         }
         // Not given yet, but there are older doses: the new date belongs to the newest of them.

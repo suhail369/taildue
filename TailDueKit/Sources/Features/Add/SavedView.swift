@@ -28,7 +28,9 @@ struct SavedView: View {
                     Button("Turn on reminders") { answer(turnOn: true) }.buttonStyle(.wide()).disabled(isAsking)
                     Button("Not now") { answer(turnOn: false) }.buttonStyle(.wide(.quiet)).disabled(isAsking)
                 } else {
-                    Button("See the due list") { model.close() }.buttonStyle(.wide())
+                    if model.state.page != nil { Button("Add another dose from this photo") { model.send(.nextFromSamePage) }.buttonStyle(.wide(.second)).disabled(model.isSaving) }
+                    // Closing goes back to where the owner came from, and only sometimes is that the due list.
+                    Button(app.place == .due && model.state.page == nil ? "See the due list" : "Done") { model.close() }.buttonStyle(.wide())
                 }
             }
         }
@@ -40,7 +42,8 @@ struct SavedView: View {
         isAsking = true
         Task {
             await app.answerOffer(turnOn: turnOn)
-            model.close()
+            // A page often has more stickers, so the owner can go on with it.
+            if model.state.page == nil { model.close() } else { isAsking = false }
         }
     }
 

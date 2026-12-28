@@ -10,6 +10,29 @@ extension View {
         #endif
     }
 
+    /// Pages next to each other that the owner swipes through.
+    @ViewBuilder public func swipedPages() -> some View {
+        #if os(iOS)
+        tabViewStyle(.page(indexDisplayMode: .never))
+        #else
+        self
+        #endif
+    }
+
+    /// A photo fills the whole screen, on the same deep colour in light and dark.
+    @ViewBuilder public func deepScreen() -> some View {
+        #if os(iOS)
+        background(Color.inkDeep, ignoresSafeAreaEdges: .all)
+            .foregroundStyle(Color.onDeep)
+            .toolbarBackground(.hidden, for: .navigationBar)
+            .toolbarColorScheme(.dark, for: .navigationBar)
+            .toolbar(.hidden, for: .tabBar)
+            .navigationBarTitleDisplayMode(.inline)
+        #else
+        self
+        #endif
+    }
+
     @ViewBuilder public func inlineTitle() -> some View {
         #if os(iOS)
         navigationBarTitleDisplayMode(.inline)

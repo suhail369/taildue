@@ -34,12 +34,15 @@ public struct Dose: Identifiable, Hashable, Codable, Sendable {
     /// As the vet wrote it. The app never works this out by itself.
     public var nextDue: Day?
     public let recorded: Date
+    /// The booklet photo it can be checked against. Several doses can stand on one page.
+    public var photo: UUID?
 
-    public init(id: UUID, itemID: UUID, given: Day, nextDue: Day?, recorded: Date) {
+    public init(id: UUID, itemID: UUID, given: Day, nextDue: Day?, recorded: Date, photo: UUID? = nil) {
         self.id = id
         self.itemID = itemID
         self.given = given
         self.nextDue = nextDue
         self.recorded = recorded
+        self.photo = photo
     }
 }

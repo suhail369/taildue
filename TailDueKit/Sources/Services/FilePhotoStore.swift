@@ -12,8 +12,8 @@ public struct FilePhotoStore: PhotoStore {
     public init(folder: URL) { self.folder = folder.appending(path: "Photos") }
 
     /// Drawing the picture again leaves out everything that is not the picture, such as the place it was taken.
-    public func keep(_ picture: Data, as id: UUID) async throws {
-        let small = try FilePhotoStore.smaller(picture, longestSide: 1000)
+    public func keep(_ picture: Data, as id: UUID, for use: PhotoUse) async throws {
+        let small = try FilePhotoStore.smaller(picture, longestSide: use == .pet ? 1000 : 2400)
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
         try small.write(to: file(id), options: .atomic)
     }
