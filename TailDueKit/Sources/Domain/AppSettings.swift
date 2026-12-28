@@ -59,4 +59,10 @@ public struct ReminderSettings: Equatable, Codable, Sendable {
         guard let leadSince, usual < leadSince, leadSince < due else { return usual }
         return leadSince
     }
+
+    /// How long before the due date the first reminder comes, for a screen that promises it. Nil when only the day before and the day itself are left.
+    public func daysAhead(for due: Day, today: Day) -> Int? {
+        let first = first(for: due), days = first.days(until: due)
+        return first > today && days > 1 ? days : nil
+    }
 }

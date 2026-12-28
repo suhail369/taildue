@@ -69,7 +69,7 @@ struct VisitSavedView: View {
                 Text("Should TailDue remind you?").font(.rowTitle).accessibilityAddTraits(.isHeader)
                 Text("You get a reminder for each next date you just added.").foregroundStyle(Color.textQuiet)
             }
-            ReminderPreview(line: .first(for: first.item, of: first.pet, due: next, today: app.today))
+            ReminderPreview(line: .first(for: first.item, of: first.pet, due: next, today: app.today, app.settings.reminders))
         }
     }
 }

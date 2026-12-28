@@ -50,6 +50,7 @@ struct SettingsTests {
                     for earliest in [today, today.adding(days: 1)] {
                         let early = ReminderPlan(list, earliest: earliest, settings: settings, limit: 64).reminders.filter { $0.day < today.adding(days: due - 1) }.map(\.day)
                         #expect(early == [today.adding(days: max(due - new, 1))], "due in \(due) days, \(old) changed to \(new)")
+                        #expect(settings.daysAhead(for: today.adding(days: due), today: today) == early.first?.days(until: today.adding(days: due)), "the screen promises what comes")
                     }
                     let later = ReminderPlan(list, earliest: today.adding(days: 2), settings: settings, limit: 64).reminders.filter { $0.day < today.adding(days: due - 1) }
                     #expect(later.count == (due - new > 1 ? 1 : 0), "once")

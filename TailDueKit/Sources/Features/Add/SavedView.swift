@@ -77,14 +77,14 @@ struct SavedView: View {
                 Group {
                     if days < 0 { Text("It is overdue. You get a reminder every week until the next dose is recorded.") }
                     else if days == 0 { Text("It is due today. You get a reminder every week until the next dose is recorded.") }
-                    else if days > 14 { Text("Three reminders for \(next.long): 14 days before, the day before and on the day.") }
+                    else if let ahead = app.settings.reminders.daysAhead(for: next, today: app.today) { Text("Three reminders for \(next.long): \(ahead) days before, the day before and on the day.") }
                     else if days > 1 { Text("Two reminders for \(next.long): the day before and on the day.") }
                     else { Text("One reminder tomorrow, on the day.") }
                 }
                 .foregroundStyle(Color.textQuiet)
             }
             if let pet = model.state.pet {
-                ReminderPreview(line: .first(for: saved.item, of: pet, due: next, today: app.today))
+                ReminderPreview(line: .first(for: saved.item, of: pet, due: next, today: app.today, app.settings.reminders))
             }
         }
     }
