@@ -32,7 +32,11 @@ A double tap or a late answer changes nothing, because the machine accepts only 
 - A pet's photo is a JPEG file in `Photos`, and the pet holds only its name. The file is written before the pet is saved. Photos that no pet uses are cleared when the app opens, after the records were read successfully.
 - A booklet photo belongs to the pet, and a dose only points at it. It is in the booklet from the moment it is chosen, so Undo, closing halfway or deleting a dose never loses it. Several doses can point at one page.
 - `BookletImport` adds chosen photos one after another. One that fails is counted and the others go on.
-- A booklet photo is kept at 2,400 pixels on its longest side, enough to read a batch number, and a pet's photo at 1,000. The place where it was taken is left out. Lists use small ones, and only the photo on the screen is loaded in full.
+- Every photo is stored as small as it stays legible. A booklet page is kept at 1,600 pixels on its longest side, a pet's photo as a square of 600, both as JPEG with quality 0.5. The place where it was taken is left out, and the original is never stored.
+  - Measured on 2026-12-28 with made-up booklets that Apple's text reader had to read, sharp, blurred and dark, and sent through a chat: print of 5 points and pale handwriting stay as readable as in the original. One step smaller, and print of 5 points gets lost in a poor photo. Print of 4 points already does.
+  - A photo from a backup stays exactly as it is, so an older one can be larger.
+- Lists use small photos, and only the photo on the screen is loaded in full.
+- `PhotoCrop` holds which square of a photo becomes the pet's picture. The square is always inside the photo, and never has so few pixels that the pet looks blurred. Android can use the examples in `shared/test-cases/photo-crops.json`. `PhotoDraft` leads from the choice to the crop page and to the stored photo, and ignores answers to an earlier choice. `FramedPhoto` in the design system is Apple's scroll view with a round window.
 - A pet's colour is stored as a name such as `sky`, or as `#1E90FF` when the owner mixed it. The text on a mixed colour turns black or white, whichever is easier to read.
 - A half-finished addition is kept per pet in `drafts.json`, and a half-finished visit in `visits.json`.
 
@@ -53,7 +57,7 @@ A double tap or a late answer changes nothing, because the machine accepts only 
 ## Pet details, allergies and notes
 
 - `FormMachine` fills in, saves, deletes and leaves one form. The same machine serves details, allergies and notes, because the steps are the same and only the fields differ. `FormModel` carries it out.
-- `Birth` holds a day, a month or only a year, stored as `2022-06-14`, `2022-06` or `2022`. `BirthDraft` is what the form shows while it is not complete yet. Android can use the ages in `shared/test-cases/pet-ages.json` and the numbers in `chip-numbers.json`.
+- `Birth` holds a day, a month or only a year, stored as `2022-06-14`, `2022-06` or `2022`. An `Age` has years and months, only years when nothing but the year of birth is known, and weeks or days for the very young. `BirthDraft` is what the form shows while it is not complete yet. Android can use the ages in `shared/test-cases/pet-ages.json` and the numbers in `chip-numbers.json`.
 - A pet photo that was replaced is kept until the app opens again, because Undo may bring it back.
 
 ## City licence
@@ -93,7 +97,7 @@ A double tap or a late answer changes nothing, because the machine accepts only 
 - When nothing changed, the app still looks whether the last copy is in the folder. Vaccinations can be a year apart, and all that time the owner counts on that copy.
 - A file is written, read back and compared. If that fails, the earlier file returns.
 - The app only writes over the file it wrote itself, and never over one that holds what a restore replaced. Such a day gets a second file, `2026-12-28 TailDue (2).json`.
-- A restore has a fixed order: bring the photos, keep the present records in `Before restore.zip`, and only then change the records, all or none. The app can be closed at any point without losing either side.
+- A restore has a fixed order: bring the photos, keep the present records in `Before restore.zip`, and only then change the records, all or none. The app can be closed at any point without losing either side. What an earlier restore kept waits in `Before restore, earlier.zip` until the new one has worked, and returns if it fails.
 - The format is described in `shared/backups/README.md`, with samples that Android will have to open too.
 
 ## Reminders
@@ -130,4 +134,10 @@ iOS keeps at most 64 waiting notifications per app and drops the rest without sa
 - `BookletTests`: 200 made-up rounds of adding photos in which files and storing fail. No photo may be forgotten.
 - `BackupWorld`: 3,000 made-up phones where files, answers and failures come in any order, the owner deletes copies, and the app is closed halfway. No replaced records may be lost, and the last copy must equal the phone.
 - `ServicesTests`: backups with real files, damaged at every byte, in a full or missing folder, and moved to a new phone. Also random changes on real storage, closed and opened again, must equal what the app holds.
-- There are no automatic screen tests yet. Screens are checked by hand in the simulator.
+- `OpeningTests` and `RestoringTests`: the app on a phone where a test decides what every part answers, and when. They check what the screen says while the phone has not answered yet, and that a failed restore changes nothing.
+- `PhotoCropTests` and `PhotoTests`: the crop examples, 500 made-up owners who drag and zoom wildly, and the right corner of photos stored in all four directions of a camera.
+- `ScreenTests`: tap through the app the way an owner does, by the words on the screen. Run them with `./scripts/screen-tests.sh`. They use three phones of their own in the simulator.
+  - The app they test is built with the configuration `DebugScreens`. It has an ID of its own, `app.taildue.TailDue.screens`, so it can never reach anybody's records. Only this build contains `ScreenTestStart`, which empties that app, adds made-up pets and sets today to Monday 10 June 2030.
+  - A setting in the project file that differs between configurations must be written for each of them. One without a configuration wins over the others.
+  - `LookTests` runs Apple's accessibility check on the main pages, in light and dark. It leaves out findings that were looked at and are wrong, each with its reason.
+  - How a screen looks is still checked by eye.

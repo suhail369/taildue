@@ -9,7 +9,8 @@ An iPhone app that keeps a pet's vaccination booklet: what is due and when, what
 Open `TailDue.xcodeproj` in Xcode 27.2 or later, choose an iPhone simulator and press Run. For a real iPhone, see `docs/iphone-check.md`. To run the tests:
 
 ```bash
-cd TailDueKit && swift test
+cd TailDueKit && swift test       # rules, storage and backups, a few seconds
+./scripts/screen-tests.sh         # taps through the app in the simulator, a few minutes
 ```
 
 ## What is here
@@ -18,6 +19,7 @@ cd TailDueKit && swift test
 |---|---|
 | `App/` | The app itself: start, icon, text in every language, privacy file |
 | `TailDueKit/` | The code: rules, storage, shared design parts and screens. See `docs/ARCHITECTURE.md` |
+| `ScreenTests/` | Tests that tap through the app |
 | `shared/test-cases/` | Examples of the date and reminder rules, to be reused for Android |
 | `website/` | The privacy policy as a web page, in English and Hindi. A draft, not online |
 | `design-system/project/` | Colours, type and spacing (`tokens.json`), the design rules (`README.md`), and one folder per component with a preview and guidelines |

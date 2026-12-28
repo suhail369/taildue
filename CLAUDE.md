@@ -9,6 +9,7 @@ Read `docs/PROGRESS.md` first. The product and engineering briefs are in `docs/B
 
 ```bash
 cd TailDueKit && swift test        # all rules and storage tests, no simulator needed
+./scripts/screen-tests.sh          # taps through the app on three simulator phones of its own; add names to run only some
 ./scripts/update-text.sh           # after adding or changing visible text
 python3 design-system/make_swift_tokens.py   # after changing tokens.json
 python3 scripts/hindi_review.py export       # the sheet for the fluent Hindi reader; import <file> takes it back
