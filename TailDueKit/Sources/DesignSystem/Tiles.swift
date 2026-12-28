@@ -19,14 +19,16 @@ public struct TileGrid<Content: View>: View {
 public struct TileStyle: ButtonStyle {
     let isOn: Bool
     let alignment: Alignment
+    /// Possible, but rarely what the owner wants.
+    let isQuiet: Bool
 
-    public func makeBody(configuration: Configuration) -> some View { Face(isOn: isOn, alignment: alignment, configuration: configuration) }
+    public func makeBody(configuration: Configuration) -> some View { Face(isOn: isOn, alignment: alignment, isQuiet: isQuiet, configuration: configuration) }
 
     private struct Face: View {
         let isOn: Bool
         let alignment: Alignment
+        let isQuiet: Bool
         let configuration: Configuration
-        @Environment(\.isEnabled) private var isEnabled
 
         var body: some View {
             configuration.label
@@ -34,8 +36,8 @@ public struct TileStyle: ButtonStyle {
                 .multilineTextAlignment(alignment == .center ? .center : .leading)
                 .padding(Space.s2)
                 .frame(maxWidth: .infinity, minHeight: 60, maxHeight: .infinity, alignment: alignment)
-                .foregroundStyle(!isEnabled ? Color.textQuiet : isOn ? .onInk : .ink)
-                .background(!isEnabled ? Color.panel : isOn ? .ink : .inkSoft, in: .rect(cornerRadius: Radius.md))
+                .foregroundStyle(isOn ? Color.onInk : isQuiet ? .textQuiet : .ink)
+                .background(isOn ? Color.ink : isQuiet ? .panel : .inkSoft, in: .rect(cornerRadius: Radius.md))
                 .overlay(alignment: .topTrailing) {
                     if isOn { Image(systemName: "checkmark.circle.fill").imageScale(.small).foregroundStyle(Color.onInk).padding(6).accessibilityHidden(true) }
                 }
@@ -46,5 +48,5 @@ public struct TileStyle: ButtonStyle {
 }
 
 extension ButtonStyle where Self == TileStyle {
-    public static func tile(isOn: Bool, alignment: Alignment = .center) -> TileStyle { TileStyle(isOn: isOn, alignment: alignment) }
+    public static func tile(isOn: Bool, alignment: Alignment = .center, isQuiet: Bool = false) -> TileStyle { TileStyle(isOn: isOn, alignment: alignment, isQuiet: isQuiet) }
 }

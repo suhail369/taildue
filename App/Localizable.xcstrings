@@ -21,6 +21,16 @@
         }
       }
     },
+    "%@ has already passed. %@ will be shown as overdue until a newer dose is recorded." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ has already passed. %2$@ will be shown as overdue until a newer dose is recorded."
+          }
+        }
+      }
+    },
     "%@, %@" : {
       "localizations" : {
         "en" : {
@@ -108,6 +118,9 @@
     "6 months" : {
 
     },
+    "A newer dose is already in the booklet, so the next date stays as it was." : {
+
+    },
     "Add" : {
 
     },
@@ -130,6 +143,9 @@
 
     },
     "Adds the next date" : {
+
+    },
+    "Already passed" : {
 
     },
     "Another animal" : {
@@ -180,6 +196,9 @@
     "Change the date" : {
 
     },
+    "Check %@ against the booklet first." : {
+
+    },
     "Chicken" : {
 
     },
@@ -213,7 +232,7 @@
     "Cow" : {
 
     },
-    "Dates that have already passed cannot be chosen. If the next dose was missed, ask your vet for a new date." : {
+    "Dates with this sign have already passed." : {
 
     },
     "Delete %@" : {
@@ -274,6 +293,12 @@
 
     },
     "It is due today. You get a reminder every week until the next dose is recorded." : {
+
+    },
+    "It is overdue. You get a reminder every week until the next dose is recorded." : {
+
+    },
+    "It is shown as overdue. Reminders are off, so the phone will not remind you." : {
 
     },
     "It was due on %@." : {
@@ -408,6 +433,9 @@
     "Save" : {
 
     },
+    "Save as overdue" : {
+
+    },
     "Save details" : {
 
     },
@@ -460,9 +488,6 @@
     "Tap the next date in the booklet." : {
 
     },
-    "The next date has already passed" : {
-
-    },
     "The next date is too early" : {
 
     },
@@ -473,6 +498,9 @@
 
     },
     "This also deletes 1 dose. It cannot be undone." : {
+
+    },
+    "This date has already passed" : {
 
     },
     "This date is in the future" : {

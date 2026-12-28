@@ -4,6 +4,7 @@ import Testing
 
 struct DateRuleTests {
     struct Step: Decodable { let from: Day, step: String, to: Day }
+    struct NextDate: Decodable { let why: String, today: Day, given: Day?, newest: Day?, next: Day?, result: String }
     struct State: Decodable { let today: Day, next: Day?, state: String, days: Int? }
 
     @Test func shortcutsOnlyDoArithmetic() throws {
@@ -49,11 +50,19 @@ struct DateRuleTests {
         #expect(DoseDraft().missingWhen(today: today) == .when)
         #expect(DoseDraft(when: .picked(nil)).missingWhen(today: today) == .date)
         #expect(DoseDraft(when: .picked(today.adding(days: 1))).missingWhen(today: today) == .dateInFuture)
-        #expect(DoseDraft(when: .today(today), next: .picked(nil)).missingNext(today: today) == .nextDate)
-        #expect(DoseDraft(when: .today(today), next: .picked(today)).missingNext(today: today) == .nextTooEarly)
-        #expect(DoseDraft(when: .today(today)).missingNext(today: today) == nil, "the next date may be left out")
-        #expect(DoseDraft(when: .notYet(due: nil)).missingNext(today: today) == .nextDate)
-        #expect(DoseDraft(when: .notYet(due: today.adding(days: -1))).missingNext(today: today) == .nextInPast)
-        #expect(DoseDraft(when: .notYet(due: today)).missingNext(today: today) == nil)
+        #expect(DoseDraft(when: .today(today), next: .picked(nil)).missingNext(today: today, newest: nil) == .nextDate)
+        #expect(DoseDraft(when: .notYet(due: nil)).missingNext(today: today, newest: nil) == .nextDate)
+    }
+
+    @Test func aNextDateIsFineTooEarlyOrPassed() throws {
+        for example in try SharedCases.read("next-date-checks", as: NextDate.self) {
+            let draft = DoseDraft(when: example.given.map { .picked($0) } ?? .notYet(due: example.next), next: example.next.map { .picked($0) })
+            let expected: DoseDraft.Missing? = switch example.result {
+            case "fine": nil
+            case "tooEarly": .nextTooEarly
+            default: .nextInPast
+            }
+            #expect(draft.missingNext(today: example.today, newest: example.newest) == expected, "\(example.why)")
+        }
     }
 }

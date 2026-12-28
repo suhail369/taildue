@@ -34,7 +34,7 @@ struct SavedView: View {
         }
     }
 
-    private func offers(_ saved: AddMachine.Saved) -> Bool { saved.next != nil && (app.shouldOfferReminders || isAsking) }
+    private func offers(_ saved: AddMachine.Saved) -> Bool { saved.next != nil && !saved.isOlder && (app.shouldOfferReminders || isAsking) }
 
     private func answer(turnOn: Bool) {
         isAsking = true
@@ -46,10 +46,16 @@ struct SavedView: View {
 
     @ViewBuilder private func summary(_ saved: AddMachine.Saved) -> some View {
         VStack(alignment: .leading, spacing: Space.s2) {
-            if let next = saved.next {
+            if saved.isOlder {
+                Text("Saved").font(.cardTitle)
+                Text("A newer dose is already in the booklet, so the next date stays as it was.").foregroundStyle(Color.textQuiet)
+            } else if let next = saved.next {
                 Text("Saved").font(.cardTitle)
                 Group {
-                    if app.permission == .on { Text("You get reminders for \(next.long).") } else { Text("Reminders are off, so the phone will not tell you when it is due.") }
+                    if next < app.today {
+                        if app.permission == .on { Text("It is overdue. You get a reminder every week until the next dose is recorded.") }
+                        else { Text("It is shown as overdue. Reminders are off, so the phone will not remind you.") }
+                    } else if app.permission == .on { Text("You get reminders for \(next.long).") } else { Text("Reminders are off, so the phone will not tell you when it is due.") }
                 }
                 .foregroundStyle(Color.textQuiet)
             } else {
@@ -66,7 +72,8 @@ struct SavedView: View {
             VStack(alignment: .leading, spacing: Space.s1) {
                 Text("Should TailDue remind you?").font(.question).accessibilityAddTraits(.isHeader)
                 Group {
-                    if days <= 0 { Text("It is due today. You get a reminder every week until the next dose is recorded.") }
+                    if days < 0 { Text("It is overdue. You get a reminder every week until the next dose is recorded.") }
+                    else if days == 0 { Text("It is due today. You get a reminder every week until the next dose is recorded.") }
                     else if days > 14 { Text("Three reminders for \(next.long): 14 days before, the day before and on the day.") }
                     else if days > 1 { Text("Two reminders for \(next.long): the day before and on the day.") }
                     else { Text("One reminder tomorrow, on the day.") }

@@ -33,6 +33,7 @@ public struct DoseDraft: Equatable, Codable, Sendable {
         }
     }
 
+    /// `nextInPast` can be right, when a dose was missed. It is stored once the owner says so.
     public enum Missing: Equatable, Sendable { case when, date, dateInFuture, nextDate, nextTooEarly, nextInPast }
 
     public var when: When?
@@ -59,10 +60,14 @@ public struct DoseDraft: Equatable, Codable, Sendable {
         return next?.day(after: given)
     }
 
-    /// The next dose is still to come, so its date is never before today, and always after the dose before it.
-    public func earliestNext(today: Day) -> Day {
-        given.map { max($0.adding(days: 1), today) } ?? today
+    /// A newer dose is recorded already, so this is an old page and its next date is only history.
+    public func isOlder(than newest: Day?) -> Bool {
+        guard let given, let newest else { return false }
+        return given < newest
     }
+
+    /// The next dose always comes after the one before it. Empty when there is none before it.
+    public func earliestNext(newest: Day?) -> Day? { (given ?? newest)?.adding(days: 1) }
 
     public func missingWhen(today: Day) -> Missing? {
         switch when {
@@ -73,14 +78,10 @@ public struct DoseDraft: Equatable, Codable, Sendable {
         }
     }
 
-    public func missingNext(today: Day) -> Missing? {
-        if case .notYet(let due) = when {
-            guard let due else { return .nextDate }
-            return due < today ? .nextInPast : nil
-        }
-        if case .picked(nil) = next { return .nextDate }
-        if let given, let nextDue, nextDue <= given { return .nextTooEarly }
-        if let nextDue, nextDue < today { return .nextInPast }
-        return nil
+    /// `newest` is the day of the newest dose already recorded of the same item.
+    public func missingNext(today: Day, newest: Day?) -> Missing? {
+        guard let nextDue else { return isNotYet || next == .picked(nil) ? .nextDate : nil }
+        if let earliest = earliestNext(newest: newest), nextDue < earliest { return .nextTooEarly }
+        return nextDue < today && !isOlder(than: newest) ? .nextInPast : nil
     }
 }

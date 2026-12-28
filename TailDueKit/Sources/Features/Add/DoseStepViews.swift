@@ -43,11 +43,14 @@ struct NextStepView: View {
 
     var body: some View {
         if case .notYet(let due) = model.state.dose.when {
-            let today = model.app.today
             StepPage(model: model, question: Text("When did the vet say to come?"), action: Text("Save")) {
                 StickerPreview(model: model)
-                DayPicker(day: due, start: today, range: today...Day(2100, 1, 1), zone: model.app.clock.timeZone()) { model.send(.when(.notYet(due: $0))) }
-                (due.map { Text($0.long) } ?? Text("Tap the date the vet gave you.")).font(.detail).foregroundStyle(Color.textQuiet)
+                NextDayPicker(model: model, day: due) { model.send(.when(.notYet(due: $0))) }
+                if model.isMissed {
+                    PassedNote(model: model)
+                } else {
+                    (due.map { Text($0.long) } ?? Text("Tap the date the vet gave you.")).font(.detail).foregroundStyle(Color.textQuiet)
+                }
             }
         } else {
             StepPage(model: model, question: Text("What next date did the vet write?"), action: Text("Record as given")) {

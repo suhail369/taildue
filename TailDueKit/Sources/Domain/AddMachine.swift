@@ -18,6 +18,8 @@ public enum AddMachine {
         /// Empty when the owner only noted when the first dose is due.
         public let given: Day?
         public let next: Day?
+        /// A newer dose is recorded already, and that one keeps setting the next date.
+        public let isOlder: Bool
         let undo: [Records.Change]
         let cameFrom: Step
     }
@@ -72,6 +74,8 @@ public enum AddMachine {
         case choose(ItemChoice), itemName(String)
         case when(DoseDraft.When), next(DoseDraft.Next?)
         case forward, back, undo
+        /// Goes on although the next date has passed. Names the date, so the owner agrees to the one on screen and no other.
+        case recordMissed(Day)
         case stored(UUID), notStored(UUID)
     }
 
@@ -109,17 +113,22 @@ public enum AddMachine {
 
     // MARK: Running
 
-    public static func missing(_ state: State, today: Day) -> Missing? {
+    public static func missing(_ state: State, today: Day, records: Records) -> Missing? {
         func dose(_ missing: DoseDraft.Missing?) -> Missing? { missing.map(Missing.dose) }
         switch state.step {
         case .pet: return state.name.trimmed.isEmpty ? .name : state.kind == nil ? .kind : state.photo.isAdding ? .photo : nil
         case .sticker:
             guard let choice = state.choice else { return .item }
             return choice == .typed && state.itemName.trimmed.isEmpty ? .itemName : dose(state.dose.missingWhen(today: today))
-        case .next: return dose(state.dose.missingNext(today: today))
-        case .record: return dose(state.dose.missingWhen(today: today) ?? state.dose.missingNext(today: today))
+        case .next: return dose(state.dose.missingNext(today: today, newest: newest(state, records)))
+        case .record: return dose(state.dose.missingWhen(today: today) ?? state.dose.missingNext(today: today, newest: newest(state, records)))
         case .saved: return nil
         }
+    }
+
+    /// The day of the newest dose already recorded of what is being added.
+    public static func newest(_ state: State, _ records: Records) -> Day? {
+        known(state, records).flatMap { records.doses(of: $0.id).first?.given }
     }
 
     public static func handle(_ event: Event, in old: State, context: Context) -> (State, [Effect]) {
@@ -159,7 +168,12 @@ public enum AddMachine {
             case .sticker where state.start == .pet: state.step = .pet
             default: return (old, [.close])
             }
-        case .forward: return forward(state, context)
+        case .forward:
+            guard missing(old, today: context.today, records: context.records) == nil else { return (old, []) }
+            return forward(state, context)
+        case .recordMissed(let day):
+            guard missing(old, today: context.today, records: context.records) == .dose(.nextInPast), old.dose.nextDue == day else { return (old, []) }
+            return forward(state, context)
         case .undo:
             guard let saved = state.saved else { return (old, []) }
             let request = context.newID()
@@ -175,7 +189,6 @@ public enum AddMachine {
     }
 
     private static func forward(_ old: State, _ context: Context) -> (State, [Effect]) {
-        guard missing(old, today: context.today) == nil else { return (old, []) }
         var state = old
         let request = context.newID()
         switch old.step {
@@ -197,18 +210,28 @@ public enum AddMachine {
         }
     }
 
-    /// What to store, and how to take it back.
-    private static func recording(_ state: State, _ context: Context) -> (Saved, [Records.Change]) {
-        let (kind, name): (TrackedItem.Kind, String) = switch state.choice {
+    private static func chosen(_ state: State) -> (kind: TrackedItem.Kind, name: String) {
+        switch state.choice {
         case .deworming: (.deworming, "")
         case .tickAndFlea: (.tickAndFlea, "")
         case .typed: (.vaccine, state.itemName.trimmed)
         case .rabies, nil: (.vaccine, "Rabies")
         }
-        let known = state.item ?? context.records.items(of: state.petID).first { $0.isSame(kind: kind, name: name) }
+    }
+
+    /// The same vaccine continues the item that is already there.
+    private static func known(_ state: State, _ records: Records) -> TrackedItem? {
+        let (kind, name) = chosen(state)
+        return state.item ?? records.items(of: state.petID).first { $0.isSame(kind: kind, name: name) }
+    }
+
+    /// What to store, and how to take it back.
+    private static func recording(_ state: State, _ context: Context) -> (Saved, [Records.Change]) {
+        let known = known(state, context.records), (kind, name) = chosen(state)
+        let isOlder = state.dose.isOlder(than: newest(state, context.records))
         var item = known ?? TrackedItem(id: context.newID(), petID: state.petID, kind: kind, name: name)
         let next = state.dose.nextDue
-        func saved(undo: [Records.Change]) -> Saved { Saved(item: item, given: state.dose.given, next: next, undo: undo, cameFrom: state.step) }
+        func saved(undo: [Records.Change]) -> Saved { Saved(item: item, given: state.dose.given, next: next, isOlder: isOlder, undo: undo, cameFrom: state.step) }
 
         if let given = state.dose.given {
             let dose = Dose(id: context.newID(), itemID: item.id, given: given, nextDue: next, recorded: context.now)

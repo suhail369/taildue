@@ -27,6 +27,25 @@ public struct StatusTag: View {
     private var fill: Color { switch tone { case .overdue: .overdueSoft; case .soon: .soonSoft; case .plain: .panel } }
 }
 
+/// Something the owner should look at before going on. Never a full card in red.
+public struct WarningNote: View {
+    let text: Text
+
+    public init(_ text: Text) { self.text = text }
+
+    public var body: some View {
+        HStack(alignment: .firstTextBaseline, spacing: Space.s2) {
+            Image(systemName: "exclamationmark.circle").accessibilityHidden(true)
+            text
+        }
+        .font(.detail.weight(.medium))
+        .padding(Space.s3)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .foregroundStyle(Color.overdue)
+        .background(Color.overdueSoft, in: .rect(cornerRadius: Radius.md))
+    }
+}
+
 extension View {
     /// The most urgent item gets the pet's colour. Every other card is quiet.
     public func card(_ fill: Color = .surface) -> some View {

@@ -1,0 +1,14 @@
+[
+  { "why": "still to come", "today": "2026-12-28", "given": "2026-12-28", "newest": null, "next": "2027-01-28", "result": "fine" },
+  { "why": "due today is not missed", "today": "2026-12-28", "given": "2026-11-28", "newest": null, "next": "2026-12-28", "result": "fine" },
+  { "why": "missed by a day", "today": "2026-12-28", "given": "2026-11-27", "newest": null, "next": "2026-12-27", "result": "passed" },
+  { "why": "the same day as the dose", "today": "2026-12-28", "given": "2026-12-28", "newest": null, "next": "2026-12-28", "result": "tooEarly" },
+  { "why": "before the dose, not only before today", "today": "2026-12-28", "given": "2026-12-01", "newest": null, "next": "2026-11-01", "result": "tooEarly" },
+  { "why": "an older page, because a newer dose is recorded", "today": "2026-12-28", "given": "2025-03-14", "newest": "2026-03-14", "next": "2026-03-14", "result": "fine" },
+  { "why": "newer than what is recorded, and missed", "today": "2026-12-28", "given": "2025-11-14", "newest": "2024-11-14", "next": "2026-11-14", "result": "passed" },
+  { "why": "a second dose on the day of the newest one counts as the newest", "today": "2026-12-28", "given": "2026-03-14", "newest": "2026-03-14", "next": "2026-06-14", "result": "passed" },
+  { "why": "a first dose that was missed", "today": "2026-12-28", "given": null, "newest": null, "next": "2026-12-20", "result": "passed" },
+  { "why": "a moved date cannot be before the last dose", "today": "2026-12-28", "given": null, "newest": "2026-12-10", "next": "2026-12-01", "result": "tooEarly" },
+  { "why": "a moved date that has passed", "today": "2026-12-28", "given": null, "newest": "2026-01-10", "next": "2026-12-01", "result": "passed" },
+  { "why": "no date in the booklet", "today": "2026-12-28", "given": "2026-12-28", "newest": null, "next": null, "result": "fine" }
+]

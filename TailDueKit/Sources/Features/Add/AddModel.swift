@@ -9,7 +9,11 @@ import Observation
 
     init(_ start: AddMachine.State, app: AppModel) { (state, self.app) = (start, app) }
 
-    var missing: AddMachine.Missing? { AddMachine.missing(state, today: app.today) }
+    var missing: AddMachine.Missing? { AddMachine.missing(state, today: app.today, records: app.records) }
+    /// The next date has passed and nothing else is wrong. The owner has to say that this is right.
+    var isMissed: Bool { missing == .dose(.nextInPast) }
+    /// The last dose already recorded of the same item.
+    var newest: Day? { AddMachine.newest(state, app.records) }
     var isSaving: Bool { if case .saving = state.work { true } else { false } }
 
     func send(_ event: AddMachine.Event) {

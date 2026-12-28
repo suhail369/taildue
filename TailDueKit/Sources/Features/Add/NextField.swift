@@ -21,18 +21,17 @@ struct NextField: View {
                 .buttonStyle(.tile(isOn: isPicked))
                 .accessibilityAddTraits(isPicked ? .isSelected : [])
             }
-            if isPicked {
-                DayPicker(day: model.state.dose.nextDue, start: earliest, range: earliest...Day(2100, 1, 1), zone: model.app.clock.timeZone()) { model.send(.next(.picked($0))) }
-                    .id(DayPicker.Place.next)
-            }
-            advice.font(.detail).foregroundStyle(Color.textQuiet)
             if DoseDraft.Next.quick.contains(where: hasPassed) {
-                Text("Dates that have already passed cannot be chosen. If the next dose was missed, ask your vet for a new date.").font(.detail).foregroundStyle(Color.textQuiet)
+                Label("Dates with this sign have already passed.", systemImage: Self.passedSymbol).font(.detail).foregroundStyle(Color.textQuiet)
             }
+            if isPicked {
+                NextDayPicker(model: model, day: model.state.dose.nextDue) { model.send(.next(.picked($0))) }.id(DayPicker.Place.next)
+            }
+            if model.isMissed { PassedNote(model: model) } else { advice.font(.detail).foregroundStyle(Color.textQuiet) }
         }
     }
 
-    private var earliest: Day { model.state.dose.earliestNext(today: today) }
+    private static let passedSymbol = "exclamationmark.circle"
 
     private var isPicked: Bool { if case .picked = model.state.dose.next { true } else { false } }
 
@@ -50,13 +49,18 @@ struct NextField: View {
         return Button { model.send(.next(isOn ? nil : next)) } label: {
             VStack(spacing: 2) {
                 name(of: next)
-                if let day = model.state.dose.given.flatMap(next.day) { Text(day.short).font(.caption) }
+                if let day = model.state.dose.given.flatMap(next.day) {
+                    HStack(spacing: 3) {
+                        if hasPassed(next) { Image(systemName: Self.passedSymbol).accessibilityHidden(true) }
+                        Text(day.short)
+                    }
+                    .font(.caption)
+                }
             }
         }
-        .buttonStyle(.tile(isOn: isOn))
-        // One that is already chosen can still be switched off again.
-        .disabled(hasPassed(next) && !isOn)
+        .buttonStyle(.tile(isOn: isOn, isQuiet: hasPassed(next)))
         .accessibilityAddTraits(isOn ? .isSelected : [])
+        .accessibilityValue(hasPassed(next) ? Text("Already passed") : Text(verbatim: ""))
     }
 
     private func name(of next: DoseDraft.Next) -> Text {
@@ -70,6 +74,31 @@ struct NextField: View {
         case .oneYear: Text("1 year")
         case .threeYears: Text("3 years")
         case .picked: Text("Pick a date")
+        }
+    }
+}
+
+/// The calendar for a next date. A day that has passed can be chosen, because the dose may have been missed.
+struct NextDayPicker: View {
+    let model: AddModel
+    let day: Day?
+    let choose: (Day) -> Void
+
+    var body: some View {
+        let first = model.state.dose.earliestNext(newest: model.newest)
+        DayPicker(day: day, start: max(first ?? model.app.today, model.app.today), range: (first ?? Day(1980, 1, 1))...Day(2100, 1, 1), zone: model.app.clock.timeZone(), choose: choose)
+    }
+}
+
+/// Says at once what a passed date leads to. Saving then asks again.
+struct PassedNote: View {
+    /// So the page can scroll to it.
+    static let place = "passed"
+    let model: AddModel
+
+    var body: some View {
+        if let next = model.state.dose.nextDue {
+            WarningNote(Text("\(next.long) has already passed. \(model.state.name) will be shown as overdue until a newer dose is recorded.")).id(Self.place)
         }
     }
 }
