@@ -1,0 +1,114 @@
+[
+  {
+    "why": "two pets within 14 days",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Bruno", "vet": "Mehta", "due": { "Rabies": "2027-01-04" } }, { "name": "Mithu", "vet": "Mehta", "due": { "Deworming": "2027-01-09" } }],
+    "trip": ["Bruno Rabies 2027-01-04", "Mithu Deworming 2027-01-09"], "days": 5, "vet": "Mehta"
+  },
+  {
+    "why": "as drawn: the two that are closest together, not the overdue one that is 12 days from the first of them",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Kaju", "due": { "Rabies": "2026-12-23" } }, { "name": "Bruno", "due": { "Rabies": "2027-01-04" } }, { "name": "Mithu", "due": { "Deworming": "2027-01-09" } }],
+    "trip": ["Bruno Rabies 2027-01-04", "Mithu Deworming 2027-01-09"], "days": 5
+  },
+  {
+    "why": "exactly 14 days is close enough",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Bruno", "due": { "Rabies": "2027-01-04" } }, { "name": "Mithu", "due": { "Rabies": "2027-01-18" } }],
+    "trip": ["Bruno Rabies 2027-01-04", "Mithu Rabies 2027-01-18"], "days": 14
+  },
+  {
+    "why": "15 days is not",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Bruno", "due": { "Rabies": "2027-01-04" } }, { "name": "Mithu", "due": { "Rabies": "2027-01-19" } }]
+  },
+  {
+    "why": "unless the owner chose 30 days",
+    "today": "2026-12-28", "limit": 30,
+    "pets": [{ "name": "Bruno", "due": { "Rabies": "2027-01-04" } }, { "name": "Mithu", "due": { "Rabies": "2027-01-19" } }],
+    "trip": ["Bruno Rabies 2027-01-04", "Mithu Rabies 2027-01-19"], "days": 15
+  },
+  {
+    "why": "two things for one pet are not two pets",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Bruno", "due": { "Rabies": "2027-01-04", "DHPPi": "2027-01-04" } }, { "name": "Mithu", "due": { "Rabies": "2027-06-04" } }]
+  },
+  {
+    "why": "all three, on two days",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Bruno", "due": { "Rabies": "2027-01-04" } }, { "name": "Kaju", "due": { "Rabies": "2027-01-04" } }, { "name": "Mithu", "due": { "Rabies": "2027-01-10" } }],
+    "trip": ["Bruno Rabies 2027-01-04", "Kaju Rabies 2027-01-04", "Mithu Rabies 2027-01-10"], "days": 6
+  },
+  {
+    "why": "the same day",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Bruno", "due": { "Rabies": "2026-12-28" } }, { "name": "Mithu", "due": { "Rabies": "2026-12-28" } }],
+    "trip": ["Bruno Rabies 2026-12-28", "Mithu Rabies 2026-12-28"], "days": 0
+  },
+  {
+    "why": "an overdue pet counts with the date it was due",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Bruno", "due": { "Rabies": "2026-12-23" } }, { "name": "Mithu", "due": { "Rabies": "2027-01-04" } }],
+    "trip": ["Bruno Rabies 2026-12-23", "Mithu Rabies 2027-01-04"], "days": 12
+  },
+  {
+    "why": "a pet's other things that fit are part of the trip, also earlier ones",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Bruno", "due": { "Deworming": "2026-12-30", "Rabies": "2027-01-04", "Tick": "2027-01-13", "DHPPi": "2027-01-14" } }, { "name": "Mithu", "due": { "Rabies": "2027-01-05" } }],
+    "trip": ["Bruno Deworming 2026-12-30", "Bruno Rabies 2027-01-04", "Mithu Rabies 2027-01-05", "Bruno Tick 2027-01-13"], "days": 14
+  },
+  {
+    "why": "a pet that has a booked visit is left out, with everything it has",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Bruno", "due": { "Rabies": "2027-01-04", "Deworming": "2027-01-06" }, "booked": { "Rabies": "2027-01-02" } }, { "name": "Mithu", "due": { "Rabies": "2027-01-05" } }]
+  },
+  {
+    "why": "and the others can still share a trip",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Bruno", "due": { "Rabies": "2027-01-04" }, "booked": { "Rabies": "2027-01-02" } }, { "name": "Kaju", "due": { "Rabies": "2027-01-05" } }, { "name": "Mithu", "due": { "Rabies": "2027-01-06" } }],
+    "trip": ["Kaju Rabies 2027-01-05", "Mithu Rabies 2027-01-06"], "days": 1
+  },
+  {
+    "why": "a visit that has passed is asked about first",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Bruno", "due": { "Rabies": "2027-01-04" }, "booked": { "Rabies": "2026-12-27" } }, { "name": "Mithu", "due": { "Rabies": "2027-01-05" } }]
+  },
+  {
+    "why": "two vets are two trips",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Bruno", "vet": "Mehta", "due": { "Rabies": "2027-01-04" } }, { "name": "Mithu", "vet": "Lakshmi", "due": { "Rabies": "2027-01-05" } }]
+  },
+  {
+    "why": "a pet without a usual vet can go along",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Bruno", "due": { "Rabies": "2027-01-04" } }, { "name": "Mithu", "vet": "Lakshmi", "due": { "Rabies": "2027-01-05" } }],
+    "trip": ["Bruno Rabies 2027-01-04", "Mithu Rabies 2027-01-05"], "days": 1, "vet": "Lakshmi"
+  },
+  {
+    "why": "an archived pet is not due",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Bruno", "due": { "Rabies": "2027-01-04" } }, { "name": "Mithu", "archived": "2026-12-01", "due": { "Rabies": "2027-01-05" } }]
+  },
+  {
+    "why": "too early to think about: the first date is 31 days away",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Bruno", "due": { "Rabies": "2027-01-28" } }, { "name": "Mithu", "due": { "Rabies": "2027-01-29" } }]
+  },
+  {
+    "why": "but at 30 days it is said, with a later one that belongs to it",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Bruno", "due": { "Rabies": "2027-01-27" } }, { "name": "Mithu", "due": { "Rabies": "2027-02-08" } }],
+    "trip": ["Bruno Rabies 2027-01-27", "Mithu Rabies 2027-02-08"], "days": 12
+  },
+  {
+    "why": "of two trips the nearer one is said, also when the other has more pets",
+    "today": "2026-12-28",
+    "pets": [{ "name": "A", "due": { "Rabies": "2026-12-30" } }, { "name": "B", "due": { "Rabies": "2027-01-02" } }, { "name": "C", "due": { "Rabies": "2027-01-20" } }, { "name": "D", "due": { "Rabies": "2027-01-21" } }, { "name": "E", "due": { "Rabies": "2027-01-22" } }],
+    "trip": ["A Rabies 2026-12-30", "B Rabies 2027-01-02"], "days": 3
+  },
+  {
+    "why": "something without a date is never part of it",
+    "today": "2026-12-28",
+    "pets": [{ "name": "Bruno", "due": { "Rabies": "2027-01-04" } }, { "name": "Mithu", "due": { "Rabies": null } }]
+  }
+]
