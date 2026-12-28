@@ -31,6 +31,7 @@ struct PetView: View {
                     // An archived pet does not keep getting older.
                     if isHere, let age = pet.birth?.age(on: app.today) { Text("\(Text(pet.kind.name)), \(age.words)").font(.detail).foregroundStyle(Color.textQuiet) }
                     else { Text(pet.kind.name).font(.detail).foregroundStyle(Color.textQuiet) }
+                    if let birth = pet.birth { Text("Born \(birth.words)").font(.detail).foregroundStyle(Color.textQuiet) }
                 }
                 CardChip(pet: pet)
             }

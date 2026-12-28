@@ -49,12 +49,18 @@ struct CardPDFTests {
         let pdf = try pdf(items: ["Rabies", "DHPPi and Lepto", "Kennel cough"], photos: 3, allergies: [("penicillin", "Swollen face, June 2025")])
         #expect(pdf.pageCount == 1 && pdf.page(at: 0)?.bounds(for: .mediaBox).size == CGSize(width: 595, height: 842))
         let text = text(pdf)
-        for fact in ["Bruno", "Dog, Labrador, male", "Microchip 985 112 003 456 789", "Vaccination card", "Recorded by the owner", "Allergic to penicillin", "Serious", "Swollen face, June 2025", "Rabies", "DHPPi and Lepto", "Kennel cough",
+        for fact in ["Bruno", "Dog, Labrador, male", "Born June 2022", "Age on \(today.long): about 4 years and 6 months", "Microchip 985 112 003 456 789", "Vaccination card", "Recorded by the owner", "Allergic to penicillin", "Serious", "Swollen face, June 2025", "Rabies", "DHPPi and Lepto", "Kennel cough",
                      Day(2026, 3, 14).short, Day(2027, 3, 14).short, "Dr Lakshmi", "Usual vet Dr Mehta, City Pet Clinic", "not an official certificate", today.long, "The photo is missing"] {
             #expect(text.contains(fact), "\(fact)")
         }
         #expect(!text.contains("Page 1") && !text.contains("98765"))
         #expect(pdf.documentAttributes?[PDFDocumentAttribute.titleAttribute] as? String == "Bruno vaccination card 2026-12-28")
+    }
+
+    /// The app does not know whether an archived pet still gets older.
+    @Test func anArchivedPetHasABirthdayAndNoAge() throws {
+        let text = text(try pdf(items: ["Rabies"], archived: today))
+        #expect(text.contains("Born June 2022") && !text.contains("Age on"))
     }
 
     @Test func theVetsNumberIsOnlyInItWhenTheOwnerAsks() throws {

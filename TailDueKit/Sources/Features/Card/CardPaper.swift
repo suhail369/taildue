@@ -42,6 +42,7 @@ struct CardPaper: View {
                 Text(verbatim: card.pet.name).font(.question).accessibilityAddTraits(.isHeader)
                 card.pet.identity.font(.detail)
                 if let birth = card.pet.birth { Text("Born \(birth.words)").font(.detail) }
+                card.ageText?.font(.detail)
             }
         }
         .foregroundStyle(card.color.text)

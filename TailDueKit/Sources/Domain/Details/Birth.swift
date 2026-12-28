@@ -35,29 +35,31 @@ public enum Birth: Hashable, Sendable {
             guard day <= today else { return nil }
             var months = (today.year - day.year) * 12 + today.month - day.month
             if day.adding(months: months) > today { months -= 1 }
-            if months >= 12 { return Age(months / 12, .year) }
+            if months >= 12 { return Age(months / 12, .year, months: months % 12) }
             if months >= 2 { return Age(months, .month) }
             let days = day.days(until: today)
             return days >= 7 ? Age(days / 7, .week) : Age(days, .day)
         case .month(let month, let year):
             let months = (today.year - year) * 12 + today.month - month
-            return months < 0 ? nil : months >= 12 ? Age(months / 12, .year, isAbout: true) : Age(months, .month, isAbout: true)
+            return months < 0 ? nil : months >= 12 ? Age(months / 12, .year, months: months % 12, isAbout: true) : Age(months, .month, isAbout: true)
         case .year(let year):
             return today.year < year ? nil : Age(today.year - year, .year, isAbout: true)
         }
     }
 }
 
-/// How people say it: a kitten in weeks, a grown cat in years. Zero means less than one.
+/// How people say it: a kitten in weeks, a grown cat in years and months. Zero means less than one.
 public struct Age: Equatable, Sendable {
     public enum Unit: String, Decodable, Sendable { case day, week, month, year }
 
     public let count: Int
     public let unit: Unit
+    /// Beyond the full years. Zero when only the year of birth is known.
+    public let months: Int
     /// Worked out from a month or a year.
     public let isAbout: Bool
 
-    public init(_ count: Int, _ unit: Unit, isAbout: Bool = false) { (self.count, self.unit, self.isAbout) = (count, unit, isAbout) }
+    public init(_ count: Int, _ unit: Unit, months: Int = 0, isAbout: Bool = false) { (self.count, self.unit, self.months, self.isAbout) = (count, unit, months, isAbout) }
 }
 
 extension Birth: Codable {

@@ -3,7 +3,7 @@ import Foundation
 import Testing
 
 struct DetailsTests {
-    struct AgeCase: Decodable { let why: String, born: Birth, today: Day, count: Int?, unit: Age.Unit?, about: Bool? }
+    struct AgeCase: Decodable { let why: String, born: Birth, today: Day, count: Int?, unit: Age.Unit?, months: Int?, about: Bool? }
     struct Chip: Decodable { let why: String, typed: String, doubt: String?, digits: Int? }
 
     let today = Day(2026, 12, 28)
@@ -16,7 +16,7 @@ struct DetailsTests {
 
     @Test func anAgeIsSaidTheWayPeopleSayIt() throws {
         for example in try SharedCases.read("pet-ages", as: AgeCase.self) {
-            let age = example.count.map { Age($0, example.unit!, isAbout: example.about!) }
+            let age = example.count.map { Age($0, example.unit!, months: example.months ?? 0, isAbout: example.about!) }
             #expect(example.born.age(on: example.today) == age, "\(example.why)")
         }
     }
@@ -46,7 +46,8 @@ struct DetailsTests {
                 var before = 0
                 for days in 0..<2_000 {
                     let age = try #require(birth.age(on: start.adding(days: days)))
-                    let size = age.count * [Age.Unit.day: 1, .week: 7, .month: 28, .year: 336][age.unit]!
+                    #expect((0...11).contains(age.months) && (age.unit == .year || age.months == 0))
+                    let size = age.count * [Age.Unit.day: 1, .week: 7, .month: 28, .year: 336][age.unit]! + age.months * 28
                     #expect(size >= before, "\(birth.text) after \(days) days")
                     before = size
                 }

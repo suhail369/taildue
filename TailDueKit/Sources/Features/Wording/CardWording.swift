@@ -5,6 +5,9 @@ import SwiftUI
 extension VaccineCard {
     var color: PetColor { pet.archived == nil ? pet.tint.color : .ready(.petSlate) }
 
+    /// With its day, because a PDF is read long after it was made.
+    var ageText: Text? { age.map { Text("Age on \(made.long): \($0.words)") } }
+
     /// Such as "Bruno vaccination card 2026-12-28".
     var fileName: String { String(spoken: "\(FileName.part(pet.name)) vaccination card \(made.iso)") }
 }

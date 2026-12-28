@@ -21,8 +21,22 @@ extension Age {
         case .week: count == 1 ? String(spoken: "1 week") : String(spoken: "\(count) weeks")
         case .month where isAbout: count == 0 ? String(spoken: "less than 1 month") : count == 1 ? String(spoken: "about 1 month") : String(spoken: "about \(count) months")
         case .month: count == 1 ? String(spoken: "1 month") : String(spoken: "\(count) months")
+        case .year where months > 0: yearsAndMonths
         case .year where isAbout: count == 0 ? String(spoken: "less than 1 year") : count == 1 ? String(spoken: "about 1 year") : String(spoken: "about \(count) years")
         case .year: count == 1 ? String(spoken: "1 year") : String(spoken: "\(count) years")
+        }
+    }
+
+    private var yearsAndMonths: String {
+        switch (count, months, isAbout) {
+        case (1, 1, false): String(spoken: "1 year and 1 month")
+        case (1, _, false): String(spoken: "1 year and \(months) months")
+        case (_, 1, false): String(spoken: "\(count) years and 1 month")
+        case (_, _, false): String(spoken: "\(count) years and \(months) months")
+        case (1, 1, true): String(spoken: "about 1 year and 1 month")
+        case (1, _, true): String(spoken: "about 1 year and \(months) months")
+        case (_, 1, true): String(spoken: "about \(count) years and 1 month")
+        case (_, _, true): String(spoken: "about \(count) years and \(months) months")
         }
     }
 }

@@ -17,6 +17,7 @@ struct CardPageHead: View {
                 Text(verbatim: card.pet.name).font(.system(size: 22, weight: .bold, design: .rounded)).lineLimit(3)
                 card.pet.identity.lineLimit(2)
                 if let birth = card.pet.birth { Text("Born \(birth.words)") }
+                card.ageText?.lineLimit(2)
                 if !card.pet.chip.isEmpty { Text("Microchip \(card.pet.chip)").lineLimit(2) }
             }
             .frame(maxWidth: .infinity, alignment: .leading)

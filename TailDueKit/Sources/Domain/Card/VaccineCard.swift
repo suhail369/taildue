@@ -51,6 +51,8 @@ public struct VaccineCard: Equatable, Sendable {
     public let lines: [Line]
     public let photos: [Photo]
     public let vet: UsualVet?
+    /// On the day the card was made. Nil for an archived pet, because the app does not know whether it still gets older.
+    public var age: Age? { pet.archived == nil ? pet.birth?.age(on: made) : nil }
 
     /// Nil while there is nothing to show at a clinic.
     public init?(of pet: Pet, in records: Records, on today: Day, with extras: Extras = Extras()) {

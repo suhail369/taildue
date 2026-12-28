@@ -756,6 +756,32 @@
         }
       }
     },
+    "%lld years and %lld months" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld years and %2$lld months"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$lld साल %2$lld महीने"
+          }
+        }
+      }
+    },
+    "%lld years and 1 month" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%lld साल 1 महीना"
+          }
+        }
+      }
+    },
     "1 allergy is deleted too." : {
       "localizations" : {
         "hi" : {
@@ -976,6 +1002,26 @@
         }
       }
     },
+    "1 year and %lld months" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 साल %lld महीने"
+          }
+        }
+      }
+    },
+    "1 year and 1 month" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "1 साल 1 महीना"
+          }
+        }
+      }
+    },
     "2 months" : {
       "localizations" : {
         "hi" : {
@@ -1146,6 +1192,32 @@
         }
       }
     },
+    "about %lld years and %lld months" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "about %1$lld years and %2$lld months"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लगभग %1$lld साल %2$lld महीने"
+          }
+        }
+      }
+    },
+    "about %lld years and 1 month" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लगभग %lld साल 1 महीना"
+          }
+        }
+      }
+    },
     "about 1 month" : {
       "localizations" : {
         "hi" : {
@@ -1162,6 +1234,26 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "लगभग 1 साल"
+          }
+        }
+      }
+    },
+    "about 1 year and %lld months" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लगभग 1 साल %lld महीने"
+          }
+        }
+      }
+    },
+    "about 1 year and 1 month" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लगभग 1 साल 1 महीना"
           }
         }
       }
@@ -1458,6 +1550,22 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "अगली तारीख जोड़ता है"
+          }
+        }
+      }
+    },
+    "Age on %@: %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Age on %1$@: %2$@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ को उम्र: %2$@"
           }
         }
       }
@@ -2620,6 +2728,16 @@
         }
       }
     },
+    "Crop photo" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोटो क्रॉप करें"
+          }
+        }
+      }
+    },
     "Dates with this sign have already passed." : {
       "localizations" : {
         "hi" : {
@@ -3758,6 +3876,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "चूहा"
+          }
+        }
+      }
+    },
+    "Move and zoom" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "खिसकाएँ और ज़ूम करें"
           }
         }
       }
@@ -5454,6 +5582,46 @@
         }
       }
     },
+    "Show more of the bottom" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नीचे का और हिस्सा दिखाएँ"
+          }
+        }
+      }
+    },
+    "Show more of the left" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बाईं ओर का और हिस्सा दिखाएँ"
+          }
+        }
+      }
+    },
+    "Show more of the right" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "दाईं ओर का और हिस्सा दिखाएँ"
+          }
+        }
+      }
+    },
+    "Show more of the top" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ऊपर का और हिस्सा दिखाएँ"
+          }
+        }
+      }
+    },
     "Shown at the top of %@’s page and on the vaccination card." : {
       "localizations" : {
         "hi" : {
@@ -5866,6 +6034,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "जो आपने TailDue के लिए चुना था, जैसे iCloud Drive में।"
+          }
+        }
+      }
+    },
+    "The part of the photo that is shown" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोटो का जो हिस्सा दिखेगा"
           }
         }
       }
@@ -6578,6 +6756,16 @@
         }
       }
     },
+    "Use this photo" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह फ़ोटो इस्तेमाल करें"
+          }
+        }
+      }
+    },
     "Usual vet" : {
       "localizations" : {
         "hi" : {
@@ -7274,6 +7462,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "आपके रिकॉर्ड इसी फ़ोन में रहते हैं"
+          }
+        }
+      }
+    },
+    "Zoom" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ज़ूम"
           }
         }
       }
