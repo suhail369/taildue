@@ -1,0 +1,80 @@
+<!-- @dsCard group="Interactions" height=820 subtitle="Fill in details, add an allergy or note, archive, bring back, delete" -->
+<div class="tb tb-stage" id="r"></div>
+<script>
+(function(){var T=window.TailDue,r=document.getElementById("r"),today="2026-12-28";
+var colors=["sky","lilac","rose","sand","slate"],kinds=["Dog","Cat","Other"],sexes=["Female","Male"],levels=["Mild","Serious","Not sure"],bornHow=["Exact date","Month and year","Not known"];
+var vets=[{name:"Dr Mehta",clinic:"City Pet Clinic",phone:true},{name:"",clinic:"Paws 24-hour Clinic",phone:true}];
+function sticker(item,color,batch,next,given,older){return{sticker:{item:item,color:color,facts:[["Batch",batch],["Next due",T.shortDate(next)]],stamp:T.shortDate(given)},doses:[{kind:"next",date:T.longDate(next),detail:"Next dose"},{kind:"given",date:T.longDate(older),detail:"Batch 88C1290"}]}}
+var first={at:"list",cur:0,sheet:null,k:null,f:null,toast:null,was:null,pets:[
+ {name:"Bruno",color:"sky",kind:"Dog",breed:"Indie",sex:"Male",birth:"2022-06-01",about:true,allergies:[{what:"penicillin",happened:"Swollen face, June 2025",level:"Serious"}],weight:{value:"18.4 kg",change:"Up 0.4 kg since 4 October"},weights:5,items:[sticker("Rabies","sky","A214B03","2027-12-28","2026-12-28","2025-12-20")],vet:vets[0],notes:[{date:"2026-10-04",text:"Changed food to the salmon one."}],next:{item:"Rabies",date:"2027-12-28"}},
+ {name:"Kaju",color:"sand",kind:"Dog",allergies:[],items:[sticker("Rabies","sand","B771C02","2026-12-23","2025-12-23","2024-12-20")],vet:vets[0],notes:[],next:{item:"Rabies",date:"2026-12-23"}},
+ {name:"Mithu",color:"rose",kind:"Cat",allergies:[],items:[],notes:[],next:null},
+ {name:"Simba",color:"slate",kind:"Cat",birth:"2011-04-01",about:true,archived:"2025-03-03",allergies:[],items:[sticker("Rabies","slate","71K0044","2025-05-02","2024-05-02","2023-04-28")],vet:vets[0],notes:[{date:"2024-11-12",text:"Liked the sunny shelf best."}],next:{item:"Rabies",date:"2025-05-02"}}]};
+/* What is typed. Kept outside the state, because typing must not redraw the screen. */
+var typed={},opened="";
+function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function val(k){return(typed[k]||"").trim()}
+function snap(f){return JSON.stringify([f,typed])}
+/* A button that waits until one field has something in it. */
+function need(field,miss,ok,act){return T.Button({label:val(field)?ok:miss,act:act,disabled:!val(field)}).replace("<button",'<button data-need="'+field+'" data-ok="'+ok+'" data-miss="'+miss+'"')}
+r.addEventListener("input",function(e){var k=e.target.id.slice(2);typed[k]=e.target.value;var b=r.querySelector('[data-need="'+k+'"]'),n=r.querySelector("#chipnote");if(b){b.disabled=!val(k);b.lastChild.textContent=val(k)?b.dataset.ok:b.dataset.miss}if(k==="chip"&&n)n.textContent=T.chipNote(val("chip"))});
+function has(p){var d=p.items.reduce(function(n,x){return n+1+x.doses.filter(function(y){return y.kind==="given"}).length},0);return[[d,"dose"],[p.weights||0,"weight"],[p.allergies.length,"allergy"],[p.notes.length,"note"]].filter(function(x){return x[0]}).map(function(x){return x[0]+" "+(x[0]===1?x[1]:x[1]==="allergy"?"allergies":x[1]+"s")})}
+T.run(r,first,function(s,a,i){
+ var n=JSON.parse(JSON.stringify(s)),p=n.pets[n.cur],q=String(i).split(".");
+ function keep(t){n.was=JSON.stringify({pets:s.pets,cur:s.cur,at:s.at==="form"?"page":s.at});n.toast=t}
+ function open(k,x){n.sheet=k;n.k=x}
+ if(a==="undo"){var w=JSON.parse(s.was);n.pets=w.pets;n.cur=w.cur;n.at=w.at;n.toast=null;n.was=null;return n}
+ n.toast=null;
+ if(a==="open"){n.cur=+i;n.at="page";return n}
+ if(a==="list"){n.at="list";return n}
+ if(a==="archived"){n.at="archived";return n}
+ if(a==="back"){n.at=p.archived?"archived":"list";return n}
+ if(a==="shut"){n.sheet=null;return n}
+ if(a==="edit"){typed={name:p.name,species:p.species||"",breed:p.breed||"",chip:p.chip||""};n.f={kind:kinds.indexOf(p.kind),color:colors.indexOf(p.color),sex:p.sex?sexes.indexOf(p.sex):null,how:p.birth?(p.about?1:0):null,birth:p.birth||today,set:!!p.birth,photo:!!p.photo};opened=snap(n.f);n.at="form";return n}
+ if(a==="cancel"){if(snap(s.f)!==opened){open("drop");return n}n.at="page";return n}
+ if(a==="drop"){n.sheet=null;n.at="page";return n}
+ if(a==="save"){if(!val("name"))return s;keep("Details saved");var f=s.f;p.name=val("name");p.kind=kinds[f.kind];p.species=f.kind===2?val("species"):"";p.color=colors[f.color];p.breed=val("breed");p.chip=val("chip");p.sex=f.sex===null?"":sexes[f.sex];p.photo=f.photo;p.birth=(f.how===0||f.how===1)&&f.set?f.birth:"";p.about=f.how===1;p.items.forEach(function(x){x.sticker.color=p.color});n.at="page";return n}
+ if(a==="photo"){open("photo");return n}
+ if(a==="setphoto"||a==="nophoto"){n.f.photo=a==="setphoto";n.sheet=null;return n}
+ if(a==="allergy"){var g=i===null?null:p.allergies[+i];typed={what:g?g.what:"",happened:g?g.happened:""};n.level=g&&g.level?levels.indexOf(g.level):null;open("allergy",i===null?null:+i);return n}
+ if(a==="saveallergy"){if(!val("what"))return s;keep(s.k===null?"Allergy added":"Allergy saved");var y={what:val("what"),happened:val("happened"),level:s.level===null?"":levels[s.level]};if(s.k===null)p.allergies.push(y);else p.allergies[s.k]=y;n.sheet=null;return n}
+ if(a==="cutallergy"){keep("Allergy removed");p.allergies.splice(s.k,1);n.sheet=null;return n}
+ if(a==="note"){typed={text:i===null?"":p.notes[+i].text};open("note",i===null?null:+i);return n}
+ if(a==="savenote"){if(!val("text"))return s;keep(s.k===null?"Note added":"Note saved");if(s.k===null)p.notes.unshift({date:today,text:val("text")});else p.notes[s.k].text=val("text");n.sheet=null;return n}
+ if(a==="cutnote"){keep("Note removed");p.notes.splice(s.k,1);n.sheet=null;return n}
+ if(a==="vet"){open("vet");return n}
+ if(a==="archive"){open("archive");return n}
+ if(a==="doarchive"){keep(p.name+" archived");p.archived=today;n.sheet=null;n.at="list";return n}
+ if(a==="bring"){keep(p.name+" is back. Reminders are on again");p.archived=null;return n}
+ if(a==="delete"){open("delete");return n}
+ if(a==="dodelete"){n.toast=p.name+" deleted";n.was=null;n.pets.splice(n.cur,1);n.sheet=null;n.f=null;n.cur=0;n.at="list";return n}
+ if(a==="pick"){var v=+q[1];
+  if(q[0]==="kind")n.f.kind=v;if(q[0]==="color")n.f.color=v;if(q[0]==="sex")n.f.sex=s.f.sex===v?null:v;
+  if(q[0]==="how"){n.f.how=v}
+  if(q[0]==="birth"){n.f.birth=T.shiftDay(s.f.birth,q[1],+q[2]);n.f.set=true;if(n.f.birth>today)n.f.birth=today}
+  if(q[0]==="level")n.level=s.level===v?null:v;
+  if(q[0]==="vet"){keep(v<vets.length?T.vetName(vets[v])+" is the usual vet":"No usual vet for "+p.name);p.vet=vets[v]||null;n.sheet=null}
+  return n}
+ return s},function(s){
+ var p=s.pets[s.cur],f=s.f,over="",toast=s.toast?'<div class="tb-float">'+T.Toast({text:s.toast,action:s.was?"Undo":"",enter:true})+'</div>':"";
+ function chips(name,key,all,on){return'<div class="tb-chips" role="group" aria-label="'+name+'">'+all.map(function(x,k){return'<button type="button" class="tb-chip" data-i="'+key+"."+k+'" aria-pressed="'+(on===k)+'">'+x+'</button>'}).join("")+'</div>'}
+ function sheet(t,x){return'<div class="tb-veil"><div class="tb-sheet" role="dialog" aria-label="'+esc(t)+'"><div class="tb-sheet-top"><h2 class="tb-t">'+esc(t)+'</h2><button type="button" data-act="shut" aria-label="Close">'+T.icon("close")+'</button></div>'+x+'</div></div>'}
+ if(s.sheet==="photo")over=sheet("Photo of "+(val("name")||p.name),T.Button({label:"Take a photo",icon:"camera",act:"setphoto"})+T.Button({label:"Choose a photo",kind:"second",act:"setphoto"})+(f.photo?T.Button({label:"Remove the photo",kind:"quiet",act:"nophoto"}):""));
+ if(s.sheet==="drop")over=sheet("Leave without saving?",'<p class="tb-p">Your changes to '+esc(p.name)+' are not saved yet.</p>'+T.Button({label:"Keep editing",act:"shut"})+T.Button({label:"Leave without saving",kind:"danger",act:"drop"}));
+ if(s.sheet==="allergy")over=sheet(s.k===null?"New allergy":"Allergy",T.TextField({id:"f-what",label:"Allergic to",value:typed.what,lines:1})+T.TextField({id:"f-happened",label:"What happened?",value:typed.happened,lines:2})+'<div class="tb-field"><b class="tb-h">How serious was it?</b>'+chips("How serious","level",levels,s.level)+'</div><p class="tb-d">Shown at the top of '+esc(p.name)+'\u2019s page and on the vaccination card.</p>'+need("what","Type what it is first","Save allergy","saveallergy")+(s.k===null?"":T.Button({label:"Remove allergy",kind:"quiet",act:"cutallergy"})));
+ if(s.sheet==="note")over=sheet(s.k===null?"New note":"Note from "+T.longDate(p.notes[s.k].date),T.TextField({id:"f-text",label:"Note",value:typed.text,lines:4})+need("text","Write something first","Save note","savenote")+(s.k===null?"":T.Button({label:"Remove note",kind:"quiet",act:"cutnote"})));
+ if(s.sheet==="vet")over=sheet("Usual vet for "+p.name,T.OptionRow({label:"Usual vet",key:"vet",items:vets.map(function(v){return{title:T.vetName(v),detail:v.name?v.clinic:"",on:!!p.vet&&T.vetName(p.vet)===T.vetName(v)}}).concat([{title:"No usual vet",on:!p.vet}])})+T.Button({label:"Add a vet",icon:"plus",kind:"quiet"}));
+ if(s.sheet==="archive")over=sheet("Archive "+p.name+"?",'<p class="tb-p">For a pet that has died or lives somewhere else now. Reminders stop at once. The records stay, and you can bring '+esc(p.name)+' back.</p>'+T.Button({label:"Archive "+p.name,act:"doarchive"})+T.Button({label:"Cancel",kind:"second",act:"shut"}));
+ if(s.sheet==="delete"){var h=has(p);over=sheet("Delete "+p.name+"?",'<p class="tb-p">'+(h.length?"This also deletes "+T.names(h)+", with their photos.":"Nothing is recorded for "+esc(p.name)+" yet.")+' It cannot be undone. Only an older backup would still have it.</p>'+T.Button({label:"Delete "+p.name,kind:"danger",act:"dodelete"})+(p.archived?T.Button({label:"Keep "+p.name,kind:"second",act:"shut"}):T.Button({label:"Archive instead",kind:"second",act:"archive"})))}
+ if(s.at==="form"){
+  var a=f.how===null||f.how===2||!f.set?"":T.age(f.birth,today,f.how===1);
+  return T.Phone('<div class="tb-scroll"><div class="tb-nav"><button type="button" class="tb-link" data-act="cancel">Cancel</button></div><h1 class="tb-h1">Details</h1><div class="tb-row">'+T.PetBadge({name:val("name")||"?",color:colors[f.color],size:"l",photo:f.photo})+'<button type="button" class="tb-chip" data-act="photo">'+(f.photo?"Change photo":"Add a photo")+'</button></div>'+
+  T.TextField({id:"f-name",label:"Name",value:typed.name,lines:1})+'<div class="tb-field"><b class="tb-h">Kind of animal</b>'+chips("Kind of animal","kind",kinds,f.kind)+'</div>'+(f.kind===2?T.TextField({id:"f-species",label:"Which animal?",value:typed.species,lines:1}):"")+
+  '<div class="tb-field"><b class="tb-h">Colour</b><div class="tb-swatches" role="radiogroup" aria-label="Colour">'+colors.map(function(x,k){return'<button type="button" class="tb-field-'+x+'" role="radio" aria-label="'+x+'" aria-checked="'+(f.color===k)+'" data-i="color.'+k+'">'+(f.color===k?T.icon("check",20):"")+'</button>'}).join("")+'</div></div>'+
+  T.TextField({id:"f-breed",label:"Breed",value:typed.breed,lines:1})+'<div class="tb-field"><b class="tb-h">Sex</b>'+chips("Sex","sex",sexes,f.sex)+'</div>'+
+  '<div class="tb-field"><b class="tb-h">Birthday</b>'+chips("Birthday","how",bornHow,f.how)+(f.how===0||f.how===1?T.DateWheel({d:f.birth,key:"birth",label:"Birthday",noDay:f.how===1})+'<p class="tb-d">'+(a?a.charAt(0).toUpperCase()+a.slice(1)+" old":"Turn the wheel to the "+(f.how?"month and year":"date")+".")+'</p>':"")+'</div>'+
+  T.TextField({id:"f-chip",label:"Microchip number",value:typed.chip,lines:1})+'<p class="tb-d" id="chipnote" role="status">'+T.chipNote(typed.chip)+'</p>'+T.Button({label:"Delete "+p.name,kind:"quiet",act:"delete"})+'</div><div class="tb-foot">'+need("name","Type a name first","Save details","save")+'</div>'+over)}
+ if(s.at==="page")return T.Phone('<div class="tb-scroll"><div class="tb-nav"><button type="button" class="tb-back" data-act="back">'+T.icon("back")+(p.archived?"Archived pets":"Pets")+'</button>'+(p.archived?"":'<button type="button" class="tb-link" data-act="edit">Edit</button>')+'</div>'+T.PetPage(p,today)+'</div>'+T.Tabs("Pets")+toast+over);
+ return T.Phone('<div class="tb-scroll">'+T.PetsList({pets:s.pets,archive:s.at==="archived",today:today})+'</div>'+T.Tabs("Pets")+toast)});
+})();
+</script>

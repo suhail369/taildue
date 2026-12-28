@@ -1,0 +1,11 @@
+<!-- @dsCard group="Screens" height=1640 subtitle="One pet, ten pets, no pets, archived pets" -->
+<div class="tb tb-stage" id="r"></div>
+<script>
+(function(){var T=window.TailDue,r=document.getElementById("r"),today="2026-12-28";
+function p(name,color,item,date,archived){return{name:name,color:color,next:item?{item:item,date:date}:null,archived:archived}}
+var one=[p("Bruno","sky","Rabies","2027-12-28")];
+var ten=[p("Mithu","rose"),p("Kaju","sand","Rabies","2026-12-23"),p("Bruno","sky","Rabies","2027-12-28"),p("Badam","lilac","Deworming","2027-01-09"),p("Chiku","slate","DHPPi","2027-03-02"),p("Laddoo","rose","Tick and flea","2026-12-28"),p("Sheru","sand","Rabies",null),p("Pepper","lilac","Tricat","2027-06-19"),p("Princess Buttercup of Shivajinagar","sky","Rabies","2027-08-04"),p("Tiger","slate","Rabies","2027-10-11")];
+var old=[p("Simba","slate","Rabies","2025-05-02","2025-03-03"),p("Moti","sand","Rabies","2024-09-10","2024-02-17")];
+r.innerHTML=[{pets:one},{pets:ten},{pets:old},{pets:old,archive:true}].map(function(x){x.today=today;return T.Phone('<div class="tb-scroll">'+T.PetsList(x)+'</div>'+T.Tabs("Pets"))}).join("");
+})();
+</script>

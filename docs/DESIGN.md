@@ -43,7 +43,8 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
 - Vaccination card, PDF page and sharing, drawn and approved on 2026-12-28: missing photos, long names, many items, a Hindi name, light, dark and largest text size. A script confirmed that the vet's phone number and the city licence stay out of the PDF unless switched on.
 - At the largest text size the bottom button used to hide the last line of the weight screen. Fixed on 2026-12-28.
 - Vet list, vet page and adding a vet, drawn and approved on 2026-12-28: light, dark and largest text size. A script clicked through 20 situations, including cancelling Contacts, a number already saved, removing a vet and Undo.
-- First launch, drawn on 2026-12-28 and waiting for the product owner's review: light, dark and largest text size. A script clicked through 9 routes, including leaving halfway, two pets, a refused camera, refused reminders, a missed first date and a next date that is too early.
+- First launch, drawn and approved on 2026-12-28: light, dark and largest text size. A script clicked through 9 routes, including leaving halfway, two pets, a refused camera, refused reminders, a missed first date and a next date that is too early.
+- Pets list, pet page, editing a pet, allergies, notes, archiving and deleting: drawn on 2026-12-28 but not reviewed by the product owner, and not checked by script or at the largest text size. Drawing stopped here because the product owner asked to build the app instead. The files are `PetsList`, `PetPage` and `PetsScreen`, in this repository only.
 
 ## Not checked yet
 

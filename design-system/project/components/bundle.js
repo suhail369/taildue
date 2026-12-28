@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"TailDue","components":[{"name":"DoseSticker"},{"name":"DoseLine"},{"name":"DueCard"},{"name":"TripCard"},{"name":"StatusTag"},{"name":"PetBadge"},{"name":"Button"},{"name":"OptionRow"},{"name":"TextField"},{"name":"StepHeader"},{"name":"Toast"},{"name":"ReminderPreview"},{"name":"EmptyState"},{"name":"WeightGraph"},{"name":"VaccinationCard"},{"name":"CardPage"},{"name":"VetPage"},{"name":"FirstLaunch"},{"name":"RecordDose"},{"name":"BookingLoop"},{"name":"RecordVisit"},{"name":"DueScreen"},{"name":"FirstDue"},{"name":"PetScreen"},{"name":"WeightScreen"},{"name":"CardScreen"},{"name":"VetScreen"},{"name":"LargeText"}]} */
+/* @ds-bundle: {"format":4,"namespace":"TailDue","components":[{"name":"DoseSticker"},{"name":"DoseLine"},{"name":"DueCard"},{"name":"TripCard"},{"name":"StatusTag"},{"name":"PetBadge"},{"name":"Button"},{"name":"OptionRow"},{"name":"TextField"},{"name":"StepHeader"},{"name":"Toast"},{"name":"ReminderPreview"},{"name":"EmptyState"},{"name":"WeightGraph"},{"name":"VaccinationCard"},{"name":"CardPage"},{"name":"VetPage"},{"name":"PetPage"},{"name":"FirstLaunch"},{"name":"RecordDose"},{"name":"BookingLoop"},{"name":"RecordVisit"},{"name":"DueScreen"},{"name":"FirstDue"},{"name":"PetsList"},{"name":"PetScreen"},{"name":"WeightScreen"},{"name":"CardScreen"},{"name":"VetScreen"},{"name":"PetsScreen"},{"name":"LargeText"}]} */
 (function () {
   var P = {
     check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
@@ -25,7 +25,7 @@
   function icon(n, s) { s = s || 22; return '<svg class="tb-i" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" aria-hidden="true">' + P[n] + '</svg>'; }
   var TAG = { given: 'check', soon: 'clock', today: 'clock', overdue: 'alert', booked: 'calendar', none: 'question', later: 'calendar' };
   function StatusTag(p) { return '<span class="tb-tag ' + p.state + '">' + icon(TAG[p.state], 16) + esc(p.text) + '</span>'; }
-  function PetBadge(p) { return '<span class="tb-pet ' + (p.color || 'slate') + ' ' + (p.size || '') + (p.archived ? ' archived' : '') + '" role="img" aria-label="' + esc(p.name) + '">' + esc(p.name.charAt(0)) + '</span>'; }
+  function PetBadge(p) { return '<span class="tb-pet ' + (p.color || 'slate') + ' ' + (p.size || '') + (p.archived ? ' archived' : '') + '" role="img" aria-label="' + esc(p.name) + '">' + (p.photo ? '<small>Photo</small>' : esc(p.name.charAt(0))) + '</span>'; }
   function Button(p) { return '<button type="button" class="tb-btn ' + (p.kind || 'main') + '"' + (p.disabled ? ' disabled' : '') + (p.act ? ' data-act="' + p.act + '"' : '') + (p.i == null ? '' : ' data-i="' + p.i + '"') + '>' + (p.icon ? icon(p.icon) : '') + esc(p.label) + '</button>'; }
   function DueCard(p) {
     if (p.first) return '<article class="tb-card first tb-field-' + p.pet.color + '"><div class="tb-first-top">' + PetBadge(p.pet) + '<div><h3 class="tb-t">' + esc(p.item) + '</h3><p class="tb-d">' + esc(p.detail) + '</p>' + StatusTag(p.status) + '</div></div><div class="tb-stack">' + (p.actions || []).map(Button).join('') + '</div></article>';
@@ -196,7 +196,7 @@
   }
   /* Stands for the phone's own date wheel. */
   function DateWheel(p) {
-    return '<div class="tb-wheel" role="group" aria-label="' + esc(p.label) + '">' + ['d', 'm', 'y'].map(function (part) {
+    return '<div class="tb-wheel' + (p.noDay ? ' two' : '') + '" role="group" aria-label="' + esc(p.label) + '">' + (p.noDay ? ['m', 'y'] : ['d', 'm', 'y']).map(function (part) {
       return '<div>' + [-1, 0, 1].map(function (by) { var x = shiftDay(p.d, part, by).split('-'), t = part === 'd' ? +x[2] : part === 'm' ? MONTHS[x[1] - 1] : x[0]; return by ? '<button type="button" data-i="' + p.key + '.' + part + '.' + by + '">' + t + '</button>' : '<b>' + t + '</b>'; }).join('') + '</div>';
     }).join('') + '</div>';
   }
@@ -215,10 +215,63 @@
     return html + (p.last ? '<div class="tb-sec">' + Button({ label: 'Add ' + p.last.pet.name + '\u2019s next sticker', icon: 'plus', kind: 'second', act: 'more', i: p.last.k }) + '</div>' : '') + Button({ label: 'Add another pet', kind: 'quiet', act: 'newpet' });
   }
 
+  /* Pets. birth: YYYY-MM-DD. about: the owner only knows month and year. */
+  function age(birth, today, about) {
+    if (!birth || birth > today) return '';
+    var a = birth.split('-'), b = today.split('-'), days = Math.round((ms(today) - ms(birth)) / DAY), months = (b[0] - a[0]) * 12 + (b[1] - a[1]) - (+b[2] < +a[2] ? 1 : 0);
+    var n = months >= 12 ? [Math.floor(months / 12), 'year'] : months >= 2 ? [months, 'month'] : days >= 7 ? [Math.floor(days / 7), 'week'] : [days, 'day'];
+    return (about ? 'about ' : '') + n[0] + ' ' + n[1] + (n[0] === 1 ? '' : 's');
+  }
+  function born(p) { return !p.birth ? '' : p.about ? 'about ' + longDate(p.birth).replace(/^\d+ /, '') : longDate(p.birth); }
+  function up(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  /* "Dog, 4 years". An archived pet does not keep getting older, so its age is left out. */
+  function kindLine(p, today) { var t = p.archived ? '' : age(p.birth, today, p.about); return (p.species || p.kind) + (t ? ', ' + t : ''); }
+  /* Says what looks odd about a microchip number. Never stops the owner from saving it. */
+  function chipNote(v) {
+    var c = String(v || '').replace(/[\s-]/g, ''); if (!c) return '';
+    if (/\D/.test(c)) return 'Most chip numbers have only digits. Check it, or save it as it is.';
+    return c.length === 15 || c.length === 9 || c.length === 10 ? '' : 'This has ' + c.length + (c.length === 1 ? ' digit' : ' digits') + '. Most chips have 15. Check it, or save it as it is.';
+  }
+  function PetRow(p, k, today) {
+    var st = p.next && dueState(p.next.date, today), line = p.archived ? 'Archived ' + shortDate(p.archived) : !p.next ? 'No vaccine recorded yet' : st.state === 'later' ? p.next.item + ', ' + shortDate(p.next.date) : p.next.item;
+    return '<article class="tb-card tb-prow"><button type="button" class="tb-due" data-act="open" data-i="' + k + '">' + PetBadge(p) + '<div><div class="tb-h">' + esc(p.name) + '</div><p class="tb-d">' + esc(line) + '</p>' + (!p.archived && st && st.state !== 'later' ? StatusTag(st.state === 'none' ? { state: 'none', text: 'No next date' } : st) : '') + '</div></button>' + (p.next ? '<button type="button" class="tb-chip" aria-label="Vaccination card for ' + esc(p.name) + '">Card</button>' : '') + '</article>';
+  }
+  /* pets: [{name, color, next: {item, date}, archived}]. Living pets by name, so a pet is always in the same place. */
+  function PetsList(p) {
+    var all = p.pets.map(function (x, k) { return [x, k]; }).sort(function (a, b) { return a[0].name.localeCompare(b[0].name); }), old = all.filter(function (x) { return x[0].archived; }), here = all.filter(function (x) { return !x[0].archived; });
+    function rows(list) { return list.map(function (x) { return PetRow(x[0], x[1], p.today); }).join(''); }
+    if (p.archive) return '<div class="tb-nav"><button type="button" class="tb-back" data-act="list">' + icon('back') + 'Pets</button></div><h1 class="tb-h1">Archived pets</h1><p class="tb-d">No reminders for these pets. Their records stay here.</p>' + rows(old);
+    return '<h1 class="tb-h1">Pets</h1>' + (here.length ? rows(here) + Button({ label: 'Add a pet', icon: 'plus', kind: 'quiet' }) : EmptyState({ icon: 'book', title: 'No pets here', text: 'Add a pet to start its booklet.', action: { label: 'Add a pet', icon: 'plus' } })) +
+      (old.length ? '<div class="tb-card tb-wlist"><button type="button" data-act="archived"><span class="tb-h">Archived pets</span><span class="tb-d">' + old.length + '</span>' + icon('next', 20) + '</button></div>' : '');
+  }
+  /* A pet's page. allergies: [{what, happened, level}], items: [{sticker, doses}], notes: [{date, text}], newest first. */
+  function PetPage(p, today) {
+    var off = p.archived, items = p.items || [], bad = (p.allergies || []).map(function (a, k) { return [a, k]; }).sort(function (a, b) { return (b[0].level === 'Serious') - (a[0].level === 'Serious'); }), notes = p.notes || [], html = '';
+    function row(act, k, inner) { return off ? '<div class="tb-due">' + inner + '</div>' : '<button type="button" class="tb-due" data-act="' + act + '" data-i="' + k + '">' + inner + icon('next', 20) + '</button>'; }
+    html += '<div class="tb-first-top" style="align-items:center;margin:0">' + PetBadge({ name: p.name, color: p.color, size: 'l', photo: p.photo, archived: off }) + '<div style="flex:1;min-width:0"><h1 class="tb-h1">' + esc(p.name) + '</h1><p class="tb-d">' + esc(kindLine(p, today)) + '</p></div>' + (items.length ? '<button type="button" class="tb-chip" aria-label="Vaccination card for ' + esc(p.name) + '">Card</button>' : '') + '</div>';
+    if (off) html += '<div class="tb-card"><p class="tb-p">Archived on ' + longDate(off) + '. No reminders. Everything you recorded is still here.</p></div>';
+    bad.forEach(function (x) { var a = x[0], k = x[1]; html += '<article class="tb-card tb-watch">' + row('allergy', k, '<span class="tb-red">' + icon('alert', 24) + '</span><div><div class="tb-h">Allergic to ' + esc(a.what) + '</div><p class="tb-d">' + esc([a.happened, a.level].filter(Boolean).map(function (t) { return t.replace(/\.$/, '') + '.'; }).join(' ')) + '</p></div>') + '</article>'; });
+    if (p.weight) html += '<article class="tb-card">' + row('weight', 0, '<span style="color:var(--ink)">' + icon('scale', 24) + '</span><div><div class="tb-h">' + esc(p.weight.value) + '</div><p class="tb-d">' + esc(p.weight.change) + '</p></div>') + '</article>';
+    if (!items.length && !off) html += '<div class="tb-card tb-stack"><p class="tb-p">No vaccine recorded yet.</p>' + Button({ label: 'Add the newest sticker', icon: 'plus' }) + '</div>';
+    items.forEach(function (x) { html += '<h2 class="tb-t tb-sec">' + esc(x.sticker.item) + '</h2>' + DoseSticker(x.sticker) + DoseLine({ doses: off ? x.doses.filter(function (d) { return d.kind === 'given'; }) : x.doses }); });
+    if (p.vet) html += '<div class="tb-nav tb-sec"><h2 class="tb-t">Usual vet</h2>' + (off ? '' : '<button type="button" class="tb-chip" data-act="vet">Change</button>') + '</div><article class="tb-card tb-prow"><div class="tb-due"><span class="tb-vetmark">' + icon('vet', 24) + '</span><div><div class="tb-h">' + esc(vetName(p.vet)) + '</div>' + (p.vet.name && p.vet.clinic ? '<p class="tb-d">' + esc(p.vet.clinic) + '</p>' : '') + '</div></div>' + (p.vet.phone && !off ? '<button type="button" class="tb-chip" aria-label="Call ' + esc(vetName(p.vet)) + '">Call</button>' : '') + '</article>';
+    if (notes.length) html += '<div class="tb-nav tb-sec"><h2 class="tb-t">Notes</h2>' + (off ? '' : '<button type="button" class="tb-chip" data-act="note">Add</button>') + '</div>' + notes.map(function (n, k) { return '<article class="tb-card">' + row('note', k, '<div style="flex:1;min-width:0"><p class="tb-d">' + longDate(n.date) + '</p><p class="tb-p tb-note3">' + esc(n.text) + '</p></div>') + '</article>'; }).join('');
+    var facts = [['Breed', p.breed], ['Sex', p.sex], ['Born', up(born(p))], ['Microchip', p.chip]].filter(function (f) { return f[1]; });
+    if (facts.length) html += '<h2 class="tb-t tb-sec">Details</h2><dl class="tb-card tb-details">' + facts.map(function (f) { return '<div><dt>' + f[0] + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>';
+    if (off) return html + '<div class="tb-sec tb-stack">' + Button({ label: 'Bring ' + p.name + ' back', kind: 'second', act: 'bring' }) + Button({ label: 'Delete ' + p.name, kind: 'quiet', act: 'delete' }) + '</div>';
+    var add = [['allergy', bad.length ? 'Another allergy' : 'An allergy']].concat(p.weight ? [] : [['weight', 'A weight']], p.vet ? [] : [['vet', 'The usual vet']], notes.length ? [] : [['note', 'A note']], facts.length || p.photo ? [] : [['edit', 'Photo, breed and birthday']]);
+    return html + '<h2 class="tb-t tb-sec">Add to ' + esc(p.name) + '\u2019s page</h2><div class="tb-card tb-wlist">' + add.map(function (a) { return '<button type="button" data-act="' + a[0] + '"><span class="tb-h">' + a[1] + '</span>' + icon('plus', 20) + '</button>'; }).join('') + '</div>' + Button({ label: 'Archive ' + p.name, kind: 'quiet', act: 'archive' });
+  }
+
   /* Tiny runner for the interaction previews: one state, one pure step function, one draw function. */
   function run(el, first, step, draw) {
     var state = first;
-    function paint() { el.innerHTML = draw(state); }
+    /* Redrawing the same screen keeps its scroll position. */
+    function paint() {
+      var was = {}; [['.tb-scroll', 'h1'], ['.tb-sheet', 'h2']].forEach(function (x) { var e = el.querySelector(x[0]), h = e && e.querySelector(x[1]); if (h) was[x[0]] = [h.textContent, e.scrollTop]; });
+      el.innerHTML = draw(state);
+      [['.tb-scroll', 'h1'], ['.tb-sheet', 'h2']].forEach(function (x) { var e = el.querySelector(x[0]), h = e && e.querySelector(x[1]), w = was[x[0]]; if (h && w && w[0] === h.textContent) e.scrollTop = w[1]; });
+    }
     el.addEventListener('click', function (e) {
       var b = e.target.closest('[data-act],[data-i]'); if (!b || b.disabled) return;
       var at = b.getAttribute('data-act') || 'pick', next = step(state, at, b.getAttribute('data-i'));
@@ -226,5 +279,5 @@
     });
     paint();
   }
-  window.TailDue = { icon: icon, StatusTag: StatusTag, PetBadge: PetBadge, Button: Button, DueCard: DueCard, TripCard: TripCard, DoseSticker: DoseSticker, DoseLine: DoseLine, OptionRow: Options, TextField: Field, StepHeader: StepHeader, WeightGraph: WeightGraph, VaccinationCard: VaccinationCard, CardPage: CardPage, CardPhotos: CardPhotos, SwitchRow: SwitchRow, addGap: addGap, shiftDay: shiftDay, dueState: dueState, DateWheel: DateWheel, FirstDue: FirstDue, VetRow: VetRow, VetPage: VetPage, vetName: vetName, names: names, shortDate: shortDate, WeightList: WeightList, weight: weight, longDate: longDate, weightRange: weightRange, bigChange: bigChange, Toast: Toast, ReminderPreview: ReminderPreview, EmptyState: EmptyState, Tabs: Tabs, Phone: Phone, run: run };
+  window.TailDue = { icon: icon, StatusTag: StatusTag, PetBadge: PetBadge, Button: Button, DueCard: DueCard, TripCard: TripCard, DoseSticker: DoseSticker, DoseLine: DoseLine, OptionRow: Options, TextField: Field, StepHeader: StepHeader, WeightGraph: WeightGraph, VaccinationCard: VaccinationCard, CardPage: CardPage, CardPhotos: CardPhotos, SwitchRow: SwitchRow, addGap: addGap, shiftDay: shiftDay, dueState: dueState, DateWheel: DateWheel, age: age, born: born, chipNote: chipNote, kindLine: kindLine, PetsList: PetsList, PetPage: PetPage, FirstDue: FirstDue, VetRow: VetRow, VetPage: VetPage, vetName: vetName, names: names, shortDate: shortDate, WeightList: WeightList, weight: weight, longDate: longDate, weightRange: weightRange, bigChange: bigChange, Toast: Toast, ReminderPreview: ReminderPreview, EmptyState: EmptyState, Tabs: Tabs, Phone: Phone, run: run };
 })();

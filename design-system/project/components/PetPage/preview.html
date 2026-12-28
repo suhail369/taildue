@@ -1,0 +1,12 @@
+<!-- @dsCard group="Records" height=1500 subtitle="A new pet, a full page, an archived pet" -->
+<div class="tb tb-pad" id="r"></div>
+<script>
+(function(){var T=window.TailDue,r=document.getElementById("r"),today="2026-12-28";
+var bruno={name:"Bruno",color:"sky",photo:true,kind:"Dog",breed:"Indie",sex:"Male",birth:"2022-06-01",about:true,chip:"900000000000000",
+ allergies:[{what:"penicillin",happened:"Swollen face, June 2025",level:"Serious"},{what:"chicken",happened:"Itchy skin",level:"Mild"}],weight:{value:"18.4 kg",change:"Up 0.4 kg since 4 October"},
+ items:[{sticker:{item:"Rabies",color:"sky",facts:[["Batch","A214B03"],["Next due","28 Dec 2027"]],stamp:"28 Dec 2026"},doses:[{kind:"next",date:"28 December 2027",detail:"Next dose"},{kind:"given",date:"20 December 2025",detail:"Batch 88C1290"}]}],
+ vet:{name:"Dr Mehta",clinic:"City Pet Clinic",phone:true},notes:[{date:"2026-12-28",text:"Dr Mehta says to keep him off long walks until the new year. Paw looks better, still licks it at night, so the cone stays on after dinner. Call if it swells again or he stops putting weight on it."},{date:"2026-10-04",text:"Changed food to the salmon one."}]};
+var simba={name:"Simba",color:"slate",kind:"Cat",birth:"2011-04-01",about:true,archived:"2025-03-03",items:[{sticker:{item:"Rabies",color:"slate",facts:[["Batch","71K0044"]],stamp:"2 May 2024"},doses:[{kind:"next",date:"2 May 2025",detail:"Next dose"},{kind:"given",date:"28 April 2023",detail:"Batch 60J2210"}]}],vet:{name:"Dr Mehta",clinic:"City Pet Clinic",phone:true},notes:[{date:"2024-11-12",text:"Liked the sunny shelf best."}]};
+r.innerHTML='<div class="tb-cols">'+[["New pet, nothing recorded, no vet",{name:"Mithu",color:"rose",kind:"Cat"}],["Everything filled in",bruno],["Archived: no reminders, no next dates, no age",simba]].map(function(c){return'<div style="max-width:343px"><p class="tb-note" style="margin-bottom:12px">'+c[0]+'</p><div class="tb-stack">'+T.PetPage(c[1],today)+'</div></div>'}).join("")+'</div>';
+})();
+</script>

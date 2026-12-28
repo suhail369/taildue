@@ -238,6 +238,13 @@
 .tb-alert .row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2)}
 .tb .tb-alert button{min-height:48px;border-radius:var(--radius-full);background:var(--panel);font-weight:600}
 
+/* PetsList, PetPage */
+.tb-red{color:var(--overdue)}
+.tb-pet small{font-family:var(--font-text);font-weight:600;font-size:11px;line-height:14px}
+.tb-pet.l small{font-size:15px;line-height:20px}
+.tb-wheel.two{grid-template-columns:1.6fr 1.1fr}
+.tb-note3{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+
 /* CardPage: A4 at one pixel per point. Printed on white, so it always uses the light colours. */
 .tb-page{--text:#1E1A2E;--pet-sky:#CBE8FB;--pet-lilac:#E3D5FB;--pet-rose:#FAD3E4;--pet-sand:#EFE4CF;--pet-slate:#D8DEE9;position:relative;flex:none;width:595px;height:842px;padding:36px 40px;background:#fff;color:#1E1A2E;font:11px/15px var(--font-text);overflow:hidden}
 .tb .tb-page p{margin:0;font-size:11px;line-height:15px}
