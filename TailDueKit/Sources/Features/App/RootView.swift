@@ -22,8 +22,9 @@ public struct RootView: View {
         }
         .tint(.ink)
         .foregroundStyle(Color.text)
-        .cover($app.adding) { AddView(model: $0).tint(.ink).foregroundStyle(Color.text) }
-        .cover(Bindable(app.backup).page) { BackupPages(page: $0).tint(.ink).foregroundStyle(Color.text) }
+        .cover($app.adding, closed: app.screenClosed) { AddView(model: $0).tint(.ink).foregroundStyle(Color.text) }
+        .cover(Bindable(app.backup).page, closed: app.screenClosed) { BackupPages(page: $0).tint(.ink).foregroundStyle(Color.text) }
+        .sheet(item: $app.booking, onDismiss: app.screenClosed) { BookingSheet(model: $0).tint(.ink).foregroundStyle(Color.text) }
         .environment(app)
         .task { await app.open() }
         .onChange(of: scenePhase) { _, phase in
@@ -36,8 +37,9 @@ public struct RootView: View {
 
     private var tabs: some View {
         TabView(selection: Bindable(app).place) {
-            Tab("Due", systemImage: "checklist", value: AppModel.Place.due) { DueView() }
-            Tab("Pets", systemImage: "book.closed", value: AppModel.Place.pets) { PetsView() }
+            Tab("Due", systemImage: "checklist", value: AppModel.Place.due) { DueView().toastPlace() }
+            Tab("Pets", systemImage: "book.closed", value: AppModel.Place.pets) { PetsView().toastPlace() }
+            Tab("Vets", systemImage: "stethoscope", value: AppModel.Place.vets) { VetsView().toastPlace() }
         }
     }
 }

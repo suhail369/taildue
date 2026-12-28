@@ -28,6 +28,7 @@ struct StickerStepView: View {
                 LabelledField("Name on the sticker", text: Binding { model.state.itemName } set: { model.send(.itemName($0)) })
             }
             GivenField(model: model).padding(.top, Space.s2)
+            GiverField(model: model).padding(.top, Space.s2)
         }
     }
 
@@ -84,6 +85,7 @@ struct RecordStepView: View {
             StickerPreview(model: model)
             if model.state.page == nil, !model.pages.state.isAdding { PhotoOffer(title: Text("Add a photo of the sticker"), detail: nil) { model.isChoosingPhoto = true } }
             GivenField(model: model, allowsNotYet: false)
+            GiverField(model: model).padding(.top, Space.s3)
             Text("What next date did the vet write?").font(.rowTitle).accessibilityAddTraits(.isHeader).padding(.top, Space.s3).id(Self.nextQuestion)
             NextField(model: model)
         }

@@ -6,6 +6,9 @@ public struct Records: Equatable, Sendable {
     public private(set) var items: [UUID: TrackedItem] = [:]
     public private(set) var doses: [UUID: Dose] = [:]
     public private(set) var booklet: [UUID: BookletPhoto] = [:]
+    public private(set) var vets: [UUID: Vet] = [:]
+    /// By item. Ask `plan(of:)` whether one still counts.
+    public private(set) var plans: [UUID: VisitPlan] = [:]
 
     public enum Change: Equatable, Sendable {
         case savePet(Pet)
@@ -17,12 +20,17 @@ public struct Records: Equatable, Sendable {
         case savePhoto(BookletPhoto)
         /// Doses that point at it stay, without a photo.
         case deletePhoto(UUID)
+        case saveVet(Vet)
+        /// Pets lose the link. Doses keep the vet's name.
+        case deleteVet(UUID)
+        case savePlan(VisitPlan)
+        case deletePlan(item: UUID)
     }
 
     public init() {}
 
-    public init(pets: [Pet], items: [TrackedItem], doses: [Dose], booklet: [BookletPhoto] = []) {
-        apply(pets.map(Change.savePet) + booklet.map(Change.savePhoto) + items.map(Change.saveItem) + doses.map(Change.saveDose))
+    public init(pets: [Pet], items: [TrackedItem], doses: [Dose], booklet: [BookletPhoto] = [], vets: [Vet] = [], plans: [VisitPlan] = []) {
+        apply(vets.map(Change.saveVet) + pets.map(Change.savePet) + booklet.map(Change.savePhoto) + items.map(Change.saveItem) + doses.map(Change.saveDose) + plans.map(Change.savePlan))
     }
 
     public mutating func apply(_ changes: [Change]) {
@@ -31,7 +39,11 @@ public struct Records: Equatable, Sendable {
 
     private mutating func apply(_ change: Change) {
         switch change {
-        case .savePet(let pet): pets[pet.id] = pet
+        case .savePet(var pet):
+            // A pet never points at a vet that is not there.
+            pet.vets.formIntersection(vets.keys)
+            if let usual = pet.usualVet, !pet.vets.contains(usual) { pet.usualVet = nil }
+            pets[pet.id] = pet
         case .saveItem(let item): if pets[item.petID] != nil { items[item.id] = item }
         case .savePhoto(let photo): if pets[photo.petID] != nil { booklet[photo.id] = photo }
         case .saveDose(var dose):
@@ -42,6 +54,7 @@ public struct Records: Equatable, Sendable {
         case .deleteDose(let id): doses[id] = nil
         case .deleteItem(let id):
             items[id] = nil
+            plans[id] = nil
             doses = doses.filter { $0.value.itemID != id }
         case .deletePhoto(let id):
             booklet[id] = nil
@@ -50,19 +63,36 @@ public struct Records: Equatable, Sendable {
             for item in items.values where item.petID == id { apply(.deleteItem(item.id)) }
             booklet = booklet.filter { $0.value.petID != id }
             pets[id] = nil
+        case .saveVet(let vet): vets[vet.id] = vet
+        case .deleteVet(let id):
+            vets[id] = nil
+            for pet in pets.values where pet.vets.contains(id) { apply(.savePet(pet)) }
+        case .savePlan(let plan): if items[plan.itemID] != nil { plans[plan.itemID] = plan }
+        case .deletePlan(let item): plans[item] = nil
         }
     }
 
     /// What turns these records into `other`. Deleting comes last, so something that moved is never deleted with its old place.
     public func changes(to other: Records) -> [Change] {
-        other.pets.values.filter { pets[$0.id] != $0 }.map(Change.savePet)
+        other.vets.values.filter { vets[$0.id] != $0 }.map(Change.saveVet)
+            + other.pets.values.filter { pets[$0.id] != $0 }.map(Change.savePet)
             + other.booklet.values.filter { booklet[$0.id] != $0 }.map(Change.savePhoto)
             + other.items.values.filter { items[$0.id] != $0 }.map(Change.saveItem)
             + other.doses.values.filter { doses[$0.id] != $0 }.map(Change.saveDose)
+            + other.plans.values.filter { plans[$0.itemID] != $0 }.map(Change.savePlan)
+            + plans.keys.filter { other.plans[$0] == nil }.map(Change.deletePlan)
             + doses.keys.filter { other.doses[$0] == nil }.map(Change.deleteDose)
             + items.keys.filter { other.items[$0] == nil }.map(Change.deleteItem)
             + booklet.keys.filter { other.booklet[$0] == nil }.map(Change.deletePhoto)
             + pets.keys.filter { other.pets[$0] == nil }.map(Change.deletePet)
+            + vets.keys.filter { other.vets[$0] == nil }.map(Change.deleteVet)
+    }
+
+    /// What takes `changes` back.
+    public func undo(of changes: [Change]) -> [Change] {
+        var after = self
+        after.apply(changes)
+        return after.changes(to: self)
     }
 
     // MARK: Reading

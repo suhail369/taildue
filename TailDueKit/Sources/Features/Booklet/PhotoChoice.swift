@@ -27,6 +27,7 @@ struct PhotoChoice: ViewModifier {
             .photosPicker(isPresented: isOpen(withPhotos: false), selection: $chosen, maxSelectionCount: limit, selectionBehavior: .ordered, matching: .images)
             .sheet(isPresented: isOpen(withPhotos: true)) {
                 ChoiceSheet(photos: app.records.booklet(of: pet), current: current, limit: limit, chosen: $chosen) { choose($0); isOpen = false }
+                    .holdsTheScreen()
                     .environment(app)
                     .tint(.ink)
                     .foregroundStyle(Color.text)

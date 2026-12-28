@@ -58,7 +58,4 @@ extension Records {
         pets.count == 1 ? Text("This replaces everything on this phone, including \(pets.values.first!.name). What is here now is kept, and you can bring it back in Backup.")
             : Text("This replaces everything on this phone, including your \(pets.count) pets. What is here now is kept, and you can bring it back in Backup.")
     }
-
-    /// In the order the owner knows from the Pets tab.
-    var petsByName: [Pet] { pets.values.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending } }
 }

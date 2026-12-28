@@ -35,10 +35,11 @@ struct PetView: View {
             if items.isEmpty { Text("No vaccine recorded yet").foregroundStyle(Color.textQuiet) }
             ForEach(items) { ItemSection(item: $0, pet: pet) }
             BookletSection(pet: pet).padding(.top, Space.s4)
+            PetVets(pet: pet).padding(.top, Space.s4)
             actions(pet).padding(.top, Space.s4)
         }
         .toolbar { if pet.archived == nil { ToolbarItem(placement: .primaryAction) { Button("Edit") { isEditing = true } } } }
-        .sheet(isPresented: $isEditing) { EditPetView(pet: pet).environment(app).tint(.ink) }
+        .sheet(isPresented: $isEditing) { EditPetView(pet: pet).holdsTheScreen().environment(app).tint(.ink) }
     }
 
     @ViewBuilder private func actions(_ pet: Pet) -> some View {

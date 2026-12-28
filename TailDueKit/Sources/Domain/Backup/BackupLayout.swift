@@ -6,22 +6,29 @@ import Foundation
 /// Raise `version` only when an older app would misunderstand the file.
 struct BackupLayout: Codable {
     static let format = "TailDue backup"
-    /// 2 added the booklet photos.
-    static let version = 2
+    /// 2 added the booklet photos. 3 added vets, booked visits and "remind me later".
+    static let version = 3
 
     struct Header: Decodable { let format: String, version: Int }
 
     struct PetRow: Codable {
-        let id: UUID, name: String, animal: Pet.Kind, colour: String, photo: UUID?, archived: Day?, added: Moment, items: [ItemRow], booklet: [PhotoRow]?
+        let id: UUID, name: String, animal: Pet.Kind, colour: String, photo: UUID?, archived: Day?, added: Moment, items: [ItemRow], booklet: [PhotoRow]?, vets: [UUID]?, usualVet: UUID?
     }
     struct ItemRow: Codable {
-        let id: UUID, kind: TrackedItem.Kind, name: String, firstDue: Day?, doses: [DoseRow]
+        let id: UUID, kind: TrackedItem.Kind, name: String, firstDue: Day?, doses: [DoseRow], visit: VisitRow?
     }
     struct DoseRow: Codable {
-        let id: UUID, given: Day, nextDue: Day?, recorded: Moment, photo: UUID?
+        let id: UUID, given: Day, nextDue: Day?, recorded: Moment, photo: UUID?, vet: String?
     }
     struct PhotoRow: Codable {
         let id: UUID, added: Moment, done: Bool
+    }
+    struct VisitRow: Codable {
+        let after: UUID?, booked: Day?, remind: Day?
+    }
+    struct VetRow: Codable {
+        struct PhoneRow: Codable { let number: String, label: String?, mobile: Bool? }
+        let id: UUID, name: String?, clinic: String?, phones: [PhoneRow], addresses: [String], email: String?, note: String?, copied: Day?
     }
 
     /// Whole milliseconds since 1970, which every phone reads back as exactly the same moment.
@@ -38,7 +45,7 @@ struct BackupLayout: Codable {
         }
     }
 
-    let format: String, version: Int, made: Moment, pets: [PetRow]
+    let format: String, version: Int, made: Moment, pets: [PetRow], vets: [VetRow]?
 
     static var encoder: JSONEncoder {
         let encoder = JSONEncoder()
@@ -50,12 +57,31 @@ struct BackupLayout: Codable {
     static func pets(of records: Records) -> [PetRow] {
         records.pets.values.sorted { ($0.added, $0.id.uuidString) < ($1.added, $1.id.uuidString) }.map { pet in
             let booklet = records.booklet(of: pet.id).map { PhotoRow(id: $0.id, added: Moment($0.added), done: $0.isDone) }
+            let vets = pet.vets.sorted { $0.uuidString < $1.uuidString }
             return PetRow(id: pet.id, name: pet.name, animal: pet.kind, colour: pet.tint.text, photo: pet.photo, archived: pet.archived, added: Moment(pet.added),
-                   items: records.items(of: pet.id).map { item in
-                       ItemRow(id: item.id, kind: item.kind, name: item.name, firstDue: item.firstDue,
-                               doses: records.doses(of: item.id).map { DoseRow(id: $0.id, given: $0.given, nextDue: $0.nextDue, recorded: Moment($0.recorded), photo: $0.photo) })
-                   }, booklet: booklet.isEmpty ? nil : booklet)
+                          items: records.items(of: pet.id).map { row(of: $0, in: records) }, booklet: booklet.isEmpty ? nil : booklet, vets: vets.isEmpty ? nil : vets, usualVet: pet.usualVet)
         }
+    }
+
+    private static func row(of item: TrackedItem, in records: Records) -> ItemRow {
+        ItemRow(id: item.id, kind: item.kind, name: item.name, firstDue: item.firstDue,
+                doses: records.doses(of: item.id).map { DoseRow(id: $0.id, given: $0.given, nextDue: $0.nextDue, recorded: Moment($0.recorded), photo: $0.photo, vet: $0.vet) },
+                visit: records.plans[item.id].map { VisitRow(after: $0.after, booked: $0.booked, remind: $0.again) })
+    }
+
+    static func vets(of records: Records) -> [VetRow]? {
+        func given(_ text: String) -> String? { text.isEmpty ? nil : text }
+        let rows = records.vets.values.sorted { $0.id.uuidString < $1.id.uuidString }.map { vet in
+            VetRow(id: vet.id, name: given(vet.name), clinic: given(vet.clinic), phones: vet.phones.map { .init(number: $0.number, label: given($0.label), mobile: $0.isMobile ? true : nil) },
+                   addresses: vet.addresses, email: given(vet.email), note: given(vet.note), copied: vet.copied)
+        }
+        return rows.isEmpty ? nil : rows
+    }
+
+    /// The lowest version that knows everything in these records. An older app would drop the rest without a word.
+    static func version(for records: Records) -> Int {
+        if !records.vets.isEmpty || !records.plans.isEmpty || records.doses.values.contains(where: { $0.vet != nil }) { return 3 }
+        return records.booklet.isEmpty ? 1 : 2
     }
 }
 
@@ -71,28 +97,32 @@ extension Backup {
         guard header.version <= BackupLayout.version else { throw .tooNew }
         guard let layout = try? decoder.decode(BackupLayout.self, from: file) else { throw .damaged }
 
-        var pets: [Pet] = [], items: [TrackedItem] = [], doses: [Dose] = [], booklet: [BookletPhoto] = []
+        var pets: [Pet] = [], items: [TrackedItem] = [], doses: [Dose] = [], booklet: [BookletPhoto] = [], plans: [VisitPlan] = []
+        let vets = (layout.vets ?? []).map { row in
+            Vet(id: row.id, name: row.name ?? "", clinic: row.clinic ?? "", phones: row.phones.map { Vet.Phone($0.number, label: $0.label ?? "", isMobile: $0.mobile ?? false) },
+                addresses: row.addresses, email: row.email ?? "", note: row.note ?? "", copied: row.copied)
+        }
         for pet in layout.pets {
             guard let tint = PetTint(text: pet.colour) else { throw .damaged }
-            pets.append(Pet(id: pet.id, name: pet.name, kind: pet.animal, tint: tint, photo: pet.photo, archived: pet.archived, added: pet.added.date))
+            pets.append(Pet(id: pet.id, name: pet.name, kind: pet.animal, tint: tint, photo: pet.photo, archived: pet.archived, added: pet.added.date, vets: Set(pet.vets ?? []), usualVet: pet.usualVet))
             booklet += (pet.booklet ?? []).map { BookletPhoto(id: $0.id, petID: pet.id, added: $0.added.date, isDone: $0.done) }
             for item in pet.items {
                 items.append(TrackedItem(id: item.id, petID: pet.id, kind: item.kind, name: item.name, firstDue: item.firstDue))
-                doses += item.doses.map { Dose(id: $0.id, itemID: item.id, given: $0.given, nextDue: $0.nextDue, recorded: $0.recorded.date, photo: $0.photo) }
+                doses += item.doses.map { Dose(id: $0.id, itemID: item.id, given: $0.given, nextDue: $0.nextDue, recorded: $0.recorded.date, photo: $0.photo, vet: $0.vet) }
+                if let visit = item.visit { plans.append(VisitPlan(itemID: item.id, after: visit.after, booked: visit.booked, again: visit.remind)) }
             }
         }
-        let records = Records(pets: pets, items: items, doses: doses, booklet: booklet)
+        let records = Records(pets: pets, items: items, doses: doses, booklet: booklet, vets: vets, plans: plans)
         // The app never saves an empty copy, and restoring one would only delete. Something listed twice would silently lose one of the two.
-        guard !pets.isEmpty, records.pets.count == pets.count, records.items.count == items.count, records.doses.count == doses.count, records.booklet.count == booklet.count else { throw .damaged }
-        // A dose that points at a photo of nobody would lose it without a word.
-        guard doses.allSatisfy({ records.doses[$0.id] == $0 }) else { throw .damaged }
+        guard !pets.isEmpty, records.pets.count == pets.count, records.items.count == items.count, records.doses.count == doses.count, records.booklet.count == booklet.count, records.vets.count == vets.count else { throw .damaged }
+        // A dose that points at a photo of nobody would lose it without a word, and a pet its vet.
+        guard doses.allSatisfy({ records.doses[$0.id] == $0 }), pets.allSatisfy({ records.pets[$0.id] == $0 }) else { throw .damaged }
         self.init(of: records, made: layout.made.date)
     }
 
     /// The file, already read back once. A backup that cannot be restored must not look like one.
     public func file() throws(Problem) -> Data {
-        // An app that only knows version 1 would drop the booklet photos without a word. Without any, it can still read the file.
-        let layout = BackupLayout(format: BackupLayout.format, version: records.booklet.isEmpty ? 1 : BackupLayout.version, made: BackupLayout.Moment(made), pets: BackupLayout.pets(of: records))
+        let layout = BackupLayout(format: BackupLayout.format, version: BackupLayout.version(for: records), made: BackupLayout.Moment(made), pets: BackupLayout.pets(of: records), vets: BackupLayout.vets(of: records))
         guard let file = try? BackupLayout.encoder.encode(layout), try Backup(file: file).records.fingerprint == records.fingerprint else { throw .damaged }
         return file
     }

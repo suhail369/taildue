@@ -2,11 +2,11 @@ import SwiftUI
 
 /// The few things only iOS has. The package also builds on a Mac, so its tests can run without a simulator.
 extension View {
-    @ViewBuilder public func cover<Item: Identifiable, Content: View>(_ item: Binding<Item?>, @ViewBuilder content: @escaping (Item) -> Content) -> some View {
+    @ViewBuilder public func cover<Item: Identifiable, Content: View>(_ item: Binding<Item?>, closed: @escaping () -> Void = {}, @ViewBuilder content: @escaping (Item) -> Content) -> some View {
         #if os(iOS)
-        fullScreenCover(item: item, content: content)
+        fullScreenCover(item: item, onDismiss: closed, content: content)
         #else
-        sheet(item: item, content: content)
+        sheet(item: item, onDismiss: closed, content: content)
         #endif
     }
 

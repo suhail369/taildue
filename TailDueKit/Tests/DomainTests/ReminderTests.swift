@@ -5,10 +5,37 @@ import Testing
 struct ReminderTests {
     struct Example: Decodable { let about: String, earliest: Day, due: [Day], limit: Int, days: [Day], openApp: Day? }
 
+    struct Visit: Decodable { let about: String, earliest: Day, due: Day?, booked: Day?, again: Day?, days: [[String]] }
+
+    @Test func sharedExamplesOfVisits() throws {
+        for example in try SharedCases.read("visit-reminders", as: Visit.self) {
+            var records = Self.records(due: [example.due])
+            records.apply(records.items.keys.map { .savePlan(VisitPlan(itemID: $0, after: nil, booked: example.booked, again: example.again)) })
+            let plan = ReminderPlan(DueList(records, today: example.earliest), earliest: example.earliest, settings: ReminderSettings(), limit: 64)
+            let days = plan.reminders.filter { !$0.isLast }.map { reminder in
+                let word = switch reminder.lines[0].reason {
+                case .ahead: "ahead"
+                case .unanswered: "unanswered"
+                case let reason: "\(reason)"
+                }
+                return [reminder.day.iso, word]
+            }
+            #expect(days == example.days, "\(example.about)")
+        }
+    }
+
     static func records(due: [Day?]) -> Records {
         let pets = due.indices.map { Pet(id: UUID(), name: "Pet \($0)", kind: .cat, tint: .sky, added: .distantPast) }
         let items = zip(pets, due).map { TrackedItem(id: UUID(), petID: $0.id, kind: .vaccine, name: "Rabies", firstDue: $1) }
         return Records(pets: pets, items: items, doses: [])
+    }
+
+    @Test func aVisitPromisesOnlyRemindersThatStillCome() {
+        let today = Day(2026, 12, 28), tomorrow = today.adding(days: 1), later = today.adding(days: 2)
+        #expect(ReminderPlan.days(ofVisit: today, earliest: tomorrow) == [])
+        #expect(ReminderPlan.days(ofVisit: today, earliest: today) == [today])
+        #expect(ReminderPlan.days(ofVisit: tomorrow, earliest: tomorrow) == [tomorrow])
+        #expect(ReminderPlan.days(ofVisit: later, earliest: tomorrow) == [tomorrow, later])
     }
 
     @Test func sharedExamples() throws {
@@ -45,12 +72,20 @@ struct ReminderTests {
             }
             let list = DueList(records, today: today)
             let plan = ReminderPlan(list, earliest: today, settings: ReminderSettings(), limit: 64)
-            let reminded = Set(plan.reminders.flatMap(\.lines).map(\.item.id)), dated = Set(list.entries.filter { $0.next != nil }.map(\.id))
+            let reminded = Set(plan.reminders.flatMap(\.lines).map(\.item.id))
+            let dated = Set(list.entries.filter { $0.next != nil || $0.plan?.booked != nil || $0.plan?.again.map { $0 >= today } == true }.map(\.id))
             #expect(reminded.isSubset(of: dated), "seed \(seed)")
             #expect(plan.reminders.count == 64 || reminded == dated, "seed \(seed)")
             #expect(plan.reminders.count <= 64 && plan.reminders.allSatisfy { $0.day >= today }, "seed \(seed)")
             #expect(list.entries.allSatisfy { $0.pet.archived == nil }, "seed \(seed)")
-            #expect(list.entries.allSatisfy { $0.next != nil || $0.state == .noDate }, "seed \(seed)")
+            #expect(list.entries.allSatisfy { $0.next != nil || $0.state == .noDate || $0.plan?.booked != nil }, "seed \(seed)")
+            #expect(Set(plan.reminders.map(\.day)).count == plan.reminders.count, "seed \(seed)")
+            #expect(records.pets.values.allSatisfy { $0.vets.isSubset(of: records.vets.keys) && ($0.usualVet == nil || $0.vets.contains($0.usualVet!)) }, "seed \(seed)")
+            for entry in list.entries {
+                let days = plan.reminders.filter { $0.lines.contains { $0.item.id == entry.id } }.map(\.day)
+                if let booked = entry.plan?.booked, booked >= today { #expect(days.allSatisfy { $0 >= booked.adding(days: -1) }, "seed \(seed): quiet until the visit") }
+                if let again = entry.plan?.again, entry.plan?.booked == nil { #expect(days.allSatisfy { $0 >= again }, "seed \(seed): quiet until then") }
+            }
         }
     }
 
@@ -60,12 +95,18 @@ struct ReminderTests {
         let item = records.items.values.sorted { $0.name < $1.name }.randomElement(using: &random)
         let dose = records.doses.values.sorted { ($0.given, $0.recorded) < ($1.given, $1.recorded) }.randomElement(using: &random)
         let number = Int.random(in: 0..<1_000_000, using: &random)
-        switch Int.random(in: 0..<10, using: &random) {
+        let vet = records.vets.values.sorted { $0.name < $1.name }.randomElement(using: &random)
+        switch Int.random(in: 0..<15, using: &random) {
         case 0, 1: return .savePet(Pet(id: UUID(), name: "Pet \(number)", kind: .cat, tint: .rose, added: .distantPast))
         case 2, 3: if let pet { return .saveItem(TrackedItem(id: UUID(), petID: pet.id, kind: .vaccine, name: "Item \(number)", firstDue: Bool.random(using: &random) ? day(-60...90) : nil)) }
         case 4, 5, 6: if let item { return .saveDose(Dose(id: UUID(), itemID: item.id, given: day(-400...0), nextDue: Bool.random(using: &random) ? day(-60...400) : nil, recorded: Date(timeIntervalSince1970: Double(number)))) }
         case 7: if var pet { pet.archived = pet.archived == nil ? today : nil; return .savePet(pet) }
         case 8: if let dose { return .deleteDose(dose.id) }
+        case 9: if let item { return records.booking(item.id, on: Int.random(in: 0..<5, using: &random) == 0 ? nil : day(0...40)) }
+        case 10: if let item { return records.reminding(item.id, on: today.adding(days: Bool.random(using: &random) ? 1 : 7)) }
+        case 11: return .saveVet(Vet(id: UUID(), name: "Vet \(number)"))
+        case 12: if let vet, let pet { return records.linking(vet.id, to: [pet.id]).first ?? .saveVet(vet) }
+        case 13: if let vet { return .deleteVet(vet.id) }
         default: if let pet, number % 3 == 0 { return .deletePet(pet.id) }
         }
         return .savePet(Pet(id: UUID(), name: "Pet \(number)", kind: .dog, tint: .sky, added: .distantPast))

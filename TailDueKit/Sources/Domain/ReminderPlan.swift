@@ -8,14 +8,21 @@ public struct ReminderSettings: Equatable, Codable, Sendable {
 }
 
 public struct PlannedReminder: Equatable, Sendable {
-    public enum Reason: Equatable, Sendable { case ahead(days: Int), tomorrow, today, overdue }
+    public enum Reason: Equatable, Sendable {
+        case ahead(days: Int), tomorrow, today, overdue
+        case visitTomorrow, visitToday
+        /// The visit was on this day and nothing is recorded.
+        case unanswered(Day)
+        /// Only when the owner asked for a reminder about something without a date.
+        case noDate
+    }
     public struct Line: Equatable, Sendable {
         public let pet: Pet
         public let item: TrackedItem
-        public let due: Day
+        public let due: Day?
         public let reason: Reason
 
-        public init(pet: Pet, item: TrackedItem, due: Day, reason: Reason) {
+        public init(pet: Pet, item: TrackedItem, due: Day?, reason: Reason) {
             (self.pet, self.item, self.due, self.reason) = (pet, item, due, reason)
         }
     }
@@ -36,9 +43,8 @@ public struct ReminderPlan: Equatable, Sendable {
         hour = settings.hour
         var lines: [Day: [PlannedReminder.Line]] = [:]
         for entry in list.entries {
-            guard let due = entry.next else { continue }
-            for (day, reason) in ReminderPlan.days(due: due, earliest: earliest, lead: settings.leadDays) {
-                lines[day, default: []].append(.init(pet: entry.pet, item: entry.item, due: due, reason: reason))
+            for (day, reason) in ReminderPlan.days(of: entry, earliest: earliest, lead: settings.leadDays) {
+                lines[day, default: []].append(.init(pet: entry.pet, item: entry.item, due: entry.next, reason: reason))
             }
         }
         // One notification a day, however many pets it covers.
@@ -49,14 +55,37 @@ public struct ReminderPlan: Equatable, Sendable {
         reminders = kept.map { PlannedReminder(day: $0, lines: lines[$0]!) } + [PlannedReminder(day: uncovered, lines: [])]
     }
 
-    private static func days(due: Day, earliest: Day, lead: Int) -> [(Day, PlannedReminder.Reason)] {
-        var days: [(Day, PlannedReminder.Reason)] = [(due, .today)]
-        if lead > 0 { days.append((due.adding(days: -1), .tomorrow)) }
-        if lead > 1 { days.append((due.adding(days: -lead), .ahead(days: lead))) }
-        // Weekly while overdue: the next four. The app sets new ones whenever it is opened.
-        let late = max(0, due.days(until: earliest))
-        let firstWeek = max(1, (late + 6) / 7)
-        days += (firstWeek..<firstWeek + 4).map { (due.adding(days: 7 * $0), .overdue) }
-        return days.filter { $0.0 >= earliest }
+    /// The day before a visit and its morning, without what has already passed. The screen promises exactly these.
+    public static func days(ofVisit booked: Day, earliest: Day) -> [Day] {
+        [booked.adding(days: -1), booked].filter { $0 >= earliest }
+    }
+
+    /// A booked visit replaces every reminder up to its day. "Remind me later" keeps the phone quiet until that day.
+    private static func days(of entry: DueEntry, earliest: Day, lead: Int) -> [(Day, PlannedReminder.Reason)] {
+        let due = entry.next, booked = entry.plan?.booked
+        let again = entry.plan?.again.flatMap { day in booked.map { day <= $0 } == true ? nil : day }
+        var days = Set([again].compactMap(\.self))
+        if let booked { days.formUnion(ReminderPlan.days(ofVisit: booked, earliest: earliest)) }
+        if let due {
+            let usual = [due.adding(days: -max(lead, 0)), due.adding(days: -min(max(lead, 0), 1)), due]
+            days.formUnion(usual.filter { day in booked.map { day > $0 } ?? true })
+        }
+        // Weekly while nothing is recorded: the next four. The app sets new ones whenever it is opened.
+        if let last = [due, booked].compactMap(\.self).max() {
+            let start = max(last, again ?? last), late = max(0, start.days(until: earliest)), firstWeek = max(1, (late + 6) / 7)
+            days.formUnion((firstWeek..<firstWeek + 4).map { start.adding(days: 7 * $0) })
+        }
+        return days.filter { $0 >= max(earliest, again ?? earliest) }.sorted().map { ($0, reason(on: $0, due: due, booked: booked)) }
+    }
+
+    private static func reason(on day: Day, due: Day?, booked: Day?) -> PlannedReminder.Reason {
+        if let booked, day <= booked { return day == booked ? .visitToday : .visitTomorrow }
+        switch due.map({ day.days(until: $0) }) {
+        case 0?: return .today
+        case 1?: return .tomorrow
+        case let days? where days > 1: return .ahead(days: days)
+        case nil where booked == nil: return .noDate
+        default: return booked.map { .unanswered($0) } ?? .overdue
+        }
     }
 }

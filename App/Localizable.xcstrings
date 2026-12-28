@@ -1,6 +1,9 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "" : {
+
+    },
     "%@ and %lld more" : {
       "localizations" : {
         "en" : {
@@ -30,6 +33,31 @@
           }
         }
       }
+    },
+    "%@ is now %@’s usual vet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ is now %2$@’s usual vet"
+          }
+        }
+      }
+    },
+    "%@ removed" : {
+
+    },
+    "%@ saved" : {
+
+    },
+    "%@ stays on the list" : {
+
+    },
+    "%@ will all have no usual vet until you choose one." : {
+
+    },
+    "%@ will have no usual vet until you choose one." : {
+
     },
     "%@, %@" : {
       "localizations" : {
@@ -81,12 +109,52 @@
         }
       }
     },
+    "%@: %@ has no next date" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@ has no next date"
+          }
+        }
+      }
+    },
+    "%@: %@ is booked for today" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@ is booked for today"
+          }
+        }
+      }
+    },
+    "%@: %@ is booked for tomorrow" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: %2$@ is booked for tomorrow"
+          }
+        }
+      }
+    },
     "%@: %@ is overdue" : {
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
             "value" : "%1$@: %2$@ is overdue"
+          }
+        }
+      }
+    },
+    "%@: Was %@ given on %@?" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@: Was %2$@ given on %3$@?"
           }
         }
       }
@@ -197,6 +265,15 @@
     "Add a dose from this photo" : {
 
     },
+    "Add a name or a clinic" : {
+
+    },
+    "Add a number" : {
+
+    },
+    "Add a number for %@" : {
+
+    },
     "Add a pet" : {
 
     },
@@ -212,7 +289,16 @@
     "Add a sticker" : {
 
     },
+    "Add a vet" : {
+
+    },
     "Add another dose from this photo" : {
+
+    },
+    "Add another number" : {
+
+    },
+    "Add as a new vet" : {
 
     },
     "Add photos" : {
@@ -225,6 +311,9 @@
 
     },
     "Add the next date" : {
+
+    },
+    "Add your vet" : {
 
     },
     "Adding photo %lld of %lld" : {
@@ -240,7 +329,16 @@
     "Adding the photo" : {
 
     },
+    "Address" : {
+
+    },
     "Adds the next date" : {
+
+    },
+    "All addresses are saved." : {
+
+    },
+    "All numbers are saved." : {
 
     },
     "All records and photos, for example to move to a new phone." : {
@@ -250,6 +348,9 @@
 
     },
     "Another animal" : {
+
+    },
+    "Another vet" : {
 
     },
     "Archive %@" : {
@@ -270,6 +371,9 @@
     "Archived pets have no reminders. Add a pet to start a new booklet." : {
 
     },
+    "Ask your vet when the next one is due." : {
+
+    },
     "Ask your vet, then add it here. Until then TailDue cannot remind you." : {
 
     },
@@ -285,6 +389,9 @@
     "Backup files are not locked. Anyone who has one can read it, so keep them somewhere private." : {
 
     },
+    "Becomes the usual vet" : {
+
+    },
     "Before the last restore" : {
 
     },
@@ -292,6 +399,18 @@
 
     },
     "Blue" : {
+
+    },
+    "Booked for %@" : {
+
+    },
+    "Booked for another day…" : {
+
+    },
+    "Booked for today" : {
+
+    },
+    "Booked for…" : {
 
     },
     "Booklet photo" : {
@@ -310,10 +429,31 @@
     "Booklet photos" : {
 
     },
+    "Both addresses are saved." : {
+
+    },
+    "Both numbers are saved." : {
+
+    },
     "Bring %@ back" : {
 
     },
     "Bring records back" : {
+
+    },
+    "Call" : {
+
+    },
+    "Call %@" : {
+
+    },
+    "Call %@ to book" : {
+
+    },
+    "Call again" : {
+
+    },
+    "Call to book" : {
 
     },
     "Cancel" : {
@@ -322,10 +462,22 @@
     "Cat" : {
 
     },
+    "Change" : {
+
+    },
     "Change photo" : {
 
     },
     "Change the date" : {
+
+    },
+    "Change the day" : {
+
+    },
+    "Change the usual vet" : {
+
+    },
+    "Change the visit" : {
 
     },
     "Check %@ against the booklet first." : {
@@ -349,7 +501,13 @@
     "Choose another folder" : {
 
     },
+    "Choose from Contacts" : {
+
+    },
     "Choose from the photo library" : {
+
+    },
+    "Choose pets" : {
 
     },
     "Choose the animal" : {
@@ -358,7 +516,13 @@
     "Choose the date" : {
 
     },
+    "Choose the usual vet" : {
+
+    },
     "Choose what was given" : {
+
+    },
+    "Clinic" : {
 
     },
     "Close" : {
@@ -368,6 +532,9 @@
 
     },
     "Continue" : {
+
+    },
+    "Copied from Contacts on %@. Changes you make there do not reach TailDue." : {
 
     },
     "Could not restore. Nothing was changed. Free up some space, then try again." : {
@@ -406,10 +573,19 @@
     "Deworming" : {
 
     },
+    "Did you book it?" : {
+
+    },
+    "Directions" : {
+
+    },
     "Dog" : {
 
     },
     "Done" : {
+
+    },
+    "Doses you already recorded keep the name %@." : {
 
     },
     "Duck" : {
@@ -433,6 +609,15 @@
     "Edit" : {
 
     },
+    "Email" : {
+
+    },
+    "Enter details" : {
+
+    },
+    "Filled in from Contacts. Check it before you save." : {
+
+    },
     "First you see what is in it. Nothing changes until you agree." : {
 
     },
@@ -446,6 +631,9 @@
 
     },
     "Given" : {
+
+    },
+    "Given by %@" : {
 
     },
     "Goat" : {
@@ -463,6 +651,9 @@
     "If the app is deleted or the phone is lost, a copy brings your records back." : {
 
     },
+    "It belongs to a vet you have." : {
+
+    },
     "It cannot be undone." : {
 
     },
@@ -478,10 +669,16 @@
     "It stays in view while you type." : {
 
     },
+    "It stays on the list. Reminders are off." : {
+
+    },
     "It was due on %@." : {
 
     },
     "Its doses stay in the booklet. You cannot get the photo back." : {
+
+    },
+    "Keep %@" : {
 
     },
     "Keep a copy of your records" : {
@@ -499,6 +696,9 @@
     "Later" : {
 
     },
+    "Leave it open if you gave it at home." : {
+
+    },
     "Lizard" : {
 
     },
@@ -511,7 +711,29 @@
     "Made on %@" : {
 
     },
+    "Main address" : {
+
+    },
+    "Main number" : {
+
+    },
+    "Main number, %@" : {
+
+    },
+    "Make %@ the usual vet of %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Make %1$@ the usual vet of %2$@"
+          }
+        }
+      }
+    },
     "Make a backup file" : {
+
+    },
+    "Make usual" : {
 
     },
     "Making the file" : {
@@ -521,6 +743,9 @@
 
     },
     "Mark as not done" : {
+
+    },
+    "Message" : {
 
     },
     "More" : {
@@ -544,10 +769,26 @@
     "New pet" : {
 
     },
+    "New vet" : {
+
+    },
     "Next" : {
 
     },
     "Next due" : {
+
+    },
+    "Next: %@ for %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Next: %1$@ for %2$@"
+          }
+        }
+      }
+    },
+    "No answer" : {
 
     },
     "No copy saved yet" : {
@@ -571,13 +812,31 @@
     "No next date. Ask your vet" : {
 
     },
+    "No pet is linked to this vet." : {
+
+    },
+    "No phone number yet, so reminders cannot offer a call." : {
+
+    },
     "No photo" : {
 
     },
     "No reminders for these pets. Their records stay here." : {
 
     },
+    "No usual vet yet" : {
+
+    },
     "No vaccine recorded yet" : {
+
+    },
+    "No vets yet" : {
+
+    },
+    "No, not given" : {
+
+    },
+    "Not booked any more" : {
 
     },
     "Not entered" : {
@@ -586,7 +845,19 @@
     "Not given yet" : {
 
     },
+    "Not linked to a pet" : {
+
+    },
     "Not now" : {
+
+    },
+    "Not yet" : {
+
+    },
+    "Note" : {
+
+    },
+    "Nothing changes" : {
 
     },
     "Nothing due" : {
@@ -602,6 +873,9 @@
 
     },
     "One reminder tomorrow, on the day." : {
+
+    },
+    "Only a name or a clinic is needed." : {
 
     },
     "Open Backup" : {
@@ -625,6 +899,21 @@
     "Other" : {
 
     },
+    "Other address" : {
+
+    },
+    "Other number" : {
+
+    },
+    "Other number, %@" : {
+
+    },
+    "Other vet" : {
+
+    },
+    "Other vets" : {
+
+    },
     "Overdue by %lld days" : {
 
     },
@@ -635,6 +924,12 @@
 
     },
     "Pets" : {
+
+    },
+    "Phone" : {
+
+    },
+    "Phone, %@" : {
 
     },
     "Photo of the dose of %@" : {
@@ -664,7 +959,13 @@
     "Record as given" : {
 
     },
-    "Records a dose" : {
+    "Record it, or book another day." : {
+
+    },
+    "Remind me in a week" : {
+
+    },
+    "Remind me tomorrow at %@" : {
 
     },
     "Reminders are off" : {
@@ -679,10 +980,19 @@
     "Reminders are set again." : {
 
     },
+    "Remove %@?" : {
+
+    },
     "Remove from the dose of %@" : {
 
     },
     "Remove photo" : {
+
+    },
+    "Remove vet" : {
+
+    },
+    "Replace from Contacts" : {
 
     },
     "Replace with this backup" : {
@@ -703,10 +1013,19 @@
     "Save" : {
 
     },
+    "Save a vet once and link every pet. A reminder can then call them in one tap." : {
+
+    },
     "Save as overdue" : {
 
     },
     "Save details" : {
+
+    },
+    "Save the visit" : {
+
+    },
+    "Save vet" : {
 
     },
     "Saved" : {
@@ -731,6 +1050,9 @@
 
     },
     "Should TailDue remind you?" : {
+
+    },
+    "Shows what you can do" : {
 
     },
     "Snake" : {
@@ -761,10 +1083,19 @@
     "TailDue could not open your records" : {
 
     },
+    "TailDue gets only the contact you pick, never the whole list." : {
+
+    },
+    "Take the paper booklet with you." : {
+
+    },
     "Tap the date on the sticker." : {
 
     },
     "Tap the date the vet gave you." : {
+
+    },
+    "Tap the day of the visit." : {
 
     },
     "Tap the next date in the booklet." : {
@@ -800,10 +1131,16 @@
     "The next date is too early" : {
 
     },
+    "The one you call to book a visit." : {
+
+    },
     "The one you chose for TailDue, for example in iCloud Drive." : {
 
     },
     "The phone holds only so many reminders. Opening the app sets the next ones." : {
+
+    },
+    "The usual vet stays %@" : {
 
     },
     "There are no TailDue copies in this folder. Choose the folder that has files such as “2026-12-28 TailDue”." : {
@@ -813,6 +1150,9 @@
 
     },
     "They are only on this phone. If the app is deleted or the phone is lost, you can lose them all." : {
+
+    },
+    "This address did not open in Maps" : {
 
     },
     "This also deletes %lld doses." : {
@@ -827,6 +1167,9 @@
     "This backup was made by a newer version of TailDue. Update the app, then try again. Nothing was changed." : {
 
     },
+    "This contact has no number. Add one now or later." : {
+
+    },
     "This copy cannot be read" : {
 
     },
@@ -834,6 +1177,18 @@
 
     },
     "This date is in the future" : {
+
+    },
+    "This device cannot send a message" : {
+
+    },
+    "This device cannot start a call" : {
+
+    },
+    "This device cannot start a call. You can call from another phone." : {
+
+    },
+    "This did not open on your phone" : {
 
     },
     "This file is not a TailDue backup. Nothing was changed." : {
@@ -846,6 +1201,9 @@
 
     },
     "This list still works, but the phone will not tell you when something is due." : {
+
+    },
+    "This number is already saved" : {
 
     },
     "This photo could not be added. Try another one." : {
@@ -864,6 +1222,12 @@
 
     },
     "Tick and flea" : {
+
+    },
+    "Tick at least one" : {
+
+    },
+    "Tick only what this is about. The rest stays due." : {
 
     },
     "Time to book the vet." : {
@@ -905,13 +1269,52 @@
     "Undo the last restore" : {
 
     },
+    "Use %@" : {
+
+    },
     "Use a booklet photo" : {
+
+    },
+    "Use this address for Directions" : {
+
+    },
+    "Use this number for Call" : {
+
+    },
+    "Usual vet" : {
+
+    },
+    "Usual vet: %@" : {
 
     },
     "Vaccine" : {
 
     },
+    "Vet details" : {
+
+    },
+    "Vet’s name" : {
+
+    },
+    "Vets" : {
+
+    },
+    "Was it given on %@?" : {
+
+    },
+    "Was it given?" : {
+
+    },
+    "We’ll remind you tomorrow at %@" : {
+
+    },
     "What do you want to add for %@?" : {
+
+    },
+    "What is booked?" : {
+
+    },
+    "What is due" : {
 
     },
     "What next date did the vet write?" : {
@@ -920,7 +1323,13 @@
     "What was %@’s last vaccine or treatment?" : {
 
     },
+    "What was given?" : {
+
+    },
     "When did the vet say to come?" : {
+
+    },
+    "When is the visit?" : {
 
     },
     "When was it given?" : {
@@ -929,13 +1338,46 @@
     "Where is your backup?" : {
 
     },
+    "Which address should Directions use?" : {
+
+    },
     "Which animal?" : {
+
+    },
+    "Which number should Call use?" : {
+
+    },
+    "Which pets see this vet?" : {
+
+    },
+    "Which vet gave it?" : {
+
+    },
+    "Who is %@’s usual vet?" : {
 
     },
     "Who is the booklet for?" : {
 
     },
+    "Will have no usual vet" : {
+
+    },
+    "With a usual vet, a reminder can call them in one tap." : {
+
+    },
+    "Yes, pick the date" : {
+
+    },
+    "Yes, record it" : {
+
+    },
     "You cannot get it back." : {
+
+    },
+    "You get a reminder on the morning of the visit." : {
+
+    },
+    "You get a reminder the day before and on the morning of the visit." : {
 
     },
     "You get reminders for %@." : {

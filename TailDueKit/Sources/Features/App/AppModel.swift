@@ -5,7 +5,7 @@ import Observation
 /// What every screen shares: the records, today, and whether reminders are on.
 @Observable public final class AppModel {
     enum Phase: Equatable { case loading, ready, failed }
-    enum Place { case due, pets }
+    enum Place { case due, pets, vets }
 
     private(set) var phase = Phase.loading
     private(set) var records = Records()
@@ -17,6 +17,14 @@ import Observation
     var place = Place.due
     /// The adding or recording flow that is open, if any.
     var adding: AddModel?
+    /// The sheet about something due, if it is open.
+    var booking: BookingModel?
+    /// What was just saved or removed, with a way back.
+    var toast: Toast?
+    /// Opens when what is on the screen now has closed. Two things never open at once.
+    @ObservationIgnored private var next: (() -> Void)?
+    /// Sheets that a page opens by itself, such as a form.
+    @ObservationIgnored private var held: Set<UUID> = []
 
     let clock: AppClock
     let photos: PhotoAlbum
@@ -28,17 +36,28 @@ import Observation
     @ObservationIgnored private let reminders: any ReminderCenter
     @ObservationIgnored private let preferences: any Preferences
     @ObservationIgnored private var scheduling: Task<Void, Never>?
+    @ObservationIgnored private var opening: Task<Void, Never>?
 
     public init(openStore: @escaping () throws -> any RecordStore, drafts: any DraftStore, photos: any PhotoStore, backups: any BackupPlace, reminders: any ReminderCenter, preferences: any Preferences, clock: AppClock) {
         (self.openStore, draftStore, backupPlace, self.reminders, self.preferences, self.clock) = (openStore, drafts, backups, reminders, preferences, clock)
         self.photos = PhotoAlbum(store: photos)
         today = clock.today
         list = DueList(Records(), today: clock.today)
+        reminders.listen(titles: ReminderReply.titles) { [weak self] in await self?.answer($0) }
     }
 
     // MARK: Opening
 
+    /// A reminder's button and the first screen can both ask for this at the same moment.
     func open() async {
+        guard phase != .ready else { return }
+        let opening = opening ?? Task { await load() }
+        self.opening = opening
+        await opening.value
+        self.opening = nil
+    }
+
+    private func load() async {
         phase = .loading
         do {
             let store = try self.store ?? openStore()
@@ -71,6 +90,8 @@ import Observation
         records.apply(changes)
         for photo in old.subtracting(records.photos) { await photos.remove(photo) }
         for case .deletePet(let id) in changes { keep(nil, for: id) }
+        // Undo would take back something that this may have changed again.
+        toast = nil
         update()
     }
 
@@ -114,9 +135,7 @@ import Observation
 
     private func schedule() {
         guard permission == .on else { return }
-        let settings = ReminderSettings()
-        let hourHasPassed = clock.now() >= today.date(hour: settings.hour, in: clock.timeZone())
-        let plan = ReminderPlan(list, earliest: hourHasPassed ? today.adding(days: 1) : today, settings: settings, limit: reminders.limit)
+        let plan = ReminderPlan(list, earliest: firstReminderDay, settings: ReminderSettings(), limit: reminders.limit)
         let notices = plan.reminders.map { $0.notice(hour: plan.hour, picture: photos.file) }
         // One after another, so an older plan can never overwrite a newer one.
         scheduling = Task { [scheduling, reminders] in
@@ -124,6 +143,16 @@ import Observation
             await reminders.replaceAll(with: notices)
         }
     }
+
+    /// Today, or tomorrow when today's reminder hour has passed.
+    var firstReminderDay: Day {
+        clock.now() >= today.date(hour: ReminderSettings().hour, in: clock.timeZone()) ? today.adding(days: 1) : today
+    }
+
+    /// The phone has the newest reminders. Matters when it woke the app only for a button on one.
+    func finishScheduling() async { await scheduling?.value }
+
+    var usualHour: String { today.date(hour: ReminderSettings().hour, in: clock.timeZone()).formatted(date: .omitted, time: .shortened) }
 
     // MARK: Opening the adding flow
 
@@ -150,5 +179,31 @@ import Observation
 
     func record(_ item: TrackedItem, for pet: Pet) {
         adding = AddModel(AddMachine.record(item, for: pet, today: today), app: self)
+    }
+
+    /// One after another. A visit that has passed gives its own day, which the owner still checks.
+    func record(_ entries: [DueEntry]) {
+        let starts = entries.map { AddMachine.record($0.item, for: $0.pet, today: today, given: $0.unanswered) }
+        guard let first = starts.first else { return }
+        openNext { [self] in adding = AddModel(first, app: self, then: Array(starts.dropFirst())) }
+    }
+
+    // MARK: One screen at a time
+
+    private var isBusy: Bool { adding != nil || booking != nil || backup.page != nil || !held.isEmpty }
+
+    /// At once, or when the screen that is open now has closed.
+    func openNext(_ open: @escaping () -> Void) {
+        if isBusy { next = open } else { open() }
+    }
+
+    func hold(_ sheet: UUID, _ isOpen: Bool) {
+        if isOpen { held.insert(sheet) } else if held.remove(sheet) != nil { screenClosed() }
+    }
+
+    func screenClosed() {
+        guard !isBusy, let open = next else { return }
+        next = nil
+        open()
     }
 }

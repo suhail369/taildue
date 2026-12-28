@@ -36,14 +36,26 @@ public struct Notice: Equatable, Sendable {
     public let body: String
     /// The pet, as an image file. Only when the reminder is about one pet.
     public let picture: Data?
+    /// What it is about, for its buttons. Empty on the one that only asks to open the app.
+    public let items: [UUID]
 
-    public init(day: Day, hour: Int, title: String, body: String, picture: Data? = nil) {
+    public init(day: Day, hour: Int, title: String, body: String, picture: Data? = nil, items: [UUID] = []) {
         self.day = day
         self.hour = hour
         self.title = title
         self.body = body
         self.picture = picture
+        self.items = items
     }
+}
+
+/// What the owner tapped on a reminder. Swiping one away says nothing and changes nothing.
+public struct ReminderReply: Equatable, Sendable {
+    public enum Action: String, CaseIterable, Sendable { case open, given, booked, inAWeek }
+    public let action: Action
+    public let items: [UUID]
+
+    public init(_ action: Action, about items: [UUID]) { (self.action, self.items) = (action, items) }
 }
 
 public protocol ReminderCenter: Sendable {
@@ -52,6 +64,8 @@ public protocol ReminderCenter: Sendable {
     func permission() async -> ReminderPermission
     func ask() async -> ReminderPermission
     func replaceAll(with notices: [Notice]) async
+    /// `titles` are the words on the buttons. Called once at launch, because a tap on a reminder can start the app.
+    @MainActor func listen(titles: [ReminderReply.Action: String], answer: @escaping @MainActor @Sendable (ReminderReply) async -> Void)
 }
 
 public protocol Preferences: Sendable {

@@ -59,6 +59,12 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
   - One photo fills a deep violet screen. The doses that came from it stand below it, so an owner sees which stickers of a full page are left.
   - While a dose is added, its photo stays above the questions and keeps its zoom. It then takes the place of the empty sticker. At the largest text sizes it scrolls with the question.
   - Below the photo, text grows less than elsewhere, because it would otherwise push the photo off the screen.
+- Vets and booking follow the approved drawings, with these differences. The product owner has not reviewed them in the app yet:
+  - The first card on the due list carries the next step: "Call to book", "Add your vet", "Directions" on the day of the visit, or "Yes, record it" the day after. A tap on any card opens a sheet with every step for it.
+  - "Booked for today" is violet and has a calendar with a tick, next to the amber "Due in 5 days". Both have words and an icon, so neither relies on colour.
+  - The dark bar with Undo sits above the tab bar for 8 seconds, or 30 with VoiceOver.
+  - At the largest text sizes a button beside a name moves below it, so neither is broken up.
+  - "Tick each pet" is one list of what is due, a pet's name under each item, because one pet can have two items due.
 - The app goes further than the drawings in five places, asked for by the product owner on 2026-12-28 after trying it. None of them is in the design system yet:
   - A pet's badge shows its photo, or its animal as an emoji, instead of its first letter.
   - An owner can mix a pet colour. It stays the same in light and dark, its text turns black or white, and a button on it takes the text's colour.
@@ -67,5 +73,5 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
   - The offer of reminders shows a reminder on the pet's colour, with the same words and picture as the real one.
 - Two pet colours next to each other may look alike to a colour-blind owner. The name is always beside the badge for that reason.
 - The PDF has not been printed or opened on another phone. Stage 2 checks that, and that its text can be read aloud.
-- Not drawn yet: Settings, the form for a pet's other details (photo, breed, birthday, allergies), one item's history, and the Pets list with one, ten or archived pets. The pet page still needs its usual vet and notes. Editing a vet uses the "New vet" form, filled in. They follow with each feature.
+- Not drawn yet: Settings, the form for a pet's other details (photo, breed, birthday, allergies), one item's history, and the Pets list with one, ten or archived pets. The pet page still needs its notes. Editing a vet uses the "New vet" form, filled in. They follow with each feature.
 - Editing a weight is not drawn. It would be the "Add a weight" sheet, filled in, with Delete.

@@ -25,7 +25,9 @@ struct ItemSection: View {
                 SymbolBadge(item.symbol, color: .ink, fill: .surface)
             }
             .accessibilityAddTraits(.isHeader)
-            if let state = app.list.entries.first(where: { $0.item.id == item.id })?.state, state != .later { state.tag }
+            if let vet = doses.first?.vet { Label("Given by \(vet)", systemImage: "stethoscope").font(.detail).foregroundStyle(Color.textQuiet) }
+            let entry = app.list.entries.first { $0.item.id == item.id }
+            if let entry, entry.state != .later || entry.unanswered != nil { DueTags(entry: entry) }
             if let newest = doses.first, let photo = newest.photo { photoRow(photo, of: newest) }
             AdderNote(state: adder.state)
             older(Array(doses.dropFirst()))
@@ -33,6 +35,7 @@ struct ItemSection: View {
                 ChipRows {
                     Button("Record as given") { app.record(item, for: pet) }
                     Button(next == nil ? "Add the next date" : "Change the date") { app.setDate(of: item, for: pet) }
+                    if let entry { visitChip(entry) }
                     if let newest = doses.first, newest.photo == nil { Button("Add a photo", systemImage: "photo.badge.plus") { choose(for: newest) } }
                 }
                 .buttonStyle(.chip())
@@ -43,10 +46,16 @@ struct ItemSection: View {
         .alert("Could not save. Nothing was changed.", isPresented: $saveFailed) {}
     }
 
+    @ViewBuilder private func visitChip(_ entry: DueEntry) -> some View {
+        if entry.unanswered != nil { Button("Was it given?") { app.openVisit(for: entry) } }
+        else if entry.isBooked { Button("Change the visit") { app.openVisit(for: entry) } }
+        else { Button("Booked for…") { app.pickVisitDay(for: item) } }
+    }
+
     private func older(_ doses: [Dose]) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(doses) { dose in
-                DoseStep(title: Text(dose.given.long), detail: Text("Given"), continues: dose.id != doses.last?.id) {
+                DoseStep(title: Text(dose.given.long), detail: dose.vet.map { Text("Given by \($0)") } ?? Text("Given"), continues: dose.id != doses.last?.id) {
                     if let photo = dose.photo {
                         NavigationLink(value: OpenPhoto(photo: photo, dose: dose.id)) { SmallPage(id: photo).frame(width: 44, height: 44) }
                             .buttonStyle(.plain)

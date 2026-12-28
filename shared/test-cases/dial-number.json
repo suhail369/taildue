@@ -1,0 +1,11 @@
+[
+  { "about": "spaces and dashes are left out", "typed": "+91 98765-43210", "dial": "+919876543210" },
+  { "about": "a landline keeps its zero", "typed": "(022) 2640 1234", "dial": "02226401234" },
+  { "about": "Hindi digits", "typed": "९८७६५ ४३२१०", "dial": "9876543210" },
+  { "about": "two numbers in one field: the first one", "typed": "2640 1234 / 2640 5678", "dial": "26401234" },
+  { "about": "an extension is not dialled", "typed": "022 2640 1234 ext 12", "dial": "02226401234" },
+  { "about": "a word in front", "typed": "Tel: 98765 43210", "dial": "9876543210" },
+  { "about": "a plus only counts in front", "typed": "98765+43210", "dial": "9876543210" },
+  { "about": "nothing to dial", "typed": "ask Priya", "dial": null },
+  { "about": "too short to be a number", "typed": "12", "dial": null }
+]

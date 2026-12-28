@@ -1,0 +1,11 @@
+[
+  { "about": "written with and without the country code", "a": "+91 98765 43210", "b": "098765 43210", "same": true },
+  { "about": "spaces, dashes and brackets do not count", "a": "(022) 2640-1234", "b": "+91 22 2640 1234", "same": true },
+  { "about": "00 in front is the same as +", "a": "0091 98765 43210", "b": "98765-43210", "same": true },
+  { "about": "written in Hindi digits", "a": "९८७६५ ४३२१०", "b": "9876543210", "same": true },
+  { "about": "one digit differs", "a": "98765 43210", "b": "98765 43211", "same": false },
+  { "about": "a short number is only the same when all of it is", "a": "1962", "b": "98765 1962", "same": false },
+  { "about": "the same short number", "a": "1962", "b": "1962", "same": true },
+  { "about": "nothing typed is never the same", "a": "", "b": " ", "same": false },
+  { "about": "words are not a number", "a": "ask Priya", "b": "ask Priya", "same": false }
+]

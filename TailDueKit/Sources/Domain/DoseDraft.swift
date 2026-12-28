@@ -36,12 +36,25 @@ public struct DoseDraft: Equatable, Codable, Sendable {
     /// `nextInPast` can be right, when a dose was missed. It is stored once the owner says so.
     public enum Missing: Equatable, Sendable { case when, date, dateInFuture, nextDate, nextTooEarly, nextInPast }
 
+    /// Who gave it. Until the owner says so, the usual vet counts, and only for a dose of today.
+    public enum Giver: Equatable, Codable, Sendable { case nobodyNoted, vet(UUID) }
+
     public var when: When?
     public var next: Next?
+    public var giver: Giver?
 
     public init(when: When? = nil, next: Next? = nil) {
         self.when = when
         self.next = next
+    }
+
+    public func vet(of pet: Pet, today: Day) -> UUID? {
+        guard let given else { return nil }
+        switch giver {
+        case .nobodyNoted: return nil
+        case .vet(let id): return pet.vets.contains(id) ? id : nil
+        case nil: return given == today ? pet.usualVet : nil
+        }
     }
 
     public var given: Day? {

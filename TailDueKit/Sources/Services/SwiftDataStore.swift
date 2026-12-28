@@ -14,15 +14,17 @@ import SwiftData
 
     public func load() throws -> Records {
         let pets = try modelContext.fetch(FetchDescriptor<PetRecord>())
-        var items: [TrackedItem] = [], doses: [Dose] = [], booklet: [BookletPhoto] = []
+        var items: [TrackedItem] = [], doses: [Dose] = [], booklet: [BookletPhoto] = [], plans: [VisitPlan] = []
         for pet in pets {
             booklet += (pet.booklet ?? []).map { $0.value(of: pet.id) }
             for item in pet.items ?? [] {
                 items.append(try item.value(of: pet.id))
+                if let plan = item.plan { plans.append(try plan.value(of: item.id)) }
                 doses += try (item.doses ?? []).map { try $0.value(of: item.id) }
             }
         }
-        return Records(pets: try pets.map { try $0.value() }, items: items, doses: doses, booklet: booklet)
+        let vets = try modelContext.fetch(FetchDescriptor<VetRecord>()).map { try $0.value() }
+        return Records(pets: try pets.map { try $0.value() }, items: items, doses: doses, booklet: booklet, vets: vets, plans: plans)
     }
 
     public func save(_ changes: [Records.Change]) throws {
@@ -37,7 +39,13 @@ import SwiftData
 
     private func apply(_ change: Records.Change) throws {
         switch change {
-        case .savePet(let pet): (try find(pet: pet.id) ?? inserted(PetRecord())).take(pet)
+        case .savePet(let pet):
+            let record = try find(pet: pet.id) ?? inserted(PetRecord())
+            record.take(pet)
+            // The same rule as in `Records`: a pet never points at a vet that is not there.
+            let ids = Array(pet.vets), vets = ids.isEmpty ? [] : try modelContext.fetch(FetchDescriptor<VetRecord>(predicate: #Predicate { ids.contains($0.id) }))
+            record.vets = vets
+            if !vets.contains(where: { $0.id == pet.usualVet }) { record.usualVet = nil }
         case .saveItem(let item):
             guard let owner = try find(pet: item.petID) else { return }
             let record = try find(item: item.id) ?? inserted(ItemRecord())
@@ -62,6 +70,17 @@ import SwiftData
             let photo: UUID? = id
             for dose in try modelContext.fetch(FetchDescriptor<DoseRecord>(predicate: #Predicate { $0.photo == photo })) { dose.photo = nil }
             if let record = try find(photo: id) { modelContext.delete(record) }
+        case .saveVet(let vet): try (find(vet: vet.id) ?? inserted(VetRecord())).take(vet)
+        case .deleteVet(let id):
+            guard let record = try find(vet: id) else { return }
+            for pet in record.pets ?? [] where pet.usualVet == id { pet.usualVet = nil }
+            modelContext.delete(record)
+        case .savePlan(let plan):
+            guard let owner = try find(item: plan.itemID) else { return }
+            let record = owner.plan ?? inserted(PlanRecord())
+            record.take(plan)
+            record.item = owner
+        case .deletePlan(let item): if let record = try find(item: item)?.plan { modelContext.delete(record) }
         }
     }
 
@@ -73,45 +92,6 @@ import SwiftData
     private func find(pet id: UUID) throws -> PetRecord? { try modelContext.fetch(FetchDescriptor<PetRecord>(predicate: #Predicate { $0.id == id })).first }
     private func find(item id: UUID) throws -> ItemRecord? { try modelContext.fetch(FetchDescriptor<ItemRecord>(predicate: #Predicate { $0.id == id })).first }
     private func find(photo id: UUID) throws -> PhotoRecord? { try modelContext.fetch(FetchDescriptor<PhotoRecord>(predicate: #Predicate { $0.id == id })).first }
+    private func find(vet id: UUID) throws -> VetRecord? { try modelContext.fetch(FetchDescriptor<VetRecord>(predicate: #Predicate { $0.id == id })).first }
     private func find(dose id: UUID) throws -> DoseRecord? { try modelContext.fetch(FetchDescriptor<DoseRecord>(predicate: #Predicate { $0.id == id })).first }
-}
-
-/// A date that cannot be read stops loading instead of being dropped, because a missing due date would look like "nothing due".
-private func day(_ text: String?) throws -> Day? {
-    guard let text else { return nil }
-    guard let day = Day(iso: text) else { throw SwiftDataStore.Problem.unreadable(text) }
-    return day
-}
-
-extension PetRecord {
-    func take(_ pet: Pet) {
-        (id, name, kind, tint, photo, archived, added) = (pet.id, pet.name, pet.kind.rawValue, pet.tint.text, pet.photo, pet.archived?.iso, pet.added)
-    }
-
-    func value() throws -> Pet {
-        Pet(id: id, name: name, kind: Pet.Kind(rawValue: kind) ?? .other, tint: PetTint(text: tint) ?? .slate, photo: photo, archived: try day(archived), added: added)
-    }
-}
-
-extension ItemRecord {
-    func take(_ item: TrackedItem) { (id, kind, name, firstDue) = (item.id, item.kind.rawValue, item.name, item.firstDue?.iso) }
-
-    func value(of pet: UUID) throws -> TrackedItem {
-        TrackedItem(id: id, petID: pet, kind: TrackedItem.Kind(rawValue: kind) ?? .vaccine, name: name, firstDue: try day(firstDue))
-    }
-}
-
-extension DoseRecord {
-    func take(_ dose: Dose) { (id, given, nextDue, recorded, photo) = (dose.id, dose.given.iso, dose.nextDue?.iso, dose.recorded, dose.photo) }
-
-    func value(of item: UUID) throws -> Dose {
-        guard let given = try day(given) else { throw SwiftDataStore.Problem.unreadable("") }
-        return Dose(id: id, itemID: item, given: given, nextDue: try day(nextDue), recorded: recorded, photo: photo)
-    }
-}
-
-extension PhotoRecord {
-    func take(_ photo: BookletPhoto) { (id, added, isDone) = (photo.id, photo.added, photo.isDone) }
-
-    func value(of pet: UUID) -> BookletPhoto { BookletPhoto(id: id, petID: pet, added: added, isDone: isDone) }
 }

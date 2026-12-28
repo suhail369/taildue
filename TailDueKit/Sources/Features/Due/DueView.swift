@@ -13,7 +13,7 @@ struct DueView: View {
                     if app.remindersAreMissing { RemindersOffCard() }
                     if app.list.entries.isEmpty && app.list.waiting.isEmpty { NothingDue() }
                     ForEach(app.list.entries) { entry in
-                        if entry.id == app.list.entries.first?.id && entry.state.isUrgent { FirstDueCard(entry: entry) } else { DueRow(entry: entry) }
+                        if entry.id == app.list.entries.first?.id && entry.isUrgent { DueCard(entry: entry) } else { DueRow(entry: entry) }
                     }
                     ForEach(app.list.waiting) { WaitingCard(pet: $0) }
                     ForEach(app.list.undated.filter { !app.list.waiting.contains($0.pet) }) { UndatedRow(undated: $0) }
@@ -43,56 +43,25 @@ struct AddMenu: View {
     }
 }
 
-/// The most urgent item, on the pet's colour, with its next step.
-private struct FirstDueCard: View {
-    let entry: DueEntry
-    @Environment(AppModel.self) private var app
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: Space.s4) {
-            Labelled(badge: PetFace(kind: entry.pet.kind, photo: entry.pet.photo, color: .ready(.surface))) {
-                Text(verbatim: entry.item.title).font(.cardTitle)
-                if let next = entry.next { Text("\(entry.pet.name), due \(next.long)").font(.detail) }
-                entry.state.tag
-            }
-            .accessibilityElement(children: .combine)
-            Button("Record as given") { app.record(entry.item, for: entry.pet) }.buttonStyle(.wide(entry.pet.tint.color.button))
-        }
-        .card(entry.pet.tint.color)
-    }
-}
-
 private struct DueRow: View {
     let entry: DueEntry
     @Environment(AppModel.self) private var app
 
+    /// Nothing can be booked or recorded sensibly before the vet has said when.
+    private var needsDate: Bool { entry.state == .noDate && entry.unanswered == nil }
+
     var body: some View {
-        Button { entry.state == .noDate ? app.setDate(of: entry.item, for: entry.pet) : app.record(entry.item, for: entry.pet) } label: {
+        Button { needsDate ? app.setDate(of: entry.item, for: entry.pet) : app.openVisit(for: entry) } label: {
             Labelled(badge: PetFace(entry.pet)) {
                 Text(verbatim: entry.item.title).font(.rowTitle)
-                Text(verbatim: entry.pet.name).font(.detail).foregroundStyle(Color.textQuiet)
-                if entry.state == .later, let next = entry.next { StatusTag(Text(next.long), icon: "calendar", tone: .plain) } else { entry.state.tag }
+                if entry.isBooked, let next = entry.next { Text("\(entry.pet.name), due \(next.long)").font(.detail).foregroundStyle(Color.textQuiet) }
+                else { Text(verbatim: entry.pet.name).font(.detail).foregroundStyle(Color.textQuiet) }
+                if entry.state == .later, entry.unanswered == nil, let next = entry.next { StatusTag(Text(next.long), icon: "calendar", tone: .plain) } else { DueTags(entry: entry) }
             }
             .card()
         }
         .buttonStyle(.plain)
-        .accessibilityHint(entry.state == .noDate ? Text("Adds the next date") : Text("Records a dose"))
-    }
-}
-
-/// A badge beside its text, or above it when the text is very large.
-struct Labelled<Badge: View, Content: View>: View {
-    let badge: Badge
-    @ViewBuilder let content: Content
-    @Environment(\.dynamicTypeSize) private var textSize
-
-    var body: some View {
-        let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.s2)) : AnyLayout(HStackLayout(spacing: Space.s3))
-        layout {
-            badge
-            VStack(alignment: .leading, spacing: Space.s1) { content }.frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .multilineTextAlignment(.leading)
+        .accessibilityHint(needsDate ? Text("Adds the next date") : Text("Shows what you can do"))
     }
 }
 

@@ -8,6 +8,13 @@ extension Day {
     var long: String { date(in: .gmt).formatted(Day.style(.long)) }
     var short: String { date(in: .gmt).formatted(Day.style(.abbreviated)) }
 
+    /// With the day of the week, as people talk about a visit: "Mon 4 Jan". A visit is never far away, so the year is left out.
+    var visit: String {
+        var style = Date.FormatStyle.dateTime.weekday(.abbreviated).day().month(.abbreviated)
+        style.timeZone = .gmt
+        return date(in: .gmt).formatted(style)
+    }
+
     private static func style(_ length: Date.FormatStyle.DateStyle) -> Date.FormatStyle {
         var style = Date.FormatStyle(date: length, time: .omitted)
         style.timeZone = .gmt
@@ -43,44 +50,8 @@ extension DueState {
         case .today: StatusTag(Text("Due today"), icon: "clock", tone: .soon)
         case .overdue(1): StatusTag(Text("Overdue by 1 day"), icon: "exclamationmark.circle", tone: .overdue)
         case .overdue(let days): StatusTag(Text("Overdue by \(days) days"), icon: "exclamationmark.circle", tone: .overdue)
-        }
-    }
-}
-
-extension PlannedReminder {
-    /// The pet's picture stands beside a reminder about one pet. With several pets there is one picture too few, so each name gets its animal.
-    func notice(hour: Int, picture: (Pet) -> Data?) -> Notice {
-        if isLast {
-            return Notice(day: day, hour: hour, title: String(localized: "Open TailDue to keep reminders running"), body: String(localized: "The phone holds only so many reminders. Opening the app sets the next ones."))
-        }
-        let pets = lines.map(\.pet).reduce(into: [Pet]()) { if !$0.contains($1) { $0.append($1) } }
-        if lines.count == 1 {
-            return Notice(day: day, hour: hour, title: lines[0].text(for: pets[0].name), body: lines[0].advice, picture: picture(pets[0]))
-        }
-        if pets.count == 1 {
-            return Notice(day: day, hour: hour, title: pets[0].name, body: lines.map { $0.text(for: pets[0].name) }.joined(separator: "\n"), picture: picture(pets[0]))
-        }
-        let names = pets.map(\.label)
-        let title = names.count > 3 ? String(localized: "\(names.prefix(3).joined(separator: ", ")) and \(names.count - 3) more") : names.formatted(.list(type: .and))
-        return Notice(day: day, hour: hour, title: title, body: lines.map { $0.text(for: $0.pet.label) }.joined(separator: "\n"))
-    }
-}
-
-extension PlannedReminder.Line {
-    func text(for pet: String) -> String {
-        switch reason {
-        case .ahead(let days): String(localized: "\(pet): \(item.title) due in \(days) days")
-        case .tomorrow: String(localized: "\(pet): \(item.title) due tomorrow")
-        case .today: String(localized: "\(pet): \(item.title) due today")
-        case .overdue: String(localized: "\(pet): \(item.title) is overdue")
-        }
-    }
-
-    var advice: String {
-        switch reason {
-        case .ahead: String(localized: "Time to book the vet.")
-        case .tomorrow, .today: String(localized: "Due on \(due.long).")
-        case .overdue: String(localized: "It was due on \(due.long).")
+        case .booked(_, 0): StatusTag(Text("Booked for today"), icon: "calendar.badge.checkmark", tone: .booked)
+        case .booked(let day, _): StatusTag(Text("Booked for \(day.visit)"), icon: "calendar.badge.checkmark", tone: .booked)
         }
     }
 }

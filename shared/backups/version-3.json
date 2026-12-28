@@ -1,0 +1,111 @@
+{
+  "format" : "TailDue backup",
+  "made" : 1798450860123,
+  "pets" : [
+    {
+      "added" : 1767225600500,
+      "animal" : "dog",
+      "colour" : "sky",
+      "id" : "00000000-0000-4000-8000-000000000003",
+      "items" : [
+        {
+          "doses" : [
+            {
+              "given" : "2026-09-28",
+              "id" : "00000000-0000-4000-8000-000000000301",
+              "nextDue" : "2026-12-28",
+              "recorded" : 1798450000200,
+              "vet" : "Dr Mehta"
+            }
+          ],
+          "id" : "00000000-0000-4000-8000-000000000031",
+          "kind" : "deworming",
+          "name" : "",
+          "visit" : {
+            "after" : "00000000-0000-4000-8000-000000000301",
+            "booked" : "2027-01-04"
+          }
+        },
+        {
+          "doses" : [
+
+          ],
+          "firstDue" : "2026-12-20",
+          "id" : "00000000-0000-4000-8000-000000000032",
+          "kind" : "vaccine",
+          "name" : "Rabies",
+          "visit" : {
+            "remind" : "2026-12-29"
+          }
+        }
+      ],
+      "name" : "Kaju",
+      "usualVet" : "00000000-0000-4000-8000-0000000000C1",
+      "vets" : [
+        "00000000-0000-4000-8000-0000000000C1",
+        "00000000-0000-4000-8000-0000000000C2"
+      ]
+    },
+    {
+      "added" : 1767225600600,
+      "animal" : "bird",
+      "colour" : "rose",
+      "id" : "00000000-0000-4000-8000-000000000004",
+      "items" : [
+        {
+          "doses" : [
+            {
+              "given" : "2026-05-01",
+              "id" : "00000000-0000-4000-8000-000000000401",
+              "recorded" : 1798450000300,
+              "vet" : "Dr Rao, who is not saved any more"
+            }
+          ],
+          "id" : "00000000-0000-4000-8000-000000000041",
+          "kind" : "vaccine",
+          "name" : "Polyoma"
+        }
+      ],
+      "name" : "Mithu",
+      "vets" : [
+        "00000000-0000-4000-8000-0000000000C2"
+      ]
+    }
+  ],
+  "version" : 3,
+  "vets" : [
+    {
+      "addresses" : [
+        "4 Lake View Road\nPune 411001",
+        "Shop 14, Station Road, Pune"
+      ],
+      "clinic" : "City Pet Clinic",
+      "copied" : "2026-12-20",
+      "email" : "mehta@example.com",
+      "id" : "00000000-0000-4000-8000-0000000000C1",
+      "name" : "Dr Mehta",
+      "note" : "Closed on Sunday",
+      "phones" : [
+        {
+          "label" : "work",
+          "number" : "022 5550 0101"
+        },
+        {
+          "label" : "mobile",
+          "mobile" : true,
+          "number" : "+91 00000 00001"
+        }
+      ]
+    },
+    {
+      "addresses" : [
+
+      ],
+      "clinic" : "पंजा Clinic",
+      "id" : "00000000-0000-4000-8000-0000000000C2",
+      "phones" : [
+
+      ]
+    }
+  ]
+}

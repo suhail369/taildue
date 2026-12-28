@@ -2,7 +2,7 @@ import SwiftUI
 
 /// A state is always a word and an icon, never a colour alone.
 public struct StatusTag: View {
-    public enum Tone { case overdue, soon, plain }
+    public enum Tone { case overdue, soon, booked, plain }
     let text: Text
     let icon: String
     let tone: Tone
@@ -17,14 +17,16 @@ public struct StatusTag: View {
             text
         }
         .font(.tag)
+        // With very large text a tag takes more lines, it is never cut off.
+        .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, 10)
         .padding(.vertical, Space.s1)
         .foregroundStyle(color)
         .background(fill, in: .rect(cornerRadius: 13))
     }
 
-    private var color: Color { switch tone { case .overdue: .overdue; case .soon: .soon; case .plain: .textQuiet } }
-    private var fill: Color { switch tone { case .overdue: .overdueSoft; case .soon: .soonSoft; case .plain: .panel } }
+    private var color: Color { switch tone { case .overdue: .overdue; case .soon: .soon; case .booked: .ink; case .plain: .textQuiet } }
+    private var fill: Color { switch tone { case .overdue: .overdueSoft; case .soon: .soonSoft; case .booked: .inkSoft; case .plain: .panel } }
 }
 
 /// Something the owner should look at before going on. Never a full card in red.

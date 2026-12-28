@@ -20,7 +20,8 @@ extension Records {
 
     /// Changes whenever anything in the records does. It is worked out from the records themselves, so it cannot miss a change the way a counter can.
     public var fingerprint: String {
-        let content = (try? BackupLayout.encoder.encode(BackupLayout.pets(of: self))) ?? Data()
+        let pets = (try? BackupLayout.encoder.encode(BackupLayout.pets(of: self))) ?? Data()
+        let content = pets + (BackupLayout.vets(of: self).flatMap { try? BackupLayout.encoder.encode($0) } ?? Data())
         // FNV-1a. It only has to notice a change, not resist anybody.
         let sum = content.reduce(0xCBF2_9CE4_8422_2325 as UInt64) { ($0 ^ UInt64($1)) &* 0x100_0000_01B3 }
         return String(sum, radix: 16)

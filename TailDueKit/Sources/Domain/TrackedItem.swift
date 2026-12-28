@@ -36,13 +36,16 @@ public struct Dose: Identifiable, Hashable, Codable, Sendable {
     public let recorded: Date
     /// The booklet photo it can be checked against. Several doses can stand on one page.
     public var photo: UUID?
+    /// The vet's name as it was then. It stays when the vet is renamed or removed.
+    public var vet: String?
 
-    public init(id: UUID, itemID: UUID, given: Day, nextDue: Day?, recorded: Date, photo: UUID? = nil) {
+    public init(id: UUID, itemID: UUID, given: Day, nextDue: Day?, recorded: Date, photo: UUID? = nil, vet: String? = nil) {
         self.id = id
         self.itemID = itemID
         self.given = given
         self.nextDue = nextDue
         self.recorded = recorded
         self.photo = photo
+        self.vet = vet
     }
 }

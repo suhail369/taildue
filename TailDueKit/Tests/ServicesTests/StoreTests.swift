@@ -14,7 +14,7 @@ struct StoreTests {
     }
 
     /// Whatever is added, changed or deleted, the phone holds exactly what the app shows, also after it is closed and opened.
-    @Test(arguments: 0..<12) func storageMatchesTheApp(seed: Int) async throws {
+    @Test(arguments: 0..<24) func storageMatchesTheApp(seed: Int) async throws {
         let folder = try newFolder(), file = folder.appending(path: "records.store")
         defer { try? FileManager.default.removeItem(at: folder) }
         var store = try SwiftDataStore.open(at: file), records = Records()
@@ -30,7 +30,7 @@ struct StoreTests {
     }
 
     /// A restore puts other records in place of all that is there, also when some of them are the same.
-    @Test(arguments: 0..<12) func storageTakesOverOtherRecords(seed: Int) async throws {
+    @Test(arguments: 0..<24) func storageTakesOverOtherRecords(seed: Int) async throws {
         let store = try SwiftDataStore.open(inMemory: true)
         var random = Seeded(seed), records = Records(), earlier = Records()
         for step in 0..<40 {
@@ -46,10 +46,10 @@ struct StoreTests {
     }
 
     func changes(to records: Records, step: Int, using random: inout Seeded) -> [Records.Change] {
-        let pet = pick(records.pets, using: &random), item = pick(records.items, using: &random), dose = pick(records.doses, using: &random), photo = pick(records.booklet, using: &random)
-        switch Int.random(in: 0..<13, using: &random) {
+        let pet = pick(records.pets, using: &random), item = pick(records.items, using: &random), dose = pick(records.doses, using: &random), photo = pick(records.booklet, using: &random), vet = pick(records.vets, using: &random)
+        switch Int.random(in: 0..<19, using: &random) {
         case 0, 1, 2:
-            if let item { return [.saveDose(Dose(id: random.id(), itemID: item.id, given: today.adding(days: -step), nextDue: step.isMultiple(of: 3) ? nil : today, recorded: Date(timeIntervalSince1970: Double(step)), photo: photo?.id))] }
+            if let item { return [.saveDose(Dose(id: random.id(), itemID: item.id, given: today.adding(days: -step), nextDue: step.isMultiple(of: 3) ? nil : today, recorded: Date(timeIntervalSince1970: Double(step)), photo: photo?.id, vet: vet?.title))] }
         case 3, 4: if let pet { return [.saveItem(TrackedItem(id: random.id(), petID: pet.id, kind: .vaccine, name: "Rabies \(step)", firstDue: today))] }
         case 5: if var pet { pet.name = "छोटू \(step)"; pet.archived = today; pet.photo = random.id(); pet.tint = .own(OwnColor(red: 30, green: 144, blue: UInt8(step))); return [.savePet(pet)] }
         case 6: if let dose { return [.deleteDose(dose.id)] }
@@ -57,6 +57,11 @@ struct StoreTests {
         case 8, 9: if let pet { return [.savePhoto(BookletPhoto(id: random.id(), petID: pet.id, added: Date(timeIntervalSince1970: Double(step))))] }
         case 10: if var photo { photo.isDone.toggle(); return [.savePhoto(photo)] }
         case 11: if let photo { return [.deletePhoto(photo.id)] }
+        case 13, 14: return [.saveVet(Vet(id: random.id(), name: "Dr \(step)", clinic: "नमस्ते", phones: [.init("98765 4321\(step % 10)", label: "mobile", isMobile: true), .init("1962")], addresses: ["Shop 14,\nPune", "B"], email: "a@b.in", note: "Sunday closed", copied: today))]
+        case 15: if let vet, let pet { return records.linking(vet.id, to: [pet.id]) + [.saveVet(Vet(id: vet.id, clinic: "Renamed \(step)"))] }
+        case 16: if let vet { return [.deleteVet(vet.id)] }
+        case 17: if let item { return [step.isMultiple(of: 2) ? records.booking(item.id, on: today.adding(days: step)) : records.reminding(item.id, on: today)] }
+        case 18: if let item { return [.deletePlan(item: item.id)] }
         default: if let pet, step.isMultiple(of: 5) { return [.deletePet(pet.id)] }
         }
         return [.savePet(Pet(id: random.id(), name: "Pet \(step)", kind: .cat, tint: .sand, added: Date(timeIntervalSince1970: Double(step))))]
@@ -120,6 +125,36 @@ struct StoreTests {
         records.apply(changes)
         try await store.save(changes)
         #expect(try await SwiftDataStore.open(at: file).load() == records && records.doses[dose]?.photo == page)
+    }
+
+    @Test func recordsOfTheThirdVersionSurviveTheUpdate() async throws {
+        let folder = try newFolder(), file = folder.appending(path: "records.store")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let pet = UUID(), item = UUID(), dose = UUID(), page = UUID()
+        do {
+            let schema = Schema(versionedSchema: SchemaV3.self)
+            let context = ModelContext(try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema, url: file, cloudKitDatabase: .none)))
+            let loki = SchemaV3.PetRecord(), deworming = SchemaV3.ItemRecord(), given = SchemaV3.DoseRecord(), photo = SchemaV3.PhotoRecord()
+            (loki.id, loki.name, loki.kind, loki.tint) = (pet, "Loki", "cat", "sand")
+            (deworming.id, deworming.kind) = (item, "deworming")
+            (given.id, given.given, given.nextDue, given.photo) = (dose, "2026-12-09", "2027-01-09", page)
+            photo.id = page
+            for record in [loki, deworming, given, photo] as [any PersistentModel] { context.insert(record) }
+            (deworming.pet, given.item, photo.pet) = (loki, deworming, loki)
+            try context.save()
+        }
+        let store = try SwiftDataStore.open(at: file)
+        var records = try await store.load()
+        #expect(records.doses[dose] == Dose(id: dose, itemID: item, given: Day(2026, 12, 9), nextDue: Day(2027, 1, 9), recorded: .distantPast, photo: page))
+        #expect(records.pets[pet]?.vets == [] && records.vets.isEmpty && records.plans.isEmpty)
+
+        // What is new works on the old records.
+        let vet = Vet(id: UUID(), name: "Dr Mehta", phones: [.init("98765 43210")])
+        for changes in [[.saveVet(vet)] + records.linking(vet.id, to: []), [records.booking(item, on: Day(2027, 1, 4))]] { records.apply(changes); try await store.save(changes) }
+        let link = records.linking(vet.id, to: [pet])
+        records.apply(link)
+        try await store.save(link)
+        #expect(try await SwiftDataStore.open(at: file).load() == records && records.plan(of: item)?.booked == Day(2027, 1, 4) && records.pets[pet]?.usualVet == vet.id)
     }
 
     @Test func aDateThatCannotBeReadIsNeverSilentlyDropped() async throws {

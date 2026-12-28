@@ -1,0 +1,91 @@
+import Foundation
+import SwiftData
+
+/// Adds vets, who gave a dose, and what the owner said about the next visit. A later version is added beside this one,
+/// never edited in place, so an owner's records survive every update. Every value has a default and nothing is unique,
+/// which keeps syncing possible later.
+enum SchemaV4: VersionedSchema {
+    static let versionIdentifier = Schema.Version(4, 0, 0)
+    static var models: [any PersistentModel.Type] { [PetRecord.self, ItemRecord.self, DoseRecord.self, PhotoRecord.self, VetRecord.self, PlanRecord.self] }
+
+    @Model final class PetRecord {
+        var id = UUID()
+        var name = ""
+        var kind = ""
+        /// "sky", or "#1E90FF" for a colour the owner mixed.
+        var tint = ""
+        var photo: UUID?
+        var archived: String?
+        var added = Date.distantPast
+        /// The ID of one of `vets`.
+        var usualVet: UUID?
+        @Relationship(deleteRule: .cascade, inverse: \ItemRecord.pet) var items: [ItemRecord]? = []
+        @Relationship(deleteRule: .cascade, inverse: \PhotoRecord.pet) var booklet: [PhotoRecord]? = []
+        @Relationship(deleteRule: .nullify, inverse: \VetRecord.pets) var vets: [VetRecord]? = []
+
+        init() {}
+    }
+
+    @Model final class ItemRecord {
+        var id = UUID()
+        var kind = ""
+        var name = ""
+        var firstDue: String?
+        var pet: PetRecord?
+        @Relationship(deleteRule: .cascade, inverse: \DoseRecord.item) var doses: [DoseRecord]? = []
+        @Relationship(deleteRule: .cascade, inverse: \PlanRecord.item) var plan: PlanRecord?
+
+        init() {}
+    }
+
+    @Model final class DoseRecord {
+        var id = UUID()
+        /// Days are text such as 2027-12-28, because a moment in time would move when the owner travels.
+        var given = ""
+        var nextDue: String?
+        var recorded = Date.distantPast
+        /// The ID of a photo in the booklet of the same pet.
+        var photo: UUID?
+        /// The name as it was then, so it outlives the vet's own record.
+        var vet: String?
+        var item: ItemRecord?
+
+        init() {}
+    }
+
+    @Model final class PhotoRecord {
+        /// Also the name of the file.
+        var id = UUID()
+        var added = Date.distantPast
+        var isDone = false
+        var pet: PetRecord?
+
+        init() {}
+    }
+
+    @Model final class VetRecord {
+        var id = UUID()
+        var name = ""
+        var clinic = ""
+        /// The numbers with their labels, main one first, as JSON. They are only ever read together.
+        var phones = Data("[]".utf8)
+        /// Main one first.
+        var addresses: [String] = []
+        var email = ""
+        var note = ""
+        var copied: String?
+        var pets: [PetRecord]? = []
+
+        init() {}
+    }
+
+    @Model final class PlanRecord {
+        /// The ID of the newest dose when the owner said it.
+        var after: UUID?
+        var booked: String?
+        var again: String?
+        var item: ItemRecord?
+
+        init() {}
+    }
+}

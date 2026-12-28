@@ -21,8 +21,12 @@ public struct Pet: Identifiable, Hashable, Codable, Sendable {
     /// Set when a pet has died or lives somewhere else. Its reminders stop and its records stay.
     public var archived: Day?
     public let added: Date
+    /// Every vet that sees this pet, the usual one included.
+    public var vets: Set<UUID>
+    /// The one that is called to book. A pet can have vets and no usual one.
+    public var usualVet: UUID?
 
-    public init(id: UUID, name: String, kind: Kind, tint: PetTint, photo: UUID? = nil, archived: Day? = nil, added: Date) {
+    public init(id: UUID, name: String, kind: Kind, tint: PetTint, photo: UUID? = nil, archived: Day? = nil, added: Date, vets: Set<UUID> = [], usualVet: UUID? = nil) {
         self.id = id
         self.name = name
         self.kind = kind
@@ -30,5 +34,7 @@ public struct Pet: Identifiable, Hashable, Codable, Sendable {
         self.photo = photo
         self.archived = archived
         self.added = added
+        self.vets = vets
+        self.usualVet = usualVet
     }
 }
