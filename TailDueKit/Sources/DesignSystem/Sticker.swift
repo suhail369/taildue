@@ -52,14 +52,18 @@ public struct DoseSticker<Lead: View>: View {
     }
 
     private var strip: some View {
-        HStack(spacing: Space.s3) {
+        // Beside the badge, a very large name would be broken into syllables.
+        let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: Space.s2)) : AnyLayout(HStackLayout(spacing: Space.s3))
+        return layout {
             lead
             VStack(alignment: .leading, spacing: 0) {
                 written(title, font: .cardTitle, line: color.text)
                 detail.font(.detail)
             }
-            Spacer(minLength: 0)
-            if let symbol, !textSize.isAccessibilitySize { Image(systemName: symbol).font(.largeTitle).opacity(0.35).accessibilityHidden(true) }
+            if !textSize.isAccessibilitySize {
+                Spacer(minLength: 0)
+                if let symbol { Image(systemName: symbol).font(.largeTitle).opacity(0.35).accessibilityHidden(true) }
+            }
         }
         .foregroundStyle(color.text)
         .padding(.horizontal, Space.s4)
