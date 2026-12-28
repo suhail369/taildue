@@ -55,7 +55,7 @@ struct BackupWorld {
         for effect in effects {
             switch effect {
             case .open(let source, let copy, let id): waiting.append(.open(source, copy, id))
-            case .replace(let source, _, let backup, let id):
+            case .replace(let source, let backup, let id):
                 if old.content?.backup != backup { broken.append("restored something else than was shown") }
                 waiting.append(.replace(source, backup, id))
                 send(BackupMachine.Event.restoring)

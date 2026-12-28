@@ -54,6 +54,9 @@ public protocol ReminderCenter: Sendable {
 public protocol Preferences: Sendable {
     /// The owner said yes or "Not now" once. The app does not offer again after every dose.
     var reminderOfferAnswered: Bool { get nonmutating set }
+    /// The same for the question about a backup folder.
+    var backupOfferAnswered: Bool { get nonmutating set }
+    var backup: BackupMachine.State { get nonmutating set }
 }
 
 public struct AppClock: Sendable {

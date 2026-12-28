@@ -9,10 +9,9 @@ public protocol BackupPlace: Sendable {
     /// One file with everything in it, photos included, for the owner to send or store.
     func makeFile(of backup: Backup) async throws -> URL
     func open(_ source: RestoreMachine.Source, _ copy: BackupName?) async -> RestoreMachine.Opened
-    /// Brings the photos of an opened backup to the phone and returns how many are missing. Photos already here stay as they are.
-    func bringPhotos(of backup: Backup, from source: RestoreMachine.Source, _ copy: BackupName?) async throws -> Int
-    /// Keeps what a restore is about to replace.
-    func keepBeforeRestore(_ backup: Backup) async throws
+    /// Brings the photos of `backup` to the phone, then keeps what is about to be replaced. Returns how many photos are missing.
+    /// Until this has worked, the records must not change.
+    func prepareRestore(of backup: Backup, from source: RestoreMachine.Source, keeping current: Backup) async throws -> Int
     /// When the kept one was made, if there is one.
     func madeBeforeRestore() async -> Date?
 }

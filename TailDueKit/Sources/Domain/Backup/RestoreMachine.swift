@@ -63,7 +63,7 @@ public enum RestoreMachine {
     public enum Effect: Equatable, Sendable {
         /// Opens the newest copy of a folder when no day is named.
         case open(Source, BackupName?, request: UUID)
-        case replace(Source, BackupName?, Backup, request: UUID)
+        case replace(Source, Backup, request: UUID)
     }
 
     public static func handle(_ event: Event, in old: State, newID: () -> UUID) -> (State, [Effect]) {
@@ -95,7 +95,7 @@ public enum RestoreMachine {
             guard let source = old.source, let content = old.content else { return (old, []) }
             let request = newID()
             (state.step, state.trouble) = (.replacing(request), nil)
-            return (state, [.replace(source, old.copy, content.backup, request: request)])
+            return (state, [.replace(source, content.backup, request: request)])
         case (.replaced(let id, let missingPhotos), .replacing(let request)):
             guard id == request else { return (old, []) }
             state.step = .done(missingPhotos: missingPhotos)

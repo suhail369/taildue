@@ -29,6 +29,22 @@ struct StoreTests {
         #expect(try await SwiftDataStore.open(at: file).load() == records, "seed \(seed)")
     }
 
+    /// A restore puts other records in place of all that is there, also when some of them are the same.
+    @Test(arguments: 0..<12) func storageTakesOverOtherRecords(seed: Int) async throws {
+        let store = try SwiftDataStore.open(inMemory: true)
+        var random = Seeded(seed), records = Records(), earlier = Records()
+        for step in 0..<40 {
+            let changes = changes(to: records, step: step, using: &random)
+            records.apply(changes)
+            try await store.save(changes)
+            if step == seed * 2 { earlier = records }
+        }
+        try await store.save(records.changes(to: earlier))
+        #expect(try await store.load() == earlier, "seed \(seed)")
+        try await store.save(earlier.changes(to: records))
+        #expect(try await store.load() == records, "seed \(seed)")
+    }
+
     func changes(to records: Records, step: Int, using random: inout Seeded) -> [Records.Change] {
         let pet = pick(records.pets, using: &random), item = pick(records.items, using: &random), dose = pick(records.doses, using: &random)
         switch Int.random(in: 0..<9, using: &random) {
