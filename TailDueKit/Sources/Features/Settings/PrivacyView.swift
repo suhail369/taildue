@@ -3,7 +3,8 @@ import SwiftUI
 
 struct OpenPrivacy: Hashable {}
 
-/// Says only what the app really does. Change it together with anything that sends, asks for or stores something new.
+/// Says only what the app really does. Change it together with anything that sends, asks for or stores something new,
+/// and change `website/privacy.html` and `website/privacy-hi.html` in the same step.
 struct PrivacyView: View {
     var body: some View {
         ScrollView {

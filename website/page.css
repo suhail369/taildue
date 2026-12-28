@@ -1,0 +1,50 @@
+/* Colours, sizes and spacing are the values of design-system/project/tokens.json. */
+:root {
+  color-scheme: light dark;
+  --ground: #FFFFFF; --panel: #F5F4FA; --line: #E4E1EE; --text: #1E1A2E; --quiet: #5F5A73;
+  --ink: #4A3BCB; --ink-soft: #ECE9FF; --soon: #8A5500; --soon-soft: #FDEFCB;
+  --rounded: ui-rounded, "SF Pro Rounded", Nunito, system-ui, "Noto Sans Devanagari", sans-serif;
+  --reading: -apple-system, "SF Pro Text", system-ui, "Noto Sans Devanagari", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #121018; --panel: #292536; --line: #3A3548; --text: #F3F1FA; --quiet: #B3AEC6;
+    --ink: #ADA4FF; --ink-soft: #2F2960; --soon: #F3C063; --soon-soft: #3D2F0F;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* 1.0625rem is 17 px, and grows when somebody has chosen larger text. */
+body { margin: 0; background: var(--ground); color: var(--text); font: 400 1.0625rem/1.5 var(--reading); overflow-wrap: break-word; }
+:lang(hi) body, body:lang(hi) { line-height: 1.7; }
+.page { max-width: 42rem; margin: 0 auto; padding: 24px 20px 64px; }
+a { color: var(--ink); text-underline-offset: 0.15em; }
+a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+
+.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.app { display: flex; align-items: center; gap: 12px; font: 600 1.0625rem/1.35 var(--rounded); }
+.app img { width: 40px; height: 40px; border-radius: 9px; }
+.top a { display: inline-block; padding: 10px 0; }
+
+h1, h2, h3 { font-family: var(--rounded); text-wrap: balance; margin: 0; }
+h1 { font-size: 2.125rem; line-height: 1.2; font-weight: 700; margin-top: 40px; }
+h2 { font-size: 1.375rem; line-height: 1.3; font-weight: 700; margin-top: 48px; }
+h3 { font-size: 1.0625rem; line-height: 1.4; font-weight: 600; }
+:lang(hi) h1, :lang(hi) h2, :lang(hi) h3 { line-height: 1.5; }
+p, ul { margin: 12px 0 0; }
+ul { padding-left: 1.25em; }
+li + li { margin-top: 8px; }
+.quiet { color: var(--quiet); }
+
+.short { margin-top: 24px; padding: 20px; background: var(--ink-soft); border-radius: 20px; }
+.short h2 { margin-top: 0; }
+
+/* One row for each way out of the phone. */
+.ways { list-style: none; padding: 0; margin-top: 20px; border: 1px solid var(--line); border-radius: 20px; }
+.ways > li { padding: 16px 20px; margin: 0; }
+.ways > li + li { border-top: 1px solid var(--line); }
+.ways p { margin-top: 6px; }
+.ways b { font-weight: 600; }
+
+.draft { margin-top: 24px; padding: 12px 16px; background: var(--soon-soft); color: var(--soon); border-radius: 14px; font-weight: 600; }
+mark { background: var(--soon-soft); color: var(--soon); padding: 0 4px; border-radius: 4px; }
