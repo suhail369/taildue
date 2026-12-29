@@ -55,7 +55,8 @@ public struct ReminderPlan: Equatable, Sendable {
         [booked.adding(days: -1), booked].filter { $0 >= earliest }
     }
 
-    /// A booked visit replaces every reminder up to its day. "Remind me later" keeps the phone quiet until that day.
+    /// A booked visit replaces every reminder up to its day. "Remind me later" keeps the phone quiet until that day,
+    /// except on the morning of a booked visit, because nobody means to miss that by asking for a reminder later.
     private static func days(of entry: DueEntry, earliest: Day, _ settings: ReminderSettings) -> [(Day, PlannedReminder.Reason)] {
         let due = entry.next, booked = entry.plan?.booked
         let again = entry.plan?.again.flatMap { day in booked.map { day <= $0 } == true ? nil : day }
@@ -70,7 +71,7 @@ public struct ReminderPlan: Equatable, Sendable {
             let start = max(last, again ?? last), late = max(0, start.days(until: earliest)), firstWeek = max(1, (late + 6) / 7)
             days.formUnion((firstWeek..<firstWeek + 4).map { start.adding(days: 7 * $0) })
         }
-        return days.filter { $0 >= max(earliest, again ?? earliest) }.sorted().map { ($0, reason(on: $0, due: due, booked: booked)) }
+        return days.filter { $0 >= earliest && ($0 >= again ?? earliest || $0 == booked) }.sorted().map { ($0, reason(on: $0, due: due, booked: booked)) }
     }
 
     private static func reason(on day: Day, due: Day?, booked: Day?) -> PlannedReminder.Reason {

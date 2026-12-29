@@ -33,10 +33,11 @@ It fails when a proof does not hold, when one has a gap or stands on an assumpti
 
 **Reminders** (`Reminders.lean`, `Plan.lean`)
 - Something overdue is brought up again within a week, for as long as nothing is recorded, booked or put off.
-- There is a reminder on the day itself, one the day before, and one as early as Settings promise, unless a visit is booked or it was put off. A booked visit has its own: the day before and that morning.
+- There is a reminder on the day itself, one the day before, and one as early as Settings promise, unless a visit is booked or it was put off.
+- A booked visit has its own reminders: the day before and that morning. The morning always rings, whatever the owner asked for before.
 - Never more than one notification a day, never more than the phone keeps, and never one about an archived pet.
 - When there are too many, none is dropped in silence: a last one asks the owner to open the app, on or before the first day that is left out.
-- After "Remind me in a week" the phone is quiet until that day.
+- After "Remind me in a week" the phone is quiet until that day, except on the morning of a booked visit.
 
 **One trip for several pets** (`Trip.lean`)
 - Every trip that is shown is right: at least two pets, all dates within the days the owner chose, no licence, nothing booked for these pets, and no two different usual vets.

@@ -9,7 +9,7 @@ public struct VisitPlan: Hashable, Codable, Sendable {
     public let after: UUID?
     /// The day of the visit.
     public var booked: Day?
-    /// The next reminder comes on this day and not before.
+    /// The next reminder comes on this day and not before, except on the morning of a booked visit.
     public var again: Day?
 
     public init(itemID: UUID, after: UUID?, booked: Day? = nil, again: Day? = nil) {

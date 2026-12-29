@@ -77,6 +77,24 @@ struct ReminderTests {
         #expect(ReminderReply.Action.open.fits(licence) && ReminderReply.Action.inAWeek.fits(licence) && !ReminderReply.Action.renewed.fits(rabies))
     }
 
+    /// Every visit in the next days, with every "remind me later" and with dates before, on and after it.
+    @Test func morningOfAVisitAlwaysRings() {
+        let today = Day(2026, 12, 28)
+        let pet = Pet(id: UUID(), name: "Moti", kind: .dog, tint: .sky, added: .distantPast)
+        for due in [nil] + (-20...20).map({ Optional(today.adding(days: $0)) }) {
+            let item = TrackedItem(id: UUID(), petID: pet.id, kind: .vaccine, name: "Rabies", firstDue: due)
+            for visit in (0...10).map({ today.adding(days: $0) }) {
+                for again in [nil] + (1...14).map({ Optional(today.adding(days: $0)) }) {
+                    var records = Records()
+                    records.apply([.savePet(pet), .saveItem(item), .savePlan(VisitPlan(itemID: item.id, after: nil, booked: visit, again: again))])
+                    let plan = ReminderPlan(DueList(records, today: today), earliest: today, settings: ReminderSettings(), limit: 64)
+                    let morning = plan.reminders.first { $0.day == visit }?.lines.map(\.reason)
+                    #expect(morning == [.visitToday], "due \(due?.iso ?? "never"), visit \(visit.iso), again \(again?.iso ?? "never")")
+                }
+            }
+        }
+    }
+
     /// Whatever the owner does, reminders and due list agree: same items, no archived pet, never over the limit.
     @Test func thousandsOfRandomDays() {
         for seed in 0..<2_000 {

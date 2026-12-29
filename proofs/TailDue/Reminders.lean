@@ -129,7 +129,7 @@ def reminderDays (entry : DueEntry) (earliest : Int) (settings : Settings) : Lis
     | some visit => visitDays visit earliest
     | none => []
   inOrder ((entry.again.toList ++ visit ++ entry.usual settings ++ entry.weekly earliest).filter
-    fun day => day ≥ max earliest (entry.again.getD earliest))
+    fun day => day ≥ earliest ∧ (day ≥ entry.again.getD earliest ∨ some day = entry.booked))
 
 def reason (entry : DueEntry) (day : Int) : Reason :=
   let other : Reason := match entry.booked, entry.next with
@@ -149,7 +149,7 @@ private theorem mem_reminderDays (entry : DueEntry) (earliest day : Int) (settin
     day ∈ entry.reminderDays earliest settings ↔
       (day ∈ entry.again ∨ (∃ visit, entry.booked = some visit ∧ day ∈ visitDays visit earliest)
         ∨ day ∈ entry.usual settings ∨ day ∈ entry.weekly earliest)
-      ∧ earliest ≤ day ∧ ∀ later, entry.again = some later → later ≤ day := by
+      ∧ earliest ≤ day ∧ ∀ later, entry.again = some later → later ≤ day ∨ entry.booked = some day := by
   unfold reminderDays
   rw [mem_inOrder]
   cases entry.booked <;> cases h : entry.again <;> simp <;> grind
@@ -158,10 +158,19 @@ theorem never_in_the_past (entry : DueEntry) (earliest day : Int) (settings : Se
     (h : day ∈ entry.reminderDays earliest settings) : earliest ≤ day :=
   ((mem_reminderDays ..).mp h).2.1
 
-/-- After "Remind me later" the phone stays quiet until that day. -/
+/-- After "Remind me later" the phone stays quiet until that day, except on the morning of a booked visit. -/
 theorem quiet_until_later (entry : DueEntry) (earliest day later : Int) (settings : Settings)
-    (h : day ∈ entry.reminderDays earliest settings) (asked : entry.again = some later) : later ≤ day :=
+    (h : day ∈ entry.reminderDays earliest settings) (asked : entry.again = some later) :
+    later ≤ day ∨ entry.booked = some day :=
   ((mem_reminderDays ..).mp h).2.2 later asked
+
+/-- The morning of a booked visit always rings, whatever the owner asked for before, and it says that the visit is today. -/
+theorem visit_morning_always_rings (entry : DueEntry) (earliest visit : Int) (settings : Settings)
+    (booked : entry.booked = some visit) (toCome : earliest ≤ visit) :
+    visit ∈ entry.reminderDays earliest settings ∧ entry.reason visit = .visitToday := by
+  refine ⟨(mem_reminderDays ..).mpr ⟨.inr (.inl ⟨visit, booked, ?_⟩), toCome, fun _ _ => .inr booked⟩, ?_⟩
+  · simp [visitDays, toCome]
+  · simp [reason, booked]
 
 /-- Whatever has a next date or a booked visit gets a reminder, however long ago that day was. -/
 theorem never_forgotten (entry : DueEntry) (earliest : Int) (settings : Settings)
@@ -171,7 +180,7 @@ theorem never_forgotten (entry : DueEntry) (earliest : Int) (settings : Settings
     cases hn : entry.next <;> cases hb : entry.booked <;> cases ha : entry.again <;>
       simp_all <;> omega
   obtain ⟨day, h, rest⟩ := this
-  exact ⟨day, (mem_reminderDays ..).mpr ⟨.inr (.inr (.inr h)), rest⟩⟩
+  exact ⟨day, (mem_reminderDays ..).mpr ⟨.inr (.inr (.inr h)), rest.1, fun later asked => .inl (rest.2 later asked)⟩⟩
 
 /-- Something overdue that nobody has answered is brought up again within a week, for as long as it stays open. -/
 theorem overdue_within_a_week (entry : DueEntry) (earliest due : Int) (settings : Settings)
@@ -204,19 +213,24 @@ theorem in_time_to_book (entry : DueEntry) (earliest due : Int) (settings : Sett
     settings.first due ∈ entry.reminderDays earliest settings :=
   (mem_reminderDays ..).mpr ⟨.inr (.inr (.inl (by simp [usual, dated, noVisit]))), toCome, by simp [noAsk]⟩
 
-/-- A booked visit replaces everything before it: until then only the day before and the morning remain.
-(Unless the owner then asks to be left alone until after the visit. That is `quiet_until_later`.) -/
+/-- A booked visit replaces everything before it: until then only the day before and the morning remain, whether or
+not the owner asked for a reminder later. -/
 theorem visit_replaces_the_rest (entry : DueEntry) (earliest visit : Int) (settings : Settings)
-    (booked : entry.booked = some visit) (toCome : earliest ≤ visit) (noAsk : entry.again = none) :
+    (booked : entry.booked = some visit) (toCome : earliest ≤ visit) :
     visit ∈ entry.reminderDays earliest settings
     ∧ ∀ day ∈ entry.reminderDays earliest settings, day ≤ visit →
         day = visit ∧ entry.reason day = .visitToday ∨ day = visit - 1 ∧ entry.reason day = .visitTomorrow := by
+  have later : ∀ day, entry.again = some day → visit < day := by
+    intro day h
+    unfold again at h
+    simp only [booked, Option.filter_eq_some_iff, decide_eq_true_eq] at h
+    omega
   constructor
-  · refine (mem_reminderDays ..).mpr ⟨.inr (.inl ⟨visit, booked, ?_⟩), toCome, by simp [noAsk]⟩
-    simp [visitDays, toCome]
+  · exact (visit_morning_always_rings entry earliest visit settings booked toCome).1
   · intro day mem before
     rcases ((mem_reminderDays ..).mp mem).1 with h | ⟨_, same, h⟩ | h | h
-    · simp [noAsk] at h
+    · have := later day h
+      omega
     · rw [booked, Option.some.injEq] at same
       subst same
       simp only [visitDays, List.mem_filter, List.mem_cons, List.not_mem_nil, or_false] at h
@@ -226,7 +240,7 @@ theorem visit_replaces_the_rest (entry : DueEntry) (earliest visit : Int) (setti
       cases hn : entry.next <;> simp [hn, booked] at h
       omega
     · unfold weekly at h
-      cases hn : entry.next <;> simp [hn, booked, noAsk] at h <;> omega
+      cases hn : entry.next <;> simp [hn, booked] at h <;> omega
 
 end DueEntry
 
