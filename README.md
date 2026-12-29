@@ -11,6 +11,7 @@ Open `TailDue.xcodeproj` in Xcode 27.2 or later, choose an iPhone simulator and 
 ```bash
 cd TailDueKit && swift test       # rules, storage and backups, a few seconds
 ./scripts/screen-tests.sh         # taps through the app in the simulator, a few minutes
+./scripts/check-proofs.sh         # checks the proofs about the rules, needs Lean
 ```
 
 ## What is here
@@ -21,6 +22,7 @@ cd TailDueKit && swift test       # rules, storage and backups, a few seconds
 | `TailDueKit/` | The code: rules, storage, shared design parts and screens. See `docs/ARCHITECTURE.md` |
 | `ScreenTests/` | Tests that tap through the app |
 | `shared/test-cases/` | Examples of the date and reminder rules, to be reused for Android |
+| `proofs/` | Proofs that the most important rules hold in every case, and what they do not cover. See `proofs/README.md` |
 | `website/` | The privacy policy as a web page, in English and Hindi. A draft, not online |
 | `design-system/project/` | Colours, type and spacing (`tokens.json`), the design rules (`README.md`), and one folder per component with a preview and guidelines |
 | `docs/iphone-check.md` | How to put the app on a real iPhone, and what to try there |

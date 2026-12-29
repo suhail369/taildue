@@ -1,0 +1,9 @@
+name = "TailDue"
+defaultTargets = ["TailDue", "compare"]
+
+[[lean_lib]]
+name = "TailDue"
+
+[[lean_exe]]
+name = "compare"
+root = "Compare"

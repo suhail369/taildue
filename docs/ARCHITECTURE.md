@@ -141,6 +141,7 @@ iOS keeps at most 64 waiting notifications per app and drops the rest without sa
 - `OpeningTests` and `RestoringTests`: the app on a phone where a test decides what every part answers, and when. They check what the screen says while the phone has not answered yet, and that a failed restore changes nothing.
 - `PhotoCropTests` and `PhotoTests`: the crop examples, 500 made-up owners who drag and zoom wildly, and the right corner of photos stored in all eight ways a camera can turn or mirror them.
 - `PhotoSourceTests`: asking for the camera only when it is used, every answer, late answers, a scan that fails, and a button that is never dead.
+- `ProofComparison`: only runs from `./scripts/check-proofs.sh`. It writes down the app's answers to made-up questions, and Lean compares them with the rules it has proven. What is proven, and what is not, stands in `proofs/README.md`.
 - `ScreenTests`: tap through the app the way an owner does, by the words on the screen. Run them with `./scripts/screen-tests.sh`. They use three phones of their own in the simulator.
   - The app they test is built with the configuration `DebugScreens`. It has an ID of its own, `app.taildue.TailDue.screens`, so it can never reach anybody's records. Only this build contains `ScreenTestStart`, which empties that app, adds made-up pets and sets today to Monday 10 June 2030.
   - A setting in the project file that differs between configurations must be written for each of them. One without a configuration wins over the others.
