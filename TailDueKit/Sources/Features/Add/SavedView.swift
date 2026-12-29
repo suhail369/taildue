@@ -14,7 +14,7 @@ struct SavedView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.s6) {
                     DoseSticker(title: .filled(Text(verbatim: saved.item.title)), detail: Text(verbatim: model.state.name), symbol: saved.item.symbol, color: model.state.tint.color,
-                                nextDue: .filled(saved.next.map { Text($0.short) } ?? Text("Not entered")), mark: saved.given.map { .given(Text($0.short)) } ?? .notYet, lands: true) {
+                                nextDue: .filled(saved.next.map { Text($0.short) } ?? Text("Not entered")), mark: saved.given.map { .given(Text($0.short)) } ?? .notYet, batch: saved.given == nil ? .none : model.state.dose.smallPrint?.onSticker ?? .none, lands: true) {
                         PetFace(kind: model.state.kind, photo: model.state.photo.photo, color: .ready(.surface))
                     }
                     if offers(saved), let next = saved.next { offer(saved, next: next) } else { summary(saved) }

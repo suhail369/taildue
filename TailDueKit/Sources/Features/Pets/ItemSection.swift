@@ -6,6 +6,8 @@ import SwiftUI
 struct ItemSection: View {
     let item: TrackedItem
     let pet: Pet
+    /// Opens the batch number and the product name of a dose.
+    let edit: (Dose) -> Void
     @Environment(AppModel.self) private var app
     @State private var adder = BookletAdder()
     /// The dose that gets a photo.
@@ -20,8 +22,8 @@ struct ItemSection: View {
         let doses = app.records.doses(of: item.id), next = app.records.nextDue(of: item)
         VStack(alignment: .leading, spacing: Space.s3) {
             // The pet is already at the top of the page, so its place on the sticker shows what the item is.
-            DoseSticker(title: .filled(Text(verbatim: item.title)), detail: item.kind == .vaccine ? Text("Vaccine") : Text("Treatment"), color: color,
-                        nextDue: isHere ? .filled(next.map { Text($0.short) } ?? Text("Not entered")) : .none, mark: doses.first.map { .given(Text($0.given.short)) } ?? .notYet) {
+            DoseSticker(title: .filled(Text(verbatim: item.title)), detail: doses.first?.smallPrint.productText ?? (item.kind == .vaccine ? Text("Vaccine") : Text("Treatment")), color: color,
+                        nextDue: isHere ? .filled(next.map { Text($0.short) } ?? Text("Not entered")) : .none, mark: doses.first.map { .given(Text($0.given.short)) } ?? .notYet, batch: doses.first?.smallPrint.onSticker ?? .none) {
                 SymbolBadge(item.symbol, color: .ink, fill: .surface)
             }
             .accessibilityAddTraits(.isHeader)
@@ -38,6 +40,7 @@ struct ItemSection: View {
                     Button(next == nil ? "Add the next date" : "Change the date") { app.setDate(of: item, for: pet) }
                     if let entry { visitChip(entry) }
                     if let newest = doses.first, newest.photo == nil { Button("Add a photo", systemImage: "photo.badge.plus") { choose(for: newest) }.modifier(choice(for: newest)) }
+                    if let newest = doses.first { Button(newest.smallPrint.isEmpty ? "Add batch number" : "Change batch or product") { edit(newest) } }
                 }
                 .buttonStyle(.chip())
             }
@@ -55,7 +58,7 @@ struct ItemSection: View {
     private func older(_ doses: [Dose]) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(doses) { dose in
-                DoseStep(title: Text(dose.given.long), detail: dose.vet.map { Text("Given by \($0)") } ?? Text("Given"), continues: dose.id != doses.last?.id) {
+                DoseStep(title: Text(dose.given.long), details: details(of: dose), continues: dose.id != doses.last?.id, open: isHere ? { edit(dose) } : nil) {
                     if let photo = dose.photo {
                         NavigationLink(value: OpenPhoto(photo: photo, dose: dose.id)) { SmallPage(id: photo).frame(width: 44, height: 44) }
                             .buttonStyle(.plain)
@@ -69,6 +72,10 @@ struct ItemSection: View {
                 }
             }
         }
+    }
+
+    private func details(of dose: Dose) -> [Text] {
+        [dose.vet.map { Text("Given by \($0)") } ?? Text("Given"), dose.smallPrint.productText, dose.smallPrint.batchWords].compactMap(\.self)
     }
 
     // MARK: Photos

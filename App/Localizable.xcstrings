@@ -1438,6 +1438,16 @@
         }
       }
     },
+    "Add batch number" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैच नंबर जोड़ें"
+          }
+        }
+      }
+    },
     "Add photos" : {
       "localizations" : {
         "hi" : {
@@ -1900,6 +1910,36 @@
         }
       }
     },
+    "Batch" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैच"
+          }
+        }
+      }
+    },
+    "Batch %@" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैच %@"
+          }
+        }
+      }
+    },
+    "Batch number" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैच नंबर"
+          }
+        }
+      }
+    },
     "Becomes the usual vet" : {
       "localizations" : {
         "hi" : {
@@ -2264,6 +2304,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "बदलें"
+          }
+        }
+      }
+    },
+    "Change batch or product" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "बैच या प्रोडक्ट बदलें"
           }
         }
       }
@@ -2934,6 +2984,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "हो गया"
+          }
+        }
+      }
+    },
+    "Dose saved" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डोज़ सेव हुई"
           }
         }
       }
@@ -4932,12 +4992,32 @@
         }
       }
     },
+    "Printed on the sticker. You can leave it out." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्टिकर पर छपा होता है। चाहें तो खाली छोड़ दें।"
+          }
+        }
+      }
+    },
     "Privacy" : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "गोपनीयता"
+          }
+        }
+      }
+    },
+    "Product name" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "प्रोडक्ट का नाम"
           }
         }
       }
@@ -5984,6 +6064,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "बैकअप नहीं खुल सका। अगर वह iCloud Drive में है, तो इंटरनेट कनेक्शन देखें, फिर दोबारा कोशिश करें।"
+          }
+        }
+      }
+    },
+    "The brand on the sticker, if you want to keep it too." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्टिकर पर लिखा ब्रांड, अगर आप उसे भी रखना चाहें।"
           }
         }
       }

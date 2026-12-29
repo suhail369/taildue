@@ -49,6 +49,8 @@ private struct DateRow: View {
             .buttonStyle(.plain)
             .accessibilityHint(isOpen ? Text("Closes the choices") : Text("Opens the choices for the next date"))
             if isOpen {
+                // Before the dates, because choosing one closes this and opens the next.
+                SmallPrintField(print: Binding { model.state.given.first { $0.id == given.id }?.smallPrint } set: { if let print = $0 { model.send(.smallPrint(print, given.id)) } })
                 NextField(dose: dose, newest: VisitMachine.newest(given.id, model.app.records), pet: pet.name) { next in
                     // The page scrolls to a calendar that opens, and can do that only when it is there at once.
                     withAnimation(next == .picked(nil) ? nil : .snappy) { model.send(.next(next, given.id)) }
@@ -58,6 +60,7 @@ private struct DateRow: View {
     }
 
     @ViewBuilder private var answer: some View {
+        given.smallPrint?.batchWords?.font(.detail).foregroundStyle(Color.textQuiet)
         if let next = dose.nextDue {
             Text("Next on \(next.long)").font(.detail).foregroundStyle(Color.textQuiet)
             switch model.check(given) {

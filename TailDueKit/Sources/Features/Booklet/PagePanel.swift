@@ -28,6 +28,24 @@ struct PagePanel: View {
     }
 }
 
+/// Holds the photo at the top while the questions below it scroll. With very large text there is no room for that, and it scrolls with the page.
+struct PageAbove: ViewModifier {
+    let id: UUID?
+    @Environment(\.dynamicTypeSize) private var textSize
+    /// The height without the keyboard. The photo gives way to it, so the text field stays in view on a small phone too.
+    @State private var room: CGFloat = 0
+
+    func body(content: Content) -> some View {
+        content
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if let id, !textSize.isAccessibilitySize {
+                    PagePanel(id: id, height: min(210, max(100, room - 200))).background(Color.ground, ignoresSafeAreaEdges: .top)
+                }
+            }
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { room = $0 }
+    }
+}
+
 /// The record is there, but its file did not come along with a backup.
 struct MissingPhoto: View {
     var body: some View {

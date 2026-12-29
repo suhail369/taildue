@@ -17,7 +17,7 @@ struct VisitSavedView: View {
                     if let first = upcoming(saved).first, let next = first.next, offers(saved) { offer(first, next: next) } else { summary(saved) }
                     ForEach(saved.doses) { dose in
                         DoseSticker(title: .filled(Text(verbatim: dose.item.title)), detail: Text(verbatim: dose.pet.name), symbol: dose.item.symbol, color: dose.pet.tint.color,
-                                    nextDue: .filled(dose.next.map { Text($0.short) } ?? Text("Not entered")), mark: .given(Text(saved.day.short)), lands: true) {
+                                    nextDue: .filled(dose.next.map { Text($0.short) } ?? Text("Not entered")), mark: .given(Text(saved.day.short)), batch: app.records.doses[dose.id]?.smallPrint.onSticker ?? .none, lands: true) {
                             PetFace(kind: dose.pet.kind, photo: dose.pet.photo, color: .ready(.surface))
                         }
                     }

@@ -120,8 +120,10 @@ private struct CardLineView: View {
             }
             VStack(alignment: .leading, spacing: 2) {
                 Text(verbatim: line.item.title).font(.rowTitle)
+                line.dose?.smallPrint.productText?.font(.detail)
                 line.givenText.font(.detail)
                 line.nextText?.font(.detail)
+                line.dose?.smallPrint.batchWords?.font(.detail)
                 if let vet = line.dose?.vet { Text("Given by \(vet)").font(.detail).foregroundStyle(Color.textQuiet) }
             }
             .monospacedDigit()

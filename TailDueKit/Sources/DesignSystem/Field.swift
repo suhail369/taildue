@@ -20,11 +20,13 @@ public struct LabelledField: View {
     let kind: Kind
     let hint: Text?
     let focus: FocusState<Bool>.Binding?
+    let next: (() -> Void)?
     @Binding var text: String
     @FocusState private var isFocused: Bool
 
-    public init(_ label: LocalizedStringKey, text: Binding<String>, kind: Kind = .line, hint: Text? = nil, isFocused: FocusState<Bool>.Binding? = nil) {
-        (self.label, self.kind, self.hint, focus) = (label, kind, hint, isFocused)
+    /// `next` goes on to the field after this one, from the keyboard.
+    public init(_ label: LocalizedStringKey, text: Binding<String>, kind: Kind = .line, hint: Text? = nil, isFocused: FocusState<Bool>.Binding? = nil, next: (() -> Void)? = nil) {
+        (self.label, self.kind, self.hint, focus, self.next) = (label, kind, hint, isFocused, next)
         _text = text
     }
 
@@ -41,7 +43,8 @@ public struct LabelledField: View {
                 .accessibilityLabel(Text(label))
                 .accessibilityHint(hint ?? Text(verbatim: ""))
                 .autocorrectionDisabled(!kind.isText)
-                .submitLabel(kind.isText ? .return : .done)
+                .submitLabel(kind.isText ? .return : next == nil ? .done : .next)
+                .onSubmit { next?() }
                 .keyboard(for: kind)
             hint?.font(.detail).foregroundStyle(Color.textQuiet).accessibilityHidden(true)
         }

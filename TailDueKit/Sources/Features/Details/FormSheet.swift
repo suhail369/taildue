@@ -10,6 +10,7 @@ struct PetFormSheet: View {
         case .details(let model): DetailsForm(model: model)
         case .allergy(let model): AllergyForm(model: model)
         case .note(let model): NoteForm(model: model)
+        case .smallPrint(let model): SmallPrintForm(model: model)
         }
     }
 }
@@ -23,24 +24,29 @@ struct FormSheet<Draft: Fillable, Content: View>: View {
     var delete: LocalizedStringKey?
     /// Scrolls to the part with this ID when it opens, because a calendar opens below what is in view.
     var opened: String?
+    /// A booklet photo to type from.
+    var page: UUID?
     @ViewBuilder let content: Content
     @Environment(\.dismiss) private var dismiss
     @State private var isLeaving = false
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         NavigationStack {
-            ScrollViewReader { page in
+            ScrollViewReader { sheet in
                 ScrollView {
                     VStack(alignment: .leading, spacing: Space.s6) {
                         title.font(.question).accessibilityAddTraits(.isHeader)
+                        if let page, textSize.isAccessibilitySize { PagePanel(id: page, height: 210).clipShape(.rect(cornerRadius: Radius.md)) }
                         content
                         if let delete, !model.form.isNew { Button(delete) { model.send(.delete) }.buttonStyle(.wide(.quiet)).disabled(model.form.isSaving) }
                     }
                     .page()
                 }
-                .onChange(of: opened) { _, place in if let place { withAnimation { page.scrollTo(place, anchor: .bottom) } } }
+                .onChange(of: opened) { _, place in if let place { withAnimation { sheet.scrollTo(place, anchor: .bottom) } } }
             }
             .scrollDismissesKeyboard(.interactively)
+            .modifier(PageAbove(id: page))
             .background(Color.ground)
             .inlineTitle()
             .toolbar { ToolbarItem(placement: .cancellationAction) { cancel } }

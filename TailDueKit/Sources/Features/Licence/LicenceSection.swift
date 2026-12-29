@@ -38,7 +38,7 @@ struct LicenceSection: View {
     private func older(_ papers: [Dose]) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             ForEach(papers) { paper in
-                DoseStep(title: paper.nextDue.map { Text("Until \($0.long)") } ?? Text("Not entered"), detail: Text("Older licence"), continues: paper.id != papers.last?.id) {
+                DoseStep(title: paper.nextDue.map { Text("Until \($0.long)") } ?? Text("Not entered"), details: [Text("Older licence")], continues: paper.id != papers.last?.id) {
                     if let photo = paper.photo {
                         NavigationLink(value: OpenPhoto(photo: photo, dose: paper.id)) { SmallPage(id: photo).frame(width: 44, height: 44) }
                             .buttonStyle(.plain)

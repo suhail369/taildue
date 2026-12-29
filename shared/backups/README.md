@@ -19,7 +19,7 @@ This folder describes the backup format and holds samples of it. The iPhone test
 | Field | Meaning |
 |---|---|
 | `format` | Always `TailDue backup` |
-| `version` | `6` when there is a city licence, otherwise `5` when there are details, allergies or notes, otherwise `4` when there are weights, otherwise `3` when there are vets, vet names on doses or booked visits, otherwise `2` when there are booklet photos, otherwise `1`. An app that meets a higher number than it knows says so and changes nothing. |
+| `version` | `7` when a dose has a batch number or a product name, otherwise `6` when there is a city licence, otherwise `5` when there are details, allergies or notes, otherwise `4` when there are weights, otherwise `3` when there are vets, vet names on doses or booked visits, otherwise `2` when there are booklet photos, otherwise `1`. An app that meets a higher number than it knows says so and changes nothing. |
 | `made` | When the copy was made |
 | `pets` | At least one. Each pet holds its `items`, and each item its `doses`. |
 | `pets.animal` | `dog`, `cat`, `rabbit`, `hamster`, `bird`, `fish`, `turtle`, `mouse`, `lizard`, `snake`, `horse`, `cow`, `goat`, `sheep`, `pig`, `chicken`, `duck` or `other` |
@@ -54,6 +54,7 @@ This folder describes the backup format and holds samples of it. The iPhone test
 | `doses.nextDue` | As the vet wrote it. Left out when there is no next date. Of a licence: the day it runs out, which is always there. |
 | `doses.photo` | From version 2: ID of the photo in the same pet's `booklet` that shows this dose, if there is one |
 | `doses.vet` | From version 3: the name of who gave it, as text. It stays when the vet is removed. |
+| `doses.batch`, `doses.product` | From version 7: the batch number and the product name, as they were typed. Each is left out when it is empty. |
 | `vets` | From version 3: `name`, `clinic`, `phones`, `addresses`, `email`, `note`. The first number and the first address are the main ones. |
 | `phones.mobile` | `true` for a number that can receive messages |
 | `vets.copied` | The day it was copied from the phone's contacts |
@@ -63,7 +64,7 @@ Days are written as `2027-12-28` and have no time zone. A field without a value 
 
 A file is damaged when it cannot be read as above, when it holds no pet, when an ID appears twice, when a weight is outside its limits, when a dose names a photo that is not in its pet's `booklet`, or when a pet names a vet that is not in `vets`. A photo whose file is missing is not damage: the owner is told how many are missing. A damaged file is never restored in part.
 
-**Changing the format:** a new field must be optional, so older files stay readable. Raise `version` only when an older app would misunderstand the file, and add a sample here each time. Version 2 was raised because an app that only knows version 1 would drop the booklet photos without a word, version 3 because an older app would drop the vets, version 4 because it would drop the weights, version 5 because it would drop the allergies, the notes and what is known about a pet, and version 6 because an older app does not know the kind `licence`.
+**Changing the format:** a new field must be optional, so older files stay readable. Raise `version` only when an older app would misunderstand the file, and add a sample here each time. Version 2 was raised because an app that only knows version 1 would drop the booklet photos without a word, version 3 because an older app would drop the vets, version 4 because it would drop the weights, version 5 because it would drop the allergies, the notes and what is known about a pet, version 6 because an older app does not know the kind `licence`, and version 7 because it would drop batch numbers and product names.
 
 ## Samples
 
@@ -73,5 +74,6 @@ A file is damaged when it cannot be read as above, when it holds no pet, when an
 - `version-4.json`: a pet with three weights, two of them on one day, and no vaccine.
 - `version-5.json`: a dog with three allergies and two notes, and three birthdays, known to the day, the month and the year.
 - `version-6.json`: a cat with a rabies dose and a city licence that was renewed once, the newer one with a photo.
+- `version-7.json`: a dog with three doses, one with a batch number and a product name, one with only the product name, and one with only a batch number that begins with a Hindi letter.
 - `newer-version.json`: from a version that does not exist yet.
 - `names.json`: which file names belong to the app, and which ones are removed.

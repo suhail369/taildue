@@ -28,7 +28,7 @@ A double tap or a late answer changes nothing, because the machine accepts only 
 - A due date is a day without a time zone. Travelling does not move it, and reminders ring at 9:00 wherever the owner is.
 - The store works away from the screen's thread. SwiftData's `@ModelActor` does not on iOS 27: it runs on the thread that asks, and a slow save froze the screen. `SwiftDataStore` is therefore a plain actor. Do not change it back.
 - SwiftData is only a storage format. A date that cannot be read stops loading with a message, because a silently missing due date would look like "nothing due".
-- The stored format has versions. `SchemaV2` added the pet's photo, `SchemaV3` the booklet photos, `SchemaV4` the vets and booked visits, `SchemaV5` the weights, and `SchemaV6` a pet's details, allergies and notes. A new version is always added beside the old one with a migration, and a test opens records of the first version.
+- The stored format has versions. `SchemaV2` added the pet's photo, `SchemaV3` the booklet photos, `SchemaV4` the vets and booked visits, `SchemaV5` the weights, `SchemaV6` a pet's details, allergies and notes, and `SchemaV7` the batch number and product name of a dose. A new version is always added beside the old one with a migration, and a test opens records of the first version.
 - A pet's photo is a JPEG file in `Photos`, and the pet holds only its name. The file is written before the pet is saved. Photos that no pet uses are cleared when the app opens, after the records were read successfully.
 - A booklet photo belongs to the pet, and a dose only points at it. It is in the booklet from the moment it is chosen, so Undo, closing halfway or deleting a dose never loses it. Several doses can point at one page.
 - `PhotoSource` decides where a new photo comes from: camera, page scanner or photo library. It asks the phone for the camera only after "Take a photo" or "Scan pages", says what can be done after a no, and ignores late answers. `newPhoto` in `Features/NewPhoto` is the one place that opens the camera and the picker, and every button that adds a photo uses it.
@@ -60,7 +60,7 @@ A double tap or a late answer changes nothing, because the machine accepts only 
 
 ## Pet details, allergies and notes
 
-- `FormMachine` fills in, saves, deletes and leaves one form. The same machine serves details, allergies and notes, because the steps are the same and only the fields differ. `FormModel` carries it out.
+- `FormMachine` fills in, saves, deletes and leaves one form. The same machine serves details, allergies, notes, and the batch number and product name of a recorded dose, because the steps are the same and only the fields differ. `FormModel` carries it out.
 - `Birth` holds a day, a month or only a year, stored as `2022-06-14`, `2022-06` or `2022`. An `Age` has years and months, only years when nothing but the year of birth is known, and weeks or days for the very young. `BirthDraft` is what the form shows while it is not complete yet. Android can use the ages in `shared/test-cases/pet-ages.json` and the numbers in `chip-numbers.json`.
 - A pet photo that was replaced is kept until the app opens again, because Undo may bring it back.
 

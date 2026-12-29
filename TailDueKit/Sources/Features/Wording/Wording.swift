@@ -32,6 +32,15 @@ extension Day {
     private static func style(_ length: Date.FormatStyle.DateStyle) -> Date.FormatStyle { gmt(Date.FormatStyle(date: length, time: .omitted)) }
 }
 
+/// Nil for what was not typed, so a screen shows nothing in its place.
+extension SmallPrint {
+    var productText: Text? { tidy.product.isEmpty ? nil : Text(verbatim: tidy.product) }
+    /// Below the word "Batch".
+    var batchText: Text? { tidy.batch.isEmpty ? nil : Text(verbatim: tidy.batch) }
+    var onSticker: StickerText { batchText.map { .filled($0) } ?? .none }
+    var batchWords: Text? { tidy.batch.isEmpty ? nil : Text("Batch \(tidy.batch)") }
+}
+
 extension TrackedItem {
     var title: String { treatment.title }
     var symbol: String { treatment.symbol }

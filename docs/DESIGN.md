@@ -83,13 +83,18 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
 - Two pet colours next to each other may look alike to a colour-blind owner. The name is always beside the badge for that reason.
 - The PDF has not been printed, opened on another phone or read aloud yet.
 - The vaccination card follows the approved drawings, with these differences. The product owner has not reviewed them in the app yet:
-  - The table has no "Batch" column, because the app does not store batch numbers.
+  - The table has its "Batch" column only when one of the doses has a batch number. The product name stands below the item.
   - A switch is only there when it changes something, so a pet without photos has none for photos, and one without a licence has none for that.
   - "Sticker photos" is called "Photos", because the licence's photo is one of them, and it stands last. It can appear when the licence is switched on, and no other switch may move under the finger then.
   - How serious an allergy is has its own line on the screen, so it is not lost in a long sentence.
   - Every page after the first begins with the pet's name and "Vaccination card, page 2", because printed pages get separated.
   - A tap on a page shows it large, to read it before it is sent.
   - Photos are shown whole in the PDF, with a quiet edge, because a batch number can stand at the side of a sticker.
+- Batch number and product name were drawn only in the PDF. The product owner has not reviewed them in the app yet:
+  - "Add batch number" is one quiet button. It opens both fields, and the page moves so that they stay in view above the keyboard.
+  - On the sticker the product name takes the place of the word "Vaccine", and the batch number stands below the next date. While a dose is recorded, a dotted line keeps its place, so the sticker does not grow while somebody types.
+  - The form for a recorded dose is titled with the item and the pet. The photo of the dose stays on top and gets smaller while the keyboard is open.
+  - In a visit the button stands above the next dates, because choosing a date closes that dose and opens the next one.
 - The city licence was drawn only as a sticker. The product owner has not reviewed it in the app yet:
   - The stamp says "Added" with the day it was typed in, not "Renewed", because the app does not ask when the city renewed it.
   - The sticker has no number. It is on the photo.

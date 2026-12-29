@@ -22,6 +22,8 @@ import Observation
     var missing: VisitMachine.Missing? { VisitMachine.missing(state, today: app.today, records: app.records) }
     /// Next dates that have passed, when nothing else is wrong. The owner has to say that they are right.
     var passed: [VisitMachine.Given] { if case .passed(let doses) = missing { doses } else { [] } }
+    /// The batch number and product name of the dose that is open.
+    var typed: SmallPrint? { state.given.first { $0.id == asking }?.smallPrint }
     var isSaving: Bool { if case .saving = state.work { true } else { false } }
     /// Saving before the photo is there would leave the doses without it.
     var isAddingPhoto: Bool { state.pets.contains { adder(for: $0).state.isAdding } }

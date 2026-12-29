@@ -43,7 +43,7 @@ struct PetView: View {
             // Something never given to an archived pet will not be given any more.
             let items = app.records.treatments(of: id).filter { isHere || !app.records.doses(of: $0.id).isEmpty }
             if items.isEmpty { Text("No vaccine recorded yet").foregroundStyle(Color.textQuiet) }
-            ForEach(items) { ItemSection(item: $0, pet: pet) }
+            ForEach(items) { ItemSection(item: $0, pet: pet) { form = .smallPrint(of: $0, app: app) } }
             if let licence = app.records.licence(of: id) { LicenceSection(item: licence, pet: pet) }
             BookletSection(pet: pet).padding(.top, Space.s4)
             PetVets(pet: pet).padding(.top, Space.s4)

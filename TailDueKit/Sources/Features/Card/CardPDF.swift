@@ -52,8 +52,8 @@ struct CardPDF {
         case .head: CardPageHead(card: card, face: face)
         case .title: CardPageTitle(card: card, page: page)
         case .allergy(let index): CardPageAllergy(allergy: card.allergies.isEmpty ? nil : card.allergies[index])
-        case .tableHead: CardTableHead(hasNext: card.hasNext)
-        case .line(let index): CardTableLine(line: card.lines[index])
+        case .tableHead: CardTableHead(hasNext: card.hasNext, hasBatches: card.hasBatches)
+        case .line(let index): CardTableLine(line: card.lines[index], hasBatches: card.hasBatches)
         case .vet: if let vet = card.vet { CardPageVet(vet: vet) }
         case .photosOn(let page): Text("The photos are on page \(page).").padding(.top, 14)
         case .photoRow(let index): CardPhotoRow(row: rows[index], photos: photos)

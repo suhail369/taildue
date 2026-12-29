@@ -26,23 +26,24 @@ public struct DoseSticker<Lead: View>: View {
     let nextDue: StickerText
     let stampTitle: Text
     let mark: StickerMark
+    let batch: StickerText
     let lands: Bool
     let lead: Lead
     @Environment(\.dynamicTypeSize) private var textSize
     @State private var stripHeight: CGFloat = 0
 
-    public init(title: StickerText, detail: Text, symbol: String? = nil, color: PetColor, dueTitle: Text = Text("Next due"), nextDue: StickerText, stampTitle: Text = Text("Given"), mark: StickerMark, lands: Bool = false, @ViewBuilder lead: () -> Lead) {
+    public init(title: StickerText, detail: Text, symbol: String? = nil, color: PetColor, dueTitle: Text = Text("Next due"), nextDue: StickerText, stampTitle: Text = Text("Given"), mark: StickerMark, batch: StickerText = .none, lands: Bool = false, @ViewBuilder lead: () -> Lead) {
         (self.title, self.detail, self.symbol, self.color) = (title, detail, symbol, color)
-        (self.dueTitle, self.nextDue, self.stampTitle, self.mark, self.lands, self.lead) = (dueTitle, nextDue, stampTitle, mark, lands, lead())
+        (self.dueTitle, self.nextDue, self.stampTitle, self.mark, self.batch, self.lands, self.lead) = (dueTitle, nextDue, stampTitle, mark, batch, lands, lead())
     }
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             strip.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { stripHeight = $0 }
             ViewThatFits(in: .horizontal) {
-                HStack(alignment: .center) { due; Spacer(minLength: Space.s3); stamp }
+                HStack(alignment: .center) { facts; Spacer(minLength: Space.s3); stamp }
                 // The tilted stamp needs some room at its corners.
-                VStack(alignment: .leading, spacing: Space.s6) { due; stamp.padding(.bottom, Space.s3) }.frame(maxWidth: .infinity, alignment: .leading)
+                VStack(alignment: .leading, spacing: Space.s6) { facts; stamp.padding(.bottom, Space.s3) }.frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(Space.s4)
             .overlay(alignment: .top) { TearLine().stroke(Color.onPaperQuiet.opacity(0.5), style: .init(lineWidth: 1.5, dash: [5, 5])).frame(height: 1).padding(.horizontal, Space.s4) }
@@ -74,12 +75,17 @@ public struct DoseSticker<Lead: View>: View {
         .background(color.fill)
     }
 
-    @ViewBuilder private var due: some View {
-        if case .none = nextDue {} else {
-            VStack(alignment: .leading, spacing: 2) {
-                dueTitle.font(.footnote).foregroundStyle(Color.onPaperQuiet)
-                written(nextDue, font: .figure, line: .onPaperQuiet).foregroundStyle(Color.onPaper)
-            }
+    @ViewBuilder private var facts: some View {
+        VStack(alignment: .leading, spacing: Space.s3) {
+            if case .none = nextDue {} else { fact(dueTitle, nextDue) }
+            if case .none = batch {} else { fact(Text("Batch"), batch) }
+        }
+    }
+
+    private func fact(_ title: Text, _ value: StickerText) -> some View {
+        VStack(alignment: .leading, spacing: 2) {
+            title.font(.footnote).foregroundStyle(Color.onPaperQuiet)
+            written(value, font: .figure, line: .onPaperQuiet).foregroundStyle(Color.onPaper)
         }
     }
 

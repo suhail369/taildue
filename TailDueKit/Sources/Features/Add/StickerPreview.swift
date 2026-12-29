@@ -12,7 +12,7 @@ struct StickerPreview: View {
         let state = model.state
         if !textSize.isAccessibilitySize, state.page == nil {
             DoseSticker(title: item.map { .filled($0.title) } ?? .blank, detail: Text(verbatim: state.name), symbol: item?.symbol, color: state.tint.color,
-                        nextDue: next.map { .filled(Text($0.short)) } ?? .blank, mark: state.dose.isNotYet ? .notYet : .toStamp(state.dose.given.map { Text($0.short) })) {
+                        nextDue: next.map { .filled(Text($0.short)) } ?? .blank, mark: state.dose.isNotYet ? .notYet : .toStamp(state.dose.given.map { Text($0.short) }), batch: batch) {
                 PetFace(kind: state.kind, photo: state.photo.photo, color: .ready(.surface))
             }
             .animation(.snappy, value: state)
@@ -23,6 +23,12 @@ struct StickerPreview: View {
             // With very large text or a photo above it the sticker would fill the screen, so only its words are left.
             Text("\(item.title) for \(Text(verbatim: state.name))").font(.rowTitle)
         }
+    }
+
+    /// The line for it is there as soon as the owner wants to type it. If it came with the first letter, the field would jump away under the finger.
+    private var batch: StickerText {
+        guard model.state.dose.given != nil, let print = model.state.dose.smallPrint else { return .none }
+        return print.batchText.map { .filled($0) } ?? .blank
     }
 
     private var next: Day? { model.state.dose.nextDue }

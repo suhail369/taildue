@@ -29,6 +29,7 @@ struct StickerStepView: View {
             }
             GivenField(when: model.state.dose.when) { model.send(.when($0)) }.padding(.top, Space.s2)
             DoseGiver(model: model).padding(.top, Space.s2)
+            DoseSmallPrint(model: model).padding(.top, Space.s2)
         }
     }
 
@@ -87,6 +88,7 @@ struct RecordStepView: View {
             if model.state.page == nil, !model.pages.state.isAdding { PhotoOffer(title: Text("Add a photo of the sticker"), detail: nil) { model.isChoosingPhoto = true }.photoChoice(for: model) }
             GivenField(when: model.state.dose.when, allowsNotYet: false) { model.send(.when($0)) }
             DoseGiver(model: model).padding(.top, Space.s3)
+            DoseSmallPrint(model: model).padding(.top, Space.s3)
             Text("What next date did the vet write?").font(.rowTitle).accessibilityAddTraits(.isHeader).padding(.top, Space.s3).id(Self.nextQuestion)
             NextField(dose: model.state.dose, newest: model.newest, pet: model.state.name) { model.send(.next($0)) }
         }
@@ -101,5 +103,14 @@ private struct DoseGiver: View {
         if model.state.dose.given != nil, let pet = model.app.records.pets[model.state.petID] {
             GiverField(vets: model.app.records.vetsByName.filter { pet.vets.contains($0.id) }, chosen: AddMachine.vet(model.state, today: model.app.today, records: model.app.records)?.id) { model.send(.giver($0)) }
         }
+    }
+}
+
+/// Only for something that was given: a sticker that is not pasted in yet has no number.
+private struct DoseSmallPrint: View {
+    let model: AddModel
+
+    var body: some View {
+        if model.state.dose.given != nil { SmallPrintField(print: Binding { model.state.dose.smallPrint } set: { if let print = $0 { model.send(.smallPrint(print)) } }) }
     }
 }

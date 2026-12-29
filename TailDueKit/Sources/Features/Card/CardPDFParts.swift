@@ -75,30 +75,43 @@ struct CardPageAllergy: View {
 
 // MARK: The table
 
-private struct CardColumns<Item: View, Given: View, Next: View, Vet: View>: View {
+private struct CardColumns<Item: View, Given: View, Next: View, Batch: View, Vet: View>: View {
     let hasNext: Bool
+    let hasBatches: Bool
     @ViewBuilder let item: Item
     @ViewBuilder let given: Given
     @ViewBuilder let next: Next
+    @ViewBuilder let batch: Batch
     @ViewBuilder let vet: Vet
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
             item.frame(maxWidth: .infinity, alignment: .leading)
-            given.frame(width: 76, alignment: .leading)
-            if hasNext { next.frame(width: 120, alignment: .leading) }
-            vet.frame(width: 100, alignment: .leading)
+            place(given, 76)
+            if hasNext { place(next, hasBatches ? 84 : 120) }
+            if hasBatches { place(batch, 84) }
+            place(vet, hasBatches ? 88 : 100)
         }
         .monospacedDigit()
         .padding(.vertical, 5)
+    }
+
+    /// Keeps its width without anything in it. A frame around nothing is left out, and what comes after it would stand below the wrong word.
+    private func place(_ content: some View, _ width: Double) -> some View {
+        ZStack(alignment: .topLeading) {
+            Color.clear.frame(height: 0)
+            content
+        }
+        .frame(width: width, alignment: .leading)
     }
 }
 
 struct CardTableHead: View {
     let hasNext: Bool
+    let hasBatches: Bool
 
     var body: some View {
-        CardColumns(hasNext: hasNext) { Text("Item") } given: { Text("Given") } next: { Text("Next due") } vet: { Text("Vet") }
+        CardColumns(hasNext: hasNext, hasBatches: hasBatches) { Text("Item") } given: { Text("Given") } next: { Text("Next due") } batch: { Text("Batch") } vet: { Text("Vet") }
             .font(.system(size: 11, weight: .semibold))
             .foregroundStyle(Color.textQuiet)
             .overlay(alignment: .bottom) { Rectangle().fill(Color.text).frame(height: 1.5) }
@@ -108,10 +121,14 @@ struct CardTableHead: View {
 
 struct CardTableLine: View {
     let line: VaccineCard.Line
+    let hasBatches: Bool
 
     var body: some View {
-        CardColumns(hasNext: line.next != nil) {
-            Text(verbatim: line.item.title).fontWeight(.semibold).lineLimit(5)
+        CardColumns(hasNext: line.next != nil, hasBatches: hasBatches) {
+            VStack(alignment: .leading, spacing: 1) {
+                Text(verbatim: line.item.title).fontWeight(.semibold).lineLimit(5)
+                line.dose?.smallPrint.productText?.lineLimit(3)
+            }
         } given: {
             // Of a licence the app knows only when it was typed in, which nobody asks for.
             if line.item.isLicence { EmptyView() } else if let dose = line.dose { Text(verbatim: dose.given.short) } else { Text("Not given yet") }
@@ -123,6 +140,8 @@ struct CardTableLine: View {
             case .notEntered: Text("No next date entered")
             case nil: EmptyView()
             }
+        } batch: {
+            line.dose?.smallPrint.batchText?.lineLimit(5)
         } vet: {
             Text(verbatim: line.dose?.vet ?? "").lineLimit(4)
         }

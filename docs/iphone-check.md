@@ -36,5 +36,6 @@ These could not be checked in the simulator. The first four matter most.
 | 15 | **Camera, pet.** Take a photo for a pet with the back camera, and one with the front camera. | "Move and zoom" opens at once. The picture is upright. |
 | 16 | **Scanner.** On a pet's page tap "Add photos", then "Scan pages". Scan three pages of the booklet, one of them held at an angle, then tap "Save". | The phone does not ask for the camera again. All three pages are in the booklet, in the right order, straight and without the table around them. Zoomed in, you can read the batch number. |
 | 17 | **Scanner, many pages.** Scan ten pages or more in one go. | The app counts them while it adds them, and does not close itself. |
+| 18 | **Batch number.** On a pet's page tap "Add batch number" at a dose that has a photo of its sticker. Zoom into the photo and type what you read. | You can read the number while the keyboard is open. After "Save" it stands on the sticker, on the card and in the PDF. |
 
 Write down what happened, with a screenshot when something looks wrong.

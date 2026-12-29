@@ -4,9 +4,6 @@ import SwiftUI
 
 struct AddView: View {
     let model: AddModel
-    @Environment(\.dynamicTypeSize) private var textSize
-    /// The height without the keyboard. The photo gives way to it, so the text field stays in view on a small phone too.
-    @State private var room: CGFloat = 0
 
     var body: some View {
         NavigationStack {
@@ -21,12 +18,7 @@ struct AddView: View {
                 }
             }
             // Outside the steps, so it stays zoomed in on the same sticker from one question to the next.
-            .safeAreaInset(edge: .top, spacing: 0) {
-                if let page = model.state.page, model.state.step != .saved, !textSize.isAccessibilitySize {
-                    PagePanel(id: page, height: min(210, max(100, room - 200))).background(Color.ground, ignoresSafeAreaEdges: .top)
-                }
-            }
-            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { room = $0 }
+            .modifier(PageAbove(id: model.state.step == .saved ? nil : model.state.page))
             .photoChoice(for: model, isChange: true)
             .background(Color.ground)
             .inlineTitle()
@@ -93,6 +85,10 @@ struct StepPage<Content: View>: View {
                 if case .picked(_?) = when, model.state.dose.nextDue == nil {
                     withAnimation { page.scrollTo(RecordStepView.nextQuestion, anchor: .top) }
                 }
+            }
+            // The keyboard takes half of the page.
+            .onChange(of: model.state.dose.smallPrint == nil) { _, isClosed in
+                if !isClosed { withAnimation { page.scrollTo(SmallPrintFields.place, anchor: .top) } }
             }
             // The warning stands below the calendar, where the button would hide it.
             .onChange(of: model.isMissed) { _, isMissed in

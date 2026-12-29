@@ -54,6 +54,8 @@ struct VisitPage<Content: View>: View {
             }
             .scrollDismissesKeyboard(.interactively)
             .onChange(of: model.asking) { _, dose in if let dose { withAnimation { page.scrollTo(dose, anchor: .top) } } }
+            // The keyboard takes half of the page.
+            .onChange(of: model.typed) { old, new in if old == nil, new?.isEmpty == true { withAnimation { page.scrollTo(SmallPrintFields.place, anchor: .top) } } }
             // The calendar opens below the choices, often out of view.
             .onChange(of: model.openCalendar) { _, place in if let place { withAnimation { page.scrollTo(place, anchor: .bottom) } } }
             // The calendar hides the question after it, which is then easy to miss.

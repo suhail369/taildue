@@ -25,12 +25,12 @@ struct CardPDFTests {
         return CGImage(jpegDataProviderSource: CGDataProvider(data: file)!, decode: nil, shouldInterpolate: true, intent: .defaultIntent)!
     }()
 
-    func pdf(name: String = "Bruno", items: [String], photos: Int = 0, allergies: [(String, String)] = [], archived: Day? = nil, phone: Bool = false, licence: Bool? = nil) throws -> PDFDocument {
+    func pdf(name: String = "Bruno", items: [String], photos: Int = 0, allergies: [(String, String)] = [], archived: Day? = nil, phone: Bool = false, licence: Bool? = nil, prints: [SmallPrint] = []) throws -> PDFDocument {
         let vet = Vet(id: UUID(), name: "Dr Mehta", clinic: "City Pet Clinic", phones: [.init("+91 98765 43210")])
         let pet = Pet(id: UUID(), name: name, kind: .dog, tint: .sky, archived: archived, added: .distantPast, vets: [vet.id], usualVet: vet.id, breed: "Labrador", sex: .male, birth: .month(6, year: 2022), chip: "985 112 003 456 789")
         let pages = (0..<photos).map { BookletPhoto(id: UUID(), petID: pet.id, added: Date(timeIntervalSince1970: Double($0))) }
         let tracked = items.map { TrackedItem(id: UUID(), petID: pet.id, kind: .vaccine, name: $0) } + (licence == nil ? [] : [TrackedItem(id: UUID(), petID: pet.id, kind: .licence, name: "")])
-        let doses = tracked.enumerated().map { Dose(id: UUID(), itemID: $1.id, given: Day(2026, 3, 14), nextDue: $1.isLicence ? Day(2027, 3, 31) : Day(2027, 3, 14), recorded: .distantPast, photo: $0 < photos ? pages[$0].id : nil, vet: "Dr Lakshmi") }
+        let doses = tracked.enumerated().map { Dose(id: UUID(), itemID: $1.id, given: Day(2026, 3, 14), nextDue: $1.isLicence ? Day(2027, 3, 31) : Day(2027, 3, 14), recorded: .distantPast, photo: $0 < photos ? pages[$0].id : nil, vet: "Dr Lakshmi", smallPrint: $0 < prints.count ? prints[$0] : SmallPrint()) }
         let records = Records(pets: [pet], items: tracked, doses: doses, booklet: pages, allergies: allergies.map { Allergy(id: UUID(), petID: pet.id, what: $0.0, happened: $0.1, level: .serious, added: .distantPast) }, vets: [vet])
         var extras = VaccineCard.Extras()
         extras.vetPhone = phone
@@ -73,6 +73,27 @@ struct CardPDFTests {
         let without = text(try pdf(items: ["Rabies"], photos: 1, licence: false)), with = text(try pdf(items: ["Rabies"], licence: true))
         #expect(without.contains("Rabies") && !without.contains("licence") && !without.contains(Day(2027, 3, 31).short))
         #expect(with.contains("City licence") && with.contains("Runs out") && with.contains(Day(2027, 3, 31).short))
+    }
+
+    @Test func batchNumbersHaveAColumnOnlyWhenThereAreSome() throws {
+        let without = text(try pdf(items: ["Rabies"], prints: [SmallPrint(product: "Rabivax")]))
+        #expect(without.contains("Rabivax") && !without.contains("Batch"))
+        // Longer than its column, and nothing of it may be lost.
+        let long = "PCGN20260000ABCDEF12345XYZ", with = text(try pdf(items: ["Rabies", "DHPPi and Lepto", "Kennel cough"], prints: [SmallPrint(product: "Rabivax", batch: "A214B03"), SmallPrint(batch: long)]))
+        #expect(with.contains("Batch") && with.contains("A214B03") && with.contains("Rabivax") && with.contains("Dr Lakshmi") && with.contains(Day(2027, 3, 14).short))
+        #expect(with.replacingOccurrences(of: " ", with: "").contains(long))
+    }
+
+    /// A line without a batch, a next date or a day must leave that place empty. Otherwise a date stands below the wrong word.
+    @Test func everythingStandsBelowItsOwnWord() throws {
+        let pdf = try pdf(items: ["Rabies", "DHPPi and Lepto", "Kennel cough"], licence: true, prints: [SmallPrint(batch: "A214B03")]), page = try #require(pdf.page(at: 0))
+        func left(_ words: String) -> [Double] { pdf.findString(words, withOptions: []).map { ($0.bounds(for: page).minX * 2).rounded() / 2 } }
+        func stands(_ words: String, below head: String, times: Int) -> Bool { left(words).count == times && left(words).allSatisfy { abs($0 - left(head)[0]) < 3 } }
+        #expect(stands(Day(2026, 3, 14).short, below: "Given", times: 3))
+        #expect(stands(Day(2027, 3, 14).short, below: "Next due", times: 3))
+        #expect(stands("Runs out", below: "Next due", times: 1))
+        #expect(stands("A214B03", below: "Batch", times: 1))
+        #expect(stands("Dr Lakshmi", below: "Vet", times: 4))
     }
 
     /// Forty items and long words: nothing may be lost where a page ends.

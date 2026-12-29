@@ -3,13 +3,15 @@ import SwiftUI
 /// An older dose on the line below its sticker. The line leads to the one before it.
 public struct DoseStep<Photo: View>: View {
     let title: Text
-    let detail: Text
+    let details: [Text]
     let continues: Bool
+    let open: (() -> Void)?
     let photo: Photo
     @Environment(\.dynamicTypeSize) private var textSize
 
-    public init(title: Text, detail: Text, continues: Bool, @ViewBuilder photo: () -> Photo) {
-        (self.title, self.detail, self.continues, self.photo) = (title, detail, continues, photo())
+    /// Without `open` it can only be read.
+    public init(title: Text, details: [Text], continues: Bool, open: (() -> Void)? = nil, @ViewBuilder photo: () -> Photo) {
+        (self.title, self.details, self.continues, self.open, self.photo) = (title, details, continues, open, photo())
     }
 
     public var body: some View {
@@ -24,11 +26,7 @@ public struct DoseStep<Photo: View>: View {
             }
             .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
-                VStack(alignment: .leading, spacing: 2) {
-                    title.font(.figure).foregroundStyle(Color.text)
-                    detail.font(.detail).foregroundStyle(Color.textQuiet)
-                }
-                .accessibilityElement(children: .combine)
+                if let open { Button(action: open) { Opening { words } }.buttonStyle(.plain) } else { words }
                 // Beside a very large date it would leave too little room for the month.
                 if textSize.isAccessibilitySize { photo }
             }
@@ -38,5 +36,15 @@ public struct DoseStep<Photo: View>: View {
             if !textSize.isAccessibilitySize { photo }
         }
         .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private var words: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            title.font(.figure).foregroundStyle(Color.text)
+            ForEach(details.indices, id: \.self) { details[$0].font(.detail).foregroundStyle(Color.textQuiet) }
+        }
+        .multilineTextAlignment(.leading)
+        .contentShape(.rect)
+        .accessibilityElement(children: .combine)
     }
 }

@@ -40,13 +40,14 @@ import Observation
 
 /// The forms that a pet's page opens. Only one is open at a time.
 enum PetForm: Identifiable {
-    case details(FormModel<DetailsDraft>), allergy(FormModel<Allergy>), note(FormModel<PetNote>)
+    case details(FormModel<DetailsDraft>), allergy(FormModel<Allergy>), note(FormModel<PetNote>), smallPrint(FormModel<Dose>)
 
     var id: ObjectIdentifier {
         switch self {
         case .details(let model): ObjectIdentifier(model)
         case .allergy(let model): ObjectIdentifier(model)
         case .note(let model): ObjectIdentifier(model)
+        case .smallPrint(let model): ObjectIdentifier(model)
         }
     }
 
@@ -63,6 +64,10 @@ enum PetForm: Identifiable {
             case .unchanged: nil
             }
         })
+    }
+
+    static func smallPrint(of dose: Dose, app: AppModel) -> PetForm {
+        .smallPrint(FormModel(dose, isNew: false, app: app) { $0 == .unchanged ? nil : String(spoken: "Dose saved") })
     }
 
     static func note(_ old: PetNote? = nil, of pet: Pet, app: AppModel) -> PetForm {
