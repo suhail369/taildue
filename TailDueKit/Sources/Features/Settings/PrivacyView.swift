@@ -21,7 +21,7 @@ struct PrivacyView: View {
                 ])
                 part("Photos", [
                     "The app sees only the photos you choose or take in it. It keeps a copy without the place where the photo was taken.",
-                    "The camera is on only while you take a photo.",
+                    "The camera is on only while you take a photo or scan a page.",
                 ])
                 part("Contacts", [
                     "The app sees only the one contact you choose for a vet, never the whole address book.",

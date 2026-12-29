@@ -46,6 +46,8 @@ public enum CameraPermission: Equatable, Sendable {
 public protocol CameraAccess: Sendable {
     /// A simulator has none.
     var isThere: Bool { get }
+    /// Whether the phone can cut out and straighten pages of paper.
+    @MainActor var canScan: Bool { get }
     func permission() -> CameraPermission
     /// Shows the phone's own question, the first time only.
     func ask() async -> CameraPermission

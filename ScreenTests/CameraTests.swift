@@ -8,6 +8,7 @@ final class CameraTests: ScreenTest {
         openBrunosDetails()
         tap("Add a photo")
         XCTAssert(app.buttons["Take a photo"].waitForExistence(timeout: 5), "The camera is not offered")
+        XCTAssertFalse(app.buttons["Scan a page"].exists, "A pet is not a page")
         XCTAssertFalse(phone.alerts.firstMatch.exists, "The phone asked before the camera was chosen")
         tap("Take a photo")
         answer("Allow", because: "To take photos of your pet, its booklet and its licence.")
@@ -46,9 +47,7 @@ final class CameraTests: ScreenTest {
 
     /// Two pages of the paper booklet, one after another, and one of them for a dose.
     func testPhotographingTheBooklet() {
-        open(.family)
-        app.tabBars.buttons["Pets"].tap()
-        tap("Bruno")
+        openBruno()
         tap("Add photos")
         tap("Take a photo")
         answer("Allow", because: "To take photos of your pet, its booklet and its licence.")
@@ -69,6 +68,39 @@ final class CameraTests: ScreenTest {
         see("Photo of this dose")
     }
 
+    /// Several pages in one go. All of them must arrive, also when only one was wanted for a dose.
+    func testScanningTheBooklet() {
+        openBruno()
+        tap("Add photos")
+        tap("Scan pages")
+        answer("Allow", because: "To take photos of your pet, its booklet and its licence.")
+        see("Scanner for tests")
+        tap("Save")
+        see("Booklet photo 3 of 3")
+
+        app.swipeDown(velocity: .fast)
+        app.swipeDown(velocity: .fast)
+        tap("Add a photo")
+        tap("Add a new photo")
+        tap("Scan a page")
+        tap("Save")
+        see("Photo of this dose")
+        see("Booklet photo 6 of 6")
+    }
+
+    func testAfterAFailedScanAPhotoCanBeTaken() {
+        openBruno()
+        tap("Add photos")
+        tap("Scan pages")
+        answer("Allow", because: "To take photos of your pet, its booklet and its licence.")
+        tap("Break")
+        see("The pages could not be scanned")
+        app.alerts.buttons["Take a photo"].tap()
+        see("Camera for tests")
+        tap("Use Photo")
+        see("Booklet photo 1 of 1")
+    }
+
     /// As on a phone where the camera was never used.
     override func setUp() async throws {
         try await super.setUp()
@@ -76,10 +108,14 @@ final class CameraTests: ScreenTest {
         app.resetAuthorizationStatus(for: .camera)
     }
 
-    private func openBrunosDetails() {
+    private func openBruno() {
         open(.family)
         app.tabBars.buttons["Pets"].tap()
         tap("Bruno")
+    }
+
+    private func openBrunosDetails() {
+        openBruno()
         app.navigationBars.buttons["Edit"].tap()
     }
 

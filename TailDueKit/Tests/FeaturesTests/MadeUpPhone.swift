@@ -58,7 +58,7 @@ struct NoPhotos: PhotoStore {
 }
 
 struct NoCamera: CameraAccess {
-    let isThere = false
+    let isThere = false, canScan = false
     func permission() -> CameraPermission { .notAsked }
     func ask() async -> CameraPermission { .off }
 }

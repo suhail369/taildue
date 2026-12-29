@@ -41,7 +41,7 @@ import SwiftUI
     var body: some Scene {
         WindowGroup {
             #if SCREEN_TESTS
-            RootView(app: app).environment(\.camera, ScreenTestCameraPage.self)
+            RootView(app: app).environment(\.camera, ScreenTestCameraPage.self).environment(\.scanner, ScreenTestScannerPage.self)
             #else
             RootView(app: app)
             #endif

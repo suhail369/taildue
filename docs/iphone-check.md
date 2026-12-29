@@ -34,5 +34,7 @@ These could not be checked in the simulator. The first four matter most.
 | 13 | **Camera, first time.** On a pet's page tap "Add photos", then "Take a photo". | Only now the phone asks for the camera, and says what for. After "Allow" the camera opens. |
 | 14 | **Camera, booklet.** Take a photo of a page with a small batch number, upright and with the phone turned. | The page stands upright in the app. Zoomed in, you can read the number. |
 | 15 | **Camera, pet.** Take a photo for a pet with the back camera, and one with the front camera. | "Move and zoom" opens at once. The picture is upright. |
+| 16 | **Scanner.** On a pet's page tap "Add photos", then "Scan pages". Scan three pages of the booklet, one of them held at an angle, then tap "Save". | The phone does not ask for the camera again. All three pages are in the booklet, in the right order, straight and without the table around them. Zoomed in, you can read the batch number. |
+| 17 | **Scanner, many pages.** Scan ten pages or more in one go. | The app counts them while it adds them, and does not close itself. |
 
 Write down what happened, with a screenshot when something looks wrong.

@@ -54,6 +54,7 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
 - First launch with a real person and a stopwatch. The brief asks for a dose recorded in under 30 seconds.
 - VoiceOver wording is written down but not tested.
 - The Hindi in the previews and in the app is a draft and needs a fluent reader.
+- "Scan pages", and what the app says when scanning fails, were built without a drawing, in the same bubble and message as the camera.
 - "Take a photo" or "Choose a photo", and what the app says when the camera is not allowed, follow the drawings of the first launch and of a pet. The app shows them as Apple's own bubble and message instead of a sheet.
 - The photo screens were built without drawings and have not been reviewed by the product owner. None of them is in the design system yet:
   - A pet's page has a row of booklet photos, each with "No dates added yet", the number of doses added, or "Done". "Done" and doses have a tick, so they do not rely on colour.

@@ -6,7 +6,7 @@ import SwiftUI
 
 /// A simulator has no camera. The question whether TailDue may use it is still the phone's real one.
 struct ScreenTestCamera: CameraAccess {
-    let isThere = true
+    let isThere = true, canScan = true
     func permission() -> CameraPermission { PhoneCamera().permission() }
     func ask() async -> CameraPermission { await PhoneCamera().ask() }
 }
@@ -34,6 +34,17 @@ struct ScreenTestCameraPage: CameraScreen {
         .background(.black)
     }
 
+    /// The pages of a booklet. Each shows its number, so their order can be seen.
+    nonisolated static func scan(_ number: Int) -> UIImage {
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        return UIGraphicsImageRenderer(size: CGSize(width: 2100, height: 2970), format: format).image { page in
+            UIColor.white.setFill()
+            page.fill(CGRect(x: 0, y: 0, width: 2100, height: 2970))
+            ("Page \(number)" as NSString).draw(at: CGPoint(x: 400, y: 1200), withAttributes: [.font: UIFont.boldSystemFont(ofSize: 480)])
+        }
+    }
+
     /// As large as a real one, and stored the way an iPhone held upright stores it: on its side, with a note which way is up.
     private nonisolated static let photo: UIImage = {
         let format = UIGraphicsImageRendererFormat()
@@ -48,5 +59,28 @@ struct ScreenTestCameraPage: CameraScreen {
         }
         return UIImage(cgImage: lying.cgImage!, scale: 1, orientation: .right)
     }()
+}
+
+/// Stands where Apple's scanner opens. "Save" hands over three pages, as after a real scan.
+struct ScreenTestScannerPage: ScannerScreen {
+    let scanned: ([TakenPhoto]?) -> Void
+    @Environment(\.dismiss) private var dismiss
+
+    init(scanned: @escaping ([TakenPhoto]?) -> Void) { self.scanned = scanned }
+
+    var body: some View {
+        VStack(spacing: 40) {
+            Text(verbatim: "Scanner for tests")
+            Button { dismiss() } label: { Text(verbatim: "Cancel") }
+            Button { scanned(nil); dismiss() } label: { Text(verbatim: "Break") }
+            Button {
+                scanned((1...3).map { number in TakenPhoto { ScreenTestCameraPage.scan(number).jpegData(compressionQuality: 0.95) } })
+                dismiss()
+            } label: { Text(verbatim: "Save") }
+        }
+        .foregroundStyle(.white)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(.black)
+    }
 }
 #endif

@@ -22,7 +22,7 @@ struct PhotoChoice: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .newPhoto(isOpen: isOpen(withPhotos: false), limit: limit, added: add)
+            .newPhoto(isOpen: isOpen(withPhotos: false), limit: limit, ofPaper: true, added: add)
             .sheet(isPresented: isOpen(withPhotos: true)) {
                 ChoiceSheet(photos: app.records.booklet(of: pet), current: current, limit: limit, add: add) { choose($0); isOpen = false }
                     .holdsTheScreen()
@@ -80,7 +80,7 @@ private struct ChoiceSheet: View {
             .inlineTitle()
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
             .bottomBar {
-                Button("Add a new photo") { isAdding = true }.buttonStyle(.wide(.second)).newPhoto(isOpen: $isAdding, limit: limit, added: add)
+                Button("Add a new photo") { isAdding = true }.buttonStyle(.wide(.second)).newPhoto(isOpen: $isAdding, limit: limit, ofPaper: true, added: add)
                 if current != nil { Button("No photo") { choose(nil) }.buttonStyle(.wide(.quiet)) }
             }
         }

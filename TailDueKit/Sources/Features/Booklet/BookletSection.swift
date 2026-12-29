@@ -19,7 +19,7 @@ struct BookletSection: View {
             VStack(alignment: .leading, spacing: Space.s3) {
                 Text("Booklet photos").font(.cardTitle).accessibilityAddTraits(.isHeader)
                 if photos.isEmpty {
-                    Text("Keep the paper booklet on your phone. Take photos of its pages, or choose photos you already have.").foregroundStyle(Color.textQuiet)
+                    Text("Keep the paper booklet on your phone. Scan or photograph its pages, or choose photos you already have.").foregroundStyle(Color.textQuiet)
                 } else {
                     strip(photos)
                 }
@@ -27,7 +27,7 @@ struct BookletSection: View {
                 if isHere {
                     Button("Add photos", systemImage: "photo.badge.plus") { isAdding = true }
                         .buttonStyle(.chip())
-                        .newPhoto(isOpen: $isAdding, limit: PhotoChoice.most) { adder.add($0, to: pet.id, app: app) }
+                        .newPhoto(isOpen: $isAdding, limit: PhotoChoice.most, ofPaper: true) { adder.add($0, to: pet.id, app: app) }
                 }
             }
         }

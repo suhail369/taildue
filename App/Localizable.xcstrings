@@ -3474,12 +3474,12 @@
         }
       }
     },
-    "Keep the paper booklet on your phone. Take photos of its pages, or choose photos you already have." : {
+    "Keep the paper booklet on your phone. Scan or photograph its pages, or choose photos you already have." : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कागज़ की पुस्तिका अपने फ़ोन में रखें। उसके पन्नों की फ़ोटो लें, या पहले से ली हुई फ़ोटो चुनें।"
+            "value" : "कागज़ की पुस्तिका अपने फ़ोन में रखें। उसके पन्ने स्कैन करें या उनकी फ़ोटो लें, या पहले से ली हुई फ़ोटो चुनें।"
           }
         }
       }
@@ -4476,6 +4476,16 @@
         }
       }
     },
+    "Nothing was added. Take a photo instead, or try again later." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कुछ नहीं जुड़ा। इसके बजाय फ़ोटो लें, या बाद में दोबारा कोशिश करें।"
+          }
+        }
+      }
+    },
     "Nothing was changed or deleted. This can happen when the phone has no free space. Free up some space, then try again." : {
       "localizations" : {
         "hi" : {
@@ -4868,6 +4878,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "फ़ोटो"
+          }
+        }
+      }
+    },
+    "Photos you take are kept only in TailDue." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आप जो फ़ोटो लेंगे, वे सिर्फ़ TailDue में रहेंगी।"
           }
         }
       }
@@ -5482,6 +5502,36 @@
         }
       }
     },
+    "Scan a page" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पन्ना स्कैन करें"
+          }
+        }
+      }
+    },
+    "Scan pages" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पन्ने स्कैन करें"
+          }
+        }
+      }
+    },
+    "Scanning straightens the page. Scans and photos you take are kept only in TailDue." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्कैन करने पर पन्ना सीधा हो जाता है। आप जो स्कैन करेंगे या जो फ़ोटो लेंगे, वे सिर्फ़ TailDue में रहेंगी।"
+          }
+        }
+      }
+    },
     "See the due list" : {
       "localizations" : {
         "hi" : {
@@ -5948,12 +5998,12 @@
         }
       }
     },
-    "The camera is on only while you take a photo." : {
+    "The camera is on only while you take a photo or scan a page." : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कैमरा सिर्फ़ तभी चालू रहता है, जब आप फ़ोटो ले रहे हों।"
+            "value" : "कैमरा सिर्फ़ तभी चालू रहता है, जब आप फ़ोटो ले रहे हों या पन्ना स्कैन कर रहे हों।"
           }
         }
       }
@@ -6094,6 +6144,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "जो आपने TailDue के लिए चुना था, जैसे iCloud Drive में।"
+          }
+        }
+      }
+    },
+    "The pages could not be scanned" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पन्ने स्कैन नहीं हो सके"
           }
         }
       }
@@ -7532,16 +7592,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "ज़ूम"
-          }
-        }
-      }
-    },
-    "Photos you take are kept only in TailDue." : {
-      "localizations" : {
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "आप जो फ़ोटो लेंगे, वे सिर्फ़ TailDue में रहेंगी।"
           }
         }
       }

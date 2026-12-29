@@ -3,7 +3,7 @@ import Domain
 import PhotosUI
 import SwiftUI
 
-/// A photo the owner just took or chose. Its file can take a moment, for example when it is still in iCloud.
+/// A photo the owner just took, scanned or chose. Its file can take a moment, for example when it is still in iCloud.
 struct NewPhoto: Sendable {
     let file: @Sendable () async -> Data?
 
@@ -13,9 +13,10 @@ struct NewPhoto: Sendable {
 
 extension View {
     /// Asks "Take a photo" or "Choose a photo", and carries out what `PhotoSource` decides. Without a camera the phone's photos open at once.
-    /// `limit` is how many can be chosen. The camera always gives one.
-    func newPhoto(isOpen: Binding<Bool>, limit: Int = 1, added: @escaping ([NewPhoto]) -> Void) -> some View {
-        modifier(NewPhotoPages(isOpen: isOpen, limit: limit, added: added))
+    /// `limit` is how many can be chosen. The camera always gives one. `ofPaper` offers scanning too, which can give more than `limit`:
+    /// nobody should lose a page that is already scanned.
+    func newPhoto(isOpen: Binding<Bool>, limit: Int = 1, ofPaper: Bool = false, added: @escaping ([NewPhoto]) -> Void) -> some View {
+        modifier(NewPhotoPages(isOpen: isOpen, limit: limit, isPaper: ofPaper, added: added))
     }
 }
 
@@ -24,22 +25,32 @@ extension View {
 private struct NewPhotoPages: ViewModifier {
     @Binding var isOpen: Bool
     let limit: Int
+    let isPaper: Bool
     let added: ([NewPhoto]) -> Void
     @Environment(AppModel.self) private var app
     @Environment(\.camera) private var camera
+    @Environment(\.scanner) private var scanner
     @Environment(\.openURL) private var openURL
     @Environment(\.dynamicTypeSize) private var textSize
     @State private var source = PhotoSource()
     @State private var chosen: [PhotosPickerItem] = []
-    @State private var taken: TakenPhoto?
+    @State private var taken: [TakenPhoto] = []
+    @State private var scanFailed = false
 
     func body(content: Content) -> some View {
         content
             // Beside the button that was tapped. With very large text that is too narrow for the words, so it takes the whole width.
             .confirmationDialog("Add a photo", isPresented: isOn(.offering, if: !textSize.isAccessibilitySize), titleVisibility: .visible) { offer } message: { hint }
             .alert("Add a photo", isPresented: isOn(.offering, if: textSize.isAccessibilitySize)) { offer } message: { hint }
-            .cover(cameraIsOn, closed: handOver) { _ in
-                AnyView(camera.init { taken = $0 }).holdsTheScreen().environment(app)
+            .cover(cameraIsOn, closed: handOver) { on in
+                page(for: on.use).holdsTheScreen().environment(app)
+            }
+            .alert("The pages could not be scanned", isPresented: isOn(.scanFailed)) {
+                Button("Take a photo") { use(.photo) }
+                Button(chooseTitle) { send(.library) }
+                Button("Cancel", role: .cancel) {}
+            } message: {
+                Text("Nothing was added. Take a photo instead, or try again later.")
             }
             .alert("TailDue cannot use the camera", isPresented: isOn(.refused(canAllow: true))) {
                 Button("Choose a photo") { send(.library) }
@@ -68,29 +79,51 @@ private struct NewPhotoPages: ViewModifier {
     }
 
     @ViewBuilder private var offer: some View {
-        Button("Take a photo") { send(.camera(app.camera.permission(), request: app.clock.newID())) }
-        Button(limit == 1 ? "Choose a photo" : "Choose photos") { send(.library) }
+        if scans { Button(limit == 1 ? "Scan a page" : "Scan pages") { use(.scan) } }
+        Button("Take a photo") { use(.photo) }
+        Button(chooseTitle) { send(.library) }
         Button("Cancel", role: .cancel) {}
     }
 
+    private var chooseTitle: LocalizedStringKey { limit == 1 ? "Choose a photo" : "Choose photos" }
+
+    private var scans: Bool { isPaper && app.camera.canScan }
+
     /// Somebody who looks for the photo in the Photos app later would not find it there.
-    private var hint: Text { Text("Photos you take are kept only in TailDue.") }
+    private var hint: Text { scans ? Text("Scanning straightens the page. Scans and photos you take are kept only in TailDue.") : Text("Photos you take are kept only in TailDue.") }
+
+    private func use(_ use: PhotoSource.Use) { send(.camera(use, app.camera.permission(), request: app.clock.newID())) }
+
+    private func page(for use: PhotoSource.Use) -> AnyView {
+        switch use {
+        case .photo: AnyView(camera.init { taken = [$0] })
+        case .scan: AnyView(scanner.init { if let pages = $0 { taken = pages } else { scanFailed = true } })
+        }
+    }
 
     private func isOn(_ page: PhotoSource.Page, if fits: Bool = true) -> Binding<Bool> {
         Binding { fits && source.page == page } set: { if !$0, fits { send(.left(page)) } }
     }
 
-    private struct CameraIsOn: Identifiable { let id = 0 }
+    private struct CameraIsOn: Identifiable {
+        let use: PhotoSource.Use
+        var id: PhotoSource.Use { use }
+    }
 
     private var cameraIsOn: Binding<CameraIsOn?> {
-        Binding { source.page == .camera ? CameraIsOn() : nil } set: { if $0 == nil { send(.left(.camera)) } }
+        Binding { if case .camera(let use) = source.page { CameraIsOn(use: use) } else { nil } } set: {
+            if $0 == nil, case .camera = source.page { send(.left(source.page)) }
+        }
     }
 
     /// Only after the camera has gone, because the next page cannot open before.
     private func handOver() {
-        guard let photo = taken else { return }
-        taken = nil
-        added([NewPhoto(photo)])
+        if scanFailed { send(.scanFailed) }
+        scanFailed = false
+        guard !taken.isEmpty else { return }
+        let photos = taken.map(NewPhoto.init)
+        taken = []
+        added(photos)
     }
 
     private func send(_ event: PhotoSource.Event) {
