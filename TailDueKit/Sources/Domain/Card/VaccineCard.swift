@@ -54,6 +54,9 @@ public struct VaccineCard: Equatable, Sendable {
     /// On the day the card was made. Nil for an archived pet, because the app does not know whether it still gets older.
     public var age: Age? { pet.archived == nil ? pet.birth?.age(on: made) : nil }
 
+    /// Without this an always empty column would look like something was forgotten.
+    public var hasBatches: Bool { lines.contains { $0.dose?.smallPrint.batch.isEmpty == false } }
+
     /// Nil while there is nothing to show at a clinic.
     public init?(of pet: Pet, in records: Records, on today: Day, with extras: Extras = Extras()) {
         let isHere = pet.archived == nil

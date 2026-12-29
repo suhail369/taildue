@@ -224,7 +224,7 @@ struct VisitMachineTests {
                 let when: DoseDraft.When = [.today(today), .picked(nil), .picked(Day(2026, 11, 20)), .notYet(due: nil)].randomElement(using: &random)!
                 run.storageWorks = Int.random(in: 0..<5, using: &random) > 0
                 let events: [VisitMachine.Event] = [.pet(pet), .when(when), .treatment(Treatment.usual.randomElement(using: &random)!, pet: pet), .typing(["", " Rabies", "DHPP"].randomElement(using: &random)!, pet: pet),
-                                                    .addTyped(pet: pet), .next(next, given), .forward, .forward, .forward, .recordPassed(run.doses), .back, .undo]
+                                                    .addTyped(pet: pet), .next(next, given), .smallPrint(SmallPrint(batch: " A1 "), given), .forward, .forward, .forward, .recordPassed(run.doses), .back, .undo]
                 run.send(events.randomElement(using: &random)!)
                 let added = run.records.doses.count - before.doses.count
                 if step != .saved, run.state.step == .saved { #expect(added == expected && run.draft == nil); visits += 1 }

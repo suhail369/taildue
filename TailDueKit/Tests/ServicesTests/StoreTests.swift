@@ -50,10 +50,10 @@ struct StoreTests {
         let allergy = pick(records.allergies, using: &random), note = pick(records.notes, using: &random)
         switch Int.random(in: 0..<28, using: &random) {
         case 0, 1, 2:
-            if let item { return [.saveDose(Dose(id: random.id(), itemID: item.id, given: today.adding(days: -step), nextDue: step.isMultiple(of: 3) ? nil : today, recorded: Date(timeIntervalSince1970: Double(step)), photo: photo?.id, vet: vet?.title))] }
+            if let item { return [.saveDose(Dose(id: random.id(), itemID: item.id, given: today.adding(days: -step), nextDue: step.isMultiple(of: 3) ? nil : today, recorded: Date(timeIntervalSince1970: Double(step)), photo: photo?.id, vet: vet?.title, smallPrint: step.isMultiple(of: 2) ? SmallPrint(product: "टीका \(step)", batch: "A\(step)") : SmallPrint()))] }
         case 3, 4: if let pet { return [.saveItem(TrackedItem(id: random.id(), petID: pet.id, kind: .vaccine, name: "Rabies \(step)", firstDue: today))] }
         case 5: if var pet { pet.name = "छोटू \(step)"; pet.archived = today; pet.photo = random.id(); pet.tint = .own(OwnColor(red: 30, green: 144, blue: UInt8(step))); return [.savePet(pet)] }
-        case 6: if let dose { return [.deleteDose(dose.id)] }
+        case 6: if var dose, step.isMultiple(of: 2) { dose.smallPrint = SmallPrint(batch: "B\(step)"); return [.saveDose(dose)] } else if let dose { return [.deleteDose(dose.id)] }
         case 7: if let item, step.isMultiple(of: 2) { return [.deleteItem(item.id)] }
         case 8, 9: if let pet { return [.savePhoto(BookletPhoto(id: random.id(), petID: pet.id, added: Date(timeIntervalSince1970: Double(step))))] }
         case 10: if var photo { photo.isDone.toggle(); return [.savePhoto(photo)] }
@@ -223,6 +223,35 @@ struct StoreTests {
         records.apply(changes)
         try await store.save(changes)
         #expect(try await SwiftDataStore.open(at: file).load() == records && records.pets[pet]?.birth == .month(6, year: 2022))
+    }
+
+    @Test func recordsOfTheSixthVersionSurviveTheUpdate() async throws {
+        let folder = try newFolder(), file = folder.appending(path: "records.store")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let pet = UUID(), item = UUID(), dose = UUID(), photo = UUID(), vet = UUID()
+        do {
+            let schema = Schema(versionedSchema: SchemaV6.self)
+            let context = ModelContext(try ModelContainer(for: schema, configurations: ModelConfiguration(schema: schema, url: file, cloudKitDatabase: .none)))
+            let loki = SchemaV6.PetRecord(), rabies = SchemaV6.ItemRecord(), given = SchemaV6.DoseRecord(), page = SchemaV6.PhotoRecord(), mehta = SchemaV6.VetRecord()
+            (loki.id, loki.name, loki.kind, loki.tint, loki.birth, loki.usualVet) = (pet, "Loki", "cat", "sand", "2022-06", vet)
+            (rabies.id, rabies.kind, rabies.name) = (item, "vaccine", "Rabies")
+            (given.id, given.given, given.nextDue, given.photo, given.vet) = (dose, "2026-12-09", "2027-12-09", photo, "Dr Mehta")
+            (page.id, mehta.id, mehta.name) = (photo, vet, "Dr Mehta")
+            for record in [loki, rabies, given, page, mehta] as [any PersistentModel] { context.insert(record) }
+            (rabies.pet, given.item, page.pet, loki.vets) = (loki, rabies, loki, [mehta])
+            try context.save()
+        }
+        let store = try await SwiftDataStore.open(at: file)
+        var records = try await store.load()
+        let old = Dose(id: dose, itemID: item, given: Day(2026, 12, 9), nextDue: Day(2027, 12, 9), recorded: .distantPast, photo: photo, vet: "Dr Mehta")
+        #expect(records.doses == [dose: old] && records.pets[pet]?.birth == .month(6, year: 2022) && records.pets[pet]?.usualVet == vet && records.booklet[photo]?.petID == pet)
+
+        // What is new works on the old records.
+        var changed = old
+        changed.smallPrint = SmallPrint(product: "Rabivax", batch: "A214 B03")
+        records.apply([.saveDose(changed)])
+        try await store.save([.saveDose(changed)])
+        #expect(try await SwiftDataStore.open(at: file).load() == records && records.doses[dose]?.smallPrint.batch == "A214 B03")
     }
 
     @Test(arguments: [\PetRecord.archived, \.birth]) func aDateThatCannotBeReadIsNeverSilentlyDropped(date: ReferenceWritableKeyPath<PetRecord, String?> & Sendable) async throws {

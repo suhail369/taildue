@@ -56,8 +56,10 @@ public struct Dose: Identifiable, Hashable, Codable, Sendable {
     public var photo: UUID?
     /// The vet's name as it was then. It stays when the vet is renamed or removed.
     public var vet: String?
+    /// Empty for most doses, and always for a licence.
+    public var smallPrint: SmallPrint
 
-    public init(id: UUID, itemID: UUID, given: Day, nextDue: Day?, recorded: Date, photo: UUID? = nil, vet: String? = nil) {
+    public init(id: UUID, itemID: UUID, given: Day, nextDue: Day?, recorded: Date, photo: UUID? = nil, vet: String? = nil, smallPrint: SmallPrint = SmallPrint()) {
         self.id = id
         self.itemID = itemID
         self.given = given
@@ -65,5 +67,6 @@ public struct Dose: Identifiable, Hashable, Codable, Sendable {
         self.recorded = recorded
         self.photo = photo
         self.vet = vet
+        self.smallPrint = smallPrint
     }
 }

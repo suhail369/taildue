@@ -18,6 +18,8 @@ public enum VisitMachine {
         }
         public let id: ID
         public internal(set) var next: DoseDraft.Next?
+        /// Its fields are open while there is one. Older drafts do not have it.
+        public internal(set) var smallPrint: SmallPrint?
     }
 
     public enum Missing: Equatable, Sendable {
@@ -76,7 +78,7 @@ public enum VisitMachine {
         /// Without a text the field closes.
         case typing(String?, pet: UUID), addTyped(pet: UUID)
         case photo(UUID?, pet: UUID)
-        case next(DoseDraft.Next?, Given.ID)
+        case next(DoseDraft.Next?, Given.ID), smallPrint(SmallPrint, Given.ID)
         case forward, back, undo
         /// Goes on although these next dates have passed. Names them, so the owner agrees to the ones on screen and no others.
         case recordPassed([Given])
@@ -148,6 +150,7 @@ public enum VisitMachine {
         case .addTyped(let pet): state.addTyped(for: pet, context.records)
         case .photo(let photo, let pet): state.photos[pet] = photo
         case .next(let next, let id): if let index = state.given.firstIndex(where: { $0.id == id }) { state.given[index].next = next }
+        case .smallPrint(let print, let id): if let index = state.given.firstIndex(where: { $0.id == id }) { state.given[index].smallPrint = print }
         case .back:
             switch old.step {
             case .next: state.step = .given
@@ -188,7 +191,7 @@ public enum VisitMachine {
             let known = item(given.id, context.records), draft = draft(of: given, in: old)
             let item = known ?? TrackedItem(id: context.newID(), petID: pet.id, kind: given.id.treatment.kind, name: given.id.treatment.name)
             if known == nil { changes.append(.saveItem(item)) }
-            let dose = Dose(id: context.newID(), itemID: item.id, given: day, nextDue: draft.nextDue, recorded: context.now, photo: old.photos[pet.id], vet: vet)
+            let dose = Dose(id: context.newID(), itemID: item.id, given: day, nextDue: draft.nextDue, recorded: context.now, photo: old.photos[pet.id], vet: vet, smallPrint: given.smallPrint?.tidy ?? SmallPrint())
             changes.append(.saveDose(dose))
             recorded.append(.init(id: dose.id, pet: pet, item: item, next: dose.nextDue, isOlder: draft.isOlder(than: newest(given.id, context.records))))
         }

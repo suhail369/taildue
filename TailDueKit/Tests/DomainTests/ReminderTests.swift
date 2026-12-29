@@ -116,7 +116,7 @@ struct ReminderTests {
         switch Int.random(in: 0..<17, using: &random) {
         case 0, 1: return .savePet(Pet(id: UUID(), name: "Pet \(number)", kind: .cat, tint: .rose, added: .distantPast))
         case 2, 3: if let pet { return .saveItem(TrackedItem(id: UUID(), petID: pet.id, kind: number % 5 == 0 ? .licence : .vaccine, name: "Item \(number)", firstDue: Bool.random(using: &random) ? day(-60...90) : nil)) }
-        case 4, 5, 6: if let item { return .saveDose(Dose(id: UUID(), itemID: item.id, given: day(-400...0), nextDue: Bool.random(using: &random) ? day(-60...400) : nil, recorded: Date(timeIntervalSince1970: Double(number)))) }
+        case 4, 5, 6: if let item { return .saveDose(Dose(id: UUID(), itemID: item.id, given: day(-400...0), nextDue: Bool.random(using: &random) ? day(-60...400) : nil, recorded: Date(timeIntervalSince1970: Double(number)), smallPrint: number % 4 == 0 ? SmallPrint(batch: "\(number)") : SmallPrint())) }
         case 7: if var pet { pet.archived = pet.archived == nil ? today : nil; return .savePet(pet) }
         case 8: if let dose { return .deleteDose(dose.id) }
         case 9: if let item { return records.booking(item.id, on: Int.random(in: 0..<5, using: &random) == 0 ? nil : day(0...40)) }

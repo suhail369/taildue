@@ -7,7 +7,8 @@ import Foundation
 struct BackupLayout: Codable {
     static let format = "TailDue backup"
     /// 2 added the booklet photos. 3 added vets, booked visits and "remind me later". 4 added weights. 5 added a pet's details, allergies and notes. 6 added the city licence.
-    static let version = 6
+    /// 7 added the batch number and the product name of a dose.
+    static let version = 7
 
     struct Header: Decodable { let format: String, version: Int }
 
@@ -19,7 +20,7 @@ struct BackupLayout: Codable {
         let id: UUID, kind: TrackedItem.Kind, name: String, firstDue: Day?, doses: [DoseRow], visit: VisitRow?
     }
     struct DoseRow: Codable {
-        let id: UUID, given: Day, nextDue: Day?, recorded: Moment, photo: UUID?, vet: String?
+        let id: UUID, given: Day, nextDue: Day?, recorded: Moment, photo: UUID?, vet: String?, product: String?, batch: String?
     }
     struct PhotoRow: Codable {
         let id: UUID, added: Moment, done: Bool
@@ -79,7 +80,7 @@ struct BackupLayout: Codable {
 
     private static func row(of item: TrackedItem, in records: Records) -> ItemRow {
         ItemRow(id: item.id, kind: item.kind, name: item.name, firstDue: item.firstDue,
-                doses: records.doses(of: item.id).map { DoseRow(id: $0.id, given: $0.given, nextDue: $0.nextDue, recorded: Moment($0.recorded), photo: $0.photo, vet: $0.vet) },
+                doses: records.doses(of: item.id).map { DoseRow(id: $0.id, given: $0.given, nextDue: $0.nextDue, recorded: Moment($0.recorded), photo: $0.photo, vet: $0.vet, product: given($0.smallPrint.product), batch: given($0.smallPrint.batch)) },
                 visit: records.plans[item.id].map { VisitRow(after: $0.after, booked: $0.booked, remind: $0.again) })
     }
 
@@ -95,6 +96,7 @@ struct BackupLayout: Codable {
 
     /// The lowest version that knows everything in these records. An older app would drop the rest without a word.
     static func version(for records: Records) -> Int {
+        if records.doses.values.contains(where: { !$0.smallPrint.isEmpty }) { return 7 }
         if records.items.values.contains(where: \.isLicence) { return 6 }
         if !records.allergies.isEmpty || !records.notes.isEmpty || records.pets.values.contains(where: { !$0.breed.isEmpty || $0.sex != nil || $0.birth != nil || !$0.chip.isEmpty }) { return 5 }
         if !records.weights.isEmpty { return 4 }
@@ -130,7 +132,7 @@ extension Backup {
             notes += (pet.notes ?? []).map { PetNote(id: $0.id, petID: pet.id, day: $0.day, text: $0.text, recorded: $0.recorded.date) }
             for item in pet.items {
                 items.append(TrackedItem(id: item.id, petID: pet.id, kind: item.kind, name: item.name, firstDue: item.firstDue))
-                doses += item.doses.map { Dose(id: $0.id, itemID: item.id, given: $0.given, nextDue: $0.nextDue, recorded: $0.recorded.date, photo: $0.photo, vet: $0.vet) }
+                doses += item.doses.map { Dose(id: $0.id, itemID: item.id, given: $0.given, nextDue: $0.nextDue, recorded: $0.recorded.date, photo: $0.photo, vet: $0.vet, smallPrint: SmallPrint(product: $0.product ?? "", batch: $0.batch ?? "")) }
                 if let visit = item.visit { plans.append(VisitPlan(itemID: item.id, after: visit.after, booked: visit.booked, again: visit.remind)) }
             }
         }

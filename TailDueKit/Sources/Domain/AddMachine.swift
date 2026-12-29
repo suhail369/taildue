@@ -76,7 +76,7 @@ public enum AddMachine {
         case name(String), kind(Pet.Kind), tint(PetTint), photo(PhotoDraft.Event)
         case choose(ItemChoice), itemName(String)
         case when(DoseDraft.When), next(DoseDraft.Next?)
-        case giver(DoseDraft.Giver)
+        case giver(DoseDraft.Giver), smallPrint(SmallPrint)
         case page(UUID?)
         case forward, back, undo
         /// One page often has several stickers.
@@ -177,6 +177,7 @@ public enum AddMachine {
             state.dose.when = when
         case .next(let next): state.dose.next = next
         case .giver(let giver): state.dose.giver = giver
+        case .smallPrint(let print): state.dose.smallPrint = print
         case .page(let page): state.page = page
         case .nextFromSamePage:
             guard old.step == .saved, let pet = old.pet else { return (old, []) }
@@ -255,7 +256,8 @@ public enum AddMachine {
         func saved(undo: [Records.Change]) -> Saved { Saved(item: item, given: state.dose.given, next: next, isOlder: isOlder, undo: undo, cameFrom: state.step) }
 
         if let given = state.dose.given {
-            let dose = Dose(id: context.newID(), itemID: item.id, given: given, nextDue: next, recorded: context.now, photo: state.page, vet: vet(state, today: context.today, records: context.records)?.title)
+            let dose = Dose(id: context.newID(), itemID: item.id, given: given, nextDue: next, recorded: context.now, photo: state.page, vet: vet(state, today: context.today, records: context.records)?.title,
+                            smallPrint: state.dose.smallPrint?.tidy ?? SmallPrint())
             return known == nil ? (saved(undo: [.deleteItem(item.id)]), [.saveItem(item), .saveDose(dose)]) : (saved(undo: [.deleteDose(dose.id)]), [.saveDose(dose)])
         }
         // Not given yet, but there are older doses: the new date belongs to the newest of them.

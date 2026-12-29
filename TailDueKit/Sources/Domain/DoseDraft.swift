@@ -42,6 +42,8 @@ public struct DoseDraft: Equatable, Codable, Sendable {
     public var when: When?
     public var next: Next?
     public var giver: Giver?
+    /// Its fields are open while there is one, even an empty one. Optional also because older drafts on a phone do not have it.
+    public var smallPrint: SmallPrint?
 
     public init(when: When? = nil, next: Next? = nil) {
         self.when = when

@@ -31,11 +31,14 @@ extension ItemRecord {
 }
 
 extension DoseRecord {
-    func take(_ dose: Dose) { (id, given, nextDue, recorded, photo, vet) = (dose.id, dose.given.iso, dose.nextDue?.iso, dose.recorded, dose.photo, dose.vet) }
+    func take(_ dose: Dose) {
+        (id, given, nextDue, recorded, photo, vet) = (dose.id, dose.given.iso, dose.nextDue?.iso, dose.recorded, dose.photo, dose.vet)
+        (product, batch) = (dose.smallPrint.product, dose.smallPrint.batch)
+    }
 
     func value(of item: UUID) throws -> Dose {
         guard let given = try day(given) else { throw SwiftDataStore.Problem.unreadable("") }
-        return Dose(id: id, itemID: item, given: given, nextDue: try day(nextDue), recorded: recorded, photo: photo, vet: vet)
+        return Dose(id: id, itemID: item, given: given, nextDue: try day(nextDue), recorded: recorded, photo: photo, vet: vet, smallPrint: SmallPrint(product: product, batch: batch))
     }
 }
 
