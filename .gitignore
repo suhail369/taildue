@@ -6,6 +6,9 @@ DerivedData/
 xcuserdata/
 *.xcuserstate
 
+# Planning that stays on the Mac
+/notes/
+
 # Secrets never belong in Git
 .env
 *.p8

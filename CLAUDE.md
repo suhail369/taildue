@@ -3,7 +3,8 @@
 An iPhone app that keeps a pet's vaccination booklet. It records and reminds. It never gives veterinary advice.
 The product owner is a UX/UI designer, not an iOS developer. Explain in plain language. Say so before building when an idea is weak, risky or likely to be rejected by Apple.
 
-Read `docs/PROGRESS.md` first. The product and engineering briefs are in `docs/BRIEF.md`, the structure in `docs/ARCHITECTURE.md`, big decisions in `docs/decisions/`.
+Read `notes/PROGRESS.md` first. The product and engineering briefs are in `notes/BRIEF.md`, the structure in `docs/ARCHITECTURE.md`, big decisions in `notes/decisions/`.
+This repository is public. `notes/` is planning that stays on the product owner's Mac: it is ignored here and has a history of its own. Never copy its findings or plans into anything that is pushed, commit messages included.
 
 ## Commands
 
@@ -38,4 +39,4 @@ xcodebuild build -project TailDue.xcodeproj -scheme TailDue -destination 'platfo
 
 - `swift test` passes and the build has no warnings from our code.
 - Looked at in the simulator: light, dark and the largest text size.
-- `docs/PROGRESS.md` is current. Commit after each working step and say why in the message.
+- `notes/PROGRESS.md` is current, and committed in `notes/`. Commit after each working step and say why in the message.
