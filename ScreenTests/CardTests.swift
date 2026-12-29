@@ -5,8 +5,7 @@ final class CardTests: ScreenTest {
     /// So both are off until the owner says yes, and one yes is not a yes for the next person.
     func testPrivatePartsAreOffAgainAfterSharing() {
         open(.family)
-        app.tabBars.buttons["Pets"].tap()
-        tap("Vaccination card for Bruno")
+        openCard(of: "Bruno")
         see("Rabies")
         see("Born 14 June 2022")
         see("Age on 10 June 2030: 7 years and 11 months")

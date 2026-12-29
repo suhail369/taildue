@@ -3,7 +3,7 @@ import Domain
 import SwiftUI
 
 struct VetMark: View {
-    var body: some View { SymbolBadge("stethoscope", color: .ink, fill: .inkSoft) }
+    var body: some View { SymbolBadge("stethoscope", on: .tileYellow) }
 }
 
 /// Adding a vet or changing one. Both ways of adding end in the same form.

@@ -12,14 +12,15 @@ struct SavedView: View {
     var body: some View {
         if let saved = model.state.saved {
             ScrollView {
-                VStack(alignment: .leading, spacing: Space.s6) {
-                    DoseSticker(title: .filled(Text(verbatim: saved.item.title)), detail: Text(verbatim: model.state.name), symbol: saved.item.symbol, color: model.state.tint.color,
-                                nextDue: .filled(saved.next.map { Text($0.short) } ?? Text("Not entered")), mark: saved.given.map { .given(Text($0.short)) } ?? .notYet, batch: saved.given == nil ? .none : model.state.dose.smallPrint?.onSticker ?? .none, lands: true) {
-                        PetFace(kind: model.state.kind, photo: model.state.photo.photo, color: .ready(.surface))
-                    }
+                let name = model.state.name, color = model.state.tint.color, isHappy = isHappy(saved)
+                SavedPark(isHappy: isHappy, title: isHappy ? Text("Done!") : Text("Saved"),
+                          detail: saved.given == nil ? Text("\(saved.item.title) for \(name)") : Text("\(name)’s \(saved.item.title) is in the booklet"),
+                          pets: [.init(app.photos.picture(kind: model.state.kind, photo: model.state.photo.photo), color: color)]) {
+                    DoseSticker(title: .filled(Text(verbatim: saved.item.title)), detail: Text(verbatim: name), symbol: saved.item.symbol, color: color,
+                                nextDue: .filled(saved.next.map { Text($0.short) } ?? Text("Not entered")), mark: saved.given.map { .given(Text($0.short)) } ?? .notYet, batch: saved.given == nil ? .none : model.state.dose.smallPrint?.onSticker ?? .none, lands: true, turn: -3) {}
+                } content: {
                     if offers(saved), let next = saved.next { offer(saved, next: next) } else { summary(saved) }
                 }
-                .page()
             }
             .toolbar { ToolbarItem(placement: .primaryAction) { Button("Undo") { model.send(.undo) }.disabled(model.isSaving) } }
             .bottomBar {
@@ -36,6 +37,9 @@ struct SavedView: View {
         }
     }
 
+    /// A dose without a next date, or with one that has passed, still needs something from the owner.
+    private func isHappy(_ saved: AddMachine.Saved) -> Bool { saved.given != nil && (saved.isOlder || saved.next.map { $0 >= app.today } ?? false) }
+
     private func offers(_ saved: AddMachine.Saved) -> Bool { saved.next != nil && !saved.isOlder && (app.shouldOfferReminders || isAsking) }
 
     private func answer(turnOn: Bool) {
@@ -48,12 +52,10 @@ struct SavedView: View {
     }
 
     @ViewBuilder private func summary(_ saved: AddMachine.Saved) -> some View {
-        VStack(alignment: .leading, spacing: Space.s2) {
+        VStack(spacing: Space.s2) {
             if saved.isOlder {
-                Text("Saved").font(.cardTitle)
                 Text("A newer dose is already in the booklet, so the next date stays as it was.").foregroundStyle(Color.textQuiet)
             } else if let next = saved.next {
-                Text("Saved").font(.cardTitle)
                 Group {
                     if next < app.today {
                         if app.permission == .on { Text("It is overdue. You get a reminder every week until the next dose is recorded.") }
@@ -66,6 +68,8 @@ struct SavedView: View {
                 Text("Ask your vet, then add it here. Until then TailDue cannot remind you.").foregroundStyle(Color.textQuiet)
             }
         }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
     }
 
     /// Promises only the reminders that will really come.

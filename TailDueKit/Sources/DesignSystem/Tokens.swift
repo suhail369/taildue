@@ -78,6 +78,10 @@ nonisolated extension Color {
     public static let parkSky = Color(light: 0x5CC4FF, dark: 0x17124A)
     /// The sky above the hills.
     public static let parkSkyLow = Color(light: 0xC9EEFF, dark: 0x4B3CA8)
+    /// Top of the evening sky, after a dose is recorded.
+    public static let parkGold = Color(light: 0xFFB52E, dark: 0x3A1B5C)
+    /// The evening sky above the hills.
+    public static let parkGoldLow = Color(light: 0xFFE9A8, dark: 0x8A3F63)
     /// The sun, and the moon in dark mode.
     public static let parkSun = Color(light: 0xFFD23F, dark: 0xFFF0B8)
     /// Clouds.

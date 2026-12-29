@@ -83,3 +83,24 @@ extension DueState {
         }
     }
 }
+
+extension DueEntry {
+    /// The same as its tag, where the name of the item is not written beside it.
+    var tagWithTitle: StatusTag {
+        let title = item.title
+        return switch state {
+        case _ where item.isLicence: licenceTagWithTitle
+        case .noDate: StatusTag(Text("\(title) has no next date"), icon: "questionmark.circle", tone: .plain)
+        case .later: laterWithTitle
+        case .soon(1): StatusTag(Text("\(title) due in 1 day"), icon: "clock", tone: .soon)
+        case .soon(let days): StatusTag(Text("\(title) due in \(days) days"), icon: "clock", tone: .soon)
+        case .today: StatusTag(Text("\(title) due today"), icon: "clock", tone: .soon)
+        case .overdue(1): StatusTag(Text("\(title) overdue by 1 day"), icon: "exclamationmark.circle", tone: .overdue)
+        case .overdue(let days): StatusTag(Text("\(title) overdue by \(days) days"), icon: "exclamationmark.circle", tone: .overdue)
+        case .booked(_, 0): StatusTag(Text("\(title) booked for today"), icon: "calendar.badge.checkmark", tone: .booked)
+        case .booked(let day, _): StatusTag(Text("\(title) booked for \(day.visit)"), icon: "calendar.badge.checkmark", tone: .booked)
+        }
+    }
+
+    var laterWithTitle: StatusTag { StatusTag(next.map { Text("\(item.title), \($0.short)") } ?? Text(verbatim: item.title), icon: "calendar", tone: .plain) }
+}

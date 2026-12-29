@@ -26,7 +26,7 @@ struct VetView: View {
 
     private func page(_ vet: Vet) -> some View {
         VStack(alignment: .leading, spacing: Space.s4) {
-            VStack(alignment: .leading, spacing: Space.s1) {
+            Labelled(badge: VetMark()) {
                 Text(verbatim: vet.title).font(.screenTitle).accessibilityAddTraits(.isHeader)
                 if let place = vet.place { Text(verbatim: place).foregroundStyle(Color.textQuiet) }
             }
@@ -76,16 +76,16 @@ struct VetView: View {
                 Beside {
                     Labelled(badge: PetFace(pet)) {
                         Text(verbatim: pet.name).font(.rowTitle)
-                        if pet.usualVet == id { StatusTag(Text("Usual vet"), icon: "checkmark", tone: .plain) }
+                        if pet.usualVet == id { StatusTag(Text("Usual vet"), icon: "checkmark", tone: .booked) }
                     }
                     if pet.usualVet != id {
                         Button("Make usual") { save(app.records.linking(id, to: Set(pets.map(\.id)), usualFor: pet.id), telling: String(spoken: "\(vet.title) is now \(pet.name)’s usual vet")) }
-                            .buttonStyle(.chip())
+                            .buttonStyle(.chip(onCard: true))
                             .fixedSize()
                             .accessibilityLabel(Text("Make \(vet.title) the usual vet of \(pet.name)"))
                     }
                 }
-                .card()
+                .row(pet.tint.color)
             }
         }
     }

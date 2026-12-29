@@ -48,6 +48,6 @@ struct PetHeader: View {
 
     /// Goes on above the page, behind the bar, and when the page is pulled down.
     @ViewBuilder private var sky: some View {
-        Group { if isHere { ParkScene(sky: pet.tint.color, hills: .low) } else { Color.petSlate } }.frame(height: 1200)
+        Group { if isHere { ParkScene(sky: .of(pet.tint.color), hills: .low) } else { Color.petSlate } }.frame(height: 1200)
     }
 }

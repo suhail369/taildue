@@ -17,9 +17,14 @@ final class PetTests: ScreenTest {
         open(nil)
         see("Bruno")
         dontSee("Kaju")
-        openPage(of: "Kaju")
+        openPage(of: "Kaju", isArchived: true)
         see("Rabies")
         tap("Bring Kaju back")
+        // The page stays open, and the page of archived pets behind it is not left empty.
+        see("Archive Kaju")
+        app.navigationBars.buttons["BackButton"].tap()
+        see("Kaju, Cat")
+        dontSee("Archived pets")
         app.tabBars.buttons["Due"].tap()
         see("Overdue by 5 days")
     }
@@ -36,8 +41,9 @@ final class PetTests: ScreenTest {
         dontSee("Bruno")
     }
 
-    private func openPage(of pet: String) {
+    private func openPage(of pet: String, isArchived: Bool = false) {
         app.tabBars.buttons["Pets"].tap()
+        if isArchived { tap("Archived pets") }
         tap(pet)
         see("Delete \(pet)")
     }

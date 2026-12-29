@@ -24,7 +24,7 @@ struct BackupView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: Space.s4) {
-                Text("Backup").font(.screenTitle).accessibilityAddTraits(.isHeader)
+                Labelled(badge: SymbolBadge("folder.fill", on: .tilePink)) { Text("Backup").font(.screenTitle).accessibilityAddTraits(.isHeader) }
                 if app.backup.copies.folder == nil {
                     Text("Your records are only on this phone. Apart from the phone’s own backup, a copy is the only way to get them back if the app is deleted or the phone is lost.")
                 } else {
@@ -47,7 +47,7 @@ struct BackupView: View {
     private var restoreCard: some View {
         VStack(alignment: .leading, spacing: Space.s4) {
             VStack(alignment: .leading, spacing: Space.s1) {
-                Text("Bring records back").font(.cardTitle).accessibilityAddTraits(.isHeader)
+                IconTitle(Text("Bring records back"), "arrow.counterclockwise", on: .tileGreen)
                 Text("First you see what is in the backup. Nothing changes until you agree.").foregroundStyle(Color.textQuiet)
             }
             VStack(spacing: Space.s2) {
@@ -75,9 +75,9 @@ private struct FolderCard: View {
     var body: some View {
         let copies = app.backup.copies
         VStack(alignment: .leading, spacing: Space.s4) {
-            Text("Automatic copies").font(.cardTitle).accessibilityAddTraits(.isHeader)
+            IconTitle(Text("Automatic copies"), "arrow.triangle.2.circlepath", on: .petSky)
             if let folder = copies.folder {
-                Labelled(badge: SymbolBadge("folder.fill", color: .ink, fill: .inkSoft)) {
+                Labelled(badge: SymbolBadge("folder.fill", on: .tilePink)) {
                     Text(verbatim: folder.name).font(.rowTitle)
                     copies.status.font(.detail).foregroundStyle(Color.textQuiet)
                 }
@@ -122,7 +122,7 @@ private struct FileCard: View {
         let work = app.backup.file.work
         VStack(alignment: .leading, spacing: Space.s4) {
             VStack(alignment: .leading, spacing: Space.s1) {
-                Text("One file with everything").font(.cardTitle).accessibilityAddTraits(.isHeader)
+                IconTitle(Text("One file with everything"), "doc.zipper", on: .tileYellow)
                 Text("All records and photos, for example to move to a new phone.").foregroundStyle(Color.textQuiet)
             }
             if work == .failed { WarningNote(Text("The file could not be made. Free up some space, then try again.")) }

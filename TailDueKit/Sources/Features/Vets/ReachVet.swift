@@ -16,26 +16,26 @@ struct ReachVet: View {
         let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(spacing: Space.s2)) : AnyLayout(HStackLayout(spacing: Space.s2))
         layout {
             if let phone = vet.call, let number = phone.dial {
-                button("Call", "phone.fill") { if !(await PhoneApps.call(number)) { refused = Refused(title: "This device cannot start a call", detail: phone.number) } }
+                button("Call", "phone.fill", .tileGreen) { if !(await PhoneApps.call(number)) { refused = Refused(title: "This device cannot start a call", detail: phone.number) } }
             }
             if let phone = vet.message, let number = phone.dial {
-                button("Message", "message.fill") { if !(await PhoneApps.message(number)) { refused = Refused(title: "This device cannot send a message", detail: phone.number) } }
+                button("Message", "message.fill", .petSky) { if !(await PhoneApps.message(number)) { refused = Refused(title: "This device cannot send a message", detail: phone.number) } }
             }
             if let address = vet.addresses.first {
-                button("Directions", "arrow.triangle.turn.up.right.diamond.fill") { if !(await PhoneApps.directions(to: address)) { refused = Refused(title: "This address did not open in Maps", detail: address) } }
+                button("Directions", "arrow.triangle.turn.up.right.diamond.fill", .tileYellow) { if !(await PhoneApps.directions(to: address)) { refused = Refused(title: "This address did not open in Maps", detail: address) } }
             }
         }
         .alert(refused?.title ?? "", isPresented: Binding { refused != nil } set: { if !$0 { refused = nil } }) {} message: { Text(verbatim: refused?.detail ?? "") }
     }
 
-    private func button(_ title: LocalizedStringKey, _ symbol: String, action: @escaping () async -> Void) -> some View {
+    private func button(_ title: LocalizedStringKey, _ symbol: String, _ fill: Color, action: @escaping () async -> Void) -> some View {
         Button { Task { await action() } } label: {
             VStack(spacing: Space.s1) {
                 Image(systemName: symbol).font(.title3).frame(height: iconHeight).accessibilityHidden(true)
                 Text(title)
             }
         }
-        .buttonStyle(.tile(isOn: false))
+        .buttonStyle(.tile(isOn: false, fill: fill))
         .fixedSize(horizontal: false, vertical: true)
     }
 }

@@ -76,8 +76,11 @@ import XCTest
         let all = flat(page), frame = element.frame, label = element.label
         // The two are rounded differently.
         guard let place = all.lastIndex(where: { $0.label == label && abs($0.frame.midX - frame.midX) < 1 && abs($0.frame.midY - frame.midY) < 1 }) else { return true }
-        // What comes later is drawn above it.
-        return !all[(place + 1)...].contains { $0.elementType == .button && $0.frame.contains(middle) && !frame.insetBy(dx: -1, dy: -1).contains($0.frame) }
+        // What comes later is drawn above it. A wide button that comes later but stands higher is the one at the bottom, and its bar covers everything below it.
+        return !all[(place + 1)...].contains {
+            guard $0.elementType == .button, !frame.insetBy(dx: -1, dy: -1).contains($0.frame) else { return false }
+            return $0.frame.contains(middle) || ($0.frame.width > app.frame.width * 0.8 && $0.frame.minY - 12 < middle.y)
+        }
     }
 
     private func scroll(until isDone: () -> Bool) {
@@ -96,6 +99,15 @@ import XCTest
     }
 
     // MARK: Steps that many journeys share
+
+    /// From anywhere under a tab: a tap on the tab that is open already goes back to its first page.
+    func openCard(of pet: String, file: StaticString = #filePath, line: UInt = #line) {
+        let tab = app.tabBars.buttons["Pets"]
+        tab.tap()
+        if !app.navigationBars["Pets"].waitForExistence(timeout: 2) { tab.tap() }
+        tap(pet, file: file, line: line)
+        tap("Vaccination card for \(pet)", file: file, line: line)
+    }
 
     /// The picker is a part of iOS that runs beside the app. The simulator comes with a few photos.
     func choosePhoto() {

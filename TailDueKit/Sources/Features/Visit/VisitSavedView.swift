@@ -12,17 +12,19 @@ struct VisitSavedView: View {
     var body: some View {
         if let saved = model.state.saved {
             ScrollView {
-                VStack(alignment: .leading, spacing: Space.s4) {
-                    (saved.doses.count == 1 ? Text("1 dose recorded") : Text("\(saved.doses.count) doses recorded")).font(.question).accessibilityAddTraits(.isHeader)
-                    if let first = upcoming(saved).first, let next = first.next, offers(saved) { offer(first, next: next) } else { summary(saved) }
-                    ForEach(saved.doses) { dose in
-                        DoseSticker(title: .filled(Text(verbatim: dose.item.title)), detail: Text(verbatim: dose.pet.name), symbol: dose.item.symbol, color: dose.pet.tint.color,
-                                    nextDue: .filled(dose.next.map { Text($0.short) } ?? Text("Not entered")), mark: .given(Text(saved.day.short)), batch: app.records.doses[dose.id]?.smallPrint.onSticker ?? .none, lands: true) {
-                            PetFace(kind: dose.pet.kind, photo: dose.pet.photo, color: .ready(.surface))
+                let isHappy = saved.doses.allSatisfy { $0.isOlder || $0.next.map { $0 >= app.today } ?? false }
+                SavedPark(isHappy: isHappy, title: isHappy ? Text("Done!") : Text("Saved"), detail: saved.doses.count == 1 ? Text("1 dose recorded") : Text("\(saved.doses.count) doses recorded"),
+                          pets: pets(saved).map { .init(app.photos.picture(of: $0), color: $0.tint.color) }) {} content: {
+                    VStack(alignment: .leading, spacing: Space.s4) {
+                        if let first = upcoming(saved).first, let next = first.next, offers(saved) { offer(first, next: next) } else { summary(saved) }
+                        ForEach(Array(saved.doses.enumerated()), id: \.element.id) { index, dose in
+                            DoseSticker(title: .filled(Text(verbatim: dose.item.title)), detail: Text(verbatim: dose.pet.name), symbol: dose.item.symbol, color: dose.pet.tint.color,
+                                        nextDue: .filled(dose.next.map { Text($0.short) } ?? Text("Not entered")), mark: .given(Text(saved.day.short)), batch: app.records.doses[dose.id]?.smallPrint.onSticker ?? .none, lands: true, turn: index.isMultiple(of: 2) ? -2 : 2) {
+                                PetFace(dose.pet)
+                            }
                         }
                     }
                 }
-                .page()
             }
             .toolbar { ToolbarItem(placement: .primaryAction) { Button("Undo") { model.send(.undo) }.disabled(model.isSaving) } }
             .bottomBar {
@@ -36,6 +38,9 @@ struct VisitSavedView: View {
             }
         }
     }
+
+    /// Each pet once, in the order of the stickers.
+    private func pets(_ saved: VisitMachine.Saved) -> [Pet] { saved.doses.reduce(into: []) { pets, dose in if !pets.contains(where: { $0.id == dose.pet.id }) { pets.append(dose.pet) } } }
 
     /// With a next date that counts, the nearest first.
     private func upcoming(_ saved: VisitMachine.Saved) -> [VisitMachine.Saved.Recorded] {

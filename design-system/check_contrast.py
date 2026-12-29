@@ -9,7 +9,7 @@ pages = ["ground", "surface", "panel"]
 
 # Words need 4.5, and icons and the borders of controls 3.
 words = {
-    "text": pages + pets + ["tile-green", "tile-yellow", "tile-pink", "park-sky", "overdue-soft", "soon-soft", "ink-soft", "given-soft"],
+    "text": pages + pets + ["tile-green", "tile-yellow", "tile-pink", "park-sky", "park-gold", "park-gold-low", "overdue-soft", "soon-soft", "ink-soft", "given-soft"],
     "text-quiet": pages, "ink": pages + ["ink-soft"], "on-ink": ["action", "leaf-top"], "on-deep": ["ink-deep"],
     "given": ["ground", "surface", "given-soft"], "soon": ["ground", "surface", "soon-soft"], "overdue": ["ground", "surface", "overdue-soft"],
     "on-paper": ["paper"], "on-paper-quiet": ["paper"], "stamp": ["paper"], "on-toast": ["toast"], "toast-action": ["toast"],

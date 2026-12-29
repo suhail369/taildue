@@ -58,16 +58,16 @@ private struct ChoosingPage: View {
         RestorePage(title: Text("Where is your backup?"), help: Text("First you see what is in it. Nothing changes until you agree.")) {
             if let trouble { WarningNote(trouble.text) }
             // Each picker belongs to its own button, because one view can only have one.
-            choice("folder.fill", Text("The folder with automatic copies"), Text("The one you chose for TailDue, for example in iCloud Drive.")) { isChoosingFolder = true }
+            choice("folder.fill", .tilePink, Text("The folder with automatic copies"), Text("The one you chose for TailDue, for example in iCloud Drive.")) { isChoosingFolder = true }
                 .fileImporter(isPresented: $isChoosingFolder, allowedContentTypes: [.folder]) { picked($0.map(RestoreMachine.Source.folder)) }
-            choice("doc.zipper", Text("One backup file"), Text("A file you made yourself. Its name starts with TailDue and ends with zip.")) { isChoosingFile = true }
+            choice("doc.zipper", .tileYellow, Text("One backup file"), Text("A file you made yourself. Its name starts with TailDue and ends with zip.")) { isChoosingFile = true }
                 .fileImporter(isPresented: $isChoosingFile, allowedContentTypes: [.zip, .json]) { picked($0.map(RestoreMachine.Source.file)) }
         }
     }
 
-    private func choice(_ symbol: String, _ title: Text, _ help: Text, action: @escaping () -> Void) -> some View {
+    private func choice(_ symbol: String, _ fill: Color, _ title: Text, _ help: Text, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Labelled(badge: SymbolBadge(symbol, color: .ink, fill: .inkSoft)) {
+            Labelled(badge: SymbolBadge(symbol, on: fill)) {
                 title.font(.rowTitle)
                 help.font(.detail).foregroundStyle(Color.textQuiet)
             }
@@ -175,7 +175,15 @@ private struct DonePage: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
-        RestorePage(title: Text("Your records are back")) {
+        let pets = app.records.petsByName.filter { $0.archived == nil }
+        ScrollView {
+            SavedPark(isHappy: missingPhotos == 0, title: missingPhotos == 0 ? Text("Done!") : Text("Restored"), detail: Text("Your records are back"), pets: pets.map { .init(app.photos.picture(of: $0), color: $0.tint.color) }) {} content: { content }
+        }
+        .bottomBar { Button("Done") { app.backup.page = nil }.buttonStyle(.wide()) }
+    }
+
+    private var content: some View {
+        VStack(alignment: .leading, spacing: Space.s4) {
             PetsInBackup(records: app.records)
             VStack(alignment: .leading, spacing: Space.s2) {
                 if missingPhotos == 1 { Text("1 photo was not in the backup.") }
@@ -185,6 +193,5 @@ private struct DonePage: View {
             }
             .foregroundStyle(Color.textQuiet)
         }
-        .bottomBar { Button("Done") { app.backup.page = nil }.buttonStyle(.wide()) }
     }
 }

@@ -45,6 +45,7 @@ final class LookTests: ScreenTest {
         try check("Due with many pets")
         app.tabBars.buttons["Pets"].tap()
         for pet in ["Simba", "Chikoo", "Moti"] {
+            if pet == "Moti" { tap("Archived pets") }
             tap(pet)
             see("Delete \(pet)")
             try check("\(pet)’s page")

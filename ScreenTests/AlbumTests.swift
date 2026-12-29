@@ -22,7 +22,7 @@ final class AlbumTests: ScreenTest {
     }
 
     func testAnArchivedPetHasNoPlaceForANextDose() {
-        openPage(of: "Moti")
+        openPage(of: "Moti", isArchived: true)
         see("Archived on 20 January 2030")
         see("1 Jul 2029")
         for words in ["Next due", "Record as given", "More for Rabies", "Add a photo", "Weight"] { dontSee(words) }
@@ -36,9 +36,10 @@ final class AlbumTests: ScreenTest {
         XCTAssertEqual(row.label, "Tricat, Princess Cinnamon, due 3 February 2031")
     }
 
-    private func openPage(of pet: String) {
+    private func openPage(of pet: String, isArchived: Bool = false) {
         open(.crowd)
         app.tabBars.buttons["Pets"].tap()
+        if isArchived { tap("Archived pets") }
         tap(pet)
         see("Delete \(pet)")
     }

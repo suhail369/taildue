@@ -20,12 +20,10 @@ final class BatchTests: ScreenTest {
 
         // After a new start, so that this is what the phone kept.
         open(nil)
-        app.tabBars.buttons["Pets"].tap()
-        tap("Vaccination card for Kaju")
+        openCard(of: "Kaju")
         see("Rabivax")
         see("Batch A214B03")
         app.navigationBars.buttons["BackButton"].tap()
-        tap("Kaju")
         see("A214B03")
     }
 
@@ -97,12 +95,10 @@ final class BatchTests: ScreenTest {
         tap("Record 2 doses")
         see("2 doses recorded")
         leaveSavedPage()
-        app.tabBars.buttons["Pets"].tap()
-        tap("Vaccination card for Kaju")
+        openCard(of: "Kaju")
         see("Batch K1")
         dontSee("Batch B2")
-        app.navigationBars.buttons["BackButton"].tap()
-        tap("Vaccination card for Bruno")
+        openCard(of: "Bruno")
         see("Batch B2")
     }
 

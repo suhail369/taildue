@@ -18,12 +18,74 @@
         }
       }
     },
+    "%@ booked for %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ booked for %2$@"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ की बुकिंग: %2$@"
+          }
+        }
+      }
+    },
+    "%@ booked for today" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ की बुकिंग आज है"
+          }
+        }
+      }
+    },
     "%@ deleted" : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%@ मिटाया गया"
+          }
+        }
+      }
+    },
+    "%@ due in %lld days" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ due in %2$lld days"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: %2$lld दिन बाकी"
+          }
+        }
+      }
+    },
+    "%@ due in 1 day" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@: 1 दिन बाकी"
+          }
+        }
+      }
+    },
+    "%@ due today" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@: तारीख आज है"
           }
         }
       }
@@ -70,6 +132,16 @@
         }
       }
     },
+    "%@ has no next date" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ की अगली तारीख नहीं है"
+          }
+        }
+      }
+    },
     "%@ is now %@’s usual vet" : {
       "localizations" : {
         "en" : {
@@ -106,12 +178,100 @@
         }
       }
     },
+    "%@ overdue by %lld days" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ overdue by %2$lld days"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@: %2$lld दिन की देरी"
+          }
+        }
+      }
+    },
+    "%@ overdue by 1 day" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@: 1 दिन की देरी"
+          }
+        }
+      }
+    },
+    "%@ ran out %lld days ago" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ ran out %2$lld days ago"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ %2$lld दिन पहले खत्म हुआ"
+          }
+        }
+      }
+    },
+    "%@ ran out 1 day ago" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ 1 दिन पहले खत्म हुआ"
+          }
+        }
+      }
+    },
     "%@ removed" : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%@ को हटाया गया"
+          }
+        }
+      }
+    },
+    "%@ runs out in %lld days" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ runs out in %2$lld days"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ %2$lld दिन में खत्म होगा"
+          }
+        }
+      }
+    },
+    "%@ runs out in 1 day" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ 1 दिन में खत्म होगा"
+          }
+        }
+      }
+    },
+    "%@ runs out today" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ आज खत्म हो रहा है"
           }
         }
       }
@@ -516,6 +676,22 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%@। अभी कुछ दर्ज नहीं हुआ है।"
+          }
+        }
+      }
+    },
+    "%@’s %@ is in the booklet" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@’s %2$@ is in the booklet"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पुस्तिका में %1$@ के लिए %2$@ दर्ज है"
           }
         }
       }
@@ -3034,6 +3210,16 @@
         }
       }
     },
+    "Done!" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "हो गया!"
+          }
+        }
+      }
+    },
     "Dose saved" : {
       "localizations" : {
         "hi" : {
@@ -5434,6 +5620,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "यह बैकअप वापस लाएँ"
+          }
+        }
+      }
+    },
+    "Restored" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "वापस लाया गया"
           }
         }
       }

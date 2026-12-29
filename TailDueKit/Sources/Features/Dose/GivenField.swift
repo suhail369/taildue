@@ -18,11 +18,9 @@ struct GivenField: View {
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s3) {
             question.font(.rowTitle).accessibilityAddTraits(.isHeader)
-            ChipRows {
-                chip("Today", isOn: isToday, .today(today))
-                chip("Pick a date", isOn: isPicked, .picked(nil))
-                if allowsNotYet { chip("Not given yet", isOn: dose.isNotYet, .notYet(due: nil)) }
-            }
+            if allowsNotYet {
+                ChipRows { days; chip("Not given yet", isOn: dose.isNotYet, .notYet(due: nil)) }
+            } else { ButtonPair { days } }
             if isPicked {
                 DayPicker(day: dose.given, start: today, range: Day(1980, 1, 1)...today, zone: app.clock.timeZone()) { choose(.picked($0)) }
                     .id(DayPicker.Place.given)
@@ -38,9 +36,14 @@ struct GivenField: View {
     private var isToday: Bool { if case .today = when { true } else { false } }
     private var isPicked: Bool { if case .picked = when { true } else { false } }
 
+    @ViewBuilder private var days: some View {
+        chip("Today", isOn: isToday, .today(today))
+        chip("Pick a date", isOn: isPicked, .picked(nil))
+    }
+
     private func chip(_ title: LocalizedStringKey, isOn: Bool, _ answer: DoseDraft.When) -> some View {
         Button(title) { if !isOn { choose(answer) } }
-            .buttonStyle(.chip(isOn: isOn))
+            .buttonStyle(.chip(isOn: isOn, isWide: !allowsNotYet))
             .accessibilityAddTraits(isOn ? .isSelected : [])
     }
 }

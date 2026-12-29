@@ -3,11 +3,14 @@ import Domain
 import SwiftUI
 
 struct StickerStepView: View {
+    private static let namePlace = "name on the sticker"
+
     let model: AddModel
     @Environment(\.dynamicTypeSize) private var textSize
+    @FocusState private var isNaming: Bool
 
     var body: some View {
-        StepPage(model: model, question: question, help: help, action: Text("Next")) {
+        StepPage(model: model, question: question, help: help, action: Text("Next"), typing: isNaming ? Self.namePlace : nil) {
             if model.state.page == nil, !model.pages.state.isAdding { offer }
             if !textSize.isAccessibilitySize, model.state.page == nil { StickerPreview(model: model) }
             TileGrid(narrowest: 150) {
@@ -25,7 +28,7 @@ struct StickerStepView: View {
                 }
             }
             if model.state.choice == .typed {
-                LabelledField("Name on the sticker", text: Binding { model.state.itemName } set: { model.send(.itemName($0)) })
+                LabelledField("Name on the sticker", text: Binding { model.state.itemName } set: { model.send(.itemName($0)) }, isFocused: $isNaming).id(Self.namePlace)
             }
             GivenField(when: model.state.dose.when) { model.send(.when($0)) }.padding(.top, Space.s2)
             DoseGiver(model: model).padding(.top, Space.s2)
@@ -68,7 +71,7 @@ struct NextStepView: View {
                 }
             }
         } else {
-            StepPage(model: model, question: Text("What next date did the vet write?"), action: Text("Record as given")) {
+            StepPage(model: model, question: Text("What next date did the vet write?"), action: Text("Record as given"), symbol: "checkmark.seal.fill") {
                 StickerPreview(model: model)
                 NextField(dose: model.state.dose, newest: model.newest, pet: model.state.name) { model.send(.next($0)) }
             }
@@ -83,7 +86,7 @@ struct RecordStepView: View {
     let model: AddModel
 
     var body: some View {
-        StepPage(model: model, question: Text("New dose for \(model.state.name)"), action: Text("Record as given")) {
+        StepPage(model: model, question: Text("New dose for \(model.state.name)"), action: Text("Record as given"), symbol: "checkmark.seal.fill") {
             StickerPreview(model: model)
             if model.state.page == nil, !model.pages.state.isAdding { PhotoOffer(title: Text("Add a photo of the sticker"), detail: nil) { model.isChoosingPhoto = true }.photoChoice(for: model) }
             GivenField(when: model.state.dose.when, allowsNotYet: false) { model.send(.when($0)) }

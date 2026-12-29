@@ -14,8 +14,7 @@ final class DueTests: ScreenTest {
         see("Bruno")
         dontSee("Overdue")
         // Not being overdue any more is not enough. The new date has to be stored too.
-        app.tabBars.buttons["Pets"].tap()
-        tap("Vaccination card for Kaju")
+        openCard(of: "Kaju")
         see("Next due 10 Jun 2031")
     }
 

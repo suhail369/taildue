@@ -13,13 +13,13 @@ A pet's paper booklet, kept on a phone, in a place where the pet lives. Three ru
 2. **What is recorded is a sticker.** Every dose has a dark outline, a white cut edge, a small hard shadow and a slight tilt, and is stamped "Given".
 3. **What is due is an empty place.** A dashed gap in the album with the date in it. Recording the dose fills it.
 
-Nothing else gets an outline, a tilt or a scene. A form, a list of settings or a warning stays plain.
+Nothing else gets a tilt or a scene. A form, a list of settings or a warning stays plain. The vaccination card is what was recorded, so it is paper with an outline too, but it lies straight.
 
 ## How it is used
 
 | Part | Rule |
 |---|---|
-| The park | At the top of the due list and of a pet's page. It scrolls away with the page. In dark mode it is night, with a moon |
+| The park | On the first screen, the due list, the list of pets and a pet's page, and while one dose is recorded. It scrolls away with the page. In dark mode it is night, with a moon |
 | Who is in the park | On the due list the pet whose turn is first, and at most two more. The first one holds the card with its paws. When something else has to be read first, such as a failed backup, it only sits there |
 | The sky on a pet's page | The colour the owner chose for the pet |
 | The owner's photo | Always comes before a drawing. It is a round sticker, and stands where the drawn animal would |
@@ -32,11 +32,16 @@ Nothing else gets an outline, a tilt or a scene. A form, a list of settings or a
 | Something further down the due list | A row on the pet's colour, with a calendar leaf. The leaf has no year, so the words beside it always say when |
 | One main button | On a pet's page only what is due soon or overdue gets the filled button |
 | Very large text | The park gets low, stickers lie straight and below each other |
-| An archived pet | No park, no path and no tilt. Its page is quiet, and everything is still there |
+| An archived pet | No park, no path and no tilt. Its page is quiet, and everything is still there. In the list of pets it is behind one plain row, so nobody comes across a pet that has died while looking for another one |
+| Recording one dose | The pet stands behind the page and holds it. A booklet photo takes its place, because that is what the owner types from. While a new pet is added, it stands in the colour that is being chosen |
+| After recording | "Done!" with an evening sky, paper that falls once, and the pet with a paw up. Only when something was given and nothing is missing. When the next date is missing or has passed, it says "Saved" on an ordinary day, and the pet only sits there |
+| The list of pets | Each pet on a card in its own colour, on a hill, with the one thing that comes next in a whole sentence, such as "Rabies due in 2 days" or "City licence ran out 9 days ago" |
+| Colours of the parts | Weight is green, vets are yellow, the vaccination card and the backup are pink. The icon beside a title has that colour, and the words are never on their own colour alone |
+| Something to choose | A white tile with a line around it. The chosen one is filled and has a tick |
 
 ## Where it is
 
-Built: the due list and a pet's page. The new colours, letters and buttons are in the whole app, because they come from one place. Every other page still has the arrangement of the first look.
+Built: every page. The forms, the settings and the backup are plain on purpose, and have the new colours, letters, buttons and pictures. Only a dog and a cat are drawn so far. The PDF of the vaccination card and the app icon still have the first look.
 
 ## The first look
 

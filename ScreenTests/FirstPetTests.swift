@@ -11,7 +11,8 @@ final class FirstPetTests: ScreenTest {
         open(.empty, with: settings)
         see("Your pet’s booklet, on your phone")
         tap("Start with one pet")
-        type("Moti", into: "Name")
+        // With the largest text the keyboard leaves no room to scroll to the animals, so it is closed first.
+        type("Moti\n", into: "Name")
         tap("Dog")
         tap("Next")
         see("What was Moti’s last vaccine or treatment?")

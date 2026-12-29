@@ -6,6 +6,19 @@ import SwiftUI
 extension DueEntry {
     var tag: StatusTag { item.isLicence ? state.licenceTag : state.tag }
 
+    /// The same, where "City licence" is not written beside it.
+    var licenceTagWithTitle: StatusTag {
+        let title = item.title
+        return switch state {
+        case .soon(1): StatusTag(Text("\(title) runs out in 1 day"), icon: "clock", tone: .soon)
+        case .soon(let days): StatusTag(Text("\(title) runs out in \(days) days"), icon: "clock", tone: .soon)
+        case .today: StatusTag(Text("\(title) runs out today"), icon: "clock", tone: .soon)
+        case .overdue(1): StatusTag(Text("\(title) ran out 1 day ago"), icon: "exclamationmark.circle", tone: .overdue)
+        case .overdue(let days): StatusTag(Text("\(title) ran out \(days) days ago"), icon: "exclamationmark.circle", tone: .overdue)
+        case .later, .noDate, .booked: laterWithTitle
+        }
+    }
+
     /// Whose it is, and which date it is about.
     var about: Text {
         guard let next else { return Text(verbatim: pet.name) }

@@ -49,7 +49,7 @@ struct RoundSticker: View {
 
 /// A pet in the park. The first one stands behind the card that it holds, and the others sit on the hill.
 public struct ParkPet: View {
-    public enum Place { case holding, sitting }
+    public enum Place { case holding, sitting, waving }
     let picture: PetPicture
     let color: PetColor
     let place: Place
@@ -61,13 +61,15 @@ public struct ParkPet: View {
     public var body: some View {
         Group {
             if case .drawing(let animal) = picture {
-                animal.picture(place == .holding ? .face : .sit).frame(width: width)
+                animal.picture(pose).frame(width: width)
             } else {
                 RoundSticker(picture: picture, color: color, side: width * 0.76).stuck(place == .holding ? -5 : 5)
             }
         }
         .accessibilityHidden(true)
     }
+
+    private var pose: Animal.Pose { switch place { case .holding: .face; case .sitting: .sit; case .waving: .wave } }
 }
 
 extension View {

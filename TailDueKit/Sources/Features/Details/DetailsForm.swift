@@ -9,10 +9,11 @@ struct DetailsForm: View {
     @Bindable var model: FormModel<DetailsDraft>
     @State private var opened: String?
     @FocusState private var isTypingChip: Bool
+    @FocusState private var isNaming: Bool
 
     var body: some View {
-        FormSheet(model: model, title: Text("Details"), action: action, opened: opened) {
-            PetFields(name: $model.draft.pet.name, kind: Binding { model.draft.pet.kind } set: { if let kind = $0 { model.draft.pet.kind = kind } }, tint: $model.draft.pet.tint, photo: model.draft.photo) {
+        FormSheet(model: model, title: Text("Details"), action: action, opened: opened, typing: isNaming ? PetFields.namePlace : nil) {
+            PetFields(name: $model.draft.pet.name, kind: Binding { model.draft.pet.kind } set: { if let kind = $0 { model.draft.pet.kind = kind } }, tint: $model.draft.pet.tint, photo: model.draft.photo, isNaming: $isNaming) {
                 model.draft.photo.handle($0)
             }
             LabelledField("Breed", text: $model.draft.pet.breed, kind: .name)

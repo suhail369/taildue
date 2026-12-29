@@ -25,6 +25,8 @@ struct FormSheet<Draft: Fillable, Content: View>: View {
     /// Scrolls to the part with this ID when it opens, because a calendar opens below what is in view.
     var opened: String?
     /// A booklet photo to type from.
+    /// The place of the field that is being typed in, where the button above the keyboard would cover it.
+    var typing: String?
     var page: UUID?
     @ViewBuilder let content: Content
     @Environment(\.dismiss) private var dismiss
@@ -44,6 +46,7 @@ struct FormSheet<Draft: Fillable, Content: View>: View {
                     .page()
                 }
                 .onChange(of: opened) { _, place in if let place { withAnimation { sheet.scrollTo(place, anchor: .bottom) } } }
+                .onChange(of: typing) { _, place in if let place { withAnimation { sheet.scrollTo(place, anchor: UnitPoint(x: 0.5, y: 0.2)) } } }
             }
             .scrollDismissesKeyboard(.interactively)
             .modifier(PageAbove(id: page))

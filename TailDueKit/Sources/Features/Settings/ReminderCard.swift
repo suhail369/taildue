@@ -8,7 +8,7 @@ struct ReminderCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s4) {
-            Text("Reminders").font(.cardTitle).accessibilityAddTraits(.isHeader)
+            IconTitle(Text("Reminders"), app.remindersAreOff ? "bell.slash.fill" : "bell.fill", on: .tileYellow)
             status
             if app.remindersAreOff { TurnOnReminders() }
             VStack(alignment: .leading, spacing: Space.s3) {
@@ -34,14 +34,14 @@ struct ReminderCard: View {
 
     @ViewBuilder private var status: some View {
         if app.remindersAreOff {
-            Labelled(badge: SymbolBadge("bell.slash", color: .ink, fill: .inkSoft)) {
+            VStack(alignment: .leading, spacing: Space.s1) {
                 Text("Reminders are off").font(.rowTitle)
                 (app.permission == .notAsked ? Text("The phone will not tell you when something is due.") : Text("You can turn them on in the phone’s settings, under Notifications."))
                     .font(.detail).foregroundStyle(Color.textQuiet)
             }
             .accessibilityElement(children: .combine)
         } else if app.permission == .on {
-            Labelled(badge: SymbolBadge("bell.fill", color: .ink, fill: .inkSoft)) {
+            VStack(alignment: .leading, spacing: Space.s1) {
                 if let next = app.nextReminder {
                     Text("Next: \(next.day.visit) at \(app.usualHour)").font(.rowTitle)
                     Text(verbatim: next.notice(hour: app.settings.reminders.hour) { _ in nil }.title).font(.detail).foregroundStyle(Color.textQuiet)

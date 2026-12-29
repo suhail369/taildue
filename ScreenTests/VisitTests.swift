@@ -28,11 +28,9 @@ final class VisitTests: ScreenTest {
         // Each pet has its own next date, and what was not given is still due.
         see("Deworming, Kaju, due 14 June 2030")
         dontSee("Overdue")
-        app.tabBars.buttons["Pets"].tap()
-        tap("Vaccination card for Kaju")
+        openCard(of: "Kaju")
         see("Next due 10 Jun 2031")
-        app.navigationBars.buttons["BackButton"].tap()
-        tap("Vaccination card for Bruno")
+        openCard(of: "Bruno")
         see("Next due 10 Jun 2033")
     }
 }

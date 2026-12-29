@@ -10,6 +10,7 @@ struct CardPaper: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             head
+            Color.onPaper.frame(height: 2)
             VStack(alignment: .leading, spacing: Space.s3) {
                 allergies
                 ForEach(card.lines) { line in
@@ -23,12 +24,9 @@ struct CardPaper: View {
             .padding(Space.s4)
             .frame(maxWidth: .infinity, alignment: .leading)
             .foregroundStyle(Color.text)
-            // Paper stays light in dark mode, so what is written on it does too.
-            .environment(\.colorScheme, .light)
-            .background(Color.paper)
         }
-        .clipShape(.rect(cornerRadius: Radius.lg))
-        .overlay { RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(Color.line) }
+        // Paper stays light in dark mode, and so does what is written on it.
+        .stickerPaper()
     }
 
     private var head: some View {
@@ -38,7 +36,7 @@ struct CardPaper: View {
                 VStack(alignment: .leading, spacing: 0) { Text("Vaccination card"); Text("Recorded by the owner") }
             }
             .font(.tag)
-            Labelled(badge: PetFace(kind: card.pet.kind, photo: card.pet.photo, color: .ready(.surface), size: .large)) {
+            Labelled(badge: PetFace(kind: card.pet.kind, photo: card.pet.photo, color: card.color, size: .large)) {
                 Text(verbatim: card.pet.name).font(.question).accessibilityAddTraits(.isHeader)
                 card.pet.identity.font(.detail)
                 if let birth = card.pet.birth { Text("Born \(birth.words)").font(.detail) }
@@ -48,7 +46,7 @@ struct CardPaper: View {
         .foregroundStyle(card.color.text)
         .padding(Space.s4)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(card.color.fill)
+        .background(card.color.fill, in: .rect)
     }
 
     @ViewBuilder private var allergies: some View {

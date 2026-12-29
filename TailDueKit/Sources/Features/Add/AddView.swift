@@ -56,6 +56,11 @@ struct StepPage<Content: View>: View {
     let question: Text
     var help: Text?
     let action: Text
+    var symbol: String?
+    /// The pet above the page. A booklet photo takes its place, and with very large text the questions come first.
+    var pet = ParkPet.Place.holding
+    /// The place of the field that is being typed in.
+    var typing: String?
     @ViewBuilder let content: Content
     @State private var isAskingAboutPast = false
     @Environment(\.dynamicTypeSize) private var textSize
@@ -63,17 +68,11 @@ struct StepPage<Content: View>: View {
     var body: some View {
         ScrollViewReader { page in
             ScrollView {
-                VStack(alignment: .leading, spacing: Space.s4) {
-                    if let progress = model.state.progress { StepBar(step: progress.step, of: progress.of) }
-                    VStack(alignment: .leading, spacing: Space.s1) {
-                        question.font(.question).accessibilityAddTraits(.isHeader)
-                        help?.foregroundStyle(Color.textQuiet)
-                    }
-                    if let page = model.state.page, textSize.isAccessibilitySize { PagePanel(id: page, height: 210).clipShape(.rect(cornerRadius: Radius.md)) }
-                    AdderNote(state: model.pages.state)
-                    content
-                }
-                .page()
+                if model.state.page == nil, !textSize.isAccessibilitySize {
+                    let state = model.state, color = state.tint.color
+                    // While the pet itself is being added, it stands in its own colour.
+                    ParkPage(sky: state.step == .pet ? .of(color) : .day, picture: model.app.photos.picture(kind: state.kind, photo: state.photo.photo), color: color, place: pet) { questions }
+                } else { questions.page() }
             }
             .scrollDismissesKeyboard(.interactively)
             // The calendar opens below the choices, often out of view.
@@ -85,6 +84,10 @@ struct StepPage<Content: View>: View {
                 if case .picked(_?) = when, model.state.dose.nextDue == nil {
                     withAnimation { page.scrollTo(RecordStepView.nextQuestion, anchor: .top) }
                 }
+            }
+            // By itself the page only makes room for the letters, and the button covers the rest of the field.
+            .onChange(of: typing) { _, place in
+                if let place { withAnimation { page.scrollTo(place, anchor: UnitPoint(x: 0.5, y: 0.2)) } }
             }
             // The keyboard takes half of the page.
             .onChange(of: model.state.dose.smallPrint == nil) { _, isClosed in
@@ -99,7 +102,9 @@ struct StepPage<Content: View>: View {
             if model.state.work == .failed {
                 Text("Could not save. Nothing was recorded. Try again.").font(.detail).foregroundStyle(Color.overdue)
             }
-            Button { if model.isMissed { isAskingAboutPast = true } else { model.send(.forward) } } label: { model.missing.flatMap(\.text) ?? action }
+            Button { if model.isMissed { isAskingAboutPast = true } else { model.send(.forward) } } label: {
+                if let missing = model.missing.flatMap(\.text) { missing } else if let symbol { Label { action } icon: { Image(systemName: symbol) } } else { action }
+            }
                 .buttonStyle(.wide())
                 .disabled((model.missing != nil && !model.isMissed) || model.isSaving)
         }
@@ -109,6 +114,19 @@ struct StepPage<Content: View>: View {
         } message: { next in
             // Short, because with very large text a longer one has to be scrolled.
             Text("Check \(next.long) against the booklet first.")
+        }
+    }
+
+    private var questions: some View {
+        VStack(alignment: .leading, spacing: Space.s4) {
+            if let progress = model.state.progress { StepBar(step: progress.step, of: progress.of) }
+            VStack(alignment: .leading, spacing: Space.s1) {
+                question.font(.question).accessibilityAddTraits(.isHeader)
+                help?.foregroundStyle(Color.textQuiet)
+            }
+            if let page = model.state.page, textSize.isAccessibilitySize { PagePanel(id: page, height: 210).clipShape(.rect(cornerRadius: Radius.md)) }
+            AdderNote(state: model.pages.state)
+            content
         }
     }
 }

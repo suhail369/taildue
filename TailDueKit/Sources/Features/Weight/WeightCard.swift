@@ -18,9 +18,25 @@ struct WeightCard: View {
 
     var body: some View {
         let picked = shown.first { $0.id == chosen }, last = all[all.count - 1]
+        let graph = WeightGraph(shown, span: span, today: app.today, unit: unit)
+        VStack(alignment: .leading, spacing: 0) {
+            Group {
+                if graph != nil { headline(picked ?? last, detail: picked?.day.long ?? unit.change(from: shown[0], to: last, today: app.today), isPicked: picked != nil) }
+                else { headline(last, detail: last.day.long, isPicked: false) }
+            }
+            .foregroundStyle(Color.text)
+            .padding(Space.s4)
+            .background(Color.tileGreen, in: .rect)
+            below(graph).padding(Space.s4).frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .background(Color.surface)
+        .clipShape(.rect(cornerRadius: Radius.lg))
+        .overlay { RoundedRectangle(cornerRadius: Radius.lg).strokeBorder(Color.line) }
+    }
+
+    private func below(_ graph: WeightGraph?) -> some View {
         VStack(alignment: .leading, spacing: Space.s3) {
-            if let graph = WeightGraph(shown, span: span, today: app.today, unit: unit) {
-                headline(picked ?? last, detail: picked?.day.long ?? unit.change(from: shown[0], to: last, today: app.today), isPicked: picked != nil)
+            if let graph {
                 line(graph)
                 if textSize.isAccessibilitySize { Text(verbatim: inWords).font(.detail).foregroundStyle(Color.textQuiet).accessibilityHidden(true) }
                 if graph.hasGap {
@@ -30,22 +46,20 @@ struct WeightCard: View {
                     }
                 }
             } else {
-                headline(last, detail: last.day.long, isPicked: false)
                 span.tooFew(shown.count).font(.detail).foregroundStyle(Color.textQuiet)
             }
         }
-        .card()
     }
 
     private func headline(_ weight: Weight, detail: String, isPicked: Bool) -> some View {
         Beside {
             VStack(alignment: .leading, spacing: 0) {
                 Text(verbatim: unit.text(weight.grams)).font(.screenTitle)
-                Text(verbatim: detail).font(.detail).foregroundStyle(Color.textQuiet)
+                Text(verbatim: detail).font(.detail)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
-            if isPicked, let edit { Button("Edit") { edit(weight) }.buttonStyle(.chip()) }
+            if isPicked, let edit { Button("Edit") { edit(weight) }.buttonStyle(.chip(onCard: true)) }
         }
     }
 

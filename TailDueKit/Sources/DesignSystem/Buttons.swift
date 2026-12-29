@@ -3,7 +3,7 @@ import SwiftUI
 /// A full-width button. One `main` per screen.
 public struct WideButtonStyle: ButtonStyle {
     public enum Kind {
-        case main, second, quiet, danger, onDeep, quietOnDeep
+        case main, second, quiet, danger, onDeep
     }
     let kind: Kind
 
@@ -47,7 +47,6 @@ public struct WideButtonStyle: ButtonStyle {
             case .second, .quiet: .ink
             case .danger: .overdue
             case .onDeep: .inkDeep
-            case .quietOnDeep: .onDeep
             }
         }
 
@@ -57,7 +56,7 @@ public struct WideButtonStyle: ButtonStyle {
             case .second: .inkSoft
             case .danger: .overdueSoft
             case .onDeep: .onDeep
-            case .quiet, .quietOnDeep: .clear
+            case .quiet: .clear
             }
         }
     }
@@ -104,6 +103,8 @@ public struct ButtonPair: Layout {
 public struct ChipStyle: ButtonStyle {
     let isOn: Bool
     let onCard: Bool
+    /// Takes all the width it gets.
+    let isWide: Bool
 
     public func makeBody(configuration: Configuration) -> some View {
         HStack(spacing: Space.s1) {
@@ -113,7 +114,7 @@ public struct ChipStyle: ButtonStyle {
         .font(.system(.subheadline, design: .rounded, weight: .semibold))
         .padding(.horizontal, Space.s4)
         .padding(.vertical, 10)
-        .frame(minHeight: Space.target)
+        .frame(maxWidth: isWide ? .infinity : nil, minHeight: Space.target)
         .foregroundStyle(isOn ? Color.onInk : .ink)
         .background(isOn ? Color.action : onCard ? .surface : .inkSoft, in: .rect(cornerRadius: Radius.tile))
         .contentShape(.rect)
@@ -122,7 +123,7 @@ public struct ChipStyle: ButtonStyle {
 }
 
 extension ButtonStyle where Self == ChipStyle {
-    public static func chip(isOn: Bool = false, onCard: Bool = false) -> ChipStyle { ChipStyle(isOn: isOn, onCard: onCard) }
+    public static func chip(isOn: Bool = false, onCard: Bool = false, isWide: Bool = false) -> ChipStyle { ChipStyle(isOn: isOn, onCard: onCard, isWide: isWide) }
 }
 
 /// Puts chips next to each other and starts a new line when they no longer fit.

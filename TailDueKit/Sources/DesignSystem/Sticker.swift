@@ -17,7 +17,7 @@ public enum StickerMark {
 
 extension View {
     /// Paper with a dark outline and a white cut edge. It looks the same in dark mode, and so does the colour of the pet on it.
-    func stickerPaper() -> some View {
+    public func stickerPaper() -> some View {
         let shape = RoundedRectangle(cornerRadius: Radius.md)
         return background(Color.paper)
             .clipShape(shape)
@@ -42,12 +42,13 @@ public struct DoseSticker<Lead: View>: View {
     let mark: StickerMark
     let batch: StickerText
     let lands: Bool
+    let turn: Double
     let lead: Lead
     @Environment(\.dynamicTypeSize) private var textSize
 
-    public init(title: StickerText, detail: Text, symbol: String? = nil, color: PetColor, dueTitle: Text = Text("Next due"), nextDue: StickerText, stampTitle: Text = Text("Given"), mark: StickerMark, batch: StickerText = .none, lands: Bool = false, @ViewBuilder lead: () -> Lead) {
+    public init(title: StickerText, detail: Text, symbol: String? = nil, color: PetColor, dueTitle: Text = Text("Next due"), nextDue: StickerText, stampTitle: Text = Text("Given"), mark: StickerMark, batch: StickerText = .none, lands: Bool = false, turn: Double = 0, @ViewBuilder lead: () -> Lead) {
         (self.title, self.detail, self.symbol, self.color) = (title, detail, symbol, color)
-        (self.dueTitle, self.nextDue, self.stampTitle, self.mark, self.batch, self.lands, self.lead) = (dueTitle, nextDue, stampTitle, mark, batch, lands, lead())
+        (self.dueTitle, self.nextDue, self.stampTitle, self.mark, self.batch, self.lands, self.turn, self.lead) = (dueTitle, nextDue, stampTitle, mark, batch, lands, turn, lead())
     }
 
     public var body: some View {
@@ -62,6 +63,8 @@ public struct DoseSticker<Lead: View>: View {
             .overlay(alignment: .top) { Color.onPaper.frame(height: 2) }
         }
         .stickerPaper()
+        // A very large one would stick out at the corners.
+        .rotationEffect(.degrees(textSize.isAccessibilitySize ? 0 : turn))
         .accessibilityElement(children: .combine)
     }
 

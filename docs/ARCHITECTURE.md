@@ -4,7 +4,7 @@
 App            starts the app and connects the real parts
 └ TailDueKit   one local Swift package
   ├ Features      screens: Add, Visit, Due, Pets, Details, Licence, Weight, Vets, Booking, Booklet, Card, Backup, how a pet looks, plus the shared AppModel
-  ├ DesignSystem  colours, spacing, buttons, sticker, tags
+  ├ DesignSystem  colours, spacing, buttons, stickers, tags, the park and the drawn animals
   ├ Services      SwiftData storage, photo files, backup files, notifications, drafts
   └ Domain        the rules: dates, due list, reminder plan, adding flow, visits, weights and their graph, birthdays, allergies and notes, city licences, booklet photos, vets and booking, the vaccination card and its pages, backup and restore
 ```

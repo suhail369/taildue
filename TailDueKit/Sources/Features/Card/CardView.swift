@@ -4,20 +4,6 @@ import SwiftUI
 
 struct OpenCard: Hashable { let pet: UUID }
 
-/// The way to a pet's card, from the list and from its page. Not there while the card would be empty.
-struct CardChip: View {
-    let pet: Pet
-    @Environment(AppModel.self) private var app
-
-    var body: some View {
-        if VaccineCard(of: pet, in: app.records, on: app.today) != nil {
-            NavigationLink(value: OpenCard(pet: pet.id)) { Text("Card") }
-                .buttonStyle(.chip())
-                .accessibilityLabel(Text("Vaccination card for \(pet.name)"))
-        }
-    }
-}
-
 /// A pet's proof, to show at a clinic, a kennel or a groomer.
 struct CardView: View {
     let id: UUID

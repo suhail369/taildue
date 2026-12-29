@@ -29,7 +29,7 @@ private struct TripLimitCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s4) {
-            CardHead("One trip for several pets", detail: "The due list says when pets are due this close together. It shows the dates and never suggests moving one.")
+            CardHead("One trip for several pets", "car.fill", on: .petSky, detail: "The due list says when pets are due this close together. It shows the dates and never suggests moving one.")
             Choices(TripLimit.allCases, chosen: app.settings.trip, narrowest: 68) { limit in
                 if let days = limit.days { Text("\(days) days") } else { Text("Off") }
             } choose: { limit in app.change { $0.trip = limit } }
@@ -43,7 +43,7 @@ private struct WeightUnitCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s4) {
-            CardHead("Weights", detail: WeightUnit.ofThisPhone == .kg ? "Automatic follows the phone’s region, which uses kilograms. Weights you added before are shown in the same unit."
+            CardHead("Weights", "scalemass.fill", on: .tileGreen, detail: WeightUnit.ofThisPhone == .kg ? "Automatic follows the phone’s region, which uses kilograms. Weights you added before are shown in the same unit."
                 : "Automatic follows the phone’s region, which uses pounds. Weights you added before are shown in the same unit.")
             Choices([nil] + WeightUnit.allCases, chosen: app.settings.unit, narrowest: 98) { unit in
                 switch unit {
@@ -62,7 +62,7 @@ private struct LanguageCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s4) {
-            CardHead("Language", detail: "Automatic follows the phone. Choosing one here changes only TailDue, not the phone.")
+            CardHead("Language", "globe", on: .petLilac, detail: "Automatic follows the phone. Choosing one here changes only TailDue, not the phone.")
             Choices([nil] + AppLanguage.allCases, chosen: app.language, narrowest: 98) { language in
                 // Each by its own name, so an owner who cannot read the one in use still finds theirs.
                 switch language {
@@ -83,7 +83,7 @@ private struct BackupRow: View {
         let copies = app.backup.copies
         Button { app.backup.page = .overview } label: {
             Opening {
-                Labelled(badge: SymbolBadge("folder.fill", color: .ink, fill: .inkSoft)) {
+                Labelled(badge: SymbolBadge("folder.fill", on: .tilePink)) {
                     Text("Backup").font(.rowTitle)
                     if copies.folder == nil {
                         Text("Your records are only on this phone").font(.detail).foregroundStyle(Color.textQuiet)
@@ -104,7 +104,7 @@ private struct PrivacyRow: View {
     var body: some View {
         NavigationLink(value: OpenPrivacy()) {
             Opening {
-                Labelled(badge: SymbolBadge("hand.raised.fill", color: .ink, fill: .inkSoft)) {
+                Labelled(badge: SymbolBadge("hand.raised.fill", on: .petSlate)) {
                     Text("Privacy").font(.rowTitle)
                     Text("What stays on the phone, and what leaves it").font(.detail).foregroundStyle(Color.textQuiet)
                 }
@@ -132,13 +132,15 @@ private struct About: View {
 
 struct CardHead: View {
     let title: LocalizedStringKey
+    let symbol: String
+    let fill: Color
     let detail: LocalizedStringKey
 
-    init(_ title: LocalizedStringKey, detail: LocalizedStringKey) { (self.title, self.detail) = (title, detail) }
+    init(_ title: LocalizedStringKey, _ symbol: String, on fill: Color, detail: LocalizedStringKey) { (self.title, self.symbol, self.fill, self.detail) = (title, symbol, fill, detail) }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: Space.s1) {
-            Text(title).font(.cardTitle).accessibilityAddTraits(.isHeader)
+        VStack(alignment: .leading, spacing: Space.s2) {
+            IconTitle(Text(title), symbol, on: fill)
             Text(detail).font(.detail).foregroundStyle(Color.textQuiet)
         }
     }

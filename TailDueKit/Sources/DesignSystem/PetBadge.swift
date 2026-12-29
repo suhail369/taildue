@@ -13,7 +13,7 @@ public enum PetPicture {
 
 /// The pet's photo, or its animal until there is one, on the pet's colour. The name is always written next to it.
 public struct PetBadge: View {
-    public enum Size { case small, regular, large }
+    public enum Size { case regular, large }
     let picture: PetPicture
     let color: PetColor
     @ScaledMetric private var side: CGFloat
@@ -21,7 +21,6 @@ public struct PetBadge: View {
     public init(_ picture: PetPicture, color: PetColor, size: Size = .regular) {
         (self.picture, self.color) = (picture, color)
         _side = switch size {
-        case .small: ScaledMetric(wrappedValue: 40, relativeTo: .headline)
         case .regular: ScaledMetric(wrappedValue: 52, relativeTo: .title2)
         case .large: ScaledMetric(wrappedValue: 92, relativeTo: .largeTitle)
         }

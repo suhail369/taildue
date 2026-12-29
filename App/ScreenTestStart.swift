@@ -80,7 +80,7 @@ enum ScreenTestStart {
         add(.deworming, "", to: chikoo, given: [Day(2030, 3, 11), Day(2029, 12, 11)], next: Day(2030, 6, 11))
         add(.vaccine, "Tricat", to: princess, given: [Day(2030, 2, 3)], next: Day(2031, 2, 3))
         add(.vaccine, "Rabies", to: moti, given: [Day(2029, 7, 1), Day(2028, 7, 1)], next: Day(2030, 7, 1))
-        changes += [Weight(id: UUID(), petID: simba.id, day: Day(2030, 6, 1), grams: 12_400, recorded: long)].map { .saveWeight($0) }
+        for (day, grams) in [(Day(2030, 1, 5), 10_900), (Day(2030, 3, 20), 11_700), (Day(2030, 6, 1), 12_400)] { changes.append(.saveWeight(Weight(id: UUID(), petID: simba.id, day: day, grams: grams, recorded: long))) }
         return changes
     }
 }

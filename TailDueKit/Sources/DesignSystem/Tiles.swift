@@ -21,23 +21,28 @@ public struct TileStyle: ButtonStyle {
     let alignment: Alignment
     /// Possible, but rarely what the owner wants.
     let isQuiet: Bool
+    /// A soft colour of its own, for something that opens at once instead of being chosen.
+    let fill: Color?
 
-    public func makeBody(configuration: Configuration) -> some View { Face(isOn: isOn, alignment: alignment, isQuiet: isQuiet, configuration: configuration) }
+    public func makeBody(configuration: Configuration) -> some View { Face(isOn: isOn, alignment: alignment, isQuiet: isQuiet, fill: fill, configuration: configuration) }
 
     private struct Face: View {
         let isOn: Bool
         let alignment: Alignment
         let isQuiet: Bool
+        let fill: Color?
         let configuration: Configuration
 
         var body: some View {
+            let shape = RoundedRectangle(cornerRadius: Radius.md)
             configuration.label
                 .font(.system(.subheadline, design: .rounded, weight: .semibold))
                 .multilineTextAlignment(alignment == .center ? .center : .leading)
                 .padding(Space.s2)
                 .frame(maxWidth: .infinity, minHeight: 60, maxHeight: .infinity, alignment: alignment)
-                .foregroundStyle(isOn ? Color.onInk : isQuiet ? .textQuiet : .ink)
-                .background(isOn ? Color.action : isQuiet ? .panel : .inkSoft, in: .rect(cornerRadius: Radius.md))
+                .foregroundStyle(isOn ? Color.onInk : isQuiet ? .textQuiet : .text)
+                .background(isOn ? Color.action : isQuiet ? .panel : fill ?? .surface, in: shape)
+                .overlay { if !isOn, !isQuiet, fill == nil { shape.strokeBorder(Color.lineStrong, lineWidth: 1.5) } }
                 .overlay(alignment: .topTrailing) {
                     // It stays small, because next to larger text it would cover the last letter.
                     if isOn { Image(systemName: "checkmark.circle.fill").imageScale(.small).dynamicTypeSize(...DynamicTypeSize.large).foregroundStyle(Color.onInk).padding(Space.s1).accessibilityHidden(true) }
@@ -49,5 +54,5 @@ public struct TileStyle: ButtonStyle {
 }
 
 extension ButtonStyle where Self == TileStyle {
-    public static func tile(isOn: Bool, alignment: Alignment = .center, isQuiet: Bool = false) -> TileStyle { TileStyle(isOn: isOn, alignment: alignment, isQuiet: isQuiet) }
+    public static func tile(isOn: Bool, alignment: Alignment = .center, isQuiet: Bool = false, fill: Color? = nil) -> TileStyle { TileStyle(isOn: isOn, alignment: alignment, isQuiet: isQuiet, fill: fill) }
 }

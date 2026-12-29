@@ -12,9 +12,7 @@ struct StickerPreview: View {
         let state = model.state
         if !textSize.isAccessibilitySize, state.page == nil {
             DoseSticker(title: item.map { .filled($0.title) } ?? .blank, detail: Text(verbatim: state.name), symbol: item?.symbol, color: state.tint.color,
-                        nextDue: next.map { .filled(Text($0.short)) } ?? .blank, mark: state.dose.isNotYet ? .notYet : .toStamp(state.dose.given.map { Text($0.short) }), batch: batch) {
-                PetFace(kind: state.kind, photo: state.photo.photo, color: .ready(.surface))
-            }
+                        nextDue: next.map { .filled(Text($0.short)) } ?? .blank, mark: state.dose.isNotYet ? .notYet : .toStamp(state.dose.given.map { Text($0.short) }), batch: batch, turn: -2) {}
             .animation(.snappy, value: state)
             // An empty stamp would be read out as "Given". The questions around it already say what is known.
             .accessibilityElement(children: .ignore)

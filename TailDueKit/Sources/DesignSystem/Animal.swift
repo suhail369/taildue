@@ -11,6 +11,8 @@ public enum Animal: String, CaseIterable, Sendable {
         /// Laid over the edge of a card, so that the animal seems to hold it.
         case paws
         case sit
+        /// Sitting with its eyes closed and one paw up, for something that worked out.
+        case wave
     }
 
     /// The name of the pet always stands near it, so the picture itself is not read out.
