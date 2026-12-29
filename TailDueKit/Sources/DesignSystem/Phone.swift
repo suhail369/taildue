@@ -66,6 +66,15 @@ public struct ShareSheet: View {
 }
 
 public enum PhoneSettings {
+    /// The page of this app, with its permissions.
+    public static var app: URL? {
+        #if canImport(UIKit)
+        URL(string: UIApplication.openSettingsURLString)
+        #else
+        nil
+        #endif
+    }
+
     public static var notifications: URL? {
         #if canImport(UIKit)
         URL(string: UIApplication.openNotificationSettingsURLString)

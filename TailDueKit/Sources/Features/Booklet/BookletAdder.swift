@@ -1,18 +1,16 @@
 import DesignSystem
 import Domain
 import Observation
-import PhotosUI
 import SwiftUI
 
-/// Carries out what `BookletImport` decides. The phone's own picker runs outside the app, so TailDue gets only the chosen photos
-/// and needs no permission. The work goes on when the owner leaves the screen.
+/// Carries out what `BookletImport` decides. The work goes on when the owner leaves the screen.
 @Observable final class BookletAdder {
     private(set) var state = BookletImport()
-    @ObservationIgnored private var items: [PhotosPickerItem] = []
+    @ObservationIgnored private var items: [NewPhoto] = []
     @ObservationIgnored private var finished: ([UUID]) -> Void = { _ in }
 
     /// `finished` gets the photos that are in the booklet now. The ones that failed are counted in `state`.
-    func add(_ chosen: [PhotosPickerItem], to pet: UUID, app: AppModel, finished: @escaping ([UUID]) -> Void = { _ in }) {
+    func add(_ chosen: [NewPhoto], to pet: UUID, app: AppModel, finished: @escaping ([UUID]) -> Void = { _ in }) {
         guard !chosen.isEmpty else { return }
         items = state.isAdding ? items + chosen : chosen
         self.finished = finished
@@ -25,7 +23,7 @@ import SwiftUI
             case .keep(let index, let id):
                 let item = items[index]
                 Task {
-                    let picture = try? await item.loadTransferable(type: Data.self)
+                    let picture = await item.file()
                     let isKept = if let picture { await app.photos.keepPage(picture, as: id) } else { false }
                     send(isKept ? .kept(id) : .notKept(id), pet, app)
                 }

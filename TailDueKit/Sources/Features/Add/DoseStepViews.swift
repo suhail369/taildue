@@ -41,6 +41,7 @@ struct StickerStepView: View {
         let isEmpty = model.app.records.booklet(of: model.state.petID).isEmpty
         return PhotoOffer(title: isEmpty ? Text("Add photos of the booklet") : Text("Use a booklet photo"),
                           detail: isEmpty ? Text("Type from the photo now, or add the dates later.") : Text("It stays in view while you type.")) { model.isChoosingPhoto = true }
+            .photoChoice(for: model)
     }
 
     /// The newest sticker is enough to start. After that the owner may add anything, also an older one.
@@ -83,7 +84,7 @@ struct RecordStepView: View {
     var body: some View {
         StepPage(model: model, question: Text("New dose for \(model.state.name)"), action: Text("Record as given")) {
             StickerPreview(model: model)
-            if model.state.page == nil, !model.pages.state.isAdding { PhotoOffer(title: Text("Add a photo of the sticker"), detail: nil) { model.isChoosingPhoto = true } }
+            if model.state.page == nil, !model.pages.state.isAdding { PhotoOffer(title: Text("Add a photo of the sticker"), detail: nil) { model.isChoosingPhoto = true }.photoChoice(for: model) }
             GivenField(when: model.state.dose.when, allowsNotYet: false) { model.send(.when($0)) }
             DoseGiver(model: model).padding(.top, Space.s3)
             Text("What next date did the vet write?").font(.rowTitle).accessibilityAddTraits(.isHeader).padding(.top, Space.s3).id(Self.nextQuestion)

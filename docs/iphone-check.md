@@ -31,5 +31,8 @@ These could not be checked in the simulator. The first four matter most.
 | 10 | **Hindi.** Choose हिन्दी in Settings and type a pet's name on a Hindi keyboard. | The name looks right everywhere, also on the PDF. |
 | 11 | **First minute.** Give the phone to somebody who has not seen the app. | They have a pet and its next date in without help. Note where they stop. |
 | 12 | **Crop.** Choose a photo of a pet. Zoom with two fingers, move it with one, then tap "Use this photo". | The photo follows the fingers without delay. Exactly what was in the circle is the pet's picture. |
+| 13 | **Camera, first time.** On a pet's page tap "Add photos", then "Take a photo". | Only now the phone asks for the camera, and says what for. After "Allow" the camera opens. |
+| 14 | **Camera, booklet.** Take a photo of a page with a small batch number, upright and with the phone turned. | The page stands upright in the app. Zoomed in, you can read the number. |
+| 15 | **Camera, pet.** Take a photo for a pet with the back camera, and one with the front camera. | "Move and zoom" opens at once. The picture is upright. |
 
 Write down what happened, with a screenshot when something looks wrong.

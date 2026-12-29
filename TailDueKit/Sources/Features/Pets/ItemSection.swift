@@ -37,13 +37,12 @@ struct ItemSection: View {
                     Button("Record as given") { app.record(item, for: pet) }
                     Button(next == nil ? "Add the next date" : "Change the date") { app.setDate(of: item, for: pet) }
                     if let entry { visitChip(entry) }
-                    if let newest = doses.first, newest.photo == nil { Button("Add a photo", systemImage: "photo.badge.plus") { choose(for: newest) } }
+                    if let newest = doses.first, newest.photo == nil { Button("Add a photo", systemImage: "photo.badge.plus") { choose(for: newest) }.modifier(choice(for: newest)) }
                 }
                 .buttonStyle(.chip())
             }
         }
         .padding(.top, Space.s4)
-        .photoChoice(isOpen: $isChoosing, for: pet.id, current: nil, adder: adder) { if let photo = $0 { link(photo) } }
         .alert("Could not save. Nothing was changed.", isPresented: $saveFailed) {}
     }
 
@@ -65,6 +64,7 @@ struct ItemSection: View {
                         Button { choose(for: dose) } label: { Image(systemName: "photo.badge.plus").foregroundStyle(Color.ink).dynamicTypeSize(...DynamicTypeSize.accessibility1).frame(width: 44, height: 44).contentShape(.rect) }
                             .buttonStyle(.plain)
                             .accessibilityLabel(Text("Add a photo to the dose of \(dose.given.long)"))
+                            .modifier(choice(for: dose))
                     }
                 }
             }
@@ -74,6 +74,11 @@ struct ItemSection: View {
     // MARK: Photos
 
     private func choose(for dose: Dose) { (self.dose, isChoosing) = (dose, true) }
+
+    /// On the button itself, so what opens points at it.
+    private func choice(for dose: Dose) -> PhotoChoice {
+        PhotoChoice(isOpen: Binding { isChoosing && self.dose?.id == dose.id } set: { isChoosing = $0 }, pet: pet.id, current: nil, limit: 1, adder: adder) { if let photo = $0 { link(photo) } }
+    }
 
     private func link(_ photo: UUID) {
         // Looked up again, because it may have changed while the photo was being added.

@@ -36,6 +36,21 @@ public protocol SharedFiles: Sendable {
     func removeAll() async
 }
 
+public enum CameraPermission: Equatable, Sendable {
+    case notAsked, on, off
+    /// By Screen Time or a company that manages the phone. The owner cannot change it.
+    case blocked
+}
+
+/// Whether the camera may be used. The camera on the screen is the phone's own.
+public protocol CameraAccess: Sendable {
+    /// A simulator has none.
+    var isThere: Bool { get }
+    func permission() -> CameraPermission
+    /// Shows the phone's own question, the first time only.
+    func ask() async -> CameraPermission
+}
+
 public enum ReminderPermission: Equatable, Sendable { case notAsked, on, off }
 
 public struct Notice: Equatable, Sendable {

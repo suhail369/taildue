@@ -10,6 +10,7 @@ final class PhotoTests: ScreenTest {
         see("Born 14 June 2022")
         app.navigationBars.buttons["Edit"].tap()
         tap("Add a photo")
+        tap("Choose a photo")
         choosePhoto()
 
         see("Move and zoom")
@@ -34,12 +35,5 @@ final class PhotoTests: ScreenTest {
         XCTAssert(save.isEnabled)
         save.tap()
         XCTAssert(app.navigationBars.buttons["Edit"].waitForExistence(timeout: 5), "The pet was not saved")
-    }
-
-    /// The picker is a part of iOS that runs beside the app. The simulator comes with a few photos.
-    private func choosePhoto() {
-        let photos = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo,'"))
-        XCTAssert(photos.firstMatch.waitForExistence(timeout: 15), "The phone's photos did not open")
-        photos.element(boundBy: 1).tap()
     }
 }

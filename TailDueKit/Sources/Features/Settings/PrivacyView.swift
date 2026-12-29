@@ -20,7 +20,8 @@ struct PrivacyView: View {
                     "If the phone makes its own backup, for example to iCloud, your records are part of it.",
                 ])
                 part("Photos", [
-                    "The app sees only the photos you choose. It keeps a copy without the place where the photo was taken.",
+                    "The app sees only the photos you choose or take in it. It keeps a copy without the place where the photo was taken.",
+                    "The camera is on only while you take a photo.",
                 ])
                 part("Contacts", [
                     "The app sees only the one contact you choose for a vet, never the whole address book.",

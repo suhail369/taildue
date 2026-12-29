@@ -13,7 +13,7 @@ enum MadeUp {
     }()
 
     static func app(_ reminders: any ReminderCenter, store: OneStore = OneStore(), backups: any BackupPlace = NoBackups(), now: @escaping @Sendable () -> Date = { today.date(hour: 12, in: .gmt) }) -> AppModel {
-        AppModel(openStore: { store }, drafts: NoDrafts(), photos: NoPhotos(), files: NoFiles(), backups: backups, reminders: reminders, preferences: FirstPreferences(),
+        AppModel(openStore: { store }, drafts: NoDrafts(), photos: NoPhotos(), files: NoFiles(), backups: backups, camera: NoCamera(), reminders: reminders, preferences: FirstPreferences(),
                  clock: AppClock(now: now, timeZone: { .gmt }, newID: { UUID() }))
     }
 }
@@ -55,6 +55,12 @@ struct NoPhotos: PhotoStore {
     func picture(_ id: UUID) async -> Data? { nil }
     func remove(_ id: UUID) async {}
     func removeAll(except used: Set<UUID>) async {}
+}
+
+struct NoCamera: CameraAccess {
+    let isThere = false
+    func permission() -> CameraPermission { .notAsked }
+    func ask() async -> CameraPermission { .off }
 }
 
 struct NoFiles: SharedFiles {

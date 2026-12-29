@@ -8,7 +8,8 @@ Run update-text.sh first when text in the app has changed.
 """
 import csv, glob, json, re, sys
 
-CATALOG, SHEET = "App/Localizable.xcstrings", "docs/hindi-review.csv"
+# The second one holds what the phone itself says when it asks for a permission. There the English is a text of its own.
+CATALOGS, SHEET = ["App/Localizable.xcstrings", "App/InfoPlist.xcstrings"], "docs/hindi-review.csv"
 COLUMNS = ["Where", "English", "Hindi", "Better Hindi (leave empty if it is right)"]
 VALUE = r"%(?:\d+\$)?(?:@|lld)"
 
@@ -27,18 +28,25 @@ def place(text, sources):
 
 
 def load():
-    with open(CATALOG, encoding="utf-8") as file:
-        return json.load(file)
+    return {name: json.load(open(name, encoding="utf-8")) for name in CATALOGS}
+
+
+def texts(catalogs):
+    """Every English text with its Hindi."""
+    for name, catalog in catalogs.items():
+        for key, entry in catalog["strings"].items():
+            languages = entry.get("localizations", {})
+            english = languages.get("en", {}).get("stringUnit", {}).get("value", key)
+            yield name, english, languages.get("hi", {}).get("stringUnit")
 
 
 def export():
     names = sorted(glob.glob("TailDueKit/Sources/**/*.swift", recursive=True))
     sources = [(name.split("Sources/")[1].removeprefix("Features/").removesuffix(".swift"), open(name, encoding="utf-8").read()) for name in names]
     rows = []
-    for text, entry in load()["strings"].items():
-        unit = entry.get("localizations", {}).get("hi", {}).get("stringUnit")
+    for name, text, unit in texts(load()):
         if text and unit and unit["state"] != "translated":
-            rows.append([place(text, sources), text, unit["value"], ""])
+            rows.append(["Question by the phone" if "InfoPlist" in name else place(text, sources), text, unit["value"], ""])
     # With a mark at the start, Excel shows Hindi letters too.
     with open(SHEET, "w", encoding="utf-8-sig", newline="") as file:
         csv.writer(file).writerows([COLUMNS] + sorted(rows))
@@ -46,11 +54,12 @@ def export():
 
 
 def take_back(path):
-    catalog, wrong, better, approved = load(), [], 0, 0
+    catalogs, wrong, better, approved = load(), [], 0, 0
+    known = {text: unit for _, text, unit in texts(catalogs)}
     with open(path, encoding="utf-8-sig", newline="") as file:
         for row in csv.DictReader(file):
             text, shown, new = row["English"], row["Hindi"], (row[COLUMNS[3]] or "").strip()
-            unit = catalog["strings"].get(text, {}).get("localizations", {}).get("hi", {}).get("stringUnit")
+            unit = known.get(text)
             if not unit or unit["value"] != shown:
                 wrong.append(f"Changed in the app since the sheet was made: {text}")
             elif new and values(new) != values(text):
@@ -58,8 +67,9 @@ def take_back(path):
             else:
                 better, approved = better + bool(new), approved + (not new)
                 unit.update(state="translated", value=new or shown)
-    with open(CATALOG, "w", encoding="utf-8") as file:
-        file.write(json.dumps(catalog, ensure_ascii=False, indent=2, separators=(",", " : ")))
+    for name, catalog in catalogs.items():
+        with open(name, "w", encoding="utf-8") as file:
+            file.write(json.dumps(catalog, ensure_ascii=False, indent=2, separators=(",", " : ")))
     print(f"{better} improved, {approved} approved, {len(wrong)} not taken over", *wrong, sep="\n")
 
 

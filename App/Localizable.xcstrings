@@ -1288,6 +1288,16 @@
         }
       }
     },
+    "Add a new photo" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "नई फ़ोटो जोड़ें"
+          }
+        }
+      }
+    },
     "Add a note" : {
       "localizations" : {
         "hi" : {
@@ -2428,6 +2438,16 @@
         }
       }
     },
+    "Choose a photo you already took, or allow the camera in the phone’s settings. TailDue then starts again, so save first what you typed." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "पहले से ली हुई कोई फ़ोटो चुनें, या फ़ोन की सेटिंग में कैमरे की इजाज़त दें। इसके बाद TailDue दोबारा शुरू होगा, इसलिए जो टाइप किया है उसे पहले सेव कर लें।"
+          }
+        }
+      }
+    },
     "Choose another day" : {
       "localizations" : {
         "hi" : {
@@ -2468,22 +2488,22 @@
         }
       }
     },
-    "Choose from the photo library" : {
-      "localizations" : {
-        "hi" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "फ़ोटो लाइब्रेरी से चुनें"
-          }
-        }
-      }
-    },
     "Choose pets" : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "पालतू चुनें"
+          }
+        }
+      }
+    },
+    "Choose photos" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोटो चुनें"
           }
         }
       }
@@ -3454,12 +3474,12 @@
         }
       }
     },
-    "Keep the paper booklet on your phone. Take photos of the pages with the Camera app, then add them here." : {
+    "Keep the paper booklet on your phone. Take photos of its pages, or choose photos you already have." : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "कागज़ की पुस्तिका अपने फ़ोन में रखें। कैमरा ऐप से पन्नों की फ़ोटो लें, फिर यहाँ जोड़ें।"
+            "value" : "कागज़ की पुस्तिका अपने फ़ोन में रखें। उसके पन्नों की फ़ोटो लें, या पहले से ली हुई फ़ोटो चुनें।"
           }
         }
       }
@@ -5738,6 +5758,16 @@
         }
       }
     },
+    "TailDue cannot use the camera" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "TailDue कैमरा इस्तेमाल नहीं कर सकता"
+          }
+        }
+      }
+    },
     "TailDue could not open your records" : {
       "localizations" : {
         "hi" : {
@@ -5774,6 +5804,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "TailDue हर अगली तारीख याद दिलाएगा।"
+          }
+        }
+      }
+    },
+    "Take a photo" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोटो लें"
           }
         }
       }
@@ -5878,12 +5918,12 @@
         }
       }
     },
-    "The app sees only the photos you choose. It keeps a copy without the place where the photo was taken." : {
+    "The app sees only the photos you choose or take in it. It keeps a copy without the place where the photo was taken." : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ऐप सिर्फ़ आपकी चुनी हुई फ़ोटो देखता है। वह उसकी कॉपी रखता है, जिसमें फ़ोटो लेने की जगह नहीं होती।"
+            "value" : "ऐप सिर्फ़ वे फ़ोटो देखता है, जो आप चुनते हैं या इसमें लेते हैं। वह उनकी कॉपी रखता है, जिसमें फ़ोटो लेने की जगह नहीं होती।"
           }
         }
       }
@@ -5894,6 +5934,26 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "बैकअप नहीं खुल सका। अगर वह iCloud Drive में है, तो इंटरनेट कनेक्शन देखें, फिर दोबारा कोशिश करें।"
+          }
+        }
+      }
+    },
+    "The camera is blocked on this phone, for example by Screen Time. Choose a photo you already took." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "इस फ़ोन पर कैमरे पर रोक लगी है, जैसे स्क्रीन टाइम से। पहले से ली हुई कोई फ़ोटो चुनें।"
+          }
+        }
+      }
+    },
+    "The camera is on only while you take a photo." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "कैमरा सिर्फ़ तभी चालू रहता है, जब आप फ़ोटो ले रहे हों।"
           }
         }
       }
@@ -7472,6 +7532,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "ज़ूम"
+          }
+        }
+      }
+    },
+    "Photos you take are kept only in TailDue." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आप जो फ़ोटो लेंगे, वे सिर्फ़ TailDue में रहेंगी।"
           }
         }
       }

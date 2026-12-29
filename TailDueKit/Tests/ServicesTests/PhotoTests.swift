@@ -42,7 +42,8 @@ struct PhotoTests {
     }
 
     /// Four colours in the corners, also as a phone stores it when held upright: on its side, with a note which way is up.
-    @Test(arguments: [1, 3, 6, 8]) func theChosenPartIsKept(orientation: Int) async throws {
+    /// The front camera can store it as in a mirror, so all eight ways are tried.
+    @Test(arguments: 1...8) func theChosenPartIsKept(orientation: Int) async throws {
         let folder = FileManager.default.temporaryDirectory.appending(path: "taildue-\(UUID())"), photos = FilePhotoStore(folder: folder)
         defer { try? FileManager.default.removeItem(at: folder) }
         // As it is seen: red and green above, blue and white below.
@@ -71,6 +72,11 @@ struct PhotoTests {
         // 6: the first row is the right side, the first column the top. 8: the first row is the left side, the first column the bottom.
         case 6: [red, blue, green, white]
         case 8: [white, green, blue, red]
+        // The same four as seen in a mirror.
+        case 2: [white, blue, green, red]
+        case 4: [red, green, blue, white]
+        case 5: [green, white, red, blue]
+        case 7: [blue, red, white, green]
         default: [blue, white, red, green]
         }
         let context = try #require(CGContext(data: nil, width: 3000, height: 2000, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))

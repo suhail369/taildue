@@ -15,8 +15,11 @@ import Testing
     init() throws {
         var file = URL(filePath: #filePath)
         for _ in 0..<4 { file.deleteLastPathComponent() }
-        let catalog = try JSONDecoder().decode(Catalog.self, from: Data(contentsOf: file.appending(path: "App/Localizable.xcstrings")))
-        texts = catalog.strings.filter { !$0.key.isEmpty }.map { ($0.key, $0.value, $0.value.localizations?["hi"]?.stringUnit?.value) }
+        // The second one holds what the phone says when it asks for a permission. There the English is a text of its own.
+        texts = try ["App/Localizable.xcstrings", "App/InfoPlist.xcstrings"].flatMap { name in
+            let catalog = try JSONDecoder().decode(Catalog.self, from: Data(contentsOf: file.appending(path: name)))
+            return catalog.strings.filter { !$0.key.isEmpty }.map { ($0.value.localizations?["en"]?.stringUnit?.value ?? $0.key, $0.value, $0.value.localizations?["hi"]?.stringUnit?.value) }
+        }
     }
 
     @Test func everyTextHasHindi() {

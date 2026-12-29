@@ -1,10 +1,9 @@
 import DesignSystem
 import Domain
-import PhotosUI
 import SwiftUI
 
-/// Which photo belongs to a dose: one that is in the booklet already, or a new one from the photo library.
-/// With an empty booklet the phone's own picker opens at once.
+/// Which photo belongs to a dose: one that is in the booklet already, or a new one.
+/// With an empty booklet it goes straight on to the new one.
 struct PhotoChoice: ViewModifier {
     /// More than any booklet has pages.
     static let most = 30
@@ -16,7 +15,6 @@ struct PhotoChoice: ViewModifier {
     let adder: BookletAdder
     let choose: (UUID?) -> Void
     @Environment(AppModel.self) private var app
-    @State private var chosen: [PhotosPickerItem] = []
 
     private func isOpen(withPhotos: Bool) -> Binding<Bool> {
         Binding { isOpen && app.records.booklet(of: pet).isEmpty != withPhotos } set: { isOpen = $0 }
@@ -24,19 +22,19 @@ struct PhotoChoice: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .photosPicker(isPresented: isOpen(withPhotos: false), selection: $chosen, maxSelectionCount: limit, selectionBehavior: .ordered, matching: .images)
+            .newPhoto(isOpen: isOpen(withPhotos: false), limit: limit, added: add)
             .sheet(isPresented: isOpen(withPhotos: true)) {
-                ChoiceSheet(photos: app.records.booklet(of: pet), current: current, limit: limit, chosen: $chosen) { choose($0); isOpen = false }
+                ChoiceSheet(photos: app.records.booklet(of: pet), current: current, limit: limit, add: add) { choose($0); isOpen = false }
                     .holdsTheScreen()
                     .environment(app)
                     .tint(.ink)
                     .foregroundStyle(Color.text)
             }
-            .onChange(of: chosen) { _, items in
-                guard !items.isEmpty else { return }
-                (chosen, isOpen) = ([], false)
-                adder.add(items, to: pet, app: app) { if let first = $0.first { choose(first) } }
-            }
+    }
+
+    private func add(_ photos: [NewPhoto]) {
+        isOpen = false
+        adder.add(photos, to: pet, app: app) { if let first = $0.first { choose(first) } }
     }
 }
 
@@ -51,9 +49,10 @@ private struct ChoiceSheet: View {
     let photos: [BookletPhoto]
     let current: UUID?
     let limit: Int
-    @Binding var chosen: [PhotosPickerItem]
+    let add: ([NewPhoto]) -> Void
     let choose: (UUID?) -> Void
     @Environment(\.dismiss) private var dismiss
+    @State private var isAdding = false
 
     var body: some View {
         NavigationStack {
@@ -81,8 +80,7 @@ private struct ChoiceSheet: View {
             .inlineTitle()
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Cancel") { dismiss() } } }
             .bottomBar {
-                PhotosPicker(selection: $chosen, maxSelectionCount: limit, selectionBehavior: .ordered, matching: .images) { Text("Choose from the photo library") }
-                    .buttonStyle(.wide(.second))
+                Button("Add a new photo") { isAdding = true }.buttonStyle(.wide(.second)).newPhoto(isOpen: $isAdding, limit: limit, added: add)
                 if current != nil { Button("No photo") { choose(nil) }.buttonStyle(.wide(.quiet)) }
             }
         }

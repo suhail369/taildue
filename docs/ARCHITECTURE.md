@@ -31,7 +31,10 @@ A double tap or a late answer changes nothing, because the machine accepts only 
 - The stored format has versions. `SchemaV2` added the pet's photo, `SchemaV3` the booklet photos, `SchemaV4` the vets and booked visits, `SchemaV5` the weights, and `SchemaV6` a pet's details, allergies and notes. A new version is always added beside the old one with a migration, and a test opens records of the first version.
 - A pet's photo is a JPEG file in `Photos`, and the pet holds only its name. The file is written before the pet is saved. Photos that no pet uses are cleared when the app opens, after the records were read successfully.
 - A booklet photo belongs to the pet, and a dose only points at it. It is in the booklet from the moment it is chosen, so Undo, closing halfway or deleting a dose never loses it. Several doses can point at one page.
-- `BookletImport` adds chosen photos one after another. One that fails is counted and the others go on.
+- `PhotoSource` decides where a new photo comes from: camera or photo library. It asks the phone for the camera only after "Take a photo", says what can be done after a no, and ignores late answers. `newPhoto` in `Features/NewPhoto` is the one place that opens the camera and the picker, and every button that adds a photo uses it.
+  - `CameraAccess` answers whether the camera may be used. `CameraPage` is Apple's camera. A simulator has none, so there the photo library opens at once, and only the build for screen tests puts `ScreenTestCamera` in its place. The phone's permission question is real in both.
+  - What the phone says in that question stands in the project file and, with its Hindi, in `App/InfoPlist.xcstrings`.
+- `BookletImport` adds new photos one after another. One that fails is counted and the others go on.
 - Every photo is stored as small as it stays legible. A booklet page is kept at 1,600 pixels on its longest side, a pet's photo as a square of 600, both as JPEG with quality 0.5. The place where it was taken is left out, and the original is never stored.
   - Measured on 2026-12-28 with made-up booklets that Apple's text reader had to read, sharp, blurred and dark, and sent through a chat: print of 5 points and pale handwriting stay as readable as in the original. One step smaller, and print of 5 points gets lost in a poor photo. Print of 4 points already does.
   - A photo from a backup stays exactly as it is, so an older one can be larger.
@@ -135,7 +138,8 @@ iOS keeps at most 64 waiting notifications per app and drops the rest without sa
 - `BackupWorld`: 3,000 made-up phones where files, answers and failures come in any order, the owner deletes copies, and the app is closed halfway. No replaced records may be lost, and the last copy must equal the phone.
 - `ServicesTests`: backups with real files, damaged at every byte, in a full or missing folder, and moved to a new phone. Also random changes on real storage, closed and opened again, must equal what the app holds.
 - `OpeningTests` and `RestoringTests`: the app on a phone where a test decides what every part answers, and when. They check what the screen says while the phone has not answered yet, and that a failed restore changes nothing.
-- `PhotoCropTests` and `PhotoTests`: the crop examples, 500 made-up owners who drag and zoom wildly, and the right corner of photos stored in all four directions of a camera.
+- `PhotoCropTests` and `PhotoTests`: the crop examples, 500 made-up owners who drag and zoom wildly, and the right corner of photos stored in all eight ways a camera can turn or mirror them.
+- `PhotoSourceTests`: asking for the camera only when it is used, every answer, late answers, and a button that is never dead.
 - `ScreenTests`: tap through the app the way an owner does, by the words on the screen. Run them with `./scripts/screen-tests.sh`. They use three phones of their own in the simulator.
   - The app they test is built with the configuration `DebugScreens`. It has an ID of its own, `app.taildue.TailDue.screens`, so it can never reach anybody's records. Only this build contains `ScreenTestStart`, which empties that app, adds made-up pets and sets today to Monday 10 June 2030.
   - A setting in the project file that differs between configurations must be written for each of them. One without a configuration wins over the others.

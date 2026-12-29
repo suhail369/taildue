@@ -1,6 +1,5 @@
 import DesignSystem
 import Domain
-import PhotosUI
 import SwiftUI
 
 /// The pet's picture with a button to choose a photo.
@@ -21,24 +20,22 @@ struct PhotoField: View {
     }
 }
 
-/// Chooses, changes and removes one photo. The phone's own picker runs outside the app,
-/// so TailDue gets the one chosen photo and needs no permission for the rest.
+/// Takes, chooses, changes and removes one photo.
 struct PhotoButtons: View {
     let draft: PhotoDraft
     /// A pet's photo is moved and zoomed first. A photo of a licence stays whole.
     var isOfPet = false
     let send: (PhotoDraft.Event) -> Void
     @Environment(AppModel.self) private var app
-    @State private var chosen: PhotosPickerItem?
+    @State private var isAdding = false
     @State private var open: OpenPicture?
     @State private var newest: UUID?
 
     var body: some View {
         VStack(alignment: isOfPet ? .center : .leading, spacing: Space.s2) {
             ChipRows(isCentred: isOfPet) {
-                PhotosPicker(selection: $chosen, matching: .images) {
-                    Label(draft.photo == nil ? "Add a photo" : "Change photo", systemImage: "photo.badge.plus")
-                }
+                Button(draft.photo == nil ? "Add a photo" : "Change photo", systemImage: "photo.badge.plus") { isAdding = true }
+                    .newPhoto(isOpen: $isAdding) { if let photo = $0.first { add(photo) } }
                 if let photo = draft.photo {
                     if isOfPet { Button("Crop photo", systemImage: "crop") { frame { await app.photos.open(photo, for: $0) } } }
                     Button("Remove photo") { send(.removed) }
@@ -49,7 +46,6 @@ struct PhotoButtons: View {
                 Text("This photo could not be added. Try another one.").font(.detail).foregroundStyle(Color.overdue)
             }
         }
-        .onChange(of: chosen) { _, item in if let item { add(item) } }
         .cover(framed) { picture in
             PhotoFrame(picture: picture) { crop in keep(picture, crop) }.holdsTheScreen().environment(app)
         }
@@ -64,14 +60,13 @@ struct PhotoButtons: View {
         })
     }
 
-    private func add(_ item: PhotosPickerItem) {
-        chosen = nil
+    private func add(_ new: NewPhoto) {
         if isOfPet {
-            frame { request in if let picture = try? await item.loadTransferable(type: Data.self) { await app.photos.open(picture, for: request) } else { nil } }
+            frame { request in if let picture = await new.file() { await app.photos.open(picture, for: request) } else { nil } }
         } else {
             let request = app.clock.newID()
             send(.chosen(request: request))
-            keep(request) { photo in if let picture = try? await item.loadTransferable(type: Data.self) { await app.photos.keepPage(picture, as: photo) } else { false } }
+            keep(request) { photo in if let picture = await new.file() { await app.photos.keepPage(picture, as: photo) } else { false } }
         }
     }
 

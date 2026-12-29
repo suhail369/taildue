@@ -1,3 +1,6 @@
+#if SCREEN_TESTS
+import DesignSystem
+#endif
 import Domain
 import Features
 import Services
@@ -10,10 +13,10 @@ import SwiftUI
     private let app: AppModel
 
     init() {
-        var now: @Sendable () -> Date = { Date() }
+        var now: @Sendable () -> Date = { Date() }, camera: any CameraAccess = PhoneCamera()
         #if SCREEN_TESTS
         ScreenTestStart.clear()
-        now = ScreenTestStart.now
+        (now, camera) = (ScreenTestStart.now, ScreenTestCamera())
         #endif
         app = AppModel(
             openStore: {
@@ -28,6 +31,7 @@ import SwiftUI
             photos: TailDueApp.photos,
             files: TemporaryFiles(temporary: .temporaryDirectory),
             backups: TailDueApp.backups,
+            camera: camera,
             reminders: PhoneReminders(),
             preferences: PhonePreferences(),
             clock: AppClock(now: now, timeZone: { .autoupdatingCurrent }, newID: { UUID() })
@@ -35,6 +39,12 @@ import SwiftUI
     }
 
     var body: some Scene {
-        WindowGroup { RootView(app: app) }
+        WindowGroup {
+            #if SCREEN_TESTS
+            RootView(app: app).environment(\.camera, ScreenTestCameraPage.self)
+            #else
+            RootView(app: app)
+            #endif
+        }
     }
 }

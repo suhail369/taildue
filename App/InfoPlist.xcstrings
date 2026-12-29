@@ -1,0 +1,24 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "NSCameraUsageDescription" : {
+      "comment" : "Shown by the phone when it asks whether TailDue may use the camera.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To take photos of your pet, its booklet and its licence. They are kept with your pet’s records."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "आपके पालतू, उसकी पुस्तिका और उसके लाइसेंस की फ़ोटो लेने के लिए। ये पालतू के रिकॉर्ड के साथ रहती हैं।"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -1,6 +1,5 @@
 import DesignSystem
 import Domain
-import PhotosUI
 import SwiftUI
 
 /// The photographed booklet on the pet's page.
@@ -8,7 +7,7 @@ struct BookletSection: View {
     let pet: Pet
     @Environment(AppModel.self) private var app
     @State private var adder = BookletAdder()
-    @State private var chosen: [PhotosPickerItem] = []
+    @State private var isAdding = false
     @ScaledMetric(relativeTo: .footnote) private var width = 108.0
 
     private var isHere: Bool { pet.archived == nil }
@@ -20,21 +19,16 @@ struct BookletSection: View {
             VStack(alignment: .leading, spacing: Space.s3) {
                 Text("Booklet photos").font(.cardTitle).accessibilityAddTraits(.isHeader)
                 if photos.isEmpty {
-                    Text("Keep the paper booklet on your phone. Take photos of the pages with the Camera app, then add them here.").foregroundStyle(Color.textQuiet)
+                    Text("Keep the paper booklet on your phone. Take photos of its pages, or choose photos you already have.").foregroundStyle(Color.textQuiet)
                 } else {
                     strip(photos)
                 }
                 AdderNote(state: adder.state)
                 if isHere {
-                    PhotosPicker(selection: $chosen, maxSelectionCount: PhotoChoice.most, selectionBehavior: .ordered, matching: .images) {
-                        Label("Add photos", systemImage: "photo.badge.plus")
-                    }
-                    .buttonStyle(.chip())
+                    Button("Add photos", systemImage: "photo.badge.plus") { isAdding = true }
+                        .buttonStyle(.chip())
+                        .newPhoto(isOpen: $isAdding, limit: PhotoChoice.most) { adder.add($0, to: pet.id, app: app) }
                 }
-            }
-            .onChange(of: chosen) { _, items in
-                adder.add(items, to: pet.id, app: app)
-                chosen = []
             }
         }
     }

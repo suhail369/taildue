@@ -27,7 +27,7 @@ struct AddView: View {
                 }
             }
             .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { room = $0 }
-            .photoChoice(isOpen: Bindable(model).isChoosingPhoto, for: model.state.petID, current: model.state.page, limit: model.state.step == .sticker ? PhotoChoice.most : 1, adder: model.pages) { model.send(.page($0)) }
+            .photoChoice(for: model, isChange: true)
             .background(Color.ground)
             .inlineTitle()
             .toolbar { if model.state.step != .saved { buttons } }
@@ -47,6 +47,14 @@ struct AddView: View {
         ToolbarItem(placement: .primaryAction) {
             Button("Close", systemImage: "xmark") { model.close() }
         }
+    }
+}
+
+extension View {
+    /// On the button that offers the first photo, so what opens points at it. "Change photo" stands in the bar at the top and opens from the page.
+    func photoChoice(for model: AddModel, isChange: Bool = false) -> some View {
+        photoChoice(isOpen: Binding { model.isChoosingPhoto && (model.state.page != nil) == isChange } set: { model.isChoosingPhoto = $0 },
+                    for: model.state.petID, current: model.state.page, limit: model.state.step == .sticker ? PhotoChoice.most : 1, adder: model.pages) { model.send(.page($0)) }
     }
 }
 

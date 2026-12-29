@@ -84,7 +84,6 @@ private struct GivenCard: View {
             photo
         }
         .card()
-        .photoChoice(isOpen: $isChoosingPhoto, for: pet.id, current: model.state.photos[pet.id], adder: model.adder(for: pet.id)) { model.send(.photo($0, pet: pet.id)) }
     }
 
     private var isOpen: Bool { model.state.typing[pet.id] != nil }
@@ -107,6 +106,7 @@ private struct GivenCard: View {
                 .contentShape(.rect)
             }
             .buttonStyle(.plain)
+            .photoChoice(isOpen: $isChoosingPhoto, for: pet.id, current: model.state.photos[pet.id], adder: model.adder(for: pet.id)) { model.send(.photo($0, pet: pet.id)) }
         }
     }
 }
