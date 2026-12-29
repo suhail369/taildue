@@ -79,7 +79,10 @@ import XCTest
     }
 
     private func scroll(until isDone: () -> Bool) {
-        for _ in 0..<25 where !isDone() { app.swipeUp(velocity: .slow) }
+        for _ in 0..<25 {
+            if isDone() { return }
+            app.swipeUp(velocity: .slow)
+        }
     }
 
     func type(_ text: String, into field: String, file: StaticString = #filePath, line: UInt = #line) {
@@ -91,6 +94,13 @@ import XCTest
     }
 
     // MARK: Steps that many journeys share
+
+    /// The picker is a part of iOS that runs beside the app. The simulator comes with a few photos.
+    func choosePhoto() {
+        let photos = app.images.matching(NSPredicate(format: "label BEGINSWITH 'Photo,'"))
+        XCTAssert(photos.firstMatch.waitForExistence(timeout: 15), "The phone's photos did not open")
+        photos.element(boundBy: 1).tap()
+    }
 
     /// The app offers reminders once, after the first date. Whether it still does depends on the tests before.
     func leaveSavedPage(file: StaticString = #filePath, line: UInt = #line) {
