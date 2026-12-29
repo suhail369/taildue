@@ -46,7 +46,7 @@ import Testing
 
     /// Only names, units and what stands on a sticker stay in Latin letters, and what the phone itself is called by when it speaks English and the app does not.
     @Test func noEnglishIsLeft() {
-        let allowed: Set = ["TailDue", "iCloud", "Drive", "PDF", "Rabies", "kg", "lb", "zip", "Notifications"]
+        let allowed: Set = ["TailDue", "Apple", "iCloud", "Drive", "PDF", "Rabies", "kg", "lb", "zip", "Notifications"]
         for text in texts {
             let words = (text.hindi ?? "").replacing(/%(\d+\$)?(@|lld)/, with: " ").matches(of: /[A-Za-z]+/).map { String($0.output) }
             #expect(words.allSatisfy(allowed.contains), "\(text.hindi ?? "")")

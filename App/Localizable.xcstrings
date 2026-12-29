@@ -1112,6 +1112,16 @@
         }
       }
     },
+    "A copy of what was here before stays on this phone, so that you can undo it. It goes with the next restore." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "जो पहले यहाँ था, उसकी एक कॉपी इसी फ़ोन पर रहती है, ताकि आप इसे वापस ले सकें। अगली बार बैकअप वापस लाने पर वह हट जाती है।"
+          }
+        }
+      }
+    },
     "A file in iCloud Drive may have to be downloaded first." : {
       "localizations" : {
         "hi" : {
@@ -3334,12 +3344,32 @@
         }
       }
     },
+    "If the phone shares crash reports with app developers, Apple tells us where the app stopped. Your records are not part of it." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अगर फ़ोन ऐप बनाने वालों के साथ क्रैश रिपोर्ट शेयर करता है, तो Apple हमें बताता है कि ऐप कहाँ रुका। इसमें आपके रिकॉर्ड नहीं होते।"
+          }
+        }
+      }
+    },
     "If you delete the app" : {
       "localizations" : {
         "hi" : {
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "अगर आप ऐप मिटाते हैं"
+          }
+        }
+      }
+    },
+    "If you restore a backup" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अगर आप बैकअप वापस लाते हैं"
           }
         }
       }
@@ -7176,6 +7206,16 @@
         }
       }
     },
+    "What Apple tells us" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Apple हमें क्या बताता है"
+          }
+        }
+      }
+    },
     "What did %@ get?" : {
       "localizations" : {
         "hi" : {
@@ -7572,6 +7612,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "यह वापस नहीं मिल सकती।"
+          }
+        }
+      }
+    },
+    "You decide this in the phone’s settings, under Privacy & Security." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह आप फ़ोन की सेटिंग में, “गोपनीयता और सुरक्षा” में तय करते हैं।"
           }
         }
       }

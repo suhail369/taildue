@@ -26,6 +26,13 @@ struct PrivacyView: View {
                 part("Contacts", [
                     "The app sees only the one contact you choose for a vet, never the whole address book.",
                 ])
+                part("What Apple tells us", [
+                    "If the phone shares crash reports with app developers, Apple tells us where the app stopped. Your records are not part of it.",
+                    "You decide this in the phone’s settings, under Privacy & Security.",
+                ])
+                part("If you restore a backup", [
+                    "A copy of what was here before stays on this phone, so that you can undo it. It goes with the next restore.",
+                ])
                 part("If you delete the app", [
                     "Your records are deleted with it. Copies in a backup folder stay there.",
                 ])
