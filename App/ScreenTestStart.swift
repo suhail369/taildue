@@ -31,6 +31,7 @@ enum ScreenTestStart {
     }
 
     static func fill(_ store: any RecordStore, _ backups: PhoneBackups) async throws {
+        if start == "crowd" { return try await store.save(crowd) }
         guard start == "family" || start == "restored" else { return }
         try await store.save(family)
         guard start == "restored" else { return }
@@ -54,6 +55,32 @@ enum ScreenTestStart {
         add(.licence, "", to: bruno, given: Day(2029, 9, 1), next: Day(2030, 9, 1))
         add(.vaccine, "Rabies", to: kaju, given: Day(2029, 6, 5), next: Day(2030, 6, 5))
         add(.deworming, "", to: kaju, given: Day(2030, 3, 14), next: Day(2030, 6, 14))
+        return changes
+    }
+
+    /// The pets a design is not drawn for: one on a dark and one on a pale colour of the owner's own, an animal without a drawing, one without a date, one without a dose, and one that is archived.
+    private static var crowd: [Records.Change] {
+        let long = today.date(hour: 9, in: .autoupdatingCurrent).addingTimeInterval(-300 * 86_400)
+        let simba = Pet(id: UUID(), name: "Simba", kind: .dog, tint: PetTint(text: "#2B1B5A") ?? .sky, added: long, birth: .day(Day(2024, 1, 9)))
+        let chikoo = Pet(id: UUID(), name: "Chikoo", kind: .rabbit, tint: .lilac, added: long.addingTimeInterval(1))
+        let princess = Pet(id: UUID(), name: "Princess Cinnamon", kind: .cat, tint: PetTint(text: "#FFF3C4") ?? .sand, added: long.addingTimeInterval(2), birth: .day(Day(2029, 12, 1)))
+        let pari = Pet(id: UUID(), name: "Pari", kind: .bird, tint: .slate, added: long.addingTimeInterval(3))
+        let moti = Pet(id: UUID(), name: "Moti", kind: .dog, tint: .rose, archived: Day(2030, 1, 20), added: long.addingTimeInterval(4), birth: .day(Day(2015, 3, 2)))
+        var changes: [Records.Change] = [simba, chikoo, princess, pari, moti].map { .savePet($0) }
+        func add(_ kind: TrackedItem.Kind, _ name: String, to pet: Pet, given: [Day], next: Day?) {
+            let item = TrackedItem(id: UUID(), petID: pet.id, kind: kind, name: name)
+            changes.append(.saveItem(item))
+            for (index, day) in given.enumerated() {
+                let print = index == 0 ? SmallPrint(product: "Nobivac Rabies", batch: "A1234B") : SmallPrint()
+                changes.append(.saveDose(Dose(id: UUID(), itemID: item.id, given: day, nextDue: index == 0 ? next : given[index - 1], recorded: long.addingTimeInterval(-Double(index)), vet: index == 0 ? "Dr Mehta" : nil, smallPrint: print)))
+            }
+        }
+        add(.vaccine, "Rabies", to: simba, given: [Day(2029, 6, 10), Day(2028, 6, 8), Day(2027, 6, 1), Day(2026, 5, 30)], next: today)
+        add(.vaccine, "DHPP, first and second", to: simba, given: [Day(2030, 2, 1)], next: nil)
+        add(.deworming, "", to: chikoo, given: [Day(2030, 3, 11), Day(2029, 12, 11)], next: Day(2030, 6, 11))
+        add(.vaccine, "Tricat", to: princess, given: [Day(2030, 2, 3)], next: Day(2031, 2, 3))
+        add(.vaccine, "Rabies", to: moti, given: [Day(2029, 7, 1), Day(2028, 7, 1)], next: Day(2030, 7, 1))
+        changes += [Weight(id: UUID(), petID: simba.id, day: Day(2030, 6, 1), grams: 12_400, recorded: long)].map { .saveWeight($0) }
         return changes
     }
 }

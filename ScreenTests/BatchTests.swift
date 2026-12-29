@@ -41,19 +41,18 @@ final class BatchTests: ScreenTest {
         tap("Kaju")
         see("Delete Kaju")
 
-        // The older dose, on the line below the sticker.
-        tap("5 June 2029")
+        // The older dose, on the first of the two stickers.
+        tapSticker("5 Jun 2029")
         see("Rabies for Kaju")
         see("Given 5 June 2029")
         type("OLD 7", into: "Batch number")
         tap("Save")
         see("Batch OLD 7")
 
-        // Deworming is the first on the page, and only the Rabies of today gets a number.
-        let add = app.buttons.matching(identifier: "Add batch number")
-        XCTAssertEqual(add.count, 2)
-        reach(add.element(boundBy: 1))
-        add.element(boundBy: 1).tap()
+        app.swipeDown()
+        // The menu is for the newest dose, and only the Rabies of today gets a number.
+        tap("More for Rabies")
+        tap("Add batch number")
         see("Given 10 June 2030")
         type("A214B0", into: "Batch number")
         tap("Cancel")
@@ -61,6 +60,8 @@ final class BatchTests: ScreenTest {
         type("8", into: "Batch number")
         tap("Save")
         see("A214B08")
+        app.swipeDown()
+        tap("More for Rabies")
         tap("Change batch or product")
         see("Given 10 June 2030")
         let field = app.textFields["Batch number"]
@@ -103,6 +104,13 @@ final class BatchTests: ScreenTest {
         app.navigationBars.buttons["BackButton"].tap()
         tap("Vaccination card for Bruno")
         see("Batch B2")
+    }
+
+    private func tapSticker(_ day: String) {
+        let sticker = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", day)).firstMatch
+        XCTAssert(sticker.waitForExistence(timeout: 5), "There is no sticker of \(day)")
+        reach(sticker)
+        sticker.tap()
     }
 
     /// With the blue key, which the keyboard has on the last field.

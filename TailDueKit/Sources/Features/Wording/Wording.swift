@@ -19,6 +19,8 @@ extension Day {
     /// Below a graph.
     var dayOnly: String { date(in: .gmt).spoken(Day.gmt(.dateTime.day().month(.abbreviated))) }
     var monthOnly: String { date(in: .gmt).spoken(Day.gmt(.dateTime.month(.abbreviated))) }
+    /// In the owner's own digits.
+    var dayNumber: String { date(in: .gmt).spoken(Day.gmt(.dateTime.day())) }
     var wholeMonth: String { date(in: .gmt).spoken(Day.gmt(.dateTime.month(.wide))) }
     var monthAndYear: String { date(in: .gmt).spoken(Day.gmt(.dateTime.month(.wide).year())) }
     var yearOnly: String { date(in: .gmt).spoken(Day.gmt(.dateTime.year())) }

@@ -33,6 +33,15 @@ extension View {
         #endif
     }
 
+    /// Light or dark buttons at the top, for a page that has a colour of its own there. Nothing means as everywhere else.
+    @ViewBuilder public func topBar(looks scheme: ColorScheme?) -> some View {
+        #if os(iOS)
+        toolbarColorScheme(scheme, for: .navigationBar)
+        #else
+        self
+        #endif
+    }
+
     @ViewBuilder public func inlineTitle() -> some View {
         #if os(iOS)
         navigationBarTitleDisplayMode(.inline)
@@ -89,8 +98,8 @@ public enum Titles {
     public static func useRoundedLetters() {
         #if canImport(UIKit)
         // 34 points is Apple's own size at the standard setting. The metrics grow it with the owner's text size.
-        let bold = UIFont.systemFont(ofSize: 34, weight: .bold)
-        let rounded = UIFont(descriptor: bold.fontDescriptor.withDesign(.rounded) ?? bold.fontDescriptor, size: 34)
+        let heavy = UIFont.systemFont(ofSize: 34, weight: .heavy)
+        let rounded = UIFont(descriptor: heavy.fontDescriptor.withDesign(.rounded) ?? heavy.fontDescriptor, size: 34)
         UINavigationBar.appearance().largeTitleTextAttributes = [.font: UIFontMetrics(forTextStyle: .largeTitle).scaledFont(for: rounded), .foregroundColor: UIColor(Color.text)]
         #endif
     }

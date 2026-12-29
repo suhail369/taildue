@@ -9,7 +9,7 @@ let package = Package(
     products: [.library(name: "TailDueKit", targets: ["Domain", "DesignSystem", "Services", "Features"])],
     targets: [
         .target(name: "Domain"),
-        .target(name: "DesignSystem", swiftSettings: onMainActor),
+        .target(name: "DesignSystem", resources: [.process("Animals.xcassets")], swiftSettings: onMainActor),
         .target(name: "Services", dependencies: ["Domain"]),
         .target(name: "Features", dependencies: ["Domain", "DesignSystem"], swiftSettings: onMainActor),
         .testTarget(name: "DomainTests", dependencies: ["Domain"]),

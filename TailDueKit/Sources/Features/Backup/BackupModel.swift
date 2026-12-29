@@ -69,6 +69,9 @@ import Observation
 
     // MARK: The offer
 
+    /// A copy that failed, once no other one is on its way.
+    var hasTrouble: Bool { copies.trouble != nil && copies.trouble != .notUsable && !copies.isSaving }
+
     /// Once, when there is something to lose and no other question is open.
     var shouldOffer: Bool { !isOfferAnswered && copies.folder == nil && !app.records.doses.isEmpty && !app.shouldOfferReminders }
 

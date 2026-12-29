@@ -65,7 +65,7 @@ final class CameraTests: ScreenTest {
         tap("Add a new photo")
         tap("Take a photo")
         tap("Use Photo")
-        see("Photo of this dose")
+        see("Photo of the dose of 12 June 2029")
     }
 
     /// Several pages in one go. All of them must arrive, also when only one was wanted for a dose.
@@ -84,7 +84,7 @@ final class CameraTests: ScreenTest {
         tap("Add a new photo")
         tap("Scan a page")
         tap("Save")
-        see("Photo of this dose")
+        see("Photo of the dose of 12 June 2029")
         see("Booklet photo 6 of 6")
     }
 

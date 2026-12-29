@@ -19,7 +19,7 @@ struct ReminderPreview: View {
                     .font(.system(size: 16))
                     .foregroundStyle(Color.onInk)
                     .frame(width: 36, height: 36)
-                    .background(Color.ink, in: .rect(cornerRadius: Radius.sm))
+                    .background(Color.action, in: .rect(cornerRadius: Radius.sm))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(verbatim: line.text(for: pet.name)).font(.detail.weight(.semibold))

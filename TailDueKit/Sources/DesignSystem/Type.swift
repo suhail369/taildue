@@ -2,11 +2,13 @@ import SwiftUI
 
 /// Apple's own text styles, so every size follows the owner's setting and Hindi gets its extra line height.
 extension Font {
-    public static let screenTitle = Font.system(.largeTitle, design: .rounded, weight: .bold)
-    public static let question = Font.system(.title, design: .rounded, weight: .bold)
-    public static let cardTitle = Font.system(.title2, design: .rounded, weight: .bold)
-    public static let rowTitle = Font.system(.headline, design: .rounded, weight: .semibold)
-    public static let figure = Font.system(.headline, design: .rounded, weight: .semibold).monospacedDigit()
+    public static let screenTitle = Font.system(.largeTitle, design: .rounded, weight: .heavy)
+    /// At the top of its own page.
+    public static let petName = Font.system(.largeTitle, design: .rounded, weight: .heavy)
+    public static let question = Font.system(.title, design: .rounded, weight: .heavy)
+    public static let cardTitle = Font.system(.title2, design: .rounded, weight: .heavy)
+    public static let rowTitle = Font.system(.headline, design: .rounded, weight: .bold)
+    public static let figure = Font.system(.headline, design: .rounded, weight: .bold).monospacedDigit()
     public static let detail = Font.subheadline
     public static let tag = Font.footnote.weight(.semibold)
 }

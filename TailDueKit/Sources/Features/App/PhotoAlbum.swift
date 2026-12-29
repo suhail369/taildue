@@ -31,6 +31,8 @@ struct OpenPicture: Identifiable {
         photo.flatMap { photos[$0] }.map(PetPicture.photo) ?? (kind ?? .other).picture
     }
 
+    func picture(of pet: Pet) -> PetPicture { picture(kind: pet.kind, photo: pet.photo) }
+
     func open(_ records: Records) async {
         await store.removeAll(except: records.photos)
         for id in records.pets.values.compactMap(\.photo) where photos[id] == nil { await load(id) }

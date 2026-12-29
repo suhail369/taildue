@@ -10,6 +10,8 @@ import XCTest
         case family
         /// The same, just after a restore that replaced a pet called Moti.
         case restored
+        /// Simba's Rabies is due today and has four doses, and his DHPP has no date. Chikoo's Deworming is due tomorrow, Pari has nothing yet, and Moti is archived.
+        case crowd
     }
 
     private(set) lazy var app = XCUIApplication()
@@ -75,7 +77,7 @@ import XCTest
         // The two are rounded differently.
         guard let place = all.lastIndex(where: { $0.label == label && abs($0.frame.midX - frame.midX) < 1 && abs($0.frame.midY - frame.midY) < 1 }) else { return true }
         // What comes later is drawn above it.
-        return !all[(place + 1)...].contains { $0.elementType == .button && $0.frame.contains(middle) && !frame.contains($0.frame) }
+        return !all[(place + 1)...].contains { $0.elementType == .button && $0.frame.contains(middle) && !frame.insetBy(dx: -1, dy: -1).contains($0.frame) }
     }
 
     private func scroll(until isDone: () -> Bool) {

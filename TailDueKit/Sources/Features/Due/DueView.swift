@@ -9,27 +9,43 @@ struct DueView: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: Space.s3) {
+                    if !app.list.pets.isEmpty { DueStage(pets: app.list.pets, holdsCard: holdsCard) }
                     BackupTroubleCard()
                     if app.remindersAreMissing { RemindersOffCard() }
                     ForEach(app.openVisits) { OpenVisitCard(visit: $0) }
-                    if app.list.entries.isEmpty && app.list.waiting.isEmpty { NothingDue() }
-                    ForEach(app.list.entries) { entry in
-                        let isFirst = entry.id == app.list.entries.first?.id
-                        if isFirst && entry.isUrgent { DueCard(entry: entry) }
-                        // What is on the card of the trip is not listed a second time.
-                        else if isFirst || app.trip?.entries.contains(entry) != true { DueRow(entry: entry) }
-                        if isFirst, let trip = app.trip { TripCard(trip: trip) }
-                    }
-                    ForEach(app.list.waiting) { WaitingCard(pet: $0) }
+                    if app.list.pets.isEmpty { NothingDue() }
+                    if let first { DueCard(entry: first, isHeld: holdsCard) }
+                    if let trip = app.trip { TripCard(trip: trip) }
+                    ForEach(rows.filter(\.isLate)) { DueRow(entry: $0) }
+                    ForEach(app.list.waiting) { pet in WaitingCard(pet: pet, isHeld: holdsCard && first == nil && pet == app.list.waiting.first) }
+                    group("Coming up", rows.filter { !$0.isLate && $0.state != .noDate })
+                    group("Without a date", rows.filter { !$0.isLate && $0.state == .noDate })
                     ForEach(app.list.undated.filter { !app.list.waiting.contains($0.pet) }) { UndatedRow(undated: $0) }
                     if app.backup.shouldOffer { BackupOfferCard() }
                 }
                 .page()
+                .background(alignment: .top) { if !app.list.pets.isEmpty { DuePark() } }
             }
             .background(Color.ground)
             .pageTitle("Due")
             .navigationDestination(for: OpenPhoto.self) { PhotoView(start: $0) }
             .toolbar { ToolbarItem(placement: .primaryAction) { AddMenu() } }
+        }
+    }
+
+    /// What is due next has a card of its own, but only when it is soon.
+    private var first: DueEntry? { app.list.entries.first.flatMap { $0.isUrgent ? $0 : nil } }
+
+    /// What is on the card of the trip is not listed a second time.
+    private var rows: [DueEntry] { app.list.entries.filter { $0.id != first?.id && app.trip?.entries.contains($0) != true } }
+
+    /// When something else has to be read first, the pet does not draw attention to a card further down.
+    private var holdsCard: Bool { (first != nil || !app.list.waiting.isEmpty) && !app.backup.hasTrouble && !app.remindersAreMissing && app.openVisits.isEmpty }
+
+    @ViewBuilder private func group(_ title: LocalizedStringKey, _ entries: [DueEntry]) -> some View {
+        if !entries.isEmpty {
+            Text(title).font(.cardTitle).accessibilityAddTraits(.isHeader).padding(.top, Space.s3)
+            ForEach(entries) { DueRow(entry: $0) }
         }
     }
 }
@@ -49,30 +65,9 @@ struct AddMenu: View {
     }
 }
 
-private struct DueRow: View {
-    let entry: DueEntry
-    @Environment(AppModel.self) private var app
-
-    /// Nothing can be booked or recorded sensibly before the vet has said when.
-    private var needsDate: Bool { entry.state == .noDate && entry.unanswered == nil && !entry.item.isLicence }
-
-    var body: some View {
-        Button { needsDate ? app.setDate(of: entry.item, for: entry.pet) : app.openVisit(for: entry) } label: {
-            Labelled(badge: PetFace(entry.pet)) {
-                Text(verbatim: entry.item.title).font(.rowTitle)
-                if entry.isBooked, let next = entry.next { Text("\(entry.pet.name), due \(next.long)").font(.detail).foregroundStyle(Color.textQuiet) }
-                else { Text(verbatim: entry.pet.name).font(.detail).foregroundStyle(Color.textQuiet) }
-                if entry.state == .later, entry.unanswered == nil, let next = entry.next { StatusTag(Text(next.long), icon: "calendar", tone: .plain) } else { DueTags(entry: entry) }
-            }
-            .card()
-        }
-        .buttonStyle(.plain)
-        .accessibilityHint(needsDate ? Text("Adds the next date") : Text("Shows what you can do"))
-    }
-}
-
 private struct WaitingCard: View {
     let pet: Pet
+    let isHeld: Bool
     @Environment(AppModel.self) private var app
 
     var body: some View {
@@ -89,6 +84,7 @@ private struct WaitingCard: View {
             Button(app.drafts[pet.id] == nil ? "Add the newest sticker" : "Continue") { app.addSticker(for: pet) }.buttonStyle(.wide())
         }
         .card()
+        .held(by: isHeld ? pet : nil)
     }
 }
 

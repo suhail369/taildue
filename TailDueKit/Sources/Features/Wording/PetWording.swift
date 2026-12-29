@@ -31,7 +31,14 @@ extension Pet.Kind {
         }
     }
 
-    var picture: PetPicture { self == .other ? .paw : .emoji(emoji) }
+    var picture: PetPicture {
+        switch self {
+        case .dog: .drawing(.dog)
+        case .cat: .drawing(.cat)
+        case .other: .paw
+        default: .emoji(emoji)
+        }
+    }
 
     /// For names in plain text, such as in a reminder.
     var emoji: String {

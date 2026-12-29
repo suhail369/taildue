@@ -15,7 +15,21 @@ public enum StickerMark {
     case notYet
 }
 
-/// A dose looks like the label a vet pastes into the booklet: a coloured strip with the pet, a tear line, and paper below.
+extension View {
+    /// Paper with a dark outline and a white cut edge. It looks the same in dark mode, and so does the colour of the pet on it.
+    func stickerPaper() -> some View {
+        let shape = RoundedRectangle(cornerRadius: Radius.md)
+        return background(Color.paper)
+            .clipShape(shape)
+            .overlay { shape.strokeBorder(Color.onPaper, lineWidth: 2) }
+            .padding(5)
+            .background(Color.paper, in: .rect(cornerRadius: Radius.md + 5))
+            .environment(\.colorScheme, .light)
+            .stuck(0)
+    }
+}
+
+/// A dose looks like the label a vet pastes into the booklet: a coloured strip with the pet, and paper below.
 /// It fills in while the owner answers, and recording it stamps it.
 public struct DoseSticker<Lead: View>: View {
     let title: StickerText
@@ -30,7 +44,6 @@ public struct DoseSticker<Lead: View>: View {
     let lands: Bool
     let lead: Lead
     @Environment(\.dynamicTypeSize) private var textSize
-    @State private var stripHeight: CGFloat = 0
 
     public init(title: StickerText, detail: Text, symbol: String? = nil, color: PetColor, dueTitle: Text = Text("Next due"), nextDue: StickerText, stampTitle: Text = Text("Given"), mark: StickerMark, batch: StickerText = .none, lands: Bool = false, @ViewBuilder lead: () -> Lead) {
         (self.title, self.detail, self.symbol, self.color) = (title, detail, symbol, color)
@@ -39,18 +52,16 @@ public struct DoseSticker<Lead: View>: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            strip.onGeometryChange(for: CGFloat.self) { $0.size.height } action: { stripHeight = $0 }
+            strip
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .center) { facts; Spacer(minLength: Space.s3); stamp }
                 // The tilted stamp needs some room at its corners.
                 VStack(alignment: .leading, spacing: Space.s6) { facts; stamp.padding(.bottom, Space.s3) }.frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(Space.s4)
-            .overlay(alignment: .top) { TearLine().stroke(Color.onPaperQuiet.opacity(0.5), style: .init(lineWidth: 1.5, dash: [5, 5])).frame(height: 1).padding(.horizontal, Space.s4) }
+            .overlay(alignment: .top) { Color.onPaper.frame(height: 2) }
         }
-        .background(Color.paper)
-        .clipShape(StickerShape(tear: stripHeight))
-        .shadow(color: .black.opacity(0.14), radius: 8, y: 3)
+        .stickerPaper()
         .accessibilityElement(children: .combine)
     }
 
@@ -72,7 +83,8 @@ public struct DoseSticker<Lead: View>: View {
         .padding(.horizontal, Space.s4)
         .padding(.vertical, Space.s3)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(color.fill)
+        // A plain fill would take over the round corners of the paper, also at the lower edge of the strip.
+        .background(color.fill, in: .rect)
     }
 
     @ViewBuilder private var facts: some View {
@@ -95,7 +107,7 @@ public struct DoseSticker<Lead: View>: View {
         case .filled(let text): text.font(font)
         case .blank:
             Text(verbatim: " ").font(font).frame(width: 120)
-                .overlay(alignment: .bottom) { TearLine().stroke(line.opacity(0.7), style: .init(lineWidth: 2, lineCap: .round, dash: [0.5, 5])).frame(height: 2).padding(.bottom, Space.s1) }
+                .overlay(alignment: .bottom) { WritingLine().stroke(line.opacity(0.7), style: .init(lineWidth: 2, lineCap: .round, dash: [0.5, 5])).frame(height: 2).padding(.bottom, Space.s1) }
                 .accessibilityHidden(true)
         }
     }
@@ -106,7 +118,6 @@ public struct DoseSticker<Lead: View>: View {
         case .toStamp(let day):
             StampFace(title: stampTitle, day: day).foregroundStyle(Color.onPaperQuiet)
                 .overlay { RoundedRectangle(cornerRadius: Radius.sm).strokeBorder(Color.onPaperQuiet, style: .init(lineWidth: 1.5, dash: [5, 4])) }
-                .padding(3)
                 .rotationEffect(.degrees(-7))
         case .notYet:
             Text("Not given yet").font(.tag).foregroundStyle(Color.onPaperQuiet)
@@ -120,33 +131,36 @@ public struct DoseSticker<Lead: View>: View {
 private struct StampFace: View {
     let title: Text
     let day: Text?
+    var isSmall = false
 
     var body: some View {
         VStack(spacing: 0) {
-            title.font(.cardTitle)
-            (day ?? Text(verbatim: "· · · · · ·")).font(.tag)
+            title.font(isSmall ? .rowTitle : .cardTitle)
+            (day ?? Text(verbatim: "· · · · · ·")).font(isSmall ? .system(.caption, design: .rounded, weight: .bold) : .tag)
         }
-        .padding(.horizontal, Space.s4)
-        .padding(.vertical, Space.s2)
+        .padding(.horizontal, isSmall ? 10 : Space.s4)
+        .padding(.vertical, isSmall ? Space.s1 : Space.s2)
     }
 }
 
-private struct Stamp: View {
+struct Stamp: View {
     let title: Text
     let day: Text
     let lands: Bool
+    var isSmall = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var textSize
     @State private var isDown = false
 
     var body: some View {
-        StampFace(title: title, day: day)
+        StampFace(title: title, day: day, isSmall: isSmall)
             .foregroundStyle(Color.stamp)
-            .overlay { RoundedRectangle(cornerRadius: Radius.sm).strokeBorder(Color.stamp, lineWidth: 2) }
-            .padding(3)
-            .overlay { RoundedRectangle(cornerRadius: 13).strokeBorder(Color.stamp, lineWidth: 1) }
-            .rotationEffect(.degrees(-7))
-            .scaleEffect(isDown || reduceMotion ? 1 : 1.6)
-            .opacity(isDown ? 1 : 0)
+            .overlay { RoundedRectangle(cornerRadius: Radius.sm).strokeBorder(Color.stamp, lineWidth: isSmall ? 2 : 2.5) }
+            // A wide stamp moves further at its ends.
+            .rotationEffect(.degrees(textSize.isAccessibilitySize ? -3 : -7))
+            // One that does not land is simply there, also in the first moment.
+            .scaleEffect(isDown || !lands || reduceMotion ? 1 : 1.6)
+            .opacity(isDown || !lands ? 1 : 0)
             .sensoryFeedback(.impact(weight: .heavy), trigger: isDown) { _, now in now && lands }
             .task {
                 guard !isDown else { return }
@@ -155,21 +169,7 @@ private struct Stamp: View {
     }
 }
 
-/// Rounded paper with a small notch at each end of the tear line.
-nonisolated private struct StickerShape: Shape {
-    var tear: CGFloat
-
-    func path(in rect: CGRect) -> Path {
-        let paper = Path(roundedRect: rect, cornerRadius: Radius.md)
-        guard tear > 0 else { return paper }
-        let notches = Path { path in
-            for x in [rect.minX, rect.maxX] { path.addEllipse(in: CGRect(x: x - 8, y: rect.minY + tear - 8, width: 16, height: 16)) }
-        }
-        return paper.subtracting(notches)
-    }
-}
-
-nonisolated private struct TearLine: Shape {
+nonisolated private struct WritingLine: Shape {
     func path(in rect: CGRect) -> Path {
         Path { path in
             path.move(to: CGPoint(x: rect.minX, y: rect.midY))

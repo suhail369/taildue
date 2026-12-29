@@ -6,22 +6,15 @@ import SwiftUI
 struct TripCard: View {
     let trip: SharedTrip
     @Environment(AppModel.self) private var app
-    /// Grows with the faces, so that three of them fit on the card at every text size.
-    @ScaledMetric(relativeTo: .headline) private var overlap = 10.0
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.s4) {
-            Labelled(badge: faces) {
-                trip.title.font(.rowTitle).accessibilityAddTraits(.isHeader)
+            VStack(alignment: .leading, spacing: Space.s1) {
+                trip.title.font(.cardTitle).accessibilityAddTraits(.isHeader)
                 trip.closeness.font(.detail).foregroundStyle(Color.textQuiet)
             }
-            VStack(spacing: 0) {
-                ForEach(trip.entries) { entry in
-                    if entry.id != trip.entries.first?.id { Divider().overlay(Color.line) }
-                    TripLine(entry: entry)
-                }
-            }
-            VStack(spacing: Space.s2) {
+            VStack(spacing: Space.s2) { ForEach(trip.entries) { TripLine(entry: $0) } }
+            ButtonPair {
                 if let vet = trip.vet, vet.call != nil {
                     Button { app.callToBook(trip) } label: { Label { trip.callTitle } icon: { Image(systemName: "phone.fill") } }
                         .buttonStyle(.wide(.second))
@@ -33,13 +26,6 @@ struct TripCard: View {
         }
         .card()
     }
-
-    /// The names are below, so more than three faces would only take room.
-    private var faces: some View {
-        HStack(spacing: -overlap) {
-            ForEach(trip.pets.prefix(3)) { pet in PetFace(pet, size: .small).padding(3).background(Color.surface, in: .circle) }
-        }
-    }
 }
 
 private struct TripLine: View {
@@ -48,31 +34,19 @@ private struct TripLine: View {
 
     var body: some View {
         Button { app.openVisit(for: entry) } label: {
-            Opening {
-                Beside {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(verbatim: entry.pet.name).font(.rowTitle)
-                        Text(verbatim: entry.item.title).font(.detail).foregroundStyle(Color.textQuiet)
-                        if isLate { entry.state.tag }
-                    }
-                    .multilineTextAlignment(.leading)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    if let next = entry.next { Text(verbatim: next.dayOnly).font(.figure) }
+            Beside {
+                Labelled(badge: PetSticker(app.photos.picture(of: entry.pet), color: entry.pet.tint.color, side: 44, turn: -4)) {
+                    Text(verbatim: entry.pet.name).font(.rowTitle)
+                    Text(verbatim: entry.item.title).font(.detail)
+                    if entry.isLate { entry.state.tag }
                 }
+                if let next = entry.next { CalendarLeaf(month: next.monthOnly, day: next.dayNumber).accessibilityLabel(Text(verbatim: next.dayOnly)) }
             }
-            .padding(.vertical, Space.s2)
-            .frame(minHeight: 44)
-            .contentShape(.rect)
+            .row(entry.pet.tint.color)
         }
         .buttonStyle(.plain)
         .accessibilityElement(children: .combine)
         .accessibilityHint(Text("Shows what you can do"))
-    }
-
-    /// A date alone does not say that it has passed.
-    private var isLate: Bool {
-        switch entry.state { case .overdue, .today: true; default: false }
     }
 }
 

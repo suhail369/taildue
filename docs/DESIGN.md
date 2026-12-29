@@ -1,18 +1,46 @@
 # Design
 
-Status: direction approved by the product owner on 2026-12-28. Screens that are not drawn yet get their own review.
+Status: the look "Park and stickers" was approved by the product owner on 2026-12-29, as drawings. It replaces the first look, approved on 2026-12-28.
 
-- To look at and click: https://claude.ai/artifact/7NPvoEjUaCdBiU8hn3NVei (private to the owner)
-- Source files: `design-system/project/`. `tokens.json` holds every value, `README.md` holds the rules, and each folder in `components/` holds one component with a preview and its guidelines.
-- The HTML and JavaScript there only draw previews. None of it goes into the app. In Stage 2 the tokens become Swift in the DesignSystem target.
-
-If the page and these files ever differ, the page wins, because it can be edited there. Copy the change back here.
+- Source files: `design-system/project/`. `tokens.json` holds every value and `README.md` holds the rules.
+- The previews in `design-system/project/components/` and the page https://claude.ai/artifact/7NPvoEjUaCdBiU8hn3NVei (private to the owner) still show the first look. For how things behave they are still right. For how things look, this document and the app win.
 
 ## The idea
 
-A pet's paper booklet, kept on a phone. Each dose looks like the label a vet pastes in, and recording it stamps it "Given". Everything around that sticker stays quiet.
+A pet's paper booklet, kept on a phone, in a place where the pet lives. Three rules hold it together:
 
-## What comes from Ahead
+1. **What is alive is park.** The owner's own pets, hills, sun and moon. Soft shapes, no outlines.
+2. **What is recorded is a sticker.** Every dose has a dark outline, a white cut edge, a small hard shadow and a slight tilt, and is stamped "Given".
+3. **What is due is an empty place.** A dashed gap in the album with the date in it. Recording the dose fills it.
+
+Nothing else gets an outline, a tilt or a scene. A form, a list of settings or a warning stays plain.
+
+## How it is used
+
+| Part | Rule |
+|---|---|
+| The park | At the top of the due list and of a pet's page. It scrolls away with the page. In dark mode it is night, with a moon |
+| Who is in the park | On the due list the pet whose turn is first, and at most two more. The first one holds the card with its paws. When something else has to be read first, such as a failed backup, it only sits there |
+| The sky on a pet's page | The colour the owner chose for the pet |
+| The owner's photo | Always comes before a drawing. It is a round sticker, and stands where the drawn animal would |
+| An animal that is not drawn yet | Its emoji on the pet's colour, as a round sticker. A dog and a cat are drawn so far |
+| Doses on a pet's page | The two newest lie along a path that ends at the empty place. "Show 3 older" opens the rest as a list |
+| A sticker | Paper stays paper: it looks the same in light and in dark |
+| Buttons | Round, with a darker edge below. Pressing one pushes it down. Two short ones stand side by side, and go below each other when the words are longer or the text is large |
+| What is not needed every time | On a pet's page the date, the booking and the batch number of an item are in a menu beside its name, so the album stays an album |
+| The three facts | Weight, vet and vaccination card, each on its own colour. What a pet does not have has no tile |
+| Something further down the due list | A row on the pet's colour, with a calendar leaf. The leaf has no year, so the words beside it always say when |
+| One main button | On a pet's page only what is due soon or overdue gets the filled button |
+| Very large text | The park gets low, stickers lie straight and below each other |
+| An archived pet | No park, no path and no tilt. Its page is quiet, and everything is still there |
+
+## Where it is
+
+Built: the due list and a pet's page. The new colours, letters and buttons are in the whole app, because they come from one place. Every other page still has the arrangement of the first look.
+
+## The first look
+
+### What comes from Ahead
 
 Ahead is the iPhone app the product owner chose as inspiration. It was studied through Mobbin's flows and screens, not by using the app. The exact link needs a Mobbin sign-in, so screens outside those results have not been seen.
 
@@ -27,9 +55,9 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
 | Numbered path of steps | Line of past doses and the next one | [Starting a journey](https://mobbin.com/flows/4298160c-5dac-4a5a-a687-248472e86d30) |
 | Bottom sheet after an answer | "Did you book it?" after a call | [Onboarding](https://mobbin.com/flows/57e41d19-30db-4443-ab36-b19c8c20dfe4) |
 
-## What is left out, and why
+### What is left out, and why
 
-- The ghost mascot. It is Ahead's own identity, and an owner may open TailDue because a pet is ill or has died.
+- The ghost mascot. It is Ahead's own identity, and an owner may open TailDue because a pet is ill or has died. The animals in the park are the owner's own pets. They never speak, never look sad, and never comment on something that is late.
 - Streaks, badges, gifts and levels. The brief rules out guilt, and a vaccine once a year is not a daily habit.
 - A custom font. It would need a matching Hindi font and extra work to follow the owner's text size. The iPhone's rounded font gives a similar feel and does both.
 - Saved messages at the top of the screen. In Ahead they [cover the Back and Close buttons](https://mobbin.com/flows/17751ee8-97d7-42c4-b6ee-b6d6d58194ca). Ours sit at the bottom and carry Undo.
@@ -37,7 +65,7 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
 
 ## Checked
 
-- 45 colour pairs in light and dark, 90 checks: every text pair is at least 4.5:1, and every control border and icon at least 3:1. The closest is "Given" on its tag in light mode, at 4.93:1.
+- Colours: `python3 design-system/check_contrast.py` measures every pair of text and background in light and dark. Text needs 4.5:1, control borders and icons 3:1.
 - Previews drawn in light and in dark. The due list, booking, pet page, sticker and both record screens were also drawn at the largest iPhone text size, and text running off the edge was fixed on 2026-12-28.
 - Weight graph and weight screen, drawn and approved on 2026-12-28: all five cases in the brief, light, dark and largest text size. The scale, dates and 30% rule were run through 1,259 made-up cases without an error.
 - Vaccination card, PDF page and sharing, drawn and approved on 2026-12-28: missing photos, long names, many items, a Hindi name, light, dark and largest text size. A script confirmed that the vet's phone number and the city licence stay out of the PDF unless switched on.

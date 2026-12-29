@@ -39,6 +39,19 @@ final class LookTests: ScreenTest {
         try check("Bruno’s page")
     }
 
+    /// White letters on a dark colour the owner mixed, an animal without a drawing, and the quiet page of an archived pet.
+    func testPagesOfOtherPets() throws {
+        open(.crowd)
+        try check("Due with many pets")
+        app.tabBars.buttons["Pets"].tap()
+        for pet in ["Simba", "Chikoo", "Moti"] {
+            tap(pet)
+            see("Delete \(pet)")
+            try check("\(pet)’s page")
+            app.navigationBars.buttons["BackButton"].tap()
+        }
+    }
+
     private func check(_ page: String) throws {
         let bar = app.tabBars.firstMatch, end = bar.exists ? bar.frame.minY - 60 : app.frame.maxY
         try app.performAccessibilityAudit(for: [.contrast, .hitRegion, .sufficientElementDescription, .trait]) { issue in

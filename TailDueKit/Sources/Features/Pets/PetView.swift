@@ -11,35 +11,41 @@ struct PetView: View {
     @State private var isArchiving = false
     @State private var isDeleting = false
     @State private var saveFailed = false
+    /// The sky is still behind the clock and the buttons, and not yet scrolled away.
+    @State private var isBehindBars = true
 
     var body: some View {
         ScrollView {
-            if let pet = app.records.pets[id] { page(pet).page() }
+            if let pet = app.records.pets[id] {
+                // The page comes up over the park like a sheet of paper.
+                VStack(spacing: -PetHeader.overlap) {
+                    PetHeader(pet: pet)
+                        .onGeometryChange(for: Bool.self) { $0.frame(in: .global).maxY > PetHeader.overlap + PetHeader.bars } action: { isBehindBars = $0 }
+                    page(pet).page().background(Color.ground, in: .rect(topLeadingRadius: Radius.xl, topTrailingRadius: Radius.xl))
+                }
+            }
         }
         .background(Color.ground)
         .inlineTitle()
+        .topBar(looks: bars)
         .alert("Could not save. Nothing was changed.", isPresented: $saveFailed) {}
+    }
+
+    /// For the buttons. The clock follows too, except after a list that was scrolled: then the phone keeps its colour until this page is scrolled.
+    private var bars: ColorScheme? {
+        guard isBehindBars, let pet = app.records.pets[id], pet.archived == nil else { return nil }
+        return pet.tint.color.bars
     }
 
     private func page(_ pet: Pet) -> some View {
         // An archived pet's page can be read, not changed.
         let isHere = pet.archived == nil
         return VStack(alignment: .leading, spacing: Space.s4) {
-            Beside {
-                Labelled(badge: PetFace(pet, size: .large)) {
-                    Text(verbatim: pet.name).font(.screenTitle).accessibilityAddTraits(.isHeader)
-                    // An archived pet does not keep getting older.
-                    if isHere, let age = pet.birth?.age(on: app.today) { Text("\(Text(pet.kind.name)), \(age.words)").font(.detail).foregroundStyle(Color.textQuiet) }
-                    else { Text(pet.kind.name).font(.detail).foregroundStyle(Color.textQuiet) }
-                    if let birth = pet.birth { Text("Born \(birth.words)").font(.detail).foregroundStyle(Color.textQuiet) }
-                }
-                CardChip(pet: pet)
-            }
             if let archived = pet.archived {
                 Text("Archived on \(archived.long). No reminders. Everything you recorded is still here.").card()
             }
             AllergyCards(pet: pet, edit: isHere ? { form = .allergy($0, of: pet, app: app) } : nil)
-            WeightRow(pet: pet)
+            PetFacts(pet: pet)
             // Something never given to an archived pet will not be given any more.
             let items = app.records.treatments(of: id).filter { isHere || !app.records.doses(of: $0.id).isEmpty }
             if items.isEmpty { Text("No vaccine recorded yet").foregroundStyle(Color.textQuiet) }

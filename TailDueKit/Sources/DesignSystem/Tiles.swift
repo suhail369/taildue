@@ -37,7 +37,7 @@ public struct TileStyle: ButtonStyle {
                 .padding(Space.s2)
                 .frame(maxWidth: .infinity, minHeight: 60, maxHeight: .infinity, alignment: alignment)
                 .foregroundStyle(isOn ? Color.onInk : isQuiet ? .textQuiet : .ink)
-                .background(isOn ? Color.ink : isQuiet ? .panel : .inkSoft, in: .rect(cornerRadius: Radius.md))
+                .background(isOn ? Color.action : isQuiet ? .panel : .inkSoft, in: .rect(cornerRadius: Radius.md))
                 .overlay(alignment: .topTrailing) {
                     // It stays small, because next to larger text it would cover the last letter.
                     if isOn { Image(systemName: "checkmark.circle.fill").imageScale(.small).dynamicTypeSize(...DynamicTypeSize.large).foregroundStyle(Color.onInk).padding(Space.s1).accessibilityHidden(true) }

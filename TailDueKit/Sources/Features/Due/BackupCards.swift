@@ -25,7 +25,7 @@ struct BackupTroubleCard: View {
     @Environment(AppModel.self) private var app
 
     var body: some View {
-        if let trouble = app.backup.copies.trouble, trouble != .notUsable, !app.backup.copies.isSaving {
+        if app.backup.hasTrouble, let trouble = app.backup.copies.trouble {
             VStack(alignment: .leading, spacing: Space.s4) {
                 VStack(alignment: .leading, spacing: Space.s1) {
                     Label("The last copy was not saved", systemImage: "exclamationmark.circle").font(.rowTitle)

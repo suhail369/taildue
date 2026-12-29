@@ -40,6 +40,15 @@ public struct DueEntry: Identifiable, Equatable, Sendable {
     public var id: UUID { item.id }
     public var isUrgent: Bool { state.isUrgent || unanswered != nil }
 
+    /// Its day has come or passed, or a visit has passed and nobody has said yet whether it was given.
+    public var isLate: Bool {
+        switch state {
+        case .overdue, .today: true
+        case .booked(_, let days): days == 0
+        case .noDate, .later, .soon: unanswered != nil
+        }
+    }
+
     /// Likely part of a visit that took place now. Something booked for a later day is not.
     public var isExpected: Bool { if item.isLicence { false } else if case .booked(_, let days) = state, days > 0 { false } else { isUrgent } }
 
@@ -76,6 +85,11 @@ public struct DueList: Equatable, Sendable {
 
     private static func order(_ entry: DueEntry) -> (Int, Day, Int, String, String) {
         (entry.day == nil ? 1 : 0, entry.day ?? Day(9999, 1, 1), entry.item.isLicence ? 1 : 0, entry.pet.name, entry.item.id.uuidString)
+    }
+
+    /// Every pet that is not archived, once, in the order in which it is their turn. Pets with nothing to wait for come last.
+    public var pets: [Pet] {
+        (entries.map(\.pet) + waiting).reduce(into: []) { pets, pet in if !pets.contains(where: { $0.id == pet.id }) { pets.append(pet) } }
     }
 
     /// The pet's nearest item, for its row in the list of pets.

@@ -21,7 +21,7 @@ public struct DoseStep<Photo: View>: View {
                     .font(.system(size: 18, weight: .semibold))
                     .foregroundStyle(Color.onInk)
                     .frame(width: 44, height: 44)
-                    .background(Color.ink, in: .circle)
+                    .background(Color.action, in: .circle)
                 if continues { Rectangle().fill(Color.lineStrong).frame(width: 2) }
             }
             .accessibilityHidden(true)

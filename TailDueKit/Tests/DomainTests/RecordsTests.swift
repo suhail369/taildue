@@ -55,4 +55,19 @@ struct RecordsTests {
         }
         #expect(DueList(Records(pets: [bruno], items: items, doses: []), today: today).entries.map(\.item.name) == ["Overdue", "Soon", "Later", "Undated"])
     }
+
+    @Test func petsComeInTheOrderOfTheirTurn() {
+        func pet(_ name: String, archived: Day? = nil) -> Pet { Pet(id: UUID(), name: name, kind: .cat, tint: .rose, archived: archived, added: .distantPast) }
+        let late = pet("Late"), empty = pet("Empty"), gone = pet("Gone", archived: today)
+        func item(_ pet: Pet, _ days: Int?) -> TrackedItem { TrackedItem(id: UUID(), petID: pet.id, kind: .deworming, name: "", firstDue: days.map { today.adding(days: $0) }) }
+        let records = Records(pets: [bruno, empty, gone, late], items: [item(bruno, 3), item(late, -2), item(late, 9), item(gone, -40)], doses: [])
+        #expect(DueList(records, today: today).pets.map(\.name) == ["Late", "Bruno", "Empty"], "each pet once, and never an archived one")
+    }
+
+    @Test(arguments: [(-1, nil, true), (0, nil, true), (1, nil, false), (90, nil, false), (nil, nil, false), (90, 0, true), (-5, 3, false), (90, -1, true)] as [(Int?, Int?, Bool)])
+    func lateMeansTodayOrPassed(due: Int?, visit: Int?, isLate: Bool) {
+        let item = TrackedItem(id: brunoRabies, petID: bruno.id, kind: .vaccine, name: "Rabies", firstDue: due.map { today.adding(days: $0) })
+        let plans = visit.map { [VisitPlan(itemID: brunoRabies, after: nil, booked: today.adding(days: $0), again: nil)] } ?? []
+        #expect(DueList(Records(pets: [bruno], items: [item], doses: [], plans: plans), today: today).entries.map(\.isLate) == [isLate])
+    }
 }

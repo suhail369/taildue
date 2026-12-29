@@ -4,6 +4,8 @@ import UniformTypeIdentifiers
 
 public enum PetPicture {
     case photo(Image)
+    case drawing(Animal)
+    /// For an animal that is not drawn yet.
     case emoji(String)
     /// For any other animal. The paw emoji is dark grey and disappears on a dark colour, so this one is drawn in the text colour.
     case paw
@@ -28,16 +30,28 @@ public struct PetBadge: View {
     public var body: some View {
         let side = min(side, 120)
         Group {
-            switch picture {
-            case .emoji(let animal): Text(verbatim: animal).font(.system(size: side * 0.56))
-            case .paw: Image(systemName: "pawprint.fill").font(.system(size: side * 0.45)).foregroundStyle(color.text)
             // The ring keeps the pet's colour visible around its photo.
-            case .photo(let photo): photo.resizable().scaledToFill().frame(width: side - 6, height: side - 6).clipShape(.circle)
-            }
+            if case .photo = picture { PictureInside(picture: picture, color: color, side: side - 6).clipShape(.circle) } else { PictureInside(picture: picture, color: color, side: side) }
         }
         .frame(width: side, height: side)
         .background(color.fill, in: .circle)
         .accessibilityHidden(true)
+    }
+}
+
+/// What stands on the pet's colour, in every shape a pet is shown in.
+struct PictureInside: View {
+    let picture: PetPicture
+    let color: PetColor
+    let side: CGFloat
+
+    var body: some View {
+        switch picture {
+        case .photo(let photo): photo.resizable().scaledToFill().frame(width: side, height: side)
+        case .drawing(let animal): animal.picture(.face).frame(width: side * 0.9).offset(y: -side * 0.02)
+        case .emoji(let animal): Text(verbatim: animal).font(.system(size: side * 0.58))
+        case .paw: Image(systemName: "pawprint.fill").font(.system(size: side * 0.46)).foregroundStyle(color.text)
+        }
     }
 }
 
@@ -50,17 +64,11 @@ public struct PetTile: View {
     public init(_ picture: PetPicture, color: PetColor, side: CGFloat) { (self.picture, self.color, self.side) = (picture, color, side) }
 
     public var body: some View {
-        Group {
-            switch picture {
-            case .emoji(let animal): Text(verbatim: animal).font(.system(size: side * 0.62))
-            case .paw: Image(systemName: "pawprint.fill").font(.system(size: side * 0.5)).foregroundStyle(color.text)
-            case .photo(let photo): photo.resizable().scaledToFill()
-            }
-        }
-        .frame(width: side, height: side)
-        .background(color.fill)
-        .clipped()
-        .accessibilityHidden(true)
+        PictureInside(picture: picture, color: color, side: side)
+            .frame(width: side, height: side)
+            .background(color.fill)
+            .clipped()
+            .accessibilityHidden(true)
     }
 
     /// As an image file, for the reminder itself.
