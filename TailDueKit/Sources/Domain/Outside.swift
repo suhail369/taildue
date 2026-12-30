@@ -17,7 +17,7 @@ public protocol DraftStore: Sendable {
 }
 
 /// Of a pet, only the part the owner chose is kept. A page is kept whole and with more detail, because its batch numbers have to stay readable.
-public enum PhotoUse: Sendable { case pet(PhotoCrop), booklet }
+public enum PhotoUse: Sendable { case pet(PhotoCrop), booklet, sticker(StickerCut) }
 
 /// Photos are files beside the records, which hold only their names.
 public protocol PhotoStore: Sendable {

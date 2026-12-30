@@ -10,6 +10,9 @@ struct PhotoView: View {
     @State private var shown: UUID
     /// Photos without a file. There is nothing to read on them, so nothing to add from them.
     @State private var missing: Set<UUID> = []
+    /// Photos of more than one sticker. The others have nothing to cut out.
+    @State private var pages: Set<UUID> = []
+    @State private var cutter = StickerCutter()
     @State private var isDeleting = false
     @State private var saveFailed = false
 
@@ -26,7 +29,7 @@ struct PhotoView: View {
                 let all = app.records.booklet(of: pet.id)
                 TabView(selection: $shown) {
                     ForEach(Array(all.enumerated()), id: \.element.id) { index, photo in
-                        WholePage(id: photo.id, missing: $missing, label: Text("Booklet photo \(index + 1) of \(all.count)")).tag(photo.id)
+                        WholePage(id: photo.id, missing: $missing, pages: $pages, label: Text("Booklet photo \(index + 1) of \(all.count)")).tag(photo.id)
                     }
                 }
                 .swipedPages()
@@ -38,14 +41,20 @@ struct PhotoView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .deepScreen()
         .alert("Could not save. Nothing was changed.", isPresented: $saveFailed) {}
+        .cutsStickers(cutter, app: app)
     }
 
     // MARK: What is on it
 
     private func bar(_ photo: BookletPhoto, _ pet: Pet) -> some View {
-        let doses = app.records.doses(from: photo.id)
+        let doses = app.records.doses(from: photo.id), canChange = pet.archived == nil && !missing.contains(photo.id) && app.records.note(on: photo) != .licence
         return VStack(alignment: .leading, spacing: Space.s3) {
-            app.records.note(on: photo).label.font(.rowTitle)
+            Beside {
+                app.records.note(on: photo).label.font(.rowTitle).frame(maxWidth: .infinity, alignment: .leading)
+                if canChange, pages.contains(photo.id) {
+                    Button("Cut out a sticker", systemImage: "crop") { cutter.open(photo.id, for: start.dose, app: app) { shown = $0 } }.buttonStyle(.chip()).layoutPriority(1)
+                }
+            }
             // Says which stickers of a full page were typed in already.
             if !doses.isEmpty {
                 ScrollView(.horizontal) {
@@ -58,7 +67,7 @@ struct PhotoView: View {
                 .scrollIndicators(.hidden)
                 .scrollClipDisabled()
             }
-            if pet.archived == nil, !missing.contains(photo.id), app.records.note(on: photo) != .licence {
+            if canChange {
                 Button("Add a dose from this photo") { app.addDose(from: photo) }.buttonStyle(.wide(.onDeep))
             }
         }
@@ -125,6 +134,7 @@ struct PhotoView: View {
 private struct WholePage: View {
     let id: UUID
     @Binding var missing: Set<UUID>
+    @Binding var pages: Set<UUID>
     let label: Text
     @Environment(AppModel.self) private var app
     @State private var photo: CGImage?
@@ -136,7 +146,8 @@ private struct WholePage: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .task {
             photo = await app.photos.page(id)
-            if photo == nil { missing.insert(id) }
+            guard let photo else { return _ = missing.insert(id) }
+            if StickerCut.isWorthIt(width: photo.width, height: photo.height) { pages.insert(id) }
         }
         // Thirty of these at once would fill the phone's memory.
         .onDisappear { photo = nil }

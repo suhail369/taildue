@@ -14,6 +14,16 @@ struct OpenPicture: Identifiable {
     let crop: PhotoCrop
 }
 
+/// A page of the booklet from which a sticker is being cut.
+struct OpenPage: Identifiable {
+    /// The wish to cut a sticker that it belongs to.
+    let id: UUID
+    let page: UUID
+    let file: Data
+    let image: CGImage
+    let cut: StickerCut
+}
+
 /// The pets' pictures, ready to draw. They stay in memory, so no screen ever waits for a file.
 /// Booklet photos are larger and there are more of them, so only small ones stay, and only once they were seen.
 @Observable final class PhotoAlbum {
@@ -80,6 +90,14 @@ struct OpenPicture: Identifiable {
         guard let data = await store.picture(id) else { return nil }
         return await PhotoAlbum.decode(data, longestSide: 2400)
     }
+
+    /// Nil when the file is missing.
+    func openPage(_ id: UUID, for request: UUID) async -> OpenPage? {
+        guard let file = await store.picture(id), let size = PhotoAlbum.size(of: file), let image = await PhotoAlbum.decode(file, longestSide: 2400) else { return nil }
+        return OpenPage(id: request, page: id, file: file, image: image, cut: StickerCut(width: size.width, height: size.height))
+    }
+
+    func keepSticker(from page: OpenPage, _ cut: StickerCut, as id: UUID) async -> Bool { (try? await store.keep(page.file, as: id, for: .sticker(cut))) != nil }
 
     // MARK: Vaccination card
 

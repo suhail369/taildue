@@ -57,11 +57,36 @@ struct PhotoTests {
             try await photos.keep(picture, as: id, for: .pet(crop))
             let kept = try #require(await photos.picture(id)), source = try #require(CGImageSourceCreateWithData(kept as CFData, nil)), image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
             #expect(image.width == image.height && image.width == 500, "never larger than what the photo has")
-            let dot = try #require(CGContext(data: nil, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
-            dot.draw(image, in: CGRect(x: 0, y: 0, width: 1, height: 1))
-            let bytes = try #require(dot.data).assumingMemoryBound(to: UInt8.self)
-            #expect((0..<3).map { bytes[$0] > 127 ? 1 : 0 } == corner.colour, "turned \(orientation), corner \(corner.right), \(corner.down)")
+            #expect(try middle(of: image) == corner.colour, "turned \(orientation), corner \(corner.right), \(corner.down)")
         }
+    }
+
+    /// The page is there already, small and packed. Its sticker must come from the right place, in its own shape, and not get smaller again.
+    @Test func aStickerIsCutFromAKeptPage() async throws {
+        let folder = FileManager.default.temporaryDirectory.appending(path: "taildue-\(UUID())"), photos = FilePhotoStore(folder: folder), page = UUID()
+        defer { try? FileManager.default.removeItem(at: folder) }
+        try await photos.keep(corners(orientation: 1), as: page, for: .booklet)
+        let kept = try #require(await photos.picture(page))
+        for (right, down, colour) in [(-9.0, -9.0, [1, 0, 0]), (9, -9, [0, 1, 0]), (-9, 9, [0, 0, 1]), (9, 9, [1, 1, 1])] {
+            var cut = StickerCut(width: 1600, height: 1067)
+            cut.zoom(to: 4)
+            cut.stretch(high: 0.7)
+            cut.move(right: right, down: down)
+            let id = UUID()
+            try await photos.keep(kept, as: id, for: .sticker(cut))
+            let file = try #require(await photos.picture(id)), source = try #require(CGImageSourceCreateWithData(file as CFData, nil)), image = try #require(CGImageSourceCreateImageAtIndex(source, 0, nil))
+            #expect(abs(Double(image.width) - cut.wide) <= 1 && abs(Double(image.height) - cut.high) <= 1, "as many pixels as the page has there")
+            #expect(try middle(of: image) == colour, "corner \(right), \(down)")
+        }
+        #expect(await photos.picture(page) == kept, "the page stays as it is")
+    }
+
+    /// Each colour as on or off.
+    private func middle(of image: CGImage) throws -> [Int] {
+        let dot = try #require(CGContext(data: nil, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue))
+        dot.draw(image, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+        let bytes = try #require(dot.data).assumingMemoryBound(to: UInt8.self)
+        return (0..<3).map { bytes[$0] > 127 ? 1 : 0 }
     }
 
     private func corners(orientation: Int) throws -> Data {

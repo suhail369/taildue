@@ -6,7 +6,7 @@ App            starts the app and connects the real parts
   ├ Features      screens: Add, Visit, Due, Pets, Details, Licence, Weight, Vets, Booking, Booklet, Card, Backup, how a pet looks, plus the shared AppModel
   ├ DesignSystem  colours, spacing, buttons, stickers, tags, the park and the drawn animals
   ├ Services      SwiftData storage, photo files, backup files, notifications, drafts
-  └ Domain        the rules: dates, due list, reminder plan, adding flow, visits, weights and their graph, birthdays, allergies and notes, city licences, booklet photos, vets and booking, the vaccination card and its pages, backup and restore
+  └ Domain        the rules: dates, due list, reminder plan, adding flow, visits, weights and their graph, birthdays, allergies and notes, city licences, booklet photos, stickers cut out of them, vets and booking, the vaccination card and its pages, backup and restore
 ```
 
 `Domain` depends on nothing. `Services` depends on `Domain`. `Features` depends on `Domain` and `DesignSystem`, and never on `Services`. Only `App` sees everything. The package manifest enforces this, so a wrong import does not compile.
@@ -40,7 +40,12 @@ A double tap or a late answer changes nothing, because the machine accepts only 
   - Measured on 2026-12-28 with made-up booklets that Apple's text reader had to read, sharp, blurred and dark, and sent through a chat: print of 5 points and pale handwriting stay as readable as in the original. One step smaller, and print of 5 points gets lost in a poor photo. Print of 4 points already does.
   - A photo from a backup stays exactly as it is, so an older one can be larger.
 - Lists use small photos, and only the photo on the screen is loaded in full.
-- `PhotoCrop` holds which square of a photo becomes the pet's picture. The square is always inside the photo, and never has so few pixels that the pet looks blurred. Android can use the examples in `shared/test-cases/photo-crops.json`. `PhotoDraft` leads from the choice to the crop page and to the stored photo, and ignores answers to an earlier choice. `FramedPhoto` in the design system is Apple's scroll view with a round window.
+- `PhotoCrop` holds which square of a photo becomes the pet's picture. The square is always inside the photo, and never has so few pixels that the pet looks blurred. Android can use the examples in `shared/test-cases/photo-crops.json`. `PhotoDraft` leads from the choice to the crop page and to the stored photo, and ignores answers to an earlier choice. `FramedPhoto` in the design system is Apple's scroll view with a round window. For a sticker the window is a rectangle whose corners can be pulled.
+- `StickerCut` holds which part of a page becomes a sticker. It has any shape, is always inside the page and at least 80 pixels wide and high. Android can use the examples in `shared/test-cases/sticker-cuts.json`. `StickerMachine` leads from the page to the stored sticker, and removes a file that the booklet does not know.
+  - A sticker is a booklet photo like any other, so lists, the vaccination card, backup and restore need nothing new. Its dose points at it from then on. The page stays.
+  - A page to which no dose points any more is marked as done. Otherwise the due list would ask for its dates, although they were typed in.
+  - It is cut out of the stored page, so it can never be sharper than that page. It is stored with quality 0.8 and never made smaller, because it was already packed once. Measured on 2026-12-30: Apple's text reader still reads batch numbers and dates as well as on the stored page, at 20 to 50 KB each.
+  - Photos below 600 pixels on their shorter side are not offered for cutting. They usually are a sticker already.
 - A pet's colour is stored as a name such as `sky`, or as `#1E90FF` when the owner mixed it. The text on a mixed colour turns black or white, whichever is easier to read.
 - A half-finished addition is kept per pet in `drafts.json`, and a half-finished visit in `visits.json`.
 
@@ -140,6 +145,7 @@ iOS keeps at most 64 waiting notifications per app and drops the rest without sa
 - `ServicesTests`: backups with real files, damaged at every byte, in a full or missing folder, and moved to a new phone. Also random changes on real storage, closed and opened again, must equal what the app holds.
 - `OpeningTests` and `RestoringTests`: the app on a phone where a test decides what every part answers, and when. They check what the screen says while the phone has not answered yet, and that a failed restore changes nothing.
 - `PhotoCropTests` and `PhotoTests`: the crop examples, 500 made-up owners who drag and zoom wildly, and the right corner of photos stored in all eight ways a camera can turn or mirror them.
+- `StickerTests`: the cutting examples, 500 made-up owners who pull and zoom wildly, and 200 made-up histories in which files and storing fail or the page is closed halfway. The page always stays, and no file is left without its photo in the booklet.
 - `PhotoSourceTests`: asking for the camera only when it is used, every answer, late answers, a scan that fails, and a button that is never dead.
 - `ReminderAnswerTests`: from a button on a reminder to what the phone is given to ring.
 - `ProofComparison`: only runs from `./scripts/check-proofs.sh`. It writes down the app's answers to made-up questions, and Lean compares them with the rules it has proven. What is proven, and what is not, stands in `proofs/README.md`.

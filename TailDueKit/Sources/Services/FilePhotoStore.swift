@@ -17,11 +17,14 @@ public struct FilePhotoStore: PhotoStore {
     /// The app shows a pet at 360 pixels at most. The rest is for a larger picture later, because the original is not kept.
     static let petSide = 600
     private static let quality = 0.5
+    /// A sticker is cut from a page that was packed before. Packed as hard a second time, thin print can get lost, and it is only a few dozen kilobytes.
+    private static let stickerQuality = 0.8
 
     /// Drawing the picture again leaves out everything that is not the picture, such as the place it was taken.
     public func keep(_ picture: Data, as id: UUID, for use: PhotoUse) async throws {
         let small = switch use {
-        case .pet(let crop): try FilePhotoStore.packed(FilePhotoStore.cut(picture, crop))
+        case .pet(let crop): try FilePhotoStore.packed(FilePhotoStore.cut(picture, CGRect(x: crop.x, y: crop.y, width: crop.side, height: crop.side), of: CGSize(width: crop.width, height: crop.height), longestSide: FilePhotoStore.petSide))
+        case .sticker(let cut): try FilePhotoStore.packed(FilePhotoStore.cut(picture, CGRect(x: cut.x, y: cut.y, width: cut.wide, height: cut.high), of: CGSize(width: cut.width, height: cut.height), longestSide: FilePhotoStore.pageSide), quality: FilePhotoStore.stickerQuality)
         case .booklet: try FilePhotoStore.packed(FilePhotoStore.upright(picture, longestSide: FilePhotoStore.pageSide))
         }
         try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
@@ -68,17 +71,17 @@ public struct FilePhotoStore: PhotoStore {
         return image
     }
 
-    /// The whole photo is first made just so small that the chosen square comes out at the right size. That needs the least memory.
-    private static func cut(_ picture: Data, _ crop: PhotoCrop) throws -> CGImage {
-        let longest = max(crop.width, crop.height)
-        let whole = try upright(picture, longestSide: Int(min(longest, longest * Double(petSide) / crop.side).rounded(.up)))
-        let scale = Double(whole.width) / crop.width, side = min((crop.side * scale).rounded(.down), Double(min(whole.width, whole.height)))
-        let place = CGRect(x: min((crop.x * scale).rounded(.down), Double(whole.width) - side), y: min((crop.y * scale).rounded(.down), Double(whole.height) - side), width: side, height: side)
-        guard let part = whole.cropping(to: place) else { throw Problem.notAPicture }
-        return part
+    /// The whole photo is first made just so small that the chosen part comes out at the right size. That needs the least memory.
+    private static func cut(_ picture: Data, _ part: CGRect, of size: CGSize, longestSide: Int) throws -> CGImage {
+        let longest = max(size.width, size.height)
+        let whole = try upright(picture, longestSide: Int(min(longest, longest * Double(longestSide) / max(part.width, part.height)).rounded(.up)))
+        let scale = Double(whole.width) / size.width, wide = min((part.width * scale).rounded(.down), Double(whole.width)), high = min((part.height * scale).rounded(.down), Double(whole.height))
+        let place = CGRect(x: min((part.minX * scale).rounded(.down), Double(whole.width) - wide), y: min((part.minY * scale).rounded(.down), Double(whole.height) - high), width: wide, height: high)
+        guard let cut = whole.cropping(to: place) else { throw Problem.notAPicture }
+        return cut
     }
 
-    private static func packed(_ image: CGImage) throws -> Data {
+    private static func packed(_ image: CGImage, quality: Double = quality) throws -> Data {
         let result = NSMutableData()
         guard let file = CGImageDestinationCreateWithData(result, UTType.jpeg.identifier as CFString, 1, nil) else { throw Problem.notAPicture }
         CGImageDestinationAddImage(file, image, [kCGImageDestinationLossyCompressionQuality: quality] as CFDictionary)

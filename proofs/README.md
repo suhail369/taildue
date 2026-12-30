@@ -52,7 +52,7 @@ It fails when a proof does not hold, when one has a gap or stands on an assumpti
 
 - **The Swift code itself.** That it follows the same rules is tested with 11,000 questions, not proven.
 - **Everything outside the rules:** the screens, the texts, the storage, files and photos, and whether the phone really shows a notification that was planned.
-- **Rules without a proof so far:** the steps of adding, visits and booking, weights and their graph, ages, renewing a licence, the vaccination card, and Undo. They have tests.
+- **Rules without a proof so far:** the steps of adding, visits and booking, weights and their graph, ages, renewing a licence, cutting out a sticker, the vaccination card, and Undo. They have tests.
 - **One assumption.** An item and a photo keep the pet they were made for. The app has no way to move one, but the rule that stores them does not check it. In Lean it is called `StaysPut`. Whoever adds a way to move one has to look after the doses and photos that belong to it.
 - **Reminders need the app.** They are planned whenever it is opened or something changes. A proof about the plan says nothing about a phone on which notifications are turned off.
 

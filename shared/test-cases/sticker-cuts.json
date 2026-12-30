@@ -1,0 +1,15 @@
+[
+  { "why": "a tall page starts with a wide frame in its middle", "width": 1200, "height": 1600, "steps": [], "x": 120, "y": 560, "wide": 960, "high": 480, "zoom": 1.25, "closest": 7.5 },
+  { "why": "a wide page too", "width": 1600, "height": 1200, "steps": [], "x": 160, "y": 280, "wide": 1280, "high": 640, "zoom": 1.25, "closest": 10 },
+  { "why": "zooming in keeps the middle and the shape", "width": 1200, "height": 1600, "steps": [{ "zoom": 2.5 }], "x": 360, "y": 680, "wide": 480, "high": 240, "zoom": 2.5, "closest": 7.5 },
+  { "why": "zoomed out until the frame is as wide as the page", "width": 1200, "height": 1600, "steps": [{ "zoom": 0.2 }], "x": 0, "y": 500, "wide": 1200, "high": 600, "zoom": 1, "closest": 7.5 },
+  { "why": "never so close that print cannot be read", "width": 1200, "height": 1600, "steps": [{ "zoom": 50 }], "x": 520, "y": 760, "wide": 160, "high": 80, "zoom": 7.5, "closest": 7.5 },
+  { "why": "dragged past the top left corner", "width": 1200, "height": 1600, "steps": [{ "zoom": 3 }, { "right": -9, "down": -9 }], "x": 0, "y": 0, "wide": 400, "high": 200, "zoom": 3, "closest": 7.5 },
+  { "why": "dragged past the bottom right corner", "width": 1200, "height": 1600, "steps": [{ "zoom": 3 }, { "right": 9, "down": 9 }], "x": 800, "y": 1400, "wide": 400, "high": 200, "zoom": 3, "closest": 7.5 },
+  { "why": "zooming out in a corner stays inside the photo", "width": 1200, "height": 1600, "steps": [{ "zoom": 3 }, { "right": 9, "down": 9 }, { "zoom": 1.5 }], "x": 400, "y": 1200, "wide": 800, "high": 400, "zoom": 1.5, "closest": 7.5 },
+  { "why": "a sticker that stands upright", "width": 1200, "height": 1600, "steps": [{ "zoom": 2.5 }, { "wide": 0.5, "high": 2 }], "x": 480, "y": 560, "wide": 240, "high": 480, "zoom": 3.3333, "closest": 10 },
+  { "why": "pulled lower than anything can be read stops before that", "width": 1200, "height": 1600, "steps": [{ "zoom": 2.5 }, { "high": 0.1 }], "x": 360, "y": 760, "wide": 480, "high": 80, "zoom": 2.5, "closest": 2.5 },
+  { "why": "pulled wider than the page stops at its edge", "width": 1200, "height": 1600, "steps": [{ "wide": 5 }], "x": 0, "y": 560, "wide": 1200, "high": 480, "zoom": 1, "closest": 6 },
+  { "why": "beside the edge the frame grows to the other side", "width": 1200, "height": 1600, "steps": [{ "zoom": 4 }, { "right": -9 }, { "wide": 2 }], "x": 0, "y": 725, "wide": 600, "high": 150, "zoom": 2, "closest": 3.75 },
+  { "why": "on a very small photo nothing can get shorter than the photo", "width": 100, "height": 60, "steps": [{ "zoom": 4 }, { "high": 0.1 }], "x": 10, "y": 0, "wide": 80, "high": 60, "zoom": 1, "closest": 1 }
+]

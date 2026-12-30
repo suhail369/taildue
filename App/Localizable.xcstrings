@@ -3030,6 +3030,16 @@
         }
       }
     },
+    "Cut out a sticker" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "स्टिकर काटकर निकालें"
+          }
+        }
+      }
+    },
     "Dates with this sign have already passed." : {
       "localizations" : {
         "hi" : {
@@ -3796,6 +3806,16 @@
         }
       }
     },
+    "Keep this sticker" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह स्टिकर रखें"
+          }
+        }
+      }
+    },
     "kg" : {
       "localizations" : {
         "hi" : {
@@ -4032,6 +4052,46 @@
         }
       }
     },
+    "Make the frame lower" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़्रेम की ऊँचाई घटाएँ"
+          }
+        }
+      }
+    },
+    "Make the frame narrower" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़्रेम की चौड़ाई घटाएँ"
+          }
+        }
+      }
+    },
+    "Make the frame taller" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़्रेम की ऊँचाई बढ़ाएँ"
+          }
+        }
+      }
+    },
+    "Make the frame wider" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़्रेम की चौड़ाई बढ़ाएँ"
+          }
+        }
+      }
+    },
     "Make usual" : {
       "localizations" : {
         "hi" : {
@@ -4228,6 +4288,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "खिसकाएँ और ज़ूम करें"
+          }
+        }
+      }
+    },
+    "Move the photo and pull at the corners until only the sticker is in the frame." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "फ़ोटो को खिसकाएँ और कोनों को खींचें, जब तक फ़्रेम में सिर्फ़ स्टिकर न रह जाए।"
           }
         }
       }
@@ -4434,6 +4504,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "अभी कोई डोज़ दर्ज नहीं है"
+          }
+        }
+      }
+    },
+    "No dose yet" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "अभी कोई डोज़ नहीं"
           }
         }
       }
@@ -6886,6 +6966,16 @@
         }
       }
     },
+    "This photo could not be opened. Try it again." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह फ़ोटो नहीं खुल सकी। फिर से कोशिश करें।"
+          }
+        }
+      }
+    },
     "This photo is missing. It was not in the backup." : {
       "localizations" : {
         "hi" : {
@@ -7664,6 +7754,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "कौन सा जानवर?"
+          }
+        }
+      }
+    },
+    "Which dose is it?" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "यह कौन-सी डोज़ है?"
           }
         }
       }
