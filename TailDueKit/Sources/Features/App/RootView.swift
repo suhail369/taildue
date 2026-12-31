@@ -29,6 +29,7 @@ public struct RootView: View {
         .sheet(item: $app.licence, onDismiss: app.screenClosed) { LicenceForm(model: $0).tint(.ink).foregroundStyle(Color.text) }
         .environment(app)
         .environment(\.locale, Speech.now.locale)
+        .wholeApp(looks: app.settings.appearance?.scheme)
         .task { await app.open() }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { Task { await app.refresh() } }
@@ -46,6 +47,10 @@ public struct RootView: View {
             Tab("Settings", systemImage: "gearshape", value: AppModel.Place.settings) { SettingsView().toastPlace() }
         }
     }
+}
+
+private extension Appearance {
+    var scheme: ColorScheme { self == .dark ? .dark : .light }
 }
 
 struct LoadFailedView: View {

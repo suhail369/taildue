@@ -11,7 +11,7 @@ struct SettingsTests {
         var settings = AppSettings()
         settings.reminders.choose(lead: 30, today: today)
         settings.reminders.choose(hour: 18)
-        (settings.trip, settings.unit) = (.off, .lb)
+        (settings.trip, settings.unit, settings.appearance) = (.off, .lb, .dark)
         #expect(try JSONDecoder().decode(AppSettings.self, from: JSONEncoder().encode(settings)) == settings)
         #expect(settings.reminders.leadSince == Day(2026, 12, 29) && settings.trip.days == nil)
     }
@@ -19,10 +19,10 @@ struct SettingsTests {
     /// From an older version, a newer one, or damaged: one choice that cannot be read never costs the others.
     @Test func whatCannotBeReadIsAsAtFirst() throws {
         #expect(try read("{}") == AppSettings())
-        #expect(AppSettings().trip.days == 14 && AppSettings().reminders.leadDays == 14 && AppSettings().reminders.hour == 9 && AppSettings().unit == nil)
+        #expect(AppSettings().trip.days == 14 && AppSettings().reminders.leadDays == 14 && AppSettings().reminders.hour == 9 && AppSettings().unit == nil && AppSettings().appearance == nil)
         var evening = AppSettings()
         evening.reminders.choose(hour: 18)
-        #expect(try read(#"{"trip": 5, "unit": "stone", "language": "hi", "reminders": {"hour": 18, "leadDays": 400}}"#) == evening)
+        #expect(try read(#"{"trip": 5, "unit": "stone", "appearance": "sepia", "language": "hi", "reminders": {"hour": 18, "leadDays": 400}}"#) == evening)
         var week = AppSettings()
         week.trip = .week
         #expect(try read(#"{"trip": 7, "reminders": {"hour": 24}}"#) == week)

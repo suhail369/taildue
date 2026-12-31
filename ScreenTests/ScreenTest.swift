@@ -42,6 +42,18 @@ import XCTest
         XCTAssert(found.waitForNonExistence(timeout: 4), "“\(words)” should not be on the screen", file: file, line: line)
     }
 
+    /// Looks at the left edge of the page, where there is nothing but its background.
+    func seePage(dark: Bool, _ otherwise: String = "", file: StaticString = #filePath, line: UInt = #line) throws {
+        for _ in 0..<10 {
+            let corner = try XCTUnwrap(app.screenshot().image.cgImage?.cropping(to: CGRect(x: 4, y: 400, width: 1, height: 1)))
+            let picture = CGContext(data: nil, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 1, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0)
+            picture?.draw(corner, in: CGRect(x: 0, y: 0, width: 1, height: 1))
+            if try (XCTUnwrap(picture?.data).load(as: UInt8.self) < 80) == dark { return }
+            Thread.sleep(forTimeInterval: 0.3)
+        }
+        XCTFail("The page should be \(dark ? "dark" : "light"). \(otherwise)", file: file, line: line)
+    }
+
     // MARK: Tapping
 
     /// The first button whose words are these, or start with them, such as "1 year, 10 Jun 2031".

@@ -1962,6 +1962,16 @@
         }
       }
     },
+    "Appearance" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "रंग-रूप"
+          }
+        }
+      }
+    },
     "Archive %@" : {
       "localizations" : {
         "hi" : {
@@ -3040,6 +3050,16 @@
         }
       }
     },
+    "Dark" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "डार्क"
+          }
+        }
+      }
+    },
     "Dates with this sign have already passed." : {
       "localizations" : {
         "hi" : {
@@ -3942,6 +3962,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "लाइसेंस"
+          }
+        }
+      }
+    },
+    "Light" : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "लाइट"
           }
         }
       }
@@ -8064,6 +8094,16 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "ज़ूम"
+          }
+        }
+      }
+    },
+    "Automatic matches the phone. Choosing one here changes only TailDue, not the phone." : {
+      "localizations" : {
+        "hi" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "“अपने-आप” में TailDue फ़ोन जैसा दिखता है। यहाँ चुनने से सिर्फ़ TailDue बदलता है, फ़ोन नहीं।"
           }
         }
       }

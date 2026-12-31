@@ -6,6 +6,8 @@ public struct AppSettings: Equatable, Codable, Sendable {
     public var trip = TripLimit.twoWeeks
     /// Nil follows the phone.
     public var unit: WeightUnit?
+    /// Nil follows the phone.
+    public var appearance: Appearance?
 
     public init() {}
 
@@ -15,8 +17,11 @@ public struct AppSettings: Equatable, Codable, Sendable {
         reminders = (try? saved.decode(ReminderSettings.self, forKey: .reminders)) ?? .init()
         trip = (try? saved.decode(TripLimit.self, forKey: .trip)) ?? .twoWeeks
         unit = try? saved.decode(WeightUnit.self, forKey: .unit)
+        appearance = try? saved.decode(Appearance.self, forKey: .appearance)
     }
 }
+
+public enum Appearance: String, CaseIterable, Codable, Sendable { case light, dark }
 
 /// How far apart due dates can be for the app to say that one trip could cover several pets.
 public enum TripLimit: Int, CaseIterable, Codable, Sendable {

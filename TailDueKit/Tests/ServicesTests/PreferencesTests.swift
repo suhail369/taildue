@@ -11,6 +11,7 @@ struct PreferencesTests {
         var settings = AppSettings()
         settings.reminders.choose(lead: 21, today: Day(2026, 12, 28))
         settings.unit = .kg
+        settings.appearance = .light
         PhonePreferences(defaults).settings = settings
         PhonePreferences(defaults).backupOfferAnswered = true
         #expect(PhonePreferences(defaults).settings == settings && PhonePreferences(defaults).backupOfferAnswered && !PhonePreferences(defaults).reminderOfferAnswered)

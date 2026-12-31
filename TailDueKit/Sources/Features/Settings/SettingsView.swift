@@ -10,6 +10,7 @@ struct SettingsView: View {
                     ReminderCard()
                     TripLimitCard()
                     WeightUnitCard()
+                    AppearanceCard()
                     LanguageCard()
                     BackupRow()
                     PrivacyRow()
@@ -52,6 +53,24 @@ private struct WeightUnitCard: View {
                 case nil: Text("Automatic")
                 }
             } choose: { unit in app.change { $0.unit = unit } }
+        }
+        .card()
+    }
+}
+
+private struct AppearanceCard: View {
+    @Environment(AppModel.self) private var app
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.s4) {
+            CardHead("Appearance", "circle.lefthalf.filled", on: .petSand, detail: "Automatic matches the phone. Choosing one here changes only TailDue, not the phone.")
+            Choices([nil] + Appearance.allCases, chosen: app.settings.appearance, narrowest: 98) { appearance in
+                switch appearance {
+                case .light?: Text("Light")
+                case .dark?: Text("Dark")
+                case nil: Text("Automatic")
+                }
+            } choose: { appearance in app.change { $0.appearance = appearance } }
         }
         .card()
     }

@@ -11,9 +11,7 @@ final class LookTests: ScreenTest {
         XCUIDevice.shared.appearance = .dark
         try checkMainPages()
         // A phone in the simulator can get stuck in light, and then this test would have looked at nothing new.
-        let corner = try XCTUnwrap(app.screenshot().image.cgImage?.cropping(to: CGRect(x: 4, y: 400, width: 1, height: 1))), picture = CGContext(data: nil, width: 1, height: 1, bitsPerComponent: 8, bytesPerRow: 1, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: 0)
-        picture?.draw(corner, in: CGRect(x: 0, y: 0, width: 1, height: 1))
-        XCTAssertLessThan(try XCTUnwrap(picture?.data).load(as: UInt8.self), 80, "The phone did not turn dark. Restart it in the simulator.")
+        try seePage(dark: true, "The phone did not turn dark. Restart it in the simulator.")
     }
 
     func testAddingAndBooking() throws {

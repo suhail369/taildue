@@ -140,7 +140,7 @@ Ahead is the iPhone app the product owner chose as inspiration. It was studied t
   - A tap on a line opens the sheet for that pet. What is on the card is not listed again below it.
   - It shows three faces at most. All names are in the lines.
 - Settings was never drawn, except for its place as the fourth tab. The product owner has not reviewed it yet:
-  - Five cards: reminders, one trip, weights and language, and then Backup and Privacy as rows. The choices are the same tiles as the quick choices for a next date, and count at once.
+  - Five cards: reminders, one trip, weights, appearance and language, and then Backup and Privacy as rows. The choices are the same tiles as the quick choices for a next date, and count at once.
   - The hour is a list of 24 whole hours, in the same chip as the month of a birthday.
   - The button to iOS says "Open the phone’s settings", also on the due list, because the app now has Settings of its own.
 - Hindi changes no drawing, but its lines are often longer and its letters taller. A headline may take a second line, and the picture on the first screen gives way for it.

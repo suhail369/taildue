@@ -119,6 +119,7 @@ iOS keeps at most 64 waiting notifications per app and drops the rest without sa
 - They are one small JSON text in the phone's preferences, not in the database and not in backups. A field that is missing or not understood falls back to its usual value on its own, so an update never loses the other choices.
 - `leadSince` is the day after the first reminder was last changed. When the new first day has already passed for an item, its reminder comes on that day instead, once. Without it, asking for more notice would silently drop the reminder.
 - The hour is a whole hour of the phone's own clock, so it stays the same after travelling.
+- `Appearance` is light or dark, and nil follows the phone. `wholeApp(looks:)` in `DesignSystem` tells the window, not only the page, so sheets that are open and Apple's own pages agree with it. The plain page iOS shows for a moment while the app starts still follows the phone, because iOS draws it before the app runs.
 
 ## Languages
 

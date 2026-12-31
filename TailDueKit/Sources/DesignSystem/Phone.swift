@@ -42,6 +42,17 @@ extension View {
         #endif
     }
 
+    /// Light or dark for everything in the app. Nothing follows the phone.
+    ///
+    /// The window is told, and not only the page as with `preferredColorScheme`, so sheets that are open and pages of Apple's own always agree with it.
+    @ViewBuilder public func wholeApp(looks scheme: ColorScheme?) -> some View {
+        #if canImport(UIKit)
+        background(WindowLook(scheme: scheme))
+        #else
+        self
+        #endif
+    }
+
     @ViewBuilder public func inlineTitle() -> some View {
         #if os(iOS)
         navigationBarTitleDisplayMode(.inline)
@@ -50,6 +61,28 @@ extension View {
         #endif
     }
 }
+
+#if canImport(UIKit)
+/// Draws nothing. It is only there to reach the window it is in.
+private struct WindowLook: UIViewRepresentable {
+    let scheme: ColorScheme?
+
+    func makeUIView(context: Context) -> Reach { Reach() }
+    func updateUIView(_ reach: Reach, context: Context) { reach.style = UIUserInterfaceStyle(scheme) }
+
+    final class Reach: UIView {
+        var style = UIUserInterfaceStyle.unspecified { didSet { tell() } }
+
+        /// Before anything is drawn, so the app never opens in the other one first.
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            tell()
+        }
+
+        private func tell() { if let window, window.overrideUserInterfaceStyle != style { window.overrideUserInterfaceStyle = style } }
+    }
+}
+#endif
 
 /// The phone's own list of places to send or store a file.
 public struct ShareSheet: View {
