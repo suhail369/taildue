@@ -11,7 +11,38 @@ public struct TileGrid<Content: View>: View {
     }
 
     public var body: some View {
-        LazyVGrid(columns: [GridItem(.adaptive(minimum: min(narrowest, 280)), spacing: Space.s2)], spacing: Space.s2) { content }
+        TileRows(narrowest: min(narrowest, 280)) { content }
+    }
+}
+
+/// Every tile is measured. A lazy grid only guesses the height of what is out of sight. With very large text the guess is far off,
+/// and the page jumped away from under the owner's finger at the first change.
+private struct TileRows: Layout {
+    let narrowest: CGFloat
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 320
+        return CGSize(width: width, height: spots(for: subviews, width: width).last?.maxY ?? 0)
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        for (view, spot) in zip(subviews, spots(for: subviews, width: bounds.width)) {
+            view.place(at: CGPoint(x: bounds.minX + spot.minX, y: bounds.minY + spot.minY), proposal: ProposedViewSize(spot.size))
+        }
+    }
+
+    /// All of one width, and in a row all as high as the highest.
+    private func spots(for subviews: Subviews, width: CGFloat) -> [CGRect] {
+        let gap = Space.s2, columns = max(Int((width + gap) / (narrowest + gap)), 1)
+        let tile = (width - gap * CGFloat(columns - 1)) / CGFloat(columns)
+        var spots: [CGRect] = [], y: CGFloat = 0
+        for start in stride(from: 0, to: subviews.count, by: columns) {
+            let row = subviews[start..<min(start + columns, subviews.count)]
+            let height = row.map { $0.sizeThatFits(ProposedViewSize(width: tile, height: nil)).height }.max() ?? 0
+            spots += (0..<row.count).map { CGRect(x: CGFloat($0) * (tile + gap), y: y, width: tile, height: height) }
+            y += height + gap
+        }
+        return spots
     }
 }
 
